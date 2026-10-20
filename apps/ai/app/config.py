@@ -1,0 +1,26 @@
+"""Environment configuration for the AI Service."""
+import os
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Settings:
+    database_url: str = os.getenv("DATABASE_URL", "postgresql://sscip:sscip@localhost:5432/sscip")
+    redis_url: str = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+    rabbitmq_url: str = os.getenv("RABBITMQ_URL", "amqp://guest:guest@localhost:5672/")
+    internal_token: str = os.getenv("INTERNAL_SERVICE_TOKEN", "")
+    s3_endpoint: str = os.getenv("S3_ENDPOINT", "http://localhost:9000")
+    s3_bucket: str = os.getenv("S3_BUCKET", "cvs")
+    s3_access_key: str = os.getenv("S3_ACCESS_KEY", "")
+    s3_secret_key: str = os.getenv("S3_SECRET_KEY", "")
+    okf_mode: str = os.getenv("OKF_MODE", "stub")            # stub | http | python
+    okf_url: str = os.getenv("OKF_URL", "")
+    okf_python_entry: str = os.getenv("OKF_PYTHON_ENTRY", "")  # "package.module:function"
+    okf_timeout: float = float(os.getenv("OKF_TIMEOUT_SECONDS", "5"))
+    match_cache_ttl: int = int(os.getenv("MATCH_CACHE_TTL_SECONDS", str(24 * 3600)))
+    llm_provider: str = os.getenv("LLM_PROVIDER", "")
+    llm_api_key: str = os.getenv("LLM_API_KEY", "")
+    llm_model: str = os.getenv("LLM_MODEL", "")
+
+
+settings = Settings()
