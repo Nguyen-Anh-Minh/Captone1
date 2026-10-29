@@ -9,5 +9,6 @@ import { Cv, CvVersion } from './entities/cv.entity';
   imports: [TypeOrmModule.forFeature([Cv, CvVersion]), ProfileModule],
   controllers: [CvsController],
   providers: [CvsService],
+  exports: [CvsService],
 })
 export class CvsModule {}

@@ -34,7 +34,12 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 | Core 2.2: auth + users (UsersService, dto/, entity User/RefreshToken về module, auth.service.spec) | DONE | 2026-10-29 · branch `refactor/core-auth-users` (từ `refactor/core-common-infra`). `entities/index.ts` re-export entity đã chuyển. Email verify (ST-22) chưa làm: cần e-mail service, xem OPEN_DECISIONS |
 | Core 2.3: profile + skills (module `skills` riêng, entity về module, đọc skill qua relation thay SQL thô, profile.service.spec) | DONE | 2026-10-29 · cùng branch `refactor/core-auth-users`. API giữ nguyên |
 | Core 2.4: cvs (controller/service/dto, entity Cv+CvVersion chung 1 file, `domain/cv-file-policy`, consent qua ProfileService, spec) | DONE | 2026-10-29 · cùng branch `refactor/core-auth-users`. API giữ nguyên |
-| Core 2.5–2.9: tách từng module | TODO | còn file gộp `jobs.ts`, `applications.ts`, `match.ts`, `notifications.ts`, `admin.ts` |
+| Core 2.5: companies + jobs (module `companies`, `jobs` với 2 controller public/employer, `domain/job-rules`, spec) | DONE | 2026-10-29 · branch `refactor/core-companies-jobs` (từ `refactor/core-auth-users`). Đổi nhỏ: `GET /jobs/:id` trả 404 cho job hết hạn; `/companies/me` không có công ty → 404 thay vì 500 |
+| Core 2.6: applications + match (status-machine → `domain/`, dùng JobsService/CvsService/MatchService thay repository module khác, spec) | DONE | 2026-10-29 · cùng branch `refactor/core-companies-jobs`. Đổi nhỏ: HR không có công ty → 404 thay vì 403 khi xem ứng viên/đổi trạng thái |
+| Core 2.7 interviews | BỎ QUA | chưa có code/endpoint (FEATURE_MAP: TBD) — làm khi xây tính năng phỏng vấn |
+| Core 2.8: notifications (module không phụ thuộc + `events/NotificationEventsModule` cho consumer RabbitMQ, dùng CvsService/ApplicationsService, spec) | DONE | 2026-10-29 · cùng branch `refactor/core-companies-jobs`. Consumer tách module riêng để tránh vòng applications ↔ notifications |
+| Core 2.9: moderation + admin (ModerationService, AdminStatsService, UsersService.search, JobsService.listPending), OutboxEvent → infrastructure, xoá `entities/index.ts` (danh sách entity ở `data-source.ts`) | DONE | 2026-10-29 · cùng branch `refactor/core-companies-jobs`. API giữ nguyên |
+| Core Phase 2 tổng | DONE code, CHƯA BOOT THỬ | mọi module theo ARCHITECTURE §4.2; DI Nest chưa được kiểm tra khi khởi động app → Task 2.10 |
 | Core: auth (login/register/refresh/logout/me) | PARTIAL | refresh xoay vòng đã có + test; thiếu email verify (ST-22), Google OAuth |
 | Core: outbox + relay | PARTIAL | |
 | Core: CV upload + consent | PARTIAL | |
@@ -45,7 +50,7 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 | Web: Student / Employer / Admin portal | TODO | |
 
 ## 6. NEXT TASK
-**Phase 2 – Task 2.5:** companies + jobs: tách `modules/jobs/jobs.ts` thành module `companies` (`GET/PUT /companies/me`, entity Company, `CompaniesService.findMine/ownerOf` export) và module `jobs` (`jobs.controller` public search/detail + bookmark, `employer-jobs.controller` cho `/companies/me/jobs`, `jobs.service`, `dto/`, `entities/{job-posting,job-skill,bookmark}.entity.ts` — JobPosting+JobSkill chung file nếu tham chiếu vòng, `domain/job-rules.ts` với `isJobOpen`, `canEditJob`, `contentHash`). Spec: search chỉ PUBLISHED chưa hết hạn, salaryMin ≤ salaryMax (422), sửa job PUBLISHED đổi nội dung → `job.updated`, đóng job → `job.closed`, không phải chủ → 403. Đọc: `modules/jobs/jobs.ts`, entity Company/JobPosting/JobSkill/Bookmark, BUSINESS_RULES §3–4. Chạy lint/test/build.
+**Phase 2 – Task 2.10:** smoke test khởi động Core: thêm `apps/core/test/app.e2e-spec.ts` (Jest config riêng `test/jest-e2e.json`, script `test:e2e`) tạo `AppModule` thật với MySQL từ `DATABASE_URL`, gọi `GET /api/v1/health` = 200 và `GET /api/v1/jobs` = 200, `GET /api/v1/students/me/profile` không token = 401 `{code,message}`. Mock `MessagingService`/`StorageService` (không cần RabbitMQ/MinIO). Thêm bước `npm run test:e2e` vào job `migrations` trong `.github/workflows/ci.yml` (sau migration:run). Mục tiêu: bắt lỗi DI/vòng module của Phase 2. Cần duyệt devDependency `supertest` + `@types/supertest`.
 
 *Còn treo của Phase 1 — xác nhận khi Docker bật hoặc khi CI chạy:* `docker compose up -d mysql` → `cd apps/core && npm run build && npm run migration:run` → `migration:revert` ×2 → `migration:run` để xác nhận 1.2.
 
@@ -89,6 +94,10 @@ ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách �
 Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 
 ## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-10-29 · 2.9 moderation + admin · modules/moderation/*, modules/admin/*, infrastructure/messaging/outbox-event.entity, data-source ENTITIES, xoá entities/index.ts · lint, test 61/61, build pass
+- 2026-10-29 · 2.8 notifications · modules/notifications/{entities,events}/*, ApplicationsService.findWithJob, notifications.service.spec + consumer.spec · lint, test 53/53, build pass
+- 2026-10-29 · 2.6 applications + match · modules/applications/{dto,domain,entities}/*, modules/match/*, CvsService.findVersionWithOwner, JobsService.findWithCompany/findOwned, applications.service.spec · lint, test 45/45, build pass
+- 2026-10-29 · 2.5 companies + jobs · modules/companies/*, modules/jobs/{dto,domain,entities}/*, 2 controller, job-rules.spec + jobs.service.spec · lint, test 37/37, build pass
 - 2026-10-29 · 2.4 cvs · modules/cvs/{dto,domain,entities}/*, consent → ProfileService, cvs.service.spec + cv-file-policy.spec · lint, test 27/27, build pass
 - 2026-10-29 · 2.3 profile + skills · modules/skills/*, modules/profile/{dto,entities}/*, profile.service.spec · lint, test 18/18, build pass
 - 2026-10-29 · 2.2 auth + users · modules/users/*, modules/auth/{dto,entities}/*, auth.service.spec · lint, test 13/13, build pass

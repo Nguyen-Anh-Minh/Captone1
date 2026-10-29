@@ -63,6 +63,12 @@ export class CvsService {
     });
   }
 
+  /** A CV version with its owner, or null; callers decide between 403 and 404. */
+  async findVersionWithOwner(versionId: string): Promise<{ version: CvVersion; studentId: string } | null> {
+    const version = await this.versions.findOne({ where: { id: versionId }, relations: { cv: true } });
+    return version ? { version, studentId: version.cv.studentId } : null;
+  }
+
   async version(studentId: string, cvId: string, versionId: string) {
     await this.owned(studentId, cvId);
     const v = await this.versions.findOneBy({ id: versionId, cvId });

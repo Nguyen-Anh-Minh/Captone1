@@ -1,4 +1,4 @@
-import { ApplicationStatus } from '../../entities';
+import { ApplicationStatus } from '../entities/application.entity';
 
 /** Allowed application status transitions (Design §2.7.5). */
 export const HR_TRANSITIONS: Record<ApplicationStatus, ApplicationStatus[]> = {
