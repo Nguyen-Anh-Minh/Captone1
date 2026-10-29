@@ -7,93 +7,20 @@ import {
   Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany,
   PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn,
 } from 'typeorm';
+import { RefreshToken } from '../modules/auth/entities/refresh-token.entity';
+import { Cv, CvVersion } from '../modules/cvs/entities/cv.entity';
+import { StudentProfile } from '../modules/profile/entities/student-profile.entity';
+import { StudentSkill } from '../modules/profile/entities/student-skill.entity';
+import { Skill } from '../modules/skills/entities/skill.entity';
+import { User } from '../modules/users/entities/user.entity';
 
-export enum RoleCode { STUDENT = 'STUDENT', BUSINESS = 'BUSINESS', ADMIN = 'ADMIN' }
-export const ROLE_IDS: Record<RoleCode, number> = { STUDENT: 1, BUSINESS: 2, ADMIN: 3 };
-export const roleFromId = (id: number): RoleCode =>
-  (Object.keys(ROLE_IDS) as RoleCode[]).find((k) => ROLE_IDS[k] === id)!;
-
-@Entity('users')
-export class User {
-  @PrimaryGeneratedColumn('uuid') id: string;
-  @Column() email: string;
-  @Column({ name: 'password_hash', type: 'varchar', nullable: true, select: false }) passwordHash: string | null;
-  @Column({ name: 'google_sub', type: 'varchar', nullable: true }) googleSub: string | null;
-  @Column({ name: 'role_id', type: 'smallint' }) roleId: number;
-  @Column({ name: 'full_name' }) fullName: string;
-  @Column({ type: 'varchar', nullable: true }) phone: string | null;
-  @Column() status: 'PENDING' | 'ACTIVE' | 'LOCKED';
-  @Column({ name: 'last_login_at', type: 'datetime', precision: 3, nullable: true }) lastLoginAt: Date | null;
-  @CreateDateColumn({ name: 'created_at', type: 'datetime', precision: 3 }) createdAt: Date;
-  @UpdateDateColumn({ name: 'updated_at', type: 'datetime', precision: 3 }) updatedAt: Date;
-}
-
-@Entity('refresh_tokens')
-export class RefreshToken {
-  @PrimaryGeneratedColumn('uuid') id: string;
-  @Column({ name: 'user_id', type: 'uuid' }) userId: string;
-  @Column({ name: 'token_hash' }) tokenHash: string;
-  @Column({ name: 'expires_at', type: 'datetime', precision: 3 }) expiresAt: Date;
-  @Column({ name: 'revoked_at', type: 'datetime', precision: 3, nullable: true }) revokedAt: Date | null;
-}
-
-@Entity('student_profiles')
-export class StudentProfile {
-  @PrimaryColumn({ name: 'user_id', type: 'uuid' }) userId: string;
-  @Column({ type: 'varchar', nullable: true }) headline: string | null;
-  @Column({ type: 'varchar', nullable: true }) field: string | null;
-  @Column({ type: 'varchar', nullable: true }) location: string | null;
-  @Column({ type: 'text', nullable: true }) summary: string | null;
-  @Column({ name: 'ai_consent_at', type: 'datetime', precision: 3, nullable: true }) aiConsentAt: Date | null;
-  @UpdateDateColumn({ name: 'updated_at', type: 'datetime', precision: 3 }) updatedAt: Date;
-}
-
-@Entity('skills')
-export class Skill {
-  @PrimaryGeneratedColumn() id: number;
-  @Column({ name: 'canonical_name' }) canonicalName: string;
-  @Column({ type: 'varchar', nullable: true }) category: string | null;
-  @Column({ name: 'is_active' }) isActive: boolean;
-}
-
-@Entity('student_skills')
-export class StudentSkill {
-  @PrimaryColumn({ name: 'student_id', type: 'uuid' }) studentId: string;
-  @PrimaryColumn({ name: 'skill_id', type: 'int' }) skillId: number;
-  @Column({ type: 'smallint' }) proficiency: number;
-  @Column({ type: 'decimal', precision: 3, scale: 1, nullable: true }) years: string | null;
-}
-
-@Entity('cvs')
-export class Cv {
-  @PrimaryGeneratedColumn('uuid') id: string;
-  @Column({ name: 'student_id', type: 'uuid' }) studentId: string;
-  @Column() name: string;
-  @Column({ name: 'is_default' }) isDefault: boolean;
-  @Column({ name: 'deleted_at', type: 'datetime', precision: 3, nullable: true }) deletedAt: Date | null;
-  @CreateDateColumn({ name: 'created_at', type: 'datetime', precision: 3 }) createdAt: Date;
-  @OneToMany(() => CvVersion, (v) => v.cv) versions: CvVersion[];
-}
-
-export type ParseStatus = 'UPLOADED' | 'PARSING' | 'PARSED' | 'FAILED';
-
-@Entity('cv_versions')
-export class CvVersion {
-  @PrimaryGeneratedColumn('uuid') id: string;
-  @Column({ name: 'cv_id', type: 'uuid' }) cvId: string;
-  @ManyToOne(() => Cv, (c) => c.versions) @JoinColumn({ name: 'cv_id' }) cv: Cv;
-  @Column({ name: 'version_no' }) versionNo: number;
-  @Column({ name: 'storage_key' }) storageKey: string;
-  @Column({ name: 'mime_type' }) mimeType: string;
-  @Column({ name: 'file_size' }) fileSize: number;
-  @Column() checksum: string;
-  @Column({ name: 'parse_status' }) parseStatus: ParseStatus;
-  @Column({ name: 'parse_error', type: 'varchar', nullable: true }) parseError: string | null;
-  @Column({ name: 'parsed_data', type: 'json', nullable: true }) parsedData: unknown;
-  @Column({ name: 'ats_score', type: 'smallint', nullable: true }) atsScore: number | null;
-  @CreateDateColumn({ name: 'uploaded_at', type: 'datetime', precision: 3 }) uploadedAt: Date;
-  @Column({ name: 'parsed_at', type: 'datetime', precision: 3, nullable: true }) parsedAt: Date | null;
-}
+// Entities already moved to their owning module; re-exported until every module is migrated.
+export { RefreshToken } from '../modules/auth/entities/refresh-token.entity';
+export { Cv, CvVersion, ParseStatus } from '../modules/cvs/entities/cv.entity';
+export { StudentProfile } from '../modules/profile/entities/student-profile.entity';
+export { StudentSkill } from '../modules/profile/entities/student-skill.entity';
+export { Skill } from '../modules/skills/entities/skill.entity';
+export { ROLE_IDS, RoleCode, roleFromId, User } from '../modules/users/entities/user.entity';
 
 @Entity('companies')
 export class Company {

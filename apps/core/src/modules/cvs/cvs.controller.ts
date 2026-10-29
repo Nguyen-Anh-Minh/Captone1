@@ -1,0 +1,28 @@
+import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { AuthUser, CurrentUser, Roles } from '../../common/auth';
+import { RoleCode } from '../users/entities/user.entity';
+import { CvsService } from './cvs.service';
+import { MAX_CV_BYTES } from './domain/cv-file-policy';
+import { CreateCvDto } from './dto/create-cv.dto';
+
+@Roles(RoleCode.STUDENT)
+@Controller('cvs')
+export class CvsController {
+  constructor(private readonly svc: CvsService) {}
+
+  @Get() list(@CurrentUser() u: AuthUser) { return this.svc.list(u.id); }
+  @Post() create(@CurrentUser() u: AuthUser, @Body() dto: CreateCvDto) { return this.svc.create(u.id, dto.name); }
+  @Post('consent') @HttpCode(204) consent(@CurrentUser() u: AuthUser) { return this.svc.giveConsent(u.id); }
+
+  @Post(':cvId/versions') @HttpCode(202)
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX_CV_BYTES + 1 } }))
+  upload(@CurrentUser() u: AuthUser, @Param('cvId', ParseUUIDPipe) cvId: string, @UploadedFile() file?: Express.Multer.File) {
+    return this.svc.upload(u.id, cvId, file);
+  }
+
+  @Get(':cvId/versions/:versionId')
+  version(@CurrentUser() u: AuthUser, @Param('cvId', ParseUUIDPipe) cvId: string, @Param('versionId', ParseUUIDPipe) vid: string) {
+    return this.svc.version(u.id, cvId, vid);
+  }
+}
