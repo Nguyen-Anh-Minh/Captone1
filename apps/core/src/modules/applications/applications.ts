@@ -91,12 +91,13 @@ export class ApplicationsService {
     await this.ownJob(hrUserId, jobId);
     const qb = this.apps.createQueryBuilder('a')
       .innerJoin('users', 'u', 'u.id = a.student_id')
-      .addSelect(['u.full_name AS "fullName"', 'u.email AS "email"'])
+      .addSelect(['u.full_name AS `fullName`', 'u.email AS `email`'])
       .where('a.job_id = :jobId', { jobId })
       .andWhere(`a.status <> 'WITHDRAWN'`);
     if (q.minScore != null) qb.andWhere('a.match_score >= :m', { m: q.minScore });
     if (q.status) qb.andWhere('a.status = :s', { s: q.status });
-    qb.orderBy(q.sort === 'appliedAt' ? 'a.applied_at' : 'a.match_score', 'DESC', 'NULLS LAST');
+    const sortColumn = q.sort === 'appliedAt' ? 'a.applied_at' : 'a.match_score';
+    qb.orderBy(`${sortColumn} IS NULL`, 'ASC').addOrderBy(sortColumn, 'DESC'); // MySQL has no NULLS LAST
     const { entities, raw } = await qb.getRawAndEntities();
     return entities.map((a, i) => ({ ...a, fullName: raw[i].fullName, email: raw[i].email, scoreLabel: 'AI recommendation' }));
   }

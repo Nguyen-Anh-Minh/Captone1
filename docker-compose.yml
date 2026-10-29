@@ -1,20 +1,25 @@
 name: sscip
 services:
-  postgres:
-    image: pgvector/pgvector:pg16
+  mysql:
+    image: mysql:8.4
+    # Schema is created by TypeORM migrations in the Core Service (ADR-05), not by init scripts.
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+00:00
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-sscip}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sscip}
-      POSTGRES_DB: ${POSTGRES_DB:-sscip}
-    ports: ["5432:5432"]
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-sscip}
+      MYSQL_USER: ${MYSQL_USER:-sscip}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-sscip}
+      TZ: UTC
+    ports: ["3306:3306"]
     volumes:
-      - pgdata:/var/lib/postgresql/data
-      - ./db/schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
-      - ./db/seed.sql:/docker-entrypoint-initdb.d/002_seed.sql:ro
+      - mysqldata:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sscip}"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$${MYSQL_USER} -p$${MYSQL_PASSWORD} --silent"]
       interval: 5s
-      retries: 20
+      retries: 30
 
   redis:
     image: redis:7-alpine
@@ -51,7 +56,7 @@ services:
     build: ./apps/core
     env_file: .env
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-sscip}:${POSTGRES_PASSWORD:-sscip}@postgres:5432/${POSTGRES_DB:-sscip}
+      DATABASE_URL: mysql://${MYSQL_USER:-sscip}:${MYSQL_PASSWORD:-sscip}@mysql:3306/${MYSQL_DATABASE:-sscip}
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
       REDIS_URL: redis://redis:6379
       AI_SERVICE_URL: http://ai:8000
@@ -59,20 +64,20 @@ services:
       S3_ENDPOINT: http://minio:9000
     ports: ["3001:3001"]
     depends_on:
-      postgres: { condition: service_healthy }
+      mysql: { condition: service_healthy }
       rabbitmq: { condition: service_healthy }
 
   ai:
     build: ./apps/ai
     env_file: .env
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-sscip}:${POSTGRES_PASSWORD:-sscip}@postgres:5432/${POSTGRES_DB:-sscip}
+      DATABASE_URL: mysql://${MYSQL_USER:-sscip}:${MYSQL_PASSWORD:-sscip}@mysql:3306/${MYSQL_DATABASE:-sscip}
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
       REDIS_URL: redis://redis:6379/0
       S3_ENDPOINT: http://minio:9000
     expose: ["8000"]          # internal only: not published to the host (Design 2.8)
     depends_on:
-      postgres: { condition: service_healthy }
+      mysql: { condition: service_healthy }
       rabbitmq: { condition: service_healthy }
 
   web:
@@ -84,5 +89,5 @@ services:
     depends_on: [core]
 
 volumes:
-  pgdata:
+  mysqldata:
   miniodata:

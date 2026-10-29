@@ -40,7 +40,7 @@ export class AdminService {
   /** AD-02 */
   async listUsers(q: UserQuery) {
     const qb = this.users.createQueryBuilder('u');
-    if (q.q) qb.andWhere('(u.email ILIKE :q OR u.full_name ILIKE :q)', { q: `%${q.q}%` });
+    if (q.q) qb.andWhere('(u.email LIKE :q OR u.full_name LIKE :q)', { q: `%${q.q}%` });
     if (q.role) qb.andWhere('u.role_id = :r', { r: ROLE_IDS[q.role] });
     if (q.status) qb.andWhere('u.status = :s', { s: q.status });
     const [items, total] = await qb.orderBy('u.created_at', 'DESC').skip((q.page - 1) * 20).take(20).getManyAndCount();
@@ -90,23 +90,23 @@ export class AdminService {
   async stats() {
     const [row] = await this.ds.query(`
       SELECT
-        (SELECT COUNT(*) FROM users WHERE role_id = 1)::int AS students,
-        (SELECT COUNT(*) FROM users WHERE role_id = 2)::int AS businesses,
-        (SELECT COUNT(*) FROM job_postings WHERE status = 'PUBLISHED')::int AS "publishedJobs",
-        (SELECT COUNT(*) FROM job_postings WHERE status = 'PENDING')::int AS "pendingJobs",
-        (SELECT COUNT(*) FROM applications)::int AS applications,
-        (SELECT COUNT(*) FROM cv_versions)::int AS "cvUploads"`);
+        (SELECT COUNT(*) FROM users WHERE role_id = 1) AS students,
+        (SELECT COUNT(*) FROM users WHERE role_id = 2) AS businesses,
+        (SELECT COUNT(*) FROM job_postings WHERE status = 'PUBLISHED') AS publishedJobs,
+        (SELECT COUNT(*) FROM job_postings WHERE status = 'PENDING') AS pendingJobs,
+        (SELECT COUNT(*) FROM applications) AS applications,
+        (SELECT COUNT(*) FROM cv_versions) AS cvUploads`);
     return row;
   }
 
   /** AD-06: AI calls, cache hits and failures (no CV content is logged). */
   aiLogs() {
     return this.ds.query(`
-      SELECT request_type AS "type", COUNT(*)::int AS total,
-             SUM(CASE WHEN cache_hit THEN 1 ELSE 0 END)::int AS "cacheHits",
-             SUM(CASE WHEN status = 'FAILED' THEN 1 ELSE 0 END)::int AS failed,
-             ROUND(AVG(latency_ms))::int AS "avgLatencyMs"
-        FROM ai_activity_logs WHERE created_at > now() - interval '7 days'
+      SELECT request_type AS type, COUNT(*) AS total,
+             CAST(SUM(cache_hit) AS UNSIGNED) AS cacheHits,
+             CAST(SUM(status = 'FAILED') AS UNSIGNED) AS failed,
+             CAST(ROUND(AVG(latency_ms)) AS UNSIGNED) AS avgLatencyMs
+        FROM ai_activity_logs WHERE created_at > UTC_TIMESTAMP(3) - INTERVAL 7 DAY
        GROUP BY request_type ORDER BY total DESC`);
   }
 }

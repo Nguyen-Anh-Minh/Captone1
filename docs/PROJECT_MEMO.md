@@ -1,0 +1,92 @@
+# PROJECT_MEMO.md — SSCIP tiến độ & bộ nhớ dự án
+
+> AI agent: đọc file này sau `AGENTS.md`. Làm đúng **NEXT TASK**, xong thì cập nhật mục 5, 6, 7. Giữ file ngắn (< 250 dòng): gộp log cũ thành 1 dòng khi phase xong.
+
+## 1. Sản phẩm
+Nền tảng hỗ trợ sinh viên tìm thực tập/fresher: upload CV → AI parse → chuẩn hóa skill → Match Score (OKF) với tin tuyển dụng → ứng tuyển → phỏng vấn; Employer đăng tin & sàng lọc; Admin duyệt công ty, kiểm duyệt, thống kê.
+Capstone C1SE.100 — Duy Tan University — 12 tuần, Scrum.
+
+## 2. Stack (khóa — xem AGENTS.md §4)
+Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAPI · Redis · RabbitMQ · MinIO/S3 · Docker Compose · GitHub Actions.
+
+## 3. Actor & Portal
+| Role | Portal | Route prefix |
+|---|---|---|
+| Guest | Public (home, jobs, login, register) | `/`, `/jobs`, `/login`, `/register` |
+| STUDENT | Student Portal | `/student/*` |
+| EMPLOYER (OWNER/RECRUITER) | Employer Portal | `/employer/*` |
+| ADMIN | Admin Panel | `/admin/*` |
+
+## 4. Module DB (52 bảng, 8 module — DatabaseDesign v2.0)
+1 Identity, Profile & Skills · 2 CV Upload, Parsing & Consent · 3 Companies & Jobs · 4 Applications, Matching & Interviews · 5 Competency, Roadmap & Guidance · 6 Skill Trends (Could) · 7 Mock Interview · 8 Notifications, Moderation, AI Governance & Events.
+
+## 5. Trạng thái hiện tại (cập nhật mỗi task)
+| Phần | Trạng thái | Ghi chú |
+|---|---|---|
+| Docs AGENTS/MEMO | DONE | 2026-10-29 |
+| Phase 0: ARCHITECTURE, FEATURE_MAP, BUSINESS_RULES, CODE_CONVENTIONS, TESTING_AND_QUALITY, DESIGN_SYSTEM | DONE | 2026-10-29 · DESIGN_SYSTEM là đề xuất, chờ team khóa |
+| DB 1.1: docker-compose + .env.example → mysql:8.4 | DONE | 2026-10-29 · utf8mb4_0900_ai_ci (ADR-10), UTC, không mount `db/*.sql` cũ. `compose config` OK; chưa chạy container (Docker daemon tắt) |
+| DB 1.2: Core → MySQL (mysql2, migrations 0001 schema 31 bảng + 0002 seed, query MySQL, FULLTEXT ngram) | DONE (chưa chạy trên DB) | 2026-10-29 · lint/test/build pass; migration chưa chạy thật vì Docker tắt. Giữ role `BUSINESS` (OPEN_DECISIONS §9 chưa chốt). 21 bảng còn lại của DatabaseDesign v2.0 thêm bằng migration mới khi làm module sở hữu |
+| DB 1.3: AI → MySQL (aiomysql, helper `fetch/fetchrow/execute/transaction` trong `app/db.py`, SQL `%s`, upsert `ON DUPLICATE KEY UPDATE`) | DONE (chưa chạy trên DB) | 2026-10-29 · pytest 9 pass + import OK; chưa chạy với MySQL thật |
+| DB 1.4: CI MySQL + migration up/down/up | DONE (chưa chạy trên GitHub) | 2026-10-29 · job `migrations` dùng service mysql:8.4; core `npm ci`; web thêm lint. YAML hợp lệ, web lint pass local |
+| Phase 1 tổng | DONE code, CHỜ XÁC NHẬN | cần chạy migration trên MySQL thật (Docker local hoặc CI sau khi push) |
+| Core: tái cấu trúc thư mục theo AGENTS.md §5 | TODO | hiện file gộp `jobs.ts`, `cvs.ts`... |
+| Core: auth (login/register) | PARTIAL | thiếu email verify, refresh token |
+| Core: outbox + relay | PARTIAL | |
+| Core: CV upload + consent | PARTIAL | |
+| Core: jobs, applications (status-machine), match, notifications, admin | PARTIAL | |
+| AI: tái cấu trúc thư mục theo AGENTS.md §5 | TODO | file phẳng trong `app/` |
+| AI: OKF adapter | PARTIAL | stub `STUB-NOT-OKF` |
+| Web: scaffold `src/` feature-first + Tailwind + React Query + api-client | TODO | hiện chỉ 4 trang, pure CSS |
+| Web: Student / Employer / Admin portal | TODO | |
+
+## 6. NEXT TASK
+**Phase 2 – Task 2.1:** Core `common/` + `infrastructure/`: tách `common/auth.ts` thành `common/auth/` (guard, decorators), thêm `common/filters/all-exceptions.filter.ts` trả `{ code, message }` (đăng ký global trong `main.ts`), chuyển `common/outbox.ts` + `modules/infra/*` vào `infrastructure/{messaging,storage,ai-client}` giữ nguyên hành vi. Đọc: `apps/core/src/main.ts`, `common/*`, `modules/infra/*`, ARCHITECTURE §4. Chạy lint/test/build.
+*Còn treo của Phase 1 — xác nhận khi Docker bật hoặc khi CI chạy:* `docker compose up -d mysql` → `cd apps/core && npm run build && npm run migration:run` → `migration:revert` ×2 → `migration:run` để xác nhận 1.2.
+
+## 7. Lộ trình (mỗi dòng = 1 task nhỏ, làm tuần tự)
+**Phase 0 – Nền tảng tài liệu**
+- 0.1 ARCHITECTURE.md + FEATURE_MAP.md
+- 0.2 BUSINESS_RULES.md (status CV/Job/Application/Company, permission matrix)
+- 0.3 CODE_CONVENTIONS.md + TESTING_AND_QUALITY.md + DESIGN_SYSTEM.md
+
+**Phase 1 – Hạ tầng MySQL**
+- 1.1 docker-compose + .env.example sang mysql:8.4
+- 1.2 Core: driver `mysql2`, TypeORM migrations 0001-0002, sửa query Postgres
+- 1.3 AI: `asyncpg` → `aiomysql`, sửa SQL
+- 1.4 CI GitHub Actions chạy migration up/down/up trên MySQL
+
+**Phase 2 – Core tái cấu trúc (từng module, giữ hành vi)**
+- 2.1 `common/` + `infrastructure/` + exception filter `{code,message}`
+- 2.2 auth + users (refresh token, email verify)
+- 2.3 profile + skills · 2.4 cvs · 2.5 companies + jobs · 2.6 applications + match · 2.7 interviews · 2.8 notifications · 2.9 moderation + admin
+
+**Phase 3 – AI tái cấu trúc**
+- 3.1 tách layers api/consumers/services/adapters/repositories
+- 3.2 PII masking + LLM gateway · 3.3 matching + cache + skill gap
+
+**Phase 4 – Web nền tảng**
+- 4.1 scaffold `src/`, Tailwind, React Query, `lib/api-client`, providers
+- 4.2 shared UI (Button, Input, Select, DataTable, Dialog, Badge, Empty/Error/Loading)
+- 4.3 auth feature + middleware bảo vệ route theo role + layout 3 portal
+
+**Phase 5 – Web feature** (mỗi feature 1 task)
+- Student: profile, cv (upload/consent/status), jobs (search/detail/match), applications, interviews, competency/roadmap
+- Employer: company, jobs (CRUD), applicants (screening/match), interviews
+- Admin: dashboard thống kê, accounts, companies approval, moderation, AI logs
+
+**Phase 6 – Chất lượng**: test e2e luồng chính, hiệu năng upload (P-09), bảo mật, deploy (Vercel + Railway).
+
+## 8. Quyết định đã chốt
+ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách · ADR-03 MySQL FULLTEXT ngram · ADR-04 outbox + RabbitMQ + DLQ · ADR-05 schema do TypeORM sở hữu, AI chỉ ghi bảng AI · ADR-06 cache match theo version · ADR-08 signed URL 5 phút · ADR-09 tuân thủ luật dữ liệu cá nhân · ADR-10 MySQL 8, embedding JSON.
+
+## 9. Câu hỏi mở
+Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
+
+## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-10-29 · 1.4 CI MySQL · .github/workflows/ci.yml · YAML OK, web lint pass
+- 2026-10-29 · 1.3 AI MySQL · ai: requirements.txt, config.py, db.py, consumer.py, matching.py · pytest 9 pass
+- 2026-10-29 · 1.2 Core MySQL · core: package.json, app.module, infrastructure/database/data-source.ts, migrations/0001-0002, entities, admin/applications/jobs/profile/outbox · lint+test(2)+build pass, migration chưa chạy
+- 2026-10-29 · 1.1 MySQL compose · docker-compose.yml, .env.example · `docker compose config` OK
+- 2026-10-29 · Phase 0 (0.1–0.3) · docs/ARCHITECTURE, FEATURE_MAP, BUSINESS_RULES, CODE_CONVENTIONS, TESTING_AND_QUALITY, DESIGN_SYSTEM · docs only
+- 2026-10-29 · Tạo AGENTS.md, CLAUDE.md, PROJECT_MEMO.md, prompt tái thiết kế · docs only · n/a

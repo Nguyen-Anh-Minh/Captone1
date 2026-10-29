@@ -29,7 +29,7 @@ export class ProfileService {
     if (!profile) throw new NotFoundException();
     const skills = await this.studentSkills.query(
       `SELECT s.id, s.canonical_name AS name, ss.proficiency, ss.years
-         FROM student_skills ss JOIN skills s ON s.id = ss.skill_id WHERE ss.student_id = $1 ORDER BY s.canonical_name`,
+         FROM student_skills ss JOIN skills s ON s.id = ss.skill_id WHERE ss.student_id = ? ORDER BY s.canonical_name`,
       [userId],
     );
     return { ...profile, skills };

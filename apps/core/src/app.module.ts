@@ -3,7 +3,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { ScheduleModule } from '@nestjs/schedule';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthGuard, Public } from './common/auth';
-import { ALL_ENTITIES } from './entities';
+import { dataSourceOptions } from './infrastructure/database/data-source';
 import { AdminModule } from './modules/admin/admin';
 import { ApplicationsModule } from './modules/applications/applications';
 import { AuthModule } from './modules/auth/auth.module';
@@ -22,12 +22,7 @@ class HealthController {
 @Module({
   imports: [
     ScheduleModule.forRoot(),
-    TypeOrmModule.forRoot({
-      type: 'postgres',
-      url: process.env.DATABASE_URL ?? 'postgres://sscip:sscip@localhost:5432/sscip',
-      entities: ALL_ENTITIES,
-      synchronize: false, // schema is owned by db/schema.sql
-    }),
+    TypeOrmModule.forRoot({ ...dataSourceOptions, migrationsRun: true }),
     InfraModule, AuthModule, ProfileModule, CvsModule, JobsModule, ApplicationsModule,
     NotificationsModule, AdminModule, MatchModule,
   ],
