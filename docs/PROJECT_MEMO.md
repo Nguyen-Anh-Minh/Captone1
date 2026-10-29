@@ -50,11 +50,14 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 | AI 3.3: PII (thêm LinkedIn/Zalo, sửa thứ tự CCCD trước SĐT, test bảng) + `LlmGateway` (mask PII → prompt có version → provider → validate Pydantic → log tokens/cost), `schemas/llm.py`, `log_ai` thêm tokens/cost | DONE | 2026-10-29 · cùng branch `test/ai-repositories-mysql`, chưa commit. Provider thật chưa có (OPEN_DECISIONS §2) → gateway luôn tắt; chưa có code gọi gateway. Địa chỉ nhà chưa được che (khó nhận diện bằng regex) |
 | AI: OKF adapter | PARTIAL | stub `STUB-NOT-OKF` |
 | Web 4.1: scaffold `src/` feature-first, Tailwind 3 + React Query 5, `lib/api-client` (refresh 1 lần, `ApiError`), features auth/jobs, route groups (public)/(auth), layout 3 portal + `middleware.ts` (cookie `sscip.role`) | DONE | 2026-10-29 · cùng branch `test/ai-repositories-mysql`, chưa commit. lint + build pass; `next start`: 4 trang 200, middleware chuyển hướng đúng. Chưa thử với Core thật. ESLint ranh giới import chưa thêm (cần duyệt) |
-| Web: Student / Employer / Admin portal | TODO | |
+| Web 4.2: shared UI — `ui/{field (+Textarea, Checkbox), badge, tabs, pagination, dialog (+ConfirmDialog), data-table}`, `feedback/{status-badge (MỘT map trạng thái, typed theo kind), toast}`, `layout/page-header`; ToastProvider gắn trong providers | DONE | 2026-10-29 · branch `feat/web-shared-ui` (từ `feat/ai-layers-and-web-scaffold`), chưa commit. lint + build pass; chưa có màn nào dùng (Phase 5 sẽ dùng) |
+| Web 4.3: `useCurrentUser` (`/auth/me`), `useLogout` (gọi `/auth/logout`, xoá session + cache), thông báo lỗi auth tiếng Việt, refresh hỏng → `/login?next=`, `PortalShell` nhận `account`/`onLogout` và được ghép ở `src/app/portal-frame.tsx` (shared không import feature), login chuyển hướng nếu đã đăng nhập (ghi lại cookie role để tránh vòng lặp) | DONE | 2026-10-29 · cùng branch `feat/web-shared-ui`, chưa commit. lint + build pass. Chưa thử đăng nhập thật (Docker tắt) |
+| Web 5.1: Student hồ sơ & kỹ năng (`/student/profile`, `features/profile`: form hồ sơ, danh sách kỹ năng, thêm từ catalog mức 1–5 + số năm, xoá có ConfirmDialog, toast) | DONE | 2026-10-29 · cùng branch `feat/web-shared-ui`, chưa commit. lint + build pass. Chưa thử với Core thật |
+| Web: Student / Employer / Admin portal (phần còn lại) | TODO | tiếp 5.2 |
 
 ## 6. NEXT TASK
-**Phase 4 – Task 4.2:** shared UI còn thiếu theo DESIGN_SYSTEM §3–4: `components/ui/{textarea,checkbox,dialog,confirm-dialog,tabs,badge,data-table,pagination}.tsx`, `components/feedback/status-badge.tsx` (MỘT map duy nhất cho trạng thái Application/Job/CV/User/Company, nhãn tiếng Việt), `components/layout/page-header.tsx`, toast đơn giản. Không thêm thư viện UI. Trang demo nội bộ không cần; dùng ở feature khi làm Phase 5. Đọc: DESIGN_SYSTEM, `src/components/*`. Chạy `npm run lint && npm run build`.
-*Còn treo: commit + push Task 3.1–4.1 (chưa push gì từ PR #7) để CI chạy integration test AI (3.2).*
+**Phase 5 – Task 5.2:** Student — CV (`/student/cvs`): `features/cvs` dùng `GET/POST /cvs`, `POST /cvs/consent`, `POST /cvs/:cvId/versions` (multipart `file`, 202), `GET /cvs/:cvId/versions/:versionId` (có `downloadUrl` 5 phút). Màn: danh sách CV + version với `StatusBadge kind="cv"`; tạo CV (tên ≤ 120); upload: kiểm tra client PDF/DOCX ≤ 5 MB trước khi gửi, nếu 428 → mở `Dialog` thông báo xử lý AI (nội dung theo OPEN_DECISIONS §4, chưa chốt → ghi "TBD" rõ ràng) → đồng ý gọi consent rồi upload lại; trạng thái UPLOADED/PARSING tự refetch mỗi 5 s cho tới PARSED/FAILED (`refetchInterval` có điều kiện); nút "Tải xuống" mở `downloadUrl`. `apiClient` cần hỗ trợ FormData (đã bỏ content-type khi body là FormData — kiểm tra). Thêm "CV" vào nav STUDENT. Đọc: Core `modules/cvs/*`, BUSINESS_RULES §2, FEATURE_MAP. Chạy lint + build.
+*Còn treo: commit + mở PR cho Task 4.2, 4.3, 5.1 (branch `feat/web-shared-ui`). Thử với Core thật khi có Docker.*
 
 ## 7. Lộ trình (mỗi dòng = 1 task nhỏ, làm tuần tự)
 **Phase 0 – Nền tảng tài liệu**
@@ -96,6 +99,9 @@ ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách �
 Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 
 ## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-10-29 · 5.1 student profile · features/profile/*, app/student/profile, config/nav · lint + build pass
+- 2026-10-29 · 4.3 web auth · features/auth/{api,utils,components}, lib/api-client, components/layout/portal-shell, app/portal-frame + 3 portal layouts · lint + build pass
+- 2026-10-29 · 4.2 web shared UI · apps/web/src/components/{ui,feedback,layout}/*, providers.tsx · lint + build pass, tsc kiểm tra StatusBadge từ chối status sai
 - 2026-10-29 · 4.1 web scaffold · apps/web/src/**, tailwind/postcss config, tsconfig paths, package.json · lint + build pass, next start kiểm tra route + middleware
 - 2026-10-29 · 3.3 PII + LLM gateway · app/core/pii.py, app/adapters/llm_gateway.py, app/schemas/llm.py, ai_log_repository, tests/test_pii.py + test_llm_gateway.py · pytest 28 pass, 5 skip
 - 2026-10-29 · 3.2 AI integration tests · apps/ai/tests/integration/*, pytest.ini, ci.yml · local: 11 pass, 5 skip (không có DB)
