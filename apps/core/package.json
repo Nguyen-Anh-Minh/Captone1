@@ -8,6 +8,7 @@
     "start:dev": "ts-node-dev --respawn --transpile-only src/main.ts",
     "lint": "tsc --noEmit -p tsconfig.json",
     "test": "jest",
+    "test:e2e": "jest --config test/jest-e2e.json --runInBand",
     "migration:run": "typeorm -d dist/infrastructure/database/data-source.js migration:run",
     "migration:revert": "typeorm -d dist/infrastructure/database/data-source.js migration:revert",
     "migration:show": "typeorm -d dist/infrastructure/database/data-source.js migration:show"
@@ -39,7 +40,9 @@
     "@types/jest": "^29.5.12",
     "@types/multer": "^1.4.12",
     "@types/node": "^20.14.15",
+    "@types/supertest": "^6.0.3",
     "jest": "^29.7.0",
+    "supertest": "^7.3.1",
     "ts-jest": "^29.2.4",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.5.4"
