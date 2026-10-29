@@ -46,12 +46,15 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 | Core: CV upload + consent | PARTIAL | |
 | Core: jobs, applications (status-machine), match, notifications, admin | PARTIAL | |
 | AI 3.1: tách lớp api/consumers/services/adapters/repositories/core/schemas (SQL gom vào `repositories/`, Redis vào `adapters/cache`, S3 vào `adapters/storage`) | DONE | 2026-10-29 · branch `refactor/ai-layers` (từ `test/core-boot-smoke`). Endpoint giữ nguyên. pytest 11/11 (+2), import `app.main` OK; chưa chạy với MySQL/Redis/RabbitMQ thật |
+| AI 3.2: integration test repositories trên MySQL thật (`tests/integration/test_repositories.py`, marker `integration`, bước CI trong job `migrations`) | DONE (chưa chạy) | 2026-10-29 · branch `test/ai-repositories-mysql` (từ `refactor/ai-layers`). 5 test, bỏ qua khi thiếu `DATABASE_URL`; lần chạy đầu sẽ là CI |
+| AI 3.3: PII (thêm LinkedIn/Zalo, sửa thứ tự CCCD trước SĐT, test bảng) + `LlmGateway` (mask PII → prompt có version → provider → validate Pydantic → log tokens/cost), `schemas/llm.py`, `log_ai` thêm tokens/cost | DONE | 2026-10-29 · cùng branch `test/ai-repositories-mysql`, chưa commit. Provider thật chưa có (OPEN_DECISIONS §2) → gateway luôn tắt; chưa có code gọi gateway. Địa chỉ nhà chưa được che (khó nhận diện bằng regex) |
 | AI: OKF adapter | PARTIAL | stub `STUB-NOT-OKF` |
-| Web: scaffold `src/` feature-first + Tailwind + React Query + api-client | TODO | hiện chỉ 4 trang, pure CSS |
+| Web 4.1: scaffold `src/` feature-first, Tailwind 3 + React Query 5, `lib/api-client` (refresh 1 lần, `ApiError`), features auth/jobs, route groups (public)/(auth), layout 3 portal + `middleware.ts` (cookie `sscip.role`) | DONE | 2026-10-29 · cùng branch `test/ai-repositories-mysql`, chưa commit. lint + build pass; `next start`: 4 trang 200, middleware chuyển hướng đúng. Chưa thử với Core thật. ESLint ranh giới import chưa thêm (cần duyệt) |
 | Web: Student / Employer / Admin portal | TODO | |
 
 ## 6. NEXT TASK
-**Phase 3 – Task 3.2:** test AI có DB thật trong CI: thêm `apps/ai/tests/integration/test_repositories.py` (đánh dấu `@pytest.mark.integration`, bỏ qua khi thiếu `DATABASE_URL`) chạy trên MySQL đã migrate: `claim_for_parsing` chỉ nhận 1 lần (idempotent), `save_parsed` ghi cv_skills + PARSED, `match_repository.upsert` 2 lần cùng khoá → 1 dòng, `log_ai` ghi được. Thêm bước `pytest -m integration` vào job `migrations` của CI (cài Python + requirements trong cùng job, sau migration:run, cần seed 1 user/cv/job tối thiểu trong fixture). Mục tiêu: xác nhận SQL MySQL của Task 1.3/3.1 trên DB thật. Đọc: `apps/ai/app/repositories/*`, `.github/workflows/ci.yml`, migration 0001.
+**Phase 4 – Task 4.2:** shared UI còn thiếu theo DESIGN_SYSTEM §3–4: `components/ui/{textarea,checkbox,dialog,confirm-dialog,tabs,badge,data-table,pagination}.tsx`, `components/feedback/status-badge.tsx` (MỘT map duy nhất cho trạng thái Application/Job/CV/User/Company, nhãn tiếng Việt), `components/layout/page-header.tsx`, toast đơn giản. Không thêm thư viện UI. Trang demo nội bộ không cần; dùng ở feature khi làm Phase 5. Đọc: DESIGN_SYSTEM, `src/components/*`. Chạy `npm run lint && npm run build`.
+*Còn treo: commit + push Task 3.1–4.1 (chưa push gì từ PR #7) để CI chạy integration test AI (3.2).*
 
 ## 7. Lộ trình (mỗi dòng = 1 task nhỏ, làm tuần tự)
 **Phase 0 – Nền tảng tài liệu**
@@ -93,6 +96,9 @@ ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách �
 Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 
 ## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-10-29 · 4.1 web scaffold · apps/web/src/**, tailwind/postcss config, tsconfig paths, package.json · lint + build pass, next start kiểm tra route + middleware
+- 2026-10-29 · 3.3 PII + LLM gateway · app/core/pii.py, app/adapters/llm_gateway.py, app/schemas/llm.py, ai_log_repository, tests/test_pii.py + test_llm_gateway.py · pytest 28 pass, 5 skip
+- 2026-10-29 · 3.2 AI integration tests · apps/ai/tests/integration/*, pytest.ini, ci.yml · local: 11 pass, 5 skip (không có DB)
 - 2026-10-29 · 3.1 AI layers · apps/ai/app/{api,consumers,services,adapters,repositories,core,schemas}, tests imports · pytest 11/11
 - 2026-10-29 · fix orderBy phân trang (jobs, admin users) + e2e /admin/users · CI PR #7 pass 4/4
 - 2026-10-29 · 2.10 boot smoke test · src/app.e2e-spec.ts, src/configure-app.ts, test/jest-e2e.json, ci.yml, package.json (supertest) · lint, test 61/61, build pass; e2e chưa chạy local
