@@ -351,8 +351,8 @@ const TABLES: string[] = [
 
 const tableName = (ddl: string) => /CREATE TABLE (\w+)/.exec(ddl)![1];
 
-export class InitialSchema0001 implements MigrationInterface {
-  name = 'InitialSchema0001';
+export class InitialSchema1793232000000 implements MigrationInterface {
+  name = 'InitialSchema1793232000000';
 
   async up(q: QueryRunner): Promise<void> {
     for (const ddl of TABLES) {
