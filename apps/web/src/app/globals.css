@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens (docs/DESIGN_SYSTEM.md §2), as RGB channels for Tailwind alpha support. */
+:root {
+  --primary-50: 239 246 255;
+  --primary-600: 37 99 235;
+  --primary-700: 29 78 216;
+  --success: 22 163 74;
+  --warning: 217 119 6;
+  --danger: 220 38 38;
+  --info: 2 132 199;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
