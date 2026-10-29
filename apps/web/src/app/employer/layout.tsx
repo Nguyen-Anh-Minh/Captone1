@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { PortalShell } from '@/components/layout/portal-shell';
+import { PortalFrame } from '../portal-frame';
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <PortalShell role="BUSINESS">{children}</PortalShell>;
+  return <PortalFrame role="BUSINESS">{children}</PortalFrame>;
 }

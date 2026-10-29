@@ -9,3 +9,12 @@ export interface RegisterInput {
   fullName: string;
   role: 'STUDENT' | 'BUSINESS';
 }
+
+/** GET /auth/me (UsersService.findSummary on Core). */
+export interface CurrentUser {
+  id: string;
+  email: string;
+  fullName: string;
+  roleId: number;
+  status: 'PENDING' | 'ACTIVE' | 'LOCKED';
+}

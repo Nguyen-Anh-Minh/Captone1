@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Field, Input, Select } from '@/components/ui/field';
 import type { RegisterInput } from '../types';
 import { useRegister } from '../api/auth-api';
+import { authErrorMessage } from '../utils/auth-messages';
 
 const MIN_PASSWORD = 8;
 
@@ -59,7 +60,7 @@ export function RegisterForm() {
       <Field label="Nhập lại mật khẩu" id="confirm" error={mismatch ? 'Mật khẩu nhập lại không khớp.' : undefined}>
         <Input id="confirm" name="confirm" type="password" autoComplete="new-password" required />
       </Field>
-      {register.error && <p role="alert" className="text-sm text-danger">{register.error.message}</p>}
+      {register.error && <p role="alert" className="text-sm text-danger">{authErrorMessage(register.error)}</p>}
       <Button type="submit" loading={register.isPending} className="w-full">Đăng ký</Button>
     </form>
   );
