@@ -39,8 +39,8 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 | Core 2.7 interviews | BỎ QUA | chưa có code/endpoint (FEATURE_MAP: TBD) — làm khi xây tính năng phỏng vấn |
 | Core 2.8: notifications (module không phụ thuộc + `events/NotificationEventsModule` cho consumer RabbitMQ, dùng CvsService/ApplicationsService, spec) | DONE | 2026-10-29 · cùng branch `refactor/core-companies-jobs`. Consumer tách module riêng để tránh vòng applications ↔ notifications |
 | Core 2.9: moderation + admin (ModerationService, AdminStatsService, UsersService.search, JobsService.listPending), OutboxEvent → infrastructure, xoá `entities/index.ts` (danh sách entity ở `data-source.ts`) | DONE | 2026-10-29 · cùng branch `refactor/core-companies-jobs`. API giữ nguyên |
-| Core 2.10: smoke test khởi động (`src/app.e2e-spec.ts`, `test/jest-e2e.json`, `npm run test:e2e`, `configure-app.ts` dùng chung với main.ts), bước CI trong job `migrations` | DONE (chưa chạy) | 2026-10-29 · branch `test/core-boot-smoke` (từ `refactor/core-companies-jobs`). Thêm devDependency supertest. Chưa chạy được local (không có MySQL) → CI là lần chạy đầu |
-| Core Phase 2 tổng | DONE code, CHỜ CI | xác nhận khi job `migrations` + `Boot smoke test` pass |
+| Core 2.10: smoke test khởi động (`src/app.e2e-spec.ts`, `test/jest-e2e.json`, `npm run test:e2e`, `configure-app.ts` dùng chung với main.ts), bước CI trong job `migrations` | DONE | 2026-10-29 · PR #7, CI run (0535925) pass 4/4. Smoke test bắt được bug có từ code gốc: `orderBy` dùng tên cột khi phân trang → `GET /jobs`, `GET /admin/users` trả 500; đã sửa (dùng tên thuộc tính). Thêm devDependency supertest |
+| Core Phase 2 tổng | DONE | app khởi động thật trên MySQL trong CI, DI không lỗi |
 | Core: auth (login/register/refresh/logout/me) | PARTIAL | refresh xoay vòng đã có + test; thiếu email verify (ST-22), Google OAuth |
 | Core: outbox + relay | PARTIAL | |
 | Core: CV upload + consent | PARTIAL | |
@@ -52,7 +52,6 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 
 ## 6. NEXT TASK
 **Phase 3 – Task 3.1:** AI service tách lớp theo ARCHITECTURE §5: `app/api/routes/{match,health}.py` + `api/deps.py` (kiểm tra internal token), `consumers/cv_uploaded.py`, `services/{cv_parser,skill_normalizer,matching}.py`, `adapters/{okf/,llm_gateway.py,storage.py,cache.py}`, `repositories/` (SQL aiomysql chỉ bảng AI — tách từ `db.py`/`consumer.py`/`matching.py`), `core/{pii,logging}.py`, `config.py` giữ nguyên. Giữ hành vi và endpoint, cập nhật import trong `tests/`. Đọc: cây `apps/ai/app`, `main.py`, ARCHITECTURE §5. Chạy `pytest` (9 test hiện có phải pass) + import thử `app.main`.
-*Trước đó: xem CI của PR Task 2.10 — job `migrations` bước `Boot smoke test` phải pass; nếu fail, sửa lỗi DI trước.*
 
 *Còn treo của Phase 1 — xác nhận khi Docker bật hoặc khi CI chạy:* `docker compose up -d mysql` → `cd apps/core && npm run build && npm run migration:run` → `migration:revert` ×2 → `migration:run` để xác nhận 1.2.
 
@@ -96,6 +95,7 @@ ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách �
 Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 
 ## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-10-29 · fix orderBy phân trang (jobs, admin users) + e2e /admin/users · CI PR #7 pass 4/4
 - 2026-10-29 · 2.10 boot smoke test · src/app.e2e-spec.ts, src/configure-app.ts, test/jest-e2e.json, ci.yml, package.json (supertest) · lint, test 61/61, build pass; e2e chưa chạy local
 - 2026-10-29 · 2.9 moderation + admin · modules/moderation/*, modules/admin/*, infrastructure/messaging/outbox-event.entity, data-source ENTITIES, xoá entities/index.ts · lint, test 61/61, build pass
 - 2026-10-29 · 2.8 notifications · modules/notifications/{entities,events}/*, ApplicationsService.findWithJob, notifications.service.spec + consumer.spec · lint, test 53/53, build pass
