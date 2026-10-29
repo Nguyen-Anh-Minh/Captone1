@@ -7,7 +7,7 @@ import { Type } from 'class-transformer';
 import { IsIn, IsInt, IsOptional, IsString, MaxLength, Min, ValidateIf } from 'class-validator';
 import { DataSource, Repository } from 'typeorm';
 import { AuthUser, CurrentUser, Roles } from '../../common/auth';
-import { enqueueEvent } from '../../common/outbox';
+import { enqueueEvent } from '../../infrastructure/messaging/outbox';
 import { Company, JobPosting, ModerationRecord, ROLE_IDS, RoleCode, User } from '../../entities';
 import { AuthService } from '../auth/auth.service';
 import { NotificationsModule, NotificationsService } from '../notifications/notifications';

@@ -1,9 +1,9 @@
 import { Global, Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { OutboxEvent } from '../../entities';
-import { AiClient } from './ai-client.service';
-import { MessagingService } from './messaging.service';
-import { StorageService } from './storage.service';
+import { OutboxEvent } from '../entities';
+import { AiClient } from './ai-client/ai-client.service';
+import { MessagingService } from './messaging/messaging.service';
+import { StorageService } from './storage/storage.service';
 
 @Global()
 @Module({
@@ -11,4 +11,4 @@ import { StorageService } from './storage.service';
   providers: [StorageService, MessagingService, AiClient],
   exports: [StorageService, MessagingService, AiClient],
 })
-export class InfraModule {}
+export class InfrastructureModule {}

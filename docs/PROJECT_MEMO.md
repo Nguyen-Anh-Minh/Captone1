@@ -30,7 +30,8 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 | DB 1.3: AI → MySQL (aiomysql, helper `fetch/fetchrow/execute/transaction` trong `app/db.py`, SQL `%s`, upsert `ON DUPLICATE KEY UPDATE`) | DONE (chưa chạy trên DB) | 2026-10-29 · pytest 9 pass + import OK; chưa chạy với MySQL thật |
 | DB 1.4: CI MySQL + migration up/down/up | DONE (chưa chạy trên GitHub) | 2026-10-29 · job `migrations` dùng service mysql:8.4; core `npm ci`; web thêm lint. YAML hợp lệ, web lint pass local |
 | Phase 1 tổng | DONE | 2026-10-29 · CI run #6 (PR #3) pass cả 4 job, migration up/down/up OK trên MySQL 8.4. Tên class migration phải kết thúc bằng timestamp 13 số (TypeORM) |
-| Core: tái cấu trúc thư mục theo AGENTS.md §5 | TODO | hiện file gộp `jobs.ts`, `cvs.ts`... |
+| Core 2.1: `common/auth/`, `common/filters/` ({code,message}), `infrastructure/{messaging,storage,ai-client}` | DONE | 2026-10-29 · branch `refactor/core-common-infra` (tạo từ `fix/migration-names`, PR #3 chưa merge) |
+| Core 2.2–2.9: tách từng module | TODO | còn file gộp `jobs.ts`, `cvs.ts`... và `entities/index.ts` |
 | Core: auth (login/register) | PARTIAL | thiếu email verify, refresh token |
 | Core: outbox + relay | PARTIAL | |
 | Core: CV upload + consent | PARTIAL | |
@@ -41,7 +42,8 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 | Web: Student / Employer / Admin portal | TODO | |
 
 ## 6. NEXT TASK
-**Phase 2 – Task 2.1:** Core `common/` + `infrastructure/`: tách `common/auth.ts` thành `common/auth/` (guard, decorators), thêm `common/filters/all-exceptions.filter.ts` trả `{ code, message }` (đăng ký global trong `main.ts`), chuyển `common/outbox.ts` + `modules/infra/*` vào `infrastructure/{messaging,storage,ai-client}` giữ nguyên hành vi. Đọc: `apps/core/src/main.ts`, `common/*`, `modules/infra/*`, ARCHITECTURE §4. Chạy lint/test/build.
+**Phase 2 – Task 2.2:** module auth + users: tách `modules/auth` theo cấu trúc ARCHITECTURE §4.2 (`dto/`, `entities/user.entity.ts`, `refresh-token.entity.ts` chuyển khỏi `entities/index.ts`), thêm module `users` (service đọc user dùng chung cho admin), viết `auth.service.spec.ts` (login PENDING/LOCKED/sai mật khẩu, refresh xoay vòng). Email verify: chỉ làm nếu UserStory ST-22 đã rõ, nếu không ghi OPEN_DECISIONS. Đọc: `modules/auth/*`, `entities/index.ts` (User, RefreshToken), BUSINESS_RULES §1. Chạy lint/test/build.
+
 *Còn treo của Phase 1 — xác nhận khi Docker bật hoặc khi CI chạy:* `docker compose up -d mysql` → `cd apps/core && npm run build && npm run migration:run` → `migration:revert` ×2 → `migration:run` để xác nhận 1.2.
 
 ## 7. Lộ trình (mỗi dòng = 1 task nhỏ, làm tuần tự)
@@ -84,6 +86,7 @@ ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách �
 Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 
 ## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-10-29 · 2.1 Core common/infrastructure · common/auth/*, common/filters/all-exceptions.filter(+spec), infrastructure/*, main.ts · lint, test 6/6, build pass
 - 2026-10-29 · fix tên migration (PR #3) · migrations/0001-0002, data-source.ts · CI #6 pass 4/4
 - 2026-10-29 · 1.4 CI MySQL · .github/workflows/ci.yml · YAML OK, web lint pass
 - 2026-10-29 · 1.3 AI MySQL · ai: requirements.txt, config.py, db.py, consumer.py, matching.py · pytest 9 pass

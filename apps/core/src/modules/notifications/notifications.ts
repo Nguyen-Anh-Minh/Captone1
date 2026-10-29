@@ -3,7 +3,7 @@ import { InjectRepository, TypeOrmModule } from '@nestjs/typeorm';
 import { IsNull, Repository } from 'typeorm';
 import { AuthUser, CurrentUser } from '../../common/auth';
 import { Application, Cv, CvVersion, JobPosting, Notification, User } from '../../entities';
-import { MessagingService } from '../infra/messaging.service';
+import { MessagingService } from '../../infrastructure/messaging/messaging.service';
 
 export interface NewNotification { userId: string; type: string; title: string; body: string; link?: string; dedupeKey?: string; }
 
