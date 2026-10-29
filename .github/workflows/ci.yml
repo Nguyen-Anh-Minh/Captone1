@@ -74,3 +74,9 @@ jobs:
       # Boots the real AppModule on the migrated DB: catches Nest DI / module wiring errors.
       - name: Boot smoke test
         run: npm run test:e2e
+      # AI repositories (SQL) against the same migrated + seeded MySQL.
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip, cache-dependency-path: apps/ai/requirements.txt }
+      - name: AI repository integration tests
+        working-directory: apps/ai
+        run: pip install -r requirements.txt && python -m pytest -q -m integration
