@@ -1,7 +1,7 @@
 import { CanActivate, ExecutionContext, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
-import { RoleCode } from '../../entities';
+import { RoleCode } from '../../modules/users/entities/user.entity';
 import { AuthUser, IS_PUBLIC, ROLES } from './decorators';
 
 /** Global guard: verifies the access JWT, then checks @Roles. Rejects before business logic. */

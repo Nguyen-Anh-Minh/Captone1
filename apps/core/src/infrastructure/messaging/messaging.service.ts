@@ -3,7 +3,7 @@ import { Interval } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as amqp from 'amqplib';
 import { Repository } from 'typeorm';
-import { OutboxEvent } from '../../entities';
+import { OutboxEvent } from './outbox-event.entity';
 
 export const EXCHANGE = 'sscip.events';
 type Handler = (payload: Record<string, any>) => Promise<void>;

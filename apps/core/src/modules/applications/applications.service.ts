@@ -1,63 +1,49 @@
 import {
-  Body, ConflictException, Controller, ForbiddenException, Get, HttpCode, Injectable, Module, NotFoundException,
-  Param, ParseUUIDPipe, Patch, Post, Query, UnprocessableEntityException,
+  ConflictException, ForbiddenException, Injectable, NotFoundException, UnprocessableEntityException,
 } from '@nestjs/common';
-import { InjectRepository, TypeOrmModule } from '@nestjs/typeorm';
-import { Type } from 'class-transformer';
-import { IsIn, IsInt, IsOptional, IsString, IsUUID, Max, MaxLength, Min } from 'class-validator';
+import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
-import { AuthUser, CurrentUser, Roles } from '../../common/auth';
 import { enqueueEvent } from '../../infrastructure/messaging/outbox';
-import {
-  Application, ApplicationStatus, ApplicationStatusHistory, Company, CvVersion, JobPosting, MatchResult, RoleCode,
-} from '../../entities';
-import { NotificationsModule, NotificationsService } from '../notifications/notifications';
-import { canHrMove, STUDENT_WITHDRAWABLE } from './status-machine';
-
-export class ApplyDto {
-  @IsUUID() jobId: string;
-  @IsUUID() cvVersionId: string;
-  @IsOptional() @IsString() @MaxLength(4000) coverLetter?: string;
-}
-export class ChangeStatusDto {
-  @IsIn(['UNDER_REVIEW', 'INTERVIEW', 'ACCEPTED', 'REJECTED']) toStatus: ApplicationStatus;
-  @IsOptional() @IsString() @MaxLength(500) note?: string;
-}
-export class CandidateQuery {
-  @IsOptional() @IsIn(['matchScore', 'appliedAt']) sort?: 'matchScore' | 'appliedAt';
-  @IsOptional() @Type(() => Number) @IsInt() @Min(0) @Max(100) minScore?: number;
-  @IsOptional() @IsString() status?: string;
-}
+import { CvsService } from '../cvs/cvs.service';
+import { isJobOpen } from '../jobs/domain/job-rules';
+import { JobsService } from '../jobs/jobs.service';
+import { MatchService } from '../match/match.service';
+import { NotificationsService } from '../notifications/notifications.service';
+import { canHrMove, STUDENT_WITHDRAWABLE } from './domain/status-machine';
+import { ApplyDto } from './dto/apply.dto';
+import { CandidateQuery } from './dto/candidate-query.dto';
+import { ChangeStatusDto } from './dto/change-status.dto';
+import { ApplicationStatusHistory } from './entities/application-status-history.entity';
+import { Application, ApplicationStatus } from './entities/application.entity';
 
 @Injectable()
 export class ApplicationsService {
   constructor(
     private readonly ds: DataSource,
+    private readonly jobs: JobsService,
+    private readonly cvs: CvsService,
+    private readonly match: MatchService,
     private readonly notifications: NotificationsService,
     @InjectRepository(Application) private readonly apps: Repository<Application>,
     @InjectRepository(ApplicationStatusHistory) private readonly history: Repository<ApplicationStatusHistory>,
   ) {}
 
-  /** ST-15: one application per job, with an owned and parsed CV version. */
+  /** ST-15: one application per job, with an owned CV version. */
   async apply(studentId: string, dto: ApplyDto) {
-    const job = await this.ds.getRepository(JobPosting).findOne({ where: { id: dto.jobId }, relations: { company: true } });
+    const job = await this.jobs.findWithCompany(dto.jobId);
     if (!job) throw new NotFoundException('Job not found');
-    if (job.status !== 'PUBLISHED' || (job.expiresAt && job.expiresAt < new Date())) {
-      throw new UnprocessableEntityException('Job is not accepting applications');
-    }
-    const cv = await this.ds.getRepository(CvVersion).findOne({ where: { id: dto.cvVersionId }, relations: { cv: true } });
-    if (!cv || cv.cv.studentId !== studentId) throw new ForbiddenException('CV version not owned');
+    if (!isJobOpen(job)) throw new UnprocessableEntityException('Job is not accepting applications');
+    const cv = await this.cvs.findVersionWithOwner(dto.cvVersionId);
+    if (!cv || cv.studentId !== studentId) throw new ForbiddenException('CV version not owned');
     if (await this.apps.exist({ where: { studentId, jobId: dto.jobId } })) throw new ConflictException('Already applied');
 
     // Snapshot of the latest successful OKF result, for HR sorting (HR-06). Null if not computed yet.
-    const match = await this.ds.getRepository(MatchResult).findOne({
-      where: { cvVersionId: dto.cvVersionId, jobId: dto.jobId, status: 'SUCCESS' }, order: { computedAt: 'DESC' },
-    });
+    const matchScore = await this.match.latestScore(dto.cvVersionId, dto.jobId);
 
     const app = await this.ds.transaction(async (em) => {
       const a = await em.getRepository(Application).save(em.getRepository(Application).create({
         studentId, jobId: dto.jobId, cvVersionId: dto.cvVersionId, coverLetter: dto.coverLetter ?? null,
-        status: 'SUBMITTED', matchScore: match?.displayScore ?? null,
+        status: 'SUBMITTED', matchScore,
       }));
       await em.getRepository(ApplicationStatusHistory).insert({ applicationId: a.id, fromStatus: null, toStatus: 'SUBMITTED', changedBy: studentId });
       return a;
@@ -86,11 +72,15 @@ export class ApplicationsService {
     await this.move(a, 'WITHDRAWN', studentId, null);
   }
 
+  findWithJob(id: string): Promise<Application | null> {
+    return this.apps.findOne({ where: { id }, relations: { job: true } });
+  }
+
   /** HR-05 / HR-06: only applicants of the company's own jobs; AI score is advisory, never auto-rejects. */
   async candidates(hrUserId: string, jobId: string, q: CandidateQuery) {
-    await this.ownJob(hrUserId, jobId);
+    await this.jobs.findOwned(hrUserId, jobId);
     const qb = this.apps.createQueryBuilder('a')
-      .innerJoin('users', 'u', 'u.id = a.student_id')
+      .innerJoin('users', 'u', 'u.id = a.student_id') // read-only projection of the candidate's name and email
       .addSelect(['u.full_name AS `fullName`', 'u.email AS `email`'])
       .where('a.job_id = :jobId', { jobId })
       .andWhere(`a.status <> 'WITHDRAWN'`);
@@ -106,7 +96,7 @@ export class ApplicationsService {
   async changeStatus(hrUserId: string, id: string, dto: ChangeStatusDto) {
     const a = await this.apps.findOneBy({ id });
     if (!a) throw new NotFoundException();
-    await this.ownJob(hrUserId, a.jobId);
+    await this.jobs.findOwned(hrUserId, a.jobId);
     if (!canHrMove(a.status, dto.toStatus)) throw new UnprocessableEntityException(`Cannot move ${a.status} -> ${dto.toStatus}`);
     await this.move(a, dto.toStatus, hrUserId, dto.note ?? null);
     return this.apps.findOneBy({ id });
@@ -121,40 +111,4 @@ export class ApplicationsService {
       await enqueueEvent(em, 'application.status_changed', { applicationId: a.id, from: a.status, to });
     });
   }
-
-  private async ownJob(hrUserId: string, jobId: string) {
-    const company = await this.ds.getRepository(Company).findOneBy({ ownerUserId: hrUserId });
-    const job = await this.ds.getRepository(JobPosting).findOneBy({ id: jobId });
-    if (!job) throw new NotFoundException();
-    if (!company || job.companyId !== company.id) throw new ForbiddenException();
-  }
 }
-
-@Controller()
-export class ApplicationsController {
-  constructor(private readonly svc: ApplicationsService) {}
-
-  @Roles(RoleCode.STUDENT) @Post('applications') apply(@CurrentUser() u: AuthUser, @Body() dto: ApplyDto) { return this.svc.apply(u.id, dto); }
-  @Roles(RoleCode.STUDENT) @Get('applications/me') mine(@CurrentUser() u: AuthUser) { return this.svc.mine(u.id); }
-  @Roles(RoleCode.STUDENT) @Post('applications/:id/withdraw') @HttpCode(204)
-  withdraw(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string) { return this.svc.withdraw(u.id, id); }
-
-  @Roles(RoleCode.BUSINESS) @Get('companies/me/jobs/:jobId/applications')
-  candidates(@CurrentUser() u: AuthUser, @Param('jobId', ParseUUIDPipe) jobId: string, @Query() q: CandidateQuery) {
-    return this.svc.candidates(u.id, jobId, q);
-  }
-  @Roles(RoleCode.BUSINESS) @Patch('applications/:id/status')
-  changeStatus(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Body() dto: ChangeStatusDto) {
-    return this.svc.changeStatus(u.id, id, dto);
-  }
-}
-
-@Module({
-  imports: [
-    NotificationsModule,
-    TypeOrmModule.forFeature([Application, ApplicationStatusHistory, JobPosting, CvVersion, Company, MatchResult]),
-  ],
-  controllers: [ApplicationsController],
-  providers: [ApplicationsService],
-})
-export class ApplicationsModule {}

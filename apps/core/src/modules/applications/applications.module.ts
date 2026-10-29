@@ -1,0 +1,21 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { CvsModule } from '../cvs/cvs.module';
+import { JobsModule } from '../jobs/jobs.module';
+import { MatchModule } from '../match/match.module';
+import { NotificationsModule } from '../notifications/notifications.module';
+import { ApplicationsController } from './applications.controller';
+import { ApplicationsService } from './applications.service';
+import { ApplicationStatusHistory } from './entities/application-status-history.entity';
+import { Application } from './entities/application.entity';
+
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([Application, ApplicationStatusHistory]),
+    JobsModule, CvsModule, MatchModule, NotificationsModule,
+  ],
+  controllers: [ApplicationsController],
+  providers: [ApplicationsService],
+  exports: [ApplicationsService],
+})
+export class ApplicationsModule {}

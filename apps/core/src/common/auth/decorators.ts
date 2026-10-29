@@ -1,5 +1,5 @@
 import { ExecutionContext, SetMetadata, createParamDecorator } from '@nestjs/common';
-import { RoleCode } from '../../entities';
+import { RoleCode } from '../../modules/users/entities/user.entity';
 
 export interface AuthUser { id: string; role: RoleCode; }
 

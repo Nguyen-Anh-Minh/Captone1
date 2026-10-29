@@ -1,7 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User } from './entities/user.entity';
+import { ROLE_IDS, RoleCode, User } from './entities/user.entity';
+
+export interface UserSearch { q?: string; role?: RoleCode; status?: string; page: number; }
+
+const PAGE_SIZE = 20;
 
 export type UserSummary = Pick<User, 'id' | 'email' | 'fullName' | 'roleId' | 'status'>;
 
@@ -25,6 +29,16 @@ export class UsersService {
 
   findSummary(id: string): Promise<UserSummary | null> {
     return this.users.findOne({ where: { id }, select: ['id', 'email', 'fullName', 'roleId', 'status'] });
+  }
+
+  /** AD-02: newest first, 20 per page. */
+  async search(q: UserSearch): Promise<{ items: User[]; total: number }> {
+    const qb = this.users.createQueryBuilder('u');
+    if (q.q) qb.andWhere('(u.email LIKE :q OR u.full_name LIKE :q)', { q: `%${q.q}%` });
+    if (q.role) qb.andWhere('u.role_id = :r', { r: ROLE_IDS[q.role] });
+    if (q.status) qb.andWhere('u.status = :s', { s: q.status });
+    const [items, total] = await qb.orderBy('u.created_at', 'DESC').skip((q.page - 1) * PAGE_SIZE).take(PAGE_SIZE).getManyAndCount();
+    return { items, total };
   }
 
   async touchLastLogin(id: string): Promise<void> {

@@ -1,5 +1,5 @@
 import { EntityManager } from 'typeorm';
-import { OutboxEvent } from '../../entities';
+import { OutboxEvent } from './outbox-event.entity';
 
 /**
  * Transactional outbox (Design §2.5): call inside the same transaction as the

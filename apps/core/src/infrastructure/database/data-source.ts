@@ -1,15 +1,35 @@
 import { DataSource, DataSourceOptions } from 'typeorm';
-import { ALL_ENTITIES } from '../../entities';
+import { ApplicationStatusHistory } from '../../modules/applications/entities/application-status-history.entity';
+import { Application } from '../../modules/applications/entities/application.entity';
+import { RefreshToken } from '../../modules/auth/entities/refresh-token.entity';
+import { Company } from '../../modules/companies/entities/company.entity';
+import { Cv, CvVersion } from '../../modules/cvs/entities/cv.entity';
+import { Bookmark } from '../../modules/jobs/entities/bookmark.entity';
+import { JobPosting, JobSkill } from '../../modules/jobs/entities/job-posting.entity';
+import { MatchResult } from '../../modules/match/entities/match-result.entity';
+import { ModerationRecord } from '../../modules/moderation/entities/moderation-record.entity';
+import { Notification } from '../../modules/notifications/entities/notification.entity';
+import { StudentProfile } from '../../modules/profile/entities/student-profile.entity';
+import { StudentSkill } from '../../modules/profile/entities/student-skill.entity';
+import { Skill } from '../../modules/skills/entities/skill.entity';
+import { User } from '../../modules/users/entities/user.entity';
+import { OutboxEvent } from '../messaging/outbox-event.entity';
 import { InitialSchema1793232000000 } from '../../migrations/0001-initial-schema';
 import { SeedReferenceData1793232000001 } from '../../migrations/0002-seed-reference-data';
 
 /** Single source of DB options for the Nest app and the TypeORM CLI (ADR-05, ADR-10). */
+/** Every entity lives in the module that owns its table (ARCHITECTURE §4.2). */
+const ENTITIES = [
+  User, RefreshToken, StudentProfile, Skill, StudentSkill, Cv, CvVersion, Company, JobPosting, JobSkill, Bookmark,
+  Application, ApplicationStatusHistory, Notification, ModerationRecord, OutboxEvent, MatchResult,
+];
+
 export const dataSourceOptions: DataSourceOptions = {
   type: 'mysql',
   url: process.env.DATABASE_URL ?? 'mysql://sscip:sscip@localhost:3306/sscip',
   charset: 'utf8mb4_0900_ai_ci',
   timezone: 'Z',
-  entities: ALL_ENTITIES,
+  entities: ENTITIES,
   migrations: [InitialSchema1793232000000, SeedReferenceData1793232000001],
   migrationsTableName: 'migrations',
   synchronize: false,

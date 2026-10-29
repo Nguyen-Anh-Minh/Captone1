@@ -1,6 +1,6 @@
 import { Global, Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { OutboxEvent } from '../entities';
+import { OutboxEvent } from './messaging/outbox-event.entity';
 import { AiClient } from './ai-client/ai-client.service';
 import { MessagingService } from './messaging/messaging.service';
 import { StorageService } from './storage/storage.service';
