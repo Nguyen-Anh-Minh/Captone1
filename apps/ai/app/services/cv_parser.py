@@ -5,7 +5,7 @@ import io
 import re
 from typing import Any
 
-from .skills import SkillDictionary
+from .skill_normalizer import SkillDictionary
 
 SECTION_HEADINGS = {
     "education": ["education", "học vấn", "trình độ học vấn"],

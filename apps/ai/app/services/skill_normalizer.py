@@ -1,8 +1,11 @@
-"""Skill normalization (Design §3.3). Pure Python so it is unit-testable without services."""
+"""Skill normalization (Design §3.3): pure SkillDictionary (unit-testable) and a cached loader."""
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass, field
+
+from ..repositories import skill_repository
 
 try:  # optional fuzzy fallback
     from rapidfuzz import fuzz, process
@@ -56,3 +59,17 @@ class SkillDictionary:
             if f" {key} " in padded and sid not in found:
                 found[sid] = key
         return found
+
+
+_dict: SkillDictionary | None = None
+_dict_loaded = 0.0
+_DICT_TTL_SECONDS = 600
+
+
+async def skill_dictionary() -> SkillDictionary:
+    """Cached dictionary, refreshed every 10 minutes (Design §3.3)."""
+    global _dict, _dict_loaded
+    if _dict is None or time.time() - _dict_loaded > _DICT_TTL_SECONDS:
+        _dict = SkillDictionary.from_rows(await skill_repository.active_skills(), await skill_repository.aliases())
+        _dict_loaded = time.time()
+    return _dict

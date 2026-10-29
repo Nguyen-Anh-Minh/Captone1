@@ -12,7 +12,7 @@ from typing import Any, Awaitable, Callable
 
 from pydantic import ValidationError
 
-from ..config import settings
+from ...config import settings
 from .contract import OkfCandidate, OkfInput, OkfJob, OkfOutput, OkfSkill
 
 log = logging.getLogger("okf")

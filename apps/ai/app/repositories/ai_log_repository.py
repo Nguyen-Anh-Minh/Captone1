@@ -1,0 +1,14 @@
+"""ai_activity_logs (AD-06). Never stores CV content."""
+from __future__ import annotations
+
+from .database import execute
+
+
+async def log_ai(request_type: str, *, status: str, latency_ms: int, user_id=None, ref_id=None,
+                 cache_hit=False, llm_called=False, provider_model=None, error_code=None) -> None:
+    await execute(
+        """INSERT INTO ai_activity_logs (request_type, user_id, ref_id, status, cache_hit, llm_called,
+                                         provider_model, latency_ms, error_code)
+           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+        request_type, user_id, ref_id, status, cache_hit, llm_called, provider_model, latency_ms, error_code,
+    )

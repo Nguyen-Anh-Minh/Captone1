@@ -45,15 +45,13 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 | Core: outbox + relay | PARTIAL | |
 | Core: CV upload + consent | PARTIAL | |
 | Core: jobs, applications (status-machine), match, notifications, admin | PARTIAL | |
-| AI: tái cấu trúc thư mục theo AGENTS.md §5 | TODO | file phẳng trong `app/` |
+| AI 3.1: tách lớp api/consumers/services/adapters/repositories/core/schemas (SQL gom vào `repositories/`, Redis vào `adapters/cache`, S3 vào `adapters/storage`) | DONE | 2026-10-29 · branch `refactor/ai-layers` (từ `test/core-boot-smoke`). Endpoint giữ nguyên. pytest 11/11 (+2), import `app.main` OK; chưa chạy với MySQL/Redis/RabbitMQ thật |
 | AI: OKF adapter | PARTIAL | stub `STUB-NOT-OKF` |
 | Web: scaffold `src/` feature-first + Tailwind + React Query + api-client | TODO | hiện chỉ 4 trang, pure CSS |
 | Web: Student / Employer / Admin portal | TODO | |
 
 ## 6. NEXT TASK
-**Phase 3 – Task 3.1:** AI service tách lớp theo ARCHITECTURE §5: `app/api/routes/{match,health}.py` + `api/deps.py` (kiểm tra internal token), `consumers/cv_uploaded.py`, `services/{cv_parser,skill_normalizer,matching}.py`, `adapters/{okf/,llm_gateway.py,storage.py,cache.py}`, `repositories/` (SQL aiomysql chỉ bảng AI — tách từ `db.py`/`consumer.py`/`matching.py`), `core/{pii,logging}.py`, `config.py` giữ nguyên. Giữ hành vi và endpoint, cập nhật import trong `tests/`. Đọc: cây `apps/ai/app`, `main.py`, ARCHITECTURE §5. Chạy `pytest` (9 test hiện có phải pass) + import thử `app.main`.
-
-*Còn treo của Phase 1 — xác nhận khi Docker bật hoặc khi CI chạy:* `docker compose up -d mysql` → `cd apps/core && npm run build && npm run migration:run` → `migration:revert` ×2 → `migration:run` để xác nhận 1.2.
+**Phase 3 – Task 3.2:** test AI có DB thật trong CI: thêm `apps/ai/tests/integration/test_repositories.py` (đánh dấu `@pytest.mark.integration`, bỏ qua khi thiếu `DATABASE_URL`) chạy trên MySQL đã migrate: `claim_for_parsing` chỉ nhận 1 lần (idempotent), `save_parsed` ghi cv_skills + PARSED, `match_repository.upsert` 2 lần cùng khoá → 1 dòng, `log_ai` ghi được. Thêm bước `pytest -m integration` vào job `migrations` của CI (cài Python + requirements trong cùng job, sau migration:run, cần seed 1 user/cv/job tối thiểu trong fixture). Mục tiêu: xác nhận SQL MySQL của Task 1.3/3.1 trên DB thật. Đọc: `apps/ai/app/repositories/*`, `.github/workflows/ci.yml`, migration 0001.
 
 ## 7. Lộ trình (mỗi dòng = 1 task nhỏ, làm tuần tự)
 **Phase 0 – Nền tảng tài liệu**
@@ -95,6 +93,7 @@ ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách �
 Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 
 ## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-10-29 · 3.1 AI layers · apps/ai/app/{api,consumers,services,adapters,repositories,core,schemas}, tests imports · pytest 11/11
 - 2026-10-29 · fix orderBy phân trang (jobs, admin users) + e2e /admin/users · CI PR #7 pass 4/4
 - 2026-10-29 · 2.10 boot smoke test · src/app.e2e-spec.ts, src/configure-app.ts, test/jest-e2e.json, ci.yml, package.json (supertest) · lint, test 61/61, build pass; e2e chưa chạy local
 - 2026-10-29 · 2.9 moderation + admin · modules/moderation/*, modules/admin/*, infrastructure/messaging/outbox-event.entity, data-source ENTITIES, xoá entities/index.ts · lint, test 61/61, build pass

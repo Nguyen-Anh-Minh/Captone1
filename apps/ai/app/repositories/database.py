@@ -1,4 +1,4 @@
-"""aiomysql pool, small query helpers + skill dictionary cache (MySQL 8, ADR-05/ADR-10).
+"""aiomysql pool and small query helpers (MySQL 8, ADR-05/ADR-10).
 
 The AI Service writes only AI-owned data. UUIDs are generated here (CHAR(36)),
 JSON columns are written with json.dumps and decoded with `loads_json`.
@@ -6,19 +6,15 @@ JSON columns are written with json.dumps and decoded with `loads_json`.
 from __future__ import annotations
 
 import json
-import time
 from contextlib import asynccontextmanager
 from typing import Any, AsyncIterator
 from urllib.parse import unquote, urlparse
 
 import aiomysql
 
-from .config import settings
-from .skills import SkillDictionary
+from ..config import settings
 
 _pool: aiomysql.Pool | None = None
-_dict: SkillDictionary | None = None
-_dict_loaded = 0.0
 
 
 def _connect_kwargs(url: str) -> dict[str, Any]:
@@ -79,26 +75,3 @@ async def transaction() -> AsyncIterator[aiomysql.Cursor]:
         except BaseException:
             await conn.rollback()
             raise
-
-
-async def skill_dictionary() -> SkillDictionary:
-    """Refreshed every 10 minutes (Design §3.3)."""
-    global _dict, _dict_loaded
-    if _dict is None or time.time() - _dict_loaded > 600:
-        skills = await fetch("SELECT id, canonical_name FROM skills WHERE is_active")
-        aliases = await fetch("SELECT skill_id, alias FROM skill_aliases")
-        _dict = SkillDictionary.from_rows([(r["id"], r["canonical_name"]) for r in skills],
-                                          [(r["skill_id"], r["alias"]) for r in aliases])
-        _dict_loaded = time.time()
-    return _dict
-
-
-async def log_ai(request_type: str, *, status: str, latency_ms: int, user_id=None, ref_id=None,
-                 cache_hit=False, llm_called=False, provider_model=None, error_code=None) -> None:
-    """ai_activity_logs (AD-06). Never stores CV content."""
-    await execute(
-        """INSERT INTO ai_activity_logs (request_type, user_id, ref_id, status, cache_hit, llm_called,
-                                         provider_model, latency_ms, error_code)
-           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
-        request_type, user_id, ref_id, status, cache_hit, llm_called, provider_model, latency_ms, error_code,
-    )

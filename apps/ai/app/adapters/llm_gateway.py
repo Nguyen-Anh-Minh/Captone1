@@ -8,8 +8,8 @@ from __future__ import annotations
 import json
 import logging
 
-from .config import settings
-from .pii import mask_pii
+from ..config import settings
+from ..core.pii import mask_pii
 
 log = logging.getLogger("llm")
 

@@ -3,11 +3,11 @@ import asyncio
 
 import pytest
 
-from app.cv_parser import ats_score, estimate_experience_months, split_sections
-from app.okf.adapter import OkfAdapter, OkfUnavailable
-from app.okf.contract import OkfOutput
-from app.pii import mask_pii
-from app.skills import SkillDictionary, clean
+from app.services.cv_parser import ats_score, estimate_experience_months, split_sections
+from app.adapters.okf.adapter import OkfAdapter, OkfUnavailable
+from app.adapters.okf.contract import OkfOutput
+from app.core.pii import mask_pii
+from app.services.skill_normalizer import SkillDictionary, clean
 
 SKILLS = SkillDictionary.from_rows(
     [(1, "JavaScript"), (2, "C++"), (3, "C#"), (4, "Node.js"), (5, "React")],
@@ -86,3 +86,20 @@ def test_adapter_rejects_invalid_output():
         return {"no_score": True}
     with pytest.raises(OkfUnavailable):
         _run(OkfAdapter(mode="test", call=bad).match(_input()))
+
+
+def test_split_skills_is_case_insensitive_and_keeps_job_order():
+    from app.services.matching import split_skills
+
+    job = [{"name": "Python"}, {"name": "Docker"}, {"name": "SQL"}]
+    assert split_skills(job, {"python", "sql"}) == (["Python", "SQL"], ["Docker"])
+
+
+def test_routes_health_and_internal_token():
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    client = TestClient(app)  # no context manager: lifespan (RabbitMQ consumers) is not started
+    assert client.get("/health").json()["status"] == "ok"
+    assert client.post("/internal/ai/match", json={"cvVersionId": "v", "jobId": "j"}).status_code == 401
