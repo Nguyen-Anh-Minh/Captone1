@@ -7,5 +7,6 @@ import { OutboxEvent } from '../entities';
  * Payloads carry IDs only, never CV content.
  */
 export async function enqueueEvent(em: EntityManager, eventType: string, payload: Record<string, unknown>) {
-  await em.getRepository(OutboxEvent).insert({ eventType, payload, status: 'PENDING', attempts: 0 });
+  const outbox = em.getRepository(OutboxEvent);
+  await outbox.save(outbox.create({ eventType, payload, status: 'PENDING', attempts: 0 }));
 }

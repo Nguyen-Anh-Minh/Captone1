@@ -11,8 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: npm install
+        with: { node-version: 20, cache: npm, cache-dependency-path: apps/core/package-lock.json }
+      - run: npm ci
       - run: npm run lint
       - run: npm test
       - run: npm run build
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
+        with: { python-version: '3.11', cache: pip, cache-dependency-path: apps/ai/requirements.txt }
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
 
@@ -35,16 +35,37 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install
+      - run: npm run lint
       - run: npm run build
 
-  schema:
+  # Schema is owned by TypeORM migrations (ADR-05): run up, down, up on an empty MySQL 8.4 (ADR-10).
+  migrations:
     runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/core } }
     services:
-      postgres:
-        image: pgvector/pgvector:pg16
-        env: { POSTGRES_USER: sscip, POSTGRES_PASSWORD: sscip, POSTGRES_DB: sscip }
-        ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-retries 20
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: sscip
+          MYSQL_USER: sscip
+          MYSQL_PASSWORD: sscip
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"
+          --health-interval 5s --health-retries 30
+    env:
+      DATABASE_URL: mysql://sscip:sscip@127.0.0.1:3306/sscip
     steps:
       - uses: actions/checkout@v4
-      - run: psql postgres://sscip:sscip@localhost:5432/sscip -v ON_ERROR_STOP=1 -f db/schema.sql -f db/seed.sql
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: apps/core/package-lock.json }
+      - run: npm ci
+      - run: npm run build
+      - name: Migrate up
+        run: npm run migration:run
+      - name: Migrate down (all)
+        run: npm run migration:revert && npm run migration:revert
+      - name: Migrate up again
+        run: npm run migration:run
+      - run: npm run migration:show

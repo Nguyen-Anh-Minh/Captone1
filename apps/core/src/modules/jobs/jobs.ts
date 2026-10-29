@@ -65,15 +65,15 @@ export class JobsService {
   ) {}
 
   /**
-   * ST-08: published jobs only. Served from PostgreSQL in the base;
-   * the OpenSearch read model (SearchSync, ADR-005) replaces this query later.
+   * ST-08: published jobs only. Keyword search uses the MySQL FULLTEXT ngram index
+   * ft_jobs_text (ADR-03); OpenSearch can replace it later without changing the API.
    */
   async search(q: JobQuery) {
     const qb = this.jobs.createQueryBuilder('j').innerJoinAndSelect('j.company', 'c')
-      .where(`j.status = 'PUBLISHED'`).andWhere('(j.expires_at IS NULL OR j.expires_at > now())');
-    if (q.q) qb.andWhere('(j.title ILIKE :q OR j.description ILIKE :q)', { q: `%${q.q}%` });
+      .where(`j.status = 'PUBLISHED'`).andWhere('(j.expires_at IS NULL OR j.expires_at > UTC_TIMESTAMP(3))');
+    if (q.q) qb.andWhere('MATCH (j.title, j.description, j.requirements) AGAINST (:q IN BOOLEAN MODE)', { q: q.q });
     if (q.field) qb.andWhere('j.field = :field', { field: q.field });
-    if (q.location) qb.andWhere('j.location ILIKE :loc', { loc: `%${q.location}%` });
+    if (q.location) qb.andWhere('j.location LIKE :loc', { loc: `%${q.location}%` });
     if (q.jobType) qb.andWhere('j.job_type = :t', { t: q.jobType });
     const [items, total] = await qb.orderBy('j.published_at', 'DESC').skip((q.page - 1) * q.size).take(q.size).getManyAndCount();
     return { items, total, page: q.page, size: q.size };

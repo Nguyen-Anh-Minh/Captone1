@@ -11,7 +11,7 @@ import boto3
 
 from .config import settings
 from .cv_parser import CvParseError, ats_score, extract_text, parse_cv
-from .db import log_ai, pool, skill_dictionary
+from .db import dumps_json, execute, log_ai, skill_dictionary, transaction
 from .matching import MatchingService
 
 log = logging.getLogger("consumer")
@@ -24,9 +24,8 @@ _s3 = boto3.client("s3", endpoint_url=settings.s3_endpoint, aws_access_key_id=se
 async def handle_cv_uploaded(event: dict, publish) -> None:
     started = time.perf_counter()
     vid = event["cvVersionId"]
-    p = await pool()
-    claimed = await p.fetchval(
-        "UPDATE cv_versions SET parse_status = 'PARSING' WHERE id = $1 AND parse_status IN ('UPLOADED','FAILED') RETURNING id", vid)
+    claimed = await execute(
+        "UPDATE cv_versions SET parse_status = 'PARSING' WHERE id = %s AND parse_status IN ('UPLOADED','FAILED')", vid)
     if not claimed:
         return  # already processed or in progress (idempotency)
     try:
@@ -34,22 +33,23 @@ async def handle_cv_uploaded(event: dict, publish) -> None:
         data = await asyncio.to_thread(obj["Body"].read)
         text = await asyncio.to_thread(extract_text, data, event["mimeType"])
         parsed, found = parse_cv(text, await skill_dictionary())
-        async with p.acquire() as conn, conn.transaction():
-            await conn.execute("DELETE FROM cv_skills WHERE cv_version_id = $1", vid)
-            await conn.executemany(
-                "INSERT INTO cv_skills (cv_version_id, skill_id, evidence, confidence) VALUES ($1,$2,$3,$4)",
-                [(vid, sid, key[:300], 0.9) for sid, key in found.items()])
-            await conn.execute(
-                """UPDATE cv_versions SET parse_status = 'PARSED', parse_error = NULL, parsed_data = $2,
-                          ats_score = $3, parsed_at = now() WHERE id = $1""",
-                vid, parsed, ats_score(parsed["sections"], text))
+        async with transaction() as cur:
+            await cur.execute("DELETE FROM cv_skills WHERE cv_version_id = %s", (vid,))
+            if found:
+                await cur.executemany(
+                    "INSERT INTO cv_skills (cv_version_id, skill_id, evidence, confidence) VALUES (%s,%s,%s,%s)",
+                    [(vid, sid, key[:300], 0.9) for sid, key in found.items()])
+            await cur.execute(
+                """UPDATE cv_versions SET parse_status = 'PARSED', parse_error = NULL, parsed_data = %s,
+                          ats_score = %s, parsed_at = UTC_TIMESTAMP(3) WHERE id = %s""",
+                (dumps_json(parsed), ats_score(parsed["sections"], text), vid))
         status = "PARSED"
     except CvParseError as e:
-        await p.execute("UPDATE cv_versions SET parse_status = 'FAILED', parse_error = $2 WHERE id = $1", vid, str(e)[:500])
+        await execute("UPDATE cv_versions SET parse_status = 'FAILED', parse_error = %s WHERE id = %s", str(e)[:500], vid)
         status = "FAILED"
     except Exception:
         log.exception("CV parsing failed for %s", vid)
-        await p.execute("UPDATE cv_versions SET parse_status = 'FAILED', parse_error = 'Internal parsing error' WHERE id = $1", vid)
+        await execute("UPDATE cv_versions SET parse_status = 'FAILED', parse_error = 'Internal parsing error' WHERE id = %s", vid)
         status = "FAILED"
     await MatchingService.invalidate_cv(vid)
     await log_ai("CV_PARSE", status="SUCCESS" if status == "PARSED" else "FAILED",

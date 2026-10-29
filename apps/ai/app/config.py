@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Settings:
-    database_url: str = os.getenv("DATABASE_URL", "postgresql://sscip:sscip@localhost:5432/sscip")
+    database_url: str = os.getenv("DATABASE_URL", "mysql://sscip:sscip@localhost:3306/sscip")
     redis_url: str = os.getenv("REDIS_URL", "redis://localhost:6379/0")
     rabbitmq_url: str = os.getenv("RABBITMQ_URL", "amqp://guest:guest@localhost:5672/")
     internal_token: str = os.getenv("INTERNAL_SERVICE_TOKEN", "")
