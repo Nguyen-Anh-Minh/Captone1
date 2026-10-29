@@ -20,8 +20,8 @@ const ALIASES: [skill: string, alias: string][] = [
 
 const DEV_ADMIN_EMAIL = 'admin@sscip.local';
 
-export class SeedReferenceData0002 implements MigrationInterface {
-  name = 'SeedReferenceData0002';
+export class SeedReferenceData1793232000001 implements MigrationInterface {
+  name = 'SeedReferenceData1793232000001';
 
   async up(q: QueryRunner): Promise<void> {
     await q.query(

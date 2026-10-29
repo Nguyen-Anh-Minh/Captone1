@@ -1,7 +1,7 @@
 import { DataSource, DataSourceOptions } from 'typeorm';
 import { ALL_ENTITIES } from '../../entities';
-import { InitialSchema0001 } from '../../migrations/0001-initial-schema';
-import { SeedReferenceData0002 } from '../../migrations/0002-seed-reference-data';
+import { InitialSchema1793232000000 } from '../../migrations/0001-initial-schema';
+import { SeedReferenceData1793232000001 } from '../../migrations/0002-seed-reference-data';
 
 /** Single source of DB options for the Nest app and the TypeORM CLI (ADR-05, ADR-10). */
 export const dataSourceOptions: DataSourceOptions = {
@@ -10,7 +10,7 @@ export const dataSourceOptions: DataSourceOptions = {
   charset: 'utf8mb4_0900_ai_ci',
   timezone: 'Z',
   entities: ALL_ENTITIES,
-  migrations: [InitialSchema0001, SeedReferenceData0002],
+  migrations: [InitialSchema1793232000000, SeedReferenceData1793232000001],
   migrationsTableName: 'migrations',
   synchronize: false,
 };
