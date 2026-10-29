@@ -8,7 +8,7 @@ import { AdminModule } from './modules/admin/admin';
 import { ApplicationsModule } from './modules/applications/applications';
 import { AuthModule } from './modules/auth/auth.module';
 import { CvsModule } from './modules/cvs/cvs';
-import { InfraModule } from './modules/infra/infra.module';
+import { InfrastructureModule } from './infrastructure/infrastructure.module';
 import { JobsModule } from './modules/jobs/jobs';
 import { MatchModule } from './modules/match/match';
 import { NotificationsModule } from './modules/notifications/notifications';
@@ -23,7 +23,7 @@ class HealthController {
   imports: [
     ScheduleModule.forRoot(),
     TypeOrmModule.forRoot({ ...dataSourceOptions, migrationsRun: true }),
-    InfraModule, AuthModule, ProfileModule, CvsModule, JobsModule, ApplicationsModule,
+    InfrastructureModule, AuthModule, ProfileModule, CvsModule, JobsModule, ApplicationsModule,
     NotificationsModule, AdminModule, MatchModule,
   ],
   controllers: [HealthController],

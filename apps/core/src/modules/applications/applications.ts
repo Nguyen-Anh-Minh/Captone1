@@ -7,7 +7,7 @@ import { Type } from 'class-transformer';
 import { IsIn, IsInt, IsOptional, IsString, IsUUID, Max, MaxLength, Min } from 'class-validator';
 import { DataSource, Repository } from 'typeorm';
 import { AuthUser, CurrentUser, Roles } from '../../common/auth';
-import { enqueueEvent } from '../../common/outbox';
+import { enqueueEvent } from '../../infrastructure/messaging/outbox';
 import {
   Application, ApplicationStatus, ApplicationStatusHistory, Company, CvVersion, JobPosting, MatchResult, RoleCode,
 } from '../../entities';

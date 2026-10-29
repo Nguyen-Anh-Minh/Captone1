@@ -1,0 +1,27 @@
+import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus, Logger } from '@nestjs/common';
+import { Response } from 'express';
+
+export interface ApiErrorBody { code: string; message: string; }
+
+/** Turns every error into { code, message } (ARCHITECTURE §7). Request bodies and tokens are never logged. */
+@Catch()
+export class AllExceptionsFilter implements ExceptionFilter {
+  private readonly log = new Logger(AllExceptionsFilter.name);
+
+  catch(exception: unknown, host: ArgumentsHost) {
+    const res = host.switchToHttp().getResponse<Response>();
+    const status = exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
+    if (status >= 500) this.log.error(exception instanceof Error ? exception.stack : String(exception));
+    res.status(status).json(toBody(exception, status));
+  }
+}
+
+export function toBody(exception: unknown, status: number): ApiErrorBody {
+  if (!(exception instanceof HttpException) || status >= 500) {
+    return { code: 'INTERNAL_ERROR', message: 'Something went wrong, please try again later' };
+  }
+  const response = exception.getResponse();
+  const raw = typeof response === 'string' ? response : (response as { message?: unknown }).message;
+  const message = Array.isArray(raw) ? raw.join('; ') : typeof raw === 'string' ? raw : exception.message;
+  return { code: HttpStatus[status] ?? 'ERROR', message };
+}

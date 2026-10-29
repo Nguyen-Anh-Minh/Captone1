@@ -9,9 +9,9 @@ import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
 import { createHash, randomUUID } from 'crypto';
 import { DataSource, IsNull, Repository } from 'typeorm';
 import { AuthUser, CurrentUser, Roles } from '../../common/auth';
-import { enqueueEvent } from '../../common/outbox';
+import { enqueueEvent } from '../../infrastructure/messaging/outbox';
 import { Cv, CvVersion, RoleCode, StudentProfile } from '../../entities';
-import { StorageService } from '../infra/storage.service';
+import { StorageService } from '../../infrastructure/storage/storage.service';
 
 const MAX_BYTES = 5 * 1024 * 1024; // [TO BE CONFIRMED]
 const ALLOWED: Record<string, (b: Buffer) => boolean> = {

@@ -3,7 +3,7 @@ import { InjectRepository, TypeOrmModule } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { AuthUser, CurrentUser, Roles } from '../../common/auth';
 import { Cv, CvVersion, RoleCode } from '../../entities';
-import { AiClient } from '../infra/ai-client.service';
+import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
 
 /**
  * ST-11: Core checks ownership and parse status, then asks the AI Service,

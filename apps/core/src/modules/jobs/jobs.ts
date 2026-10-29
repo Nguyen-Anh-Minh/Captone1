@@ -10,7 +10,7 @@ import {
 import { createHash } from 'crypto';
 import { DataSource, Repository } from 'typeorm';
 import { AuthUser, CurrentUser, Public, Roles } from '../../common/auth';
-import { enqueueEvent } from '../../common/outbox';
+import { enqueueEvent } from '../../infrastructure/messaging/outbox';
 import { Bookmark, Company, JobPosting, JobSkill, RoleCode } from '../../entities';
 
 export class JobSkillDto {
