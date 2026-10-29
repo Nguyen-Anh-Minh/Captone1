@@ -37,7 +37,7 @@ export class UsersService {
     if (q.q) qb.andWhere('(u.email LIKE :q OR u.full_name LIKE :q)', { q: `%${q.q}%` });
     if (q.role) qb.andWhere('u.role_id = :r', { r: ROLE_IDS[q.role] });
     if (q.status) qb.andWhere('u.status = :s', { s: q.status });
-    const [items, total] = await qb.orderBy('u.created_at', 'DESC').skip((q.page - 1) * PAGE_SIZE).take(PAGE_SIZE).getManyAndCount();
+    const [items, total] = await qb.orderBy('u.createdAt', 'DESC').skip((q.page - 1) * PAGE_SIZE).take(PAGE_SIZE).getManyAndCount();
     return { items, total };
   }
 

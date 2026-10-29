@@ -29,7 +29,7 @@ export class JobsService {
     if (q.field) qb.andWhere('j.field = :field', { field: q.field });
     if (q.location) qb.andWhere('j.location LIKE :loc', { loc: `%${q.location}%` });
     if (q.jobType) qb.andWhere('j.job_type = :t', { t: q.jobType });
-    const [items, total] = await qb.orderBy('j.published_at', 'DESC').skip((q.page - 1) * q.size).take(q.size).getManyAndCount();
+    const [items, total] = await qb.orderBy('j.publishedAt', 'DESC').skip((q.page - 1) * q.size).take(q.size).getManyAndCount();
     return { items, total, page: q.page, size: q.size };
   }
 

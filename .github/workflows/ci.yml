@@ -56,6 +56,8 @@ jobs:
           --health-interval 5s --health-retries 30
     env:
       DATABASE_URL: mysql://sscip:sscip@127.0.0.1:3306/sscip
+      JWT_ACCESS_SECRET: ci-access-secret
+      INTERNAL_SERVICE_TOKEN: ci-internal-token
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -69,3 +71,6 @@ jobs:
       - name: Migrate up again
         run: npm run migration:run
       - run: npm run migration:show
+      # Boots the real AppModule on the migrated DB: catches Nest DI / module wiring errors.
+      - name: Boot smoke test
+        run: npm run test:e2e
