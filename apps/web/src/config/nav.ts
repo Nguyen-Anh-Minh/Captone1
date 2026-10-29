@@ -11,6 +11,7 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
     title: 'Sinh viên',
     items: [
       { href: '/student', label: 'Tổng quan' },
+      { href: '/student/profile', label: 'Hồ sơ' },
       { href: '/jobs', label: 'Tìm việc' },
     ],
   },

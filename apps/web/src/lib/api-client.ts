@@ -38,10 +38,18 @@ async function refresh(): Promise<boolean> {
   });
   if (!res.ok) {
     setSession(null);
+    redirectToLogin();
     return false;
   }
   setSession((await res.json()) as Session);
   return true;
+}
+
+/** The session is over (refresh token expired or revoked): send the user to log in again, then back here. */
+function redirectToLogin(): void {
+  if (typeof window === 'undefined' || window.location.pathname === '/login') return;
+  const next = encodeURIComponent(window.location.pathname + window.location.search);
+  window.location.assign(`/login?next=${next}`);
 }
 
 async function parse<T>(res: Response): Promise<T> {

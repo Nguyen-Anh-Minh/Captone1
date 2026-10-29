@@ -2,16 +2,26 @@
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import type { FormEvent } from 'react';
+import { type FormEvent, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/field';
+import { getSession, setSession } from '@/lib/auth/session';
 import { ROLE_HOME } from '@/types/role';
 import { useLogin } from '../api/auth-api';
+import { authErrorMessage } from '../utils/auth-messages';
 
 export function LoginForm() {
   const router = useRouter();
   const next = useSearchParams().get('next');
   const login = useLogin();
+
+  // Already signed in: the session lives in localStorage (an external store), so check after mount.
+  useEffect(() => {
+    const session = getSession();
+    if (!session) return;
+    setSession(session); // restores the role cookie; without it middleware would bounce back here
+    router.replace(safeNext(next) ?? ROLE_HOME[session.role]);
+  }, [router, next]);
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,7 +40,7 @@ export function LoginForm() {
       <Field label="Mật khẩu" id="password">
         <Input id="password" name="password" type="password" autoComplete="current-password" required />
       </Field>
-      {login.error && <p role="alert" className="text-sm text-danger">{login.error.message}</p>}
+      {login.error && <p role="alert" className="text-sm text-danger">{authErrorMessage(login.error)}</p>}
       <Button type="submit" loading={login.isPending} className="w-full">Đăng nhập</Button>
       <p className="text-center text-sm text-slate-500">
         Chưa có tài khoản? <Link href="/register" className="text-primary-600 hover:underline">Đăng ký</Link>

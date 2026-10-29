@@ -1,30 +1,32 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { PORTAL_NAV } from '@/config/nav';
-import { setSession } from '@/lib/auth/session';
 import type { Role } from '@/types/role';
 import { cn } from '@/utils/cn';
 
-/** Sidebar + content frame shared by the Student, Employer and Admin portals. */
-export function PortalShell({ role, children }: { role: Role; children: ReactNode }) {
-  const pathname = usePathname();
-  const router = useRouter();
-  const nav = PORTAL_NAV[role];
+interface PortalShellProps {
+  role: Role;
+  /** Who is signed in; supplied by the app layer (shared code does not import features). */
+  account?: ReactNode;
+  onLogout: () => void;
+  loggingOut?: boolean;
+  children: ReactNode;
+}
 
-  function logout() {
-    setSession(null);
-    router.replace('/login');
-  }
+/** Sidebar + content frame shared by the Student, Employer and Admin portals. */
+export function PortalShell({ role, account, onLogout, loggingOut = false, children }: PortalShellProps) {
+  const pathname = usePathname();
+  const nav = PORTAL_NAV[role];
 
   return (
     <div className="flex min-h-screen bg-slate-50">
-      <aside className="hidden w-60 shrink-0 border-r border-slate-200 bg-white p-4 md:block">
+      <aside className="hidden w-60 shrink-0 flex-col border-r border-slate-200 bg-white p-4 md:flex">
         <Link href="/" className="block font-bold text-primary-600">SMART CAREER</Link>
         <p className="mt-1 text-xs uppercase tracking-wide text-slate-500">{nav.title}</p>
-        <nav className="mt-6 space-y-1">
+        <nav className="mt-6 flex-1 space-y-1">
           {nav.items.map((item) => (
             <Link
               key={item.href}
@@ -38,7 +40,12 @@ export function PortalShell({ role, children }: { role: Role; children: ReactNod
             </Link>
           ))}
         </nav>
-        <button onClick={logout} className="mt-8 text-sm text-slate-500 hover:text-danger">Đăng xuất</button>
+        <div className="border-t border-slate-200 pt-4">
+          {account}
+          <button onClick={onLogout} disabled={loggingOut} className="mt-2 text-sm text-slate-500 hover:text-danger disabled:opacity-60">
+            {loggingOut ? 'Đang đăng xuất…' : 'Đăng xuất'}
+          </button>
+        </div>
       </aside>
       <main className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-8">{children}</main>
     </div>
