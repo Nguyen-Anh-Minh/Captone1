@@ -44,5 +44,9 @@ describe('Core boot (e2e)', () => {
     const stats = await request(app.getHttpServer()).get('/api/v1/admin/stats')
       .set('Authorization', `Bearer ${login.body.accessToken}`).expect(200);
     expect(stats.body).toHaveProperty('students');
+    // Paginated + ordered query (TypeORM needs property names in orderBy here).
+    const users = await request(app.getHttpServer()).get('/api/v1/admin/users?status=ACTIVE')
+      .set('Authorization', `Bearer ${login.body.accessToken}`).expect(200);
+    expect(users.body.items.map((u: { email: string }) => u.email)).toContain('admin@sscip.local');
   });
 });
