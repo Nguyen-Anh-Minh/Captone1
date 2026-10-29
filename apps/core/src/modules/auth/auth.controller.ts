@@ -1,14 +1,14 @@
 import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
 import { AuthUser, CurrentUser, Public } from '../../common/auth';
-import { User } from '../../entities';
-import { LoginDto, RefreshDto, RegisterDto } from './auth.dto';
+import { UsersService } from '../users/users.service';
 import { AuthService } from './auth.service';
+import { LoginDto } from './dto/login.dto';
+import { RefreshDto } from './dto/refresh.dto';
+import { RegisterDto } from './dto/register.dto';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly auth: AuthService, @InjectRepository(User) private readonly users: Repository<User>) {}
+  constructor(private readonly auth: AuthService, private readonly users: UsersService) {}
 
   @Public() @Post('register')
   register(@Body() dto: RegisterDto) { return this.auth.register(dto); }
@@ -24,6 +24,6 @@ export class AuthController {
 
   @Get('me')
   me(@CurrentUser() user: AuthUser) {
-    return this.users.findOne({ where: { id: user.id }, select: ['id', 'email', 'fullName', 'roleId', 'status'] });
+    return this.users.findSummary(user.id);
   }
 }

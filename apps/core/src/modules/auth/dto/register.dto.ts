@@ -6,12 +6,3 @@ export class RegisterDto {
   @IsString() @IsNotEmpty() @MaxLength(150) fullName: string;
   @IsIn(['STUDENT', 'BUSINESS']) role: 'STUDENT' | 'BUSINESS';
 }
-
-export class LoginDto {
-  @IsEmail() email: string;
-  @IsString() @IsNotEmpty() password: string;
-}
-
-export class RefreshDto {
-  @IsString() @IsNotEmpty() refreshToken: string;
-}
