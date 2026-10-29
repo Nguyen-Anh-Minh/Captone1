@@ -29,7 +29,7 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 | DB 1.2: Core → MySQL (mysql2, migrations 0001 schema 31 bảng + 0002 seed, query MySQL, FULLTEXT ngram) | DONE (chưa chạy trên DB) | 2026-10-29 · lint/test/build pass; migration chưa chạy thật vì Docker tắt. Giữ role `BUSINESS` (OPEN_DECISIONS §9 chưa chốt). 21 bảng còn lại của DatabaseDesign v2.0 thêm bằng migration mới khi làm module sở hữu |
 | DB 1.3: AI → MySQL (aiomysql, helper `fetch/fetchrow/execute/transaction` trong `app/db.py`, SQL `%s`, upsert `ON DUPLICATE KEY UPDATE`) | DONE (chưa chạy trên DB) | 2026-10-29 · pytest 9 pass + import OK; chưa chạy với MySQL thật |
 | DB 1.4: CI MySQL + migration up/down/up | DONE (chưa chạy trên GitHub) | 2026-10-29 · job `migrations` dùng service mysql:8.4; core `npm ci`; web thêm lint. YAML hợp lệ, web lint pass local |
-| Phase 1 tổng | DONE code, CHỜ XÁC NHẬN | cần chạy migration trên MySQL thật (Docker local hoặc CI sau khi push) |
+| Phase 1 tổng | DONE | 2026-10-29 · CI run #6 (PR #3) pass cả 4 job, migration up/down/up OK trên MySQL 8.4. Tên class migration phải kết thúc bằng timestamp 13 số (TypeORM) |
 | Core: tái cấu trúc thư mục theo AGENTS.md §5 | TODO | hiện file gộp `jobs.ts`, `cvs.ts`... |
 | Core: auth (login/register) | PARTIAL | thiếu email verify, refresh token |
 | Core: outbox + relay | PARTIAL | |
@@ -84,6 +84,7 @@ ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách �
 Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 
 ## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-10-29 · fix tên migration (PR #3) · migrations/0001-0002, data-source.ts · CI #6 pass 4/4
 - 2026-10-29 · 1.4 CI MySQL · .github/workflows/ci.yml · YAML OK, web lint pass
 - 2026-10-29 · 1.3 AI MySQL · ai: requirements.txt, config.py, db.py, consumer.py, matching.py · pytest 9 pass
 - 2026-10-29 · 1.2 Core MySQL · core: package.json, app.module, infrastructure/database/data-source.ts, migrations/0001-0002, entities, admin/applications/jobs/profile/outbox · lint+test(2)+build pass, migration chưa chạy
