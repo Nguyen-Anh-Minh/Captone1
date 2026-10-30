@@ -1,0 +1,53 @@
+export type ParseStatus = 'UPLOADED' | 'PARSING' | 'PARSED' | 'FAILED';
+
+export interface CvVersion {
+  id: string;
+  cvId: string;
+  versionNo: number;
+  storageKey: string;
+  mimeType: string;
+  fileSize: number;
+  checksum: string;
+  parseStatus: ParseStatus;
+  createdAt?: string;
+  downloadUrl?: string;
+}
+
+export interface Cv {
+  id: string;
+  studentId: string;
+  name: string;
+  isDefault: boolean;
+  createdAt: string;
+  versions?: CvVersion[];
+}
+
+export interface SkillGapItem {
+  name: string;
+  category?: string;
+  marketDemand: number; // 0 - 100%
+  status: 'possessed' | 'missing' | 'in_progress';
+  proficiencyRequired?: string;
+  userLevel?: string;
+}
+
+export interface ImprovementRecommendation {
+  id: number;
+  title: string;
+  why: string; // "vì sao"
+  action: string; // "làm gì"
+  priority: 'high' | 'medium' | 'low';
+}
+
+export interface CvAnalysisReport {
+  overallScore: number;
+  candidateName: string;
+  targetRole: string;
+  analyzedAt: string;
+  summary: string;
+  skillsPossessed: SkillGapItem[];
+  skillsMissing: SkillGapItem[];
+  recommendations: ImprovementRecommendation[];
+  matchingJobsCount: number;
+}
+

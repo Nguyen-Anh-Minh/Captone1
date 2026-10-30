@@ -6,6 +6,7 @@ import { cn } from '@/utils/cn';
 export interface TabItem<K extends string> {
   key: K;
   label: string;
+  badge?: number | string;
 }
 
 interface TabsProps<K extends string> {
@@ -13,10 +14,17 @@ interface TabsProps<K extends string> {
   value: K;
   onChange: (key: K) => void;
   label: string;
+  className?: string;
 }
 
-/** Controlled tab list (the panel is rendered by the caller); arrow keys move between tabs. */
-export function Tabs<K extends string>({ items, value, onChange, label }: TabsProps<K>) {
+/** Controlled tab list; keyboard accessible with Arrow keys. */
+export function Tabs<K extends string>({
+  items,
+  value,
+  onChange,
+  label,
+  className,
+}: TabsProps<K>) {
   const id = useId();
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
@@ -28,7 +36,12 @@ export function Tabs<K extends string>({ items, value, onChange, label }: TabsPr
   }
 
   return (
-    <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex gap-1 border-b border-slate-200">
+    <div
+      role="tablist"
+      aria-label={label}
+      onKeyDown={onKeyDown}
+      className={cn('flex gap-2 border-b border-border', className)}
+    >
       {items.map((tab) => {
         const selected = tab.key === value;
         return (
@@ -41,11 +54,26 @@ export function Tabs<K extends string>({ items, value, onChange, label }: TabsPr
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(tab.key)}
             className={cn(
-              '-mb-px border-b-2 px-4 py-2 text-sm',
-              selected ? 'border-primary-600 font-medium text-primary-700' : 'border-transparent text-slate-600 hover:text-slate-900',
+              '-mb-px inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 text-sm font-medium transition-colors select-none cursor-pointer',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
+              selected
+                ? 'border-primary text-primary font-semibold'
+                : 'border-transparent text-muted hover:border-slate-300 hover:text-main',
             )}
           >
-            {tab.label}
+            <span>{tab.label}</span>
+            {tab.badge !== undefined && (
+              <span
+                className={cn(
+                  'rounded-full px-2 py-0.5 text-xs font-semibold',
+                  selected
+                    ? 'bg-primary-light text-primary'
+                    : 'bg-slate-100 text-slate-600',
+                )}
+              >
+                {tab.badge}
+              </span>
+            )}
           </button>
         );
       })}

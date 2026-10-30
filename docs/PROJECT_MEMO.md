@@ -56,6 +56,8 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 | Web: Student / Employer / Admin portal (phần còn lại) | TODO | tiếp 5.2 |
 
 ## 6. NEXT TASK
+*Đề xuất trước 5.2 (chờ user chọn):* làm lại giao diện theo `docs/prompts/UI_REDESIGN_PROMPT.md` — giai đoạn R0 (cập nhật DESIGN_SYSTEM.md, chờ duyệt) → R5. Nếu làm, R0–R4 đi trước 5.2.
+
 **Phase 5 – Task 5.2:** Student — CV (`/student/cvs`): `features/cvs` dùng `GET/POST /cvs`, `POST /cvs/consent`, `POST /cvs/:cvId/versions` (multipart `file`, 202), `GET /cvs/:cvId/versions/:versionId` (có `downloadUrl` 5 phút). Màn: danh sách CV + version với `StatusBadge kind="cv"`; tạo CV (tên ≤ 120); upload: kiểm tra client PDF/DOCX ≤ 5 MB trước khi gửi, nếu 428 → mở `Dialog` thông báo xử lý AI (nội dung theo OPEN_DECISIONS §4, chưa chốt → ghi "TBD" rõ ràng) → đồng ý gọi consent rồi upload lại; trạng thái UPLOADED/PARSING tự refetch mỗi 5 s cho tới PARSED/FAILED (`refetchInterval` có điều kiện); nút "Tải xuống" mở `downloadUrl`. `apiClient` cần hỗ trợ FormData (đã bỏ content-type khi body là FormData — kiểm tra). Thêm "CV" vào nav STUDENT. Đọc: Core `modules/cvs/*`, BUSINESS_RULES §2, FEATURE_MAP. Chạy lint + build.
 *Còn treo: commit + mở PR cho Task 4.2, 4.3, 5.1 (branch `feat/web-shared-ui`). Thử với Core thật khi có Docker.*
 
@@ -99,6 +101,7 @@ ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách �
 Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 
 ## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-10-29 · prompt làm lại giao diện · docs/prompts/UI_REDESIGN_PROMPT.md (thẩm định UI hiện tại + định hướng 'Bảng tin việc làm' + lộ trình R0–R5) · docs only
 - 2026-10-29 · 5.1 student profile · features/profile/*, app/student/profile, config/nav · lint + build pass
 - 2026-10-29 · 4.3 web auth · features/auth/{api,utils,components}, lib/api-client, components/layout/portal-shell, app/portal-frame + 3 portal layouts · lint + build pass
 - 2026-10-29 · 4.2 web shared UI · apps/web/src/components/{ui,feedback,layout}/*, providers.tsx · lint + build pass, tsc kiểm tra StatusBadge từ chối status sai

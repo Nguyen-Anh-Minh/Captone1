@@ -11,16 +11,23 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
     title: 'Sinh viên',
     items: [
       { href: '/student', label: 'Tổng quan' },
-      { href: '/student/profile', label: 'Hồ sơ' },
-      { href: '/jobs', label: 'Tìm việc' },
+      { href: '/student/cv', label: 'Báo cáo & Tải CV' },
+      { href: '/student/profile', label: 'Hồ sơ năng lực' },
+      { href: '/jobs', label: 'Tìm việc làm' },
     ],
   },
   BUSINESS: {
     title: 'Nhà tuyển dụng',
-    items: [{ href: '/employer', label: 'Tổng quan' }],
+    items: [
+      { href: '/employer', label: 'Tổng quan' },
+      { href: '/jobs', label: 'Khám phá ứng viên' },
+    ],
   },
   ADMIN: {
     title: 'Quản trị',
-    items: [{ href: '/admin', label: 'Tổng quan' }],
+    items: [
+      { href: '/admin', label: 'Tổng quan' },
+      { href: '/styleguide', label: 'Design Tokens' },
+    ],
   },
 };

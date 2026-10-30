@@ -1,27 +1,48 @@
 'use client';
 
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { X } from 'lucide-react';
 import { Button } from './button';
 
 interface DialogProps {
   open: boolean;
   onClose: () => void;
   title: string;
+  description?: string;
   children: ReactNode;
   footer?: ReactNode;
+  maxWidth?: 'sm' | 'md' | 'lg' | 'xl';
 }
 
-/** Native <dialog>: focus trap, Esc to close and backdrop come from the browser. */
-export function Dialog({ open, onClose, title, children, footer }: DialogProps) {
+const MAX_WIDTHS = {
+  sm: 'max-w-sm',
+  md: 'max-w-md',
+  lg: 'max-w-lg',
+  xl: 'max-w-xl',
+};
+
+/** Native <dialog>: focus trap, Esc to close and backdrop handled cleanly. */
+export function Dialog({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+  footer,
+  maxWidth = 'lg',
+}: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
-  // Syncs React state with the native element (an external system), so an effect is right here.
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
+    if (open && !dialog.open) {
+      dialog.showModal();
+    }
+    if (!open && dialog.open) {
+      dialog.close();
+    }
   }, [open]);
 
   return (
@@ -29,13 +50,33 @@ export function Dialog({ open, onClose, title, children, footer }: DialogProps) 
       ref={ref}
       onClose={onClose}
       aria-labelledby={titleId}
-      className="w-full max-w-lg rounded-xl p-0 shadow-lg backdrop:bg-slate-900/40"
+      className={`w-full ${MAX_WIDTHS[maxWidth]} rounded-card border border-border bg-surface p-0 text-main shadow-modal backdrop:bg-slate-900/50 backdrop:backdrop-blur-xs`}
     >
-      <div className="space-y-4 p-6">
-        <h2 id={titleId} className="text-lg font-semibold text-slate-900">{title}</h2>
-        <div className="text-sm text-slate-700">{children}</div>
-        {footer && <div className="flex justify-end gap-2">{footer}</div>}
+      <div className="flex items-start justify-between border-b border-border px-6 py-4">
+        <div>
+          <h2 id={titleId} className="text-base font-semibold text-main">
+            {title}
+          </h2>
+          {description && (
+            <p className="mt-0.5 text-xs text-muted leading-relaxed">{description}</p>
+          )}
+        </div>
+        <button
+          onClick={onClose}
+          className="rounded-control p-1 text-muted hover:bg-slate-100 hover:text-main transition-colors cursor-pointer"
+          aria-label="Đóng"
+        >
+          <X className="h-4 w-4" strokeWidth={1.5} />
+        </button>
       </div>
+
+      <div className="p-6 text-sm text-main leading-relaxed max-h-[75vh] overflow-y-auto">{children}</div>
+
+      {footer && (
+        <div className="flex justify-end gap-2.5 border-t border-border bg-slate-50 px-6 py-3.5 rounded-b-card">
+          {footer}
+        </div>
+      )}
     </dialog>
   );
 }
@@ -51,23 +92,39 @@ interface ConfirmDialogProps {
   onCancel: () => void;
 }
 
-/** Asks before an irreversible action (withdraw, reject, lock, close a job). */
 export function ConfirmDialog({
-  open, title, message, confirmLabel = 'Xác nhận', danger = false, loading = false, onConfirm, onCancel,
+  open,
+  title,
+  message,
+  confirmLabel = 'Xác nhận',
+  danger = false,
+  loading = false,
+  onConfirm,
+  onCancel,
 }: ConfirmDialogProps) {
   return (
     <Dialog
       open={open}
       onClose={onCancel}
       title={title}
-      footer={(
+      maxWidth="sm"
+      footer={
         <>
-          <Button variant="secondary" onClick={onCancel} disabled={loading}>Huỷ</Button>
-          <Button variant={danger ? 'danger' : 'primary'} onClick={onConfirm} loading={loading}>{confirmLabel}</Button>
+          <Button variant="secondary" size="sm" onClick={onCancel} disabled={loading}>
+            Huỷ bỏ
+          </Button>
+          <Button
+            variant={danger ? 'danger' : 'primary'}
+            size="sm"
+            onClick={onConfirm}
+            loading={loading}
+          >
+            {confirmLabel}
+          </Button>
         </>
-      )}
+      }
     >
-      {message}
+      <p className="text-sm text-muted">{message}</p>
     </Dialog>
   );
 }

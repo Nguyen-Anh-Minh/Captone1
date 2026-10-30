@@ -1,6 +1,7 @@
 'use client';
 
 import type { FormEvent } from 'react';
+import { Save } from 'lucide-react';
 import { useToast } from '@/components/feedback/toast';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Textarea } from '@/components/ui/field';
@@ -23,36 +24,76 @@ export function ProfileForm({ profile }: { profile: StudentProfile }) {
       summary: text(form, 'summary'),
     };
     update.mutate(input, {
-      onSuccess: () => toast('Đã lưu hồ sơ'),
+      onSuccess: () => toast('Đã cập nhật hồ sơ thành công', 'success'),
       onError: (error) => toast(error.message, 'danger'),
     });
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded-xl border border-slate-200 bg-white p-6">
-      <h2 className="font-semibold text-slate-900">Thông tin chung</h2>
-      <Field label="Tiêu đề" id="headline">
-        <Input id="headline" name="headline" defaultValue={profile.headline ?? ''} maxLength={200} placeholder="VD: Sinh viên năm 4 ngành CNTT" />
+    <form onSubmit={submit} className="space-y-4 rounded-card border border-border bg-surface p-6">
+      <div className="border-b border-border pb-3">
+        <h2 className="text-base font-semibold text-main">Thông tin định hướng</h2>
+        <p className="mt-0.5 text-xs text-muted">
+          Thông tin cơ bản giúp hệ thống lọc và gợi ý các công việc phù hợp với khu vực và chuyên ngành của bạn.
+        </p>
+      </div>
+
+      <Field label="Tiêu đề nghề nghiệp" id="headline" hint="Tối đa 200 ký tự">
+        <Input
+          id="headline"
+          name="headline"
+          defaultValue={profile.headline ?? ''}
+          maxLength={200}
+          placeholder="VD: Sinh viên năm 4 ngành CNTT · Định hướng Frontend"
+        />
       </Field>
+
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Lĩnh vực" id="field">
-          <Input id="field" name="field" defaultValue={profile.field ?? ''} maxLength={120} placeholder="VD: Phát triển phần mềm" />
+        <Field label="Chuyên ngành / Lĩnh vực" id="field">
+          <Input
+            id="field"
+            name="field"
+            defaultValue={profile.field ?? ''}
+            maxLength={120}
+            placeholder="VD: Phát triển phần mềm Web"
+          />
         </Field>
-        <Field label="Địa điểm" id="location">
-          <Input id="location" name="location" defaultValue={profile.location ?? ''} maxLength={120} placeholder="VD: Đà Nẵng" />
+        <Field label="Địa điểm mong muốn" id="location">
+          <Input
+            id="location"
+            name="location"
+            defaultValue={profile.location ?? ''}
+            maxLength={120}
+            placeholder="VD: Đà Nẵng / Từ xa"
+          />
         </Field>
       </div>
-      <Field label="Giới thiệu" id="summary">
-        <Textarea id="summary" name="summary" defaultValue={profile.summary ?? ''} maxLength={SUMMARY_MAX} rows={5} />
+
+      <Field label="Giới thiệu bản thân & Mục tiêu nghề nghiệp" id="summary">
+        <Textarea
+          id="summary"
+          name="summary"
+          defaultValue={profile.summary ?? ''}
+          maxLength={SUMMARY_MAX}
+          rows={5}
+          placeholder="Mô tả tóm tắt kinh nghiệm làm việc, dự án tốt nghiệp, hoặc các công nghệ bạn đam mê tìm hiểu..."
+        />
       </Field>
-      <div className="flex justify-end">
-        <Button type="submit" loading={update.isPending}>Lưu hồ sơ</Button>
+
+      <div className="flex justify-end pt-2 border-t border-border">
+        <Button
+          type="submit"
+          variant="primary"
+          loading={update.isPending}
+          leftIcon={<Save className="h-4 w-4" strokeWidth={1.5} />}
+        >
+          Lưu thay đổi hồ sơ
+        </Button>
       </div>
     </form>
   );
 }
 
-/** Empty inputs are sent as "" so a field can be cleared. */
 function text(form: FormData, name: string): string {
   return String(form.get(name) ?? '').trim();
 }
