@@ -3,9 +3,9 @@
 ## 1. Lệnh hiện có (chạy thật, không tự nhận pass)
 | App | Lệnh | Thư mục |
 |---|---|---|
-| Web | `npm run lint` (tsc), `npm run build` | `apps/web` |
-| Core | `npm run lint` (tsc), `npm test` (jest), `npm run build` | `apps/core` |
-| AI | `pytest` | `apps/ai` |
+| Web | `npm run lint` (tsc), `npm run build` | `frontend` |
+| Core | `npm run lint` (tsc), `npm test` (jest), `npm run build` | `backend/core` |
+| AI | `pytest` | `backend/ai` |
 
 ## 2. Chiến lược
 | Tầng | Công cụ | Phạm vi |

@@ -3,10 +3,11 @@
 Monorepo base built from **Design Document v2.0** (Proposal baseline, OKF kept as the matching core).
 
 ```
-apps/
-  web/   Next.js 14 – Student / Company / Admin portals
+frontend/        Next.js 14 – Student / Company / Admin portals   (2 người FE)
+backend/
   core/  NestJS + TypeORM – Core Service (auth, profile, CV, jobs, applications, notifications, admin)
   ai/    Python FastAPI – AI Service (CV parsing, skill normalization, OKF Adapter, matching cache)
+PHAN_CONG.md     Phân công 5 người theo màn hình Figma CareerIgnite
 db/
   schema.sql  31 tables (Design §1.3), PostgreSQL 16 + pgvector
   seed.sql    skill dictionary + dev admin account
@@ -44,8 +45,8 @@ After changing the schema: `docker compose down -v && docker compose up --build`
 
 ## OKF
 
-All OKF access goes through `apps/ai/app/okf/adapter.py`. The assumed contract is in
-`apps/ai/app/okf/contract.py` and is **[TO BE CONFIRMED]**.
+All OKF access goes through `backend/ai/app/okf/adapter.py`. The assumed contract is in
+`backend/ai/app/okf/contract.py` and is **[TO BE CONFIRMED]**.
 
 | `OKF_MODE` | Meaning |
 |---|---|
@@ -61,7 +62,7 @@ To plug in the real OKF: update `contract.py` (input/output fields, score scale)
 - OpenSearch sync + Semantic Search (ST-09), embeddings (pgvector columns exist)
 - Interviews + Google Calendar (HR-09), company reviews (ST-19), AI feedback (ST-21)
 - Skill Gap Roadmap (ST-12), trends (F9), Mock Interview (ST-13)
-- LLM provider in `apps/ai/app/llm_gateway.py` (CV parsing is rule-based until then)
+- LLM provider in `backend/ai/app/llm_gateway.py` (CV parsing is rule-based until then)
 - Most web screens (only Home / Jobs / Login / Sign up exist)
 
 ## Ownership (Team Plan)

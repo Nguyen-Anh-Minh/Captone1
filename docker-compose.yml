@@ -53,7 +53,7 @@ services:
     volumes: [miniodata:/data]
 
   core:
-    build: ./apps/core
+    build: ./backend/core
     env_file: .env
     environment:
       DATABASE_URL: mysql://${MYSQL_USER:-sscip}:${MYSQL_PASSWORD:-sscip}@mysql:3306/${MYSQL_DATABASE:-sscip}
@@ -68,7 +68,7 @@ services:
       rabbitmq: { condition: service_healthy }
 
   ai:
-    build: ./apps/ai
+    build: ./backend/ai
     env_file: .env
     environment:
       DATABASE_URL: mysql://${MYSQL_USER:-sscip}:${MYSQL_PASSWORD:-sscip}@mysql:3306/${MYSQL_DATABASE:-sscip}
@@ -82,7 +82,7 @@ services:
 
   web:
     build:
-      context: ./apps/web
+      context: ./frontend
       args:
         NEXT_PUBLIC_API_URL: http://localhost:3001/api/v1
     ports: ["3000:3000"]
