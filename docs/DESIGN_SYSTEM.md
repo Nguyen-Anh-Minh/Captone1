@@ -4,7 +4,7 @@
 > Màn hình chi tiết: C1SE100-User-interface-design v1.1.
 
 ## 1. Nguyên tắc
-Sạch, đáng tin, thân thiện sinh viên; dữ liệu rõ ràng cho HR/Admin. Không giao diện "AI dashboard" màu mè. Responsive mobile-first (Student dùng điện thoại nhiều).
+Sạch, đáng tin, thân thiện sinh viên; dữ liệu rõ ràng cho HR/Admin. Không giao diện "AI dashboard" màu mè. Chỉ làm cho máy tính (desktop, tối thiểu 1280px); không làm giao diện điện thoại/tablet.
 
 ## 2. Token (Tailwind `theme.extend`)
 | Nhóm | Token | Giá trị đề xuất |

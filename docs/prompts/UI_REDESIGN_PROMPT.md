@@ -14,7 +14,6 @@ Giao diện đang chạy (Task 4.1–5.1) **đúng chức năng nhưng không c�
 3. **Typography phẳng.** Một font, chỉ đổi cỡ. Tiêu đề trang chủ là câu khẩu hiệu đặt trong một card — không có nhịp, không có điểm nhìn.
 4. **Trang chủ rỗng.** Một card + một nút. Không cho người xem biết sản phẩm khác gì: CV được AI phân tích, điểm phù hợp với từng tin, lộ trình kỹ năng.
 5. **Thẻ việc làm thiếu thông tin quyết định.** Không có logo/tên viết tắt công ty, không có kỹ năng yêu cầu, không có thời gian đăng, không có điểm phù hợp — sinh viên phải mở từng tin.
-6. **Portal không dùng được trên điện thoại.** Sidebar ẩn dưới 768px và không có menu thay thế → không chuyển trang, không đăng xuất được.
 7. **Trạng thái và dữ liệu không được "dàn trang".** Badge, skeleton, empty state đúng nhưng chưa có phong cách chung; skeleton chỉ là khối xám.
 
 Kết luận: giữ nguyên **kiến trúc và luồng dữ liệu** (features, hooks, api-client), **làm lại toàn bộ lớp trình bày**.
@@ -54,7 +53,7 @@ AI là một công cụ bên trong sản phẩm, không phải chủ đề trang
 
 ## 3. Kết quả mong đợi
 Một giao diện có cá tính rõ (Phần C), nhất quán từ trang công khai đến 3 portal, đẹp ở 1440px,
-dùng tốt ở 375px, đạt WCAG AA về tương phản, và đủ 3 trạng thái loading/empty/error ở mọi màn.
+dùng tốt trên desktop ≥ 1280px, đạt WCAG AA về tương phản, và đủ 3 trạng thái loading/empty/error ở mọi màn.
 ```
 
 ---
@@ -116,7 +115,7 @@ Quy tắc: **chỉ một màu accent cho mỗi màn hình** (nút chính). Link 
 - Bố cục 2 cột ở ≥1024px: **bộ lọc trái 280px** (loại việc, lĩnh vực, địa điểm, Remote — chỉ các tham số API đang có; tham số chưa có thì không vẽ), **kết quả phải**.
 - Thanh trên kết quả: "128 việc làm" (tabular) + sắp xếp (nếu API chưa hỗ trợ thì không hiện).
 - **Thẻ việc làm** dạng hàng (row) phân tách bằng đường kẻ, không phải card nổi: avatar công ty · tiêu đề (16px/600) · công ty · loại · địa điểm · Remote · lương · tối đa 4 tag kỹ năng · "đăng 3 ngày trước". Sinh viên đã đăng nhập: thêm cột phải "Phù hợp 82" + nút lưu tin.
-- Phân trang dưới cùng. Mobile: bộ lọc thành nút "Lọc" mở drawer.
+- Phân trang dưới cùng.
 
 ### D3. Chi tiết việc làm `/jobs/[id]` (chưa có — làm khung khi tới Phase 5)
 - Cột trái nội dung (mô tả, yêu cầu, quyền lợi) như một bài báo; cột phải dính (sticky): lương, loại, địa điểm, hạn nộp, nút "Ứng tuyển" (accent), "Lưu", và khối **Mức phù hợp** (D-C4) cho sinh viên.
@@ -128,7 +127,6 @@ Quy tắc: **chỉ một màu accent cho mỗi màn hình** (nút chính). Link 
 ### D5. Khung portal (Student / Employer / Admin)
 - **Desktop ≥1024px**: sidebar 248px nền `--surface`, viền phải `--line`; nhóm mục có tiêu đề nhỏ in hoa; mục đang chọn: thanh dọc 2px `--brand` + chữ đậm. Dưới cùng: avatar chữ cái, tên, email, "Đăng xuất".
 - **Topbar** (mọi cỡ màn): tiêu đề trang serif + breadcrumb ngắn; phải: chuông thông báo (đếm chưa đọc).
-- **Mobile <1024px**: topbar có nút menu mở **drawer** chứa đúng menu sidebar + tài khoản + đăng xuất. (Sửa lỗi hiện tại: dưới 768px không có menu.)
 - Màu nhận diện portal phân biệt bằng **nhãn nhỏ** cạnh wordmark ("Sinh viên" / "Nhà tuyển dụng" / "Quản trị"), không đổi cả bảng màu.
 
 ### D6. Student — Tổng quan `/student`
@@ -155,7 +153,7 @@ Quy tắc: **chỉ một màu accent cho mỗi màn hình** (nút chính). Link 
 ## Phần E — Chất lượng & kiểm tra
 - **Tương phản** ≥ 4.5:1 cho chữ thường, ≥ 3:1 cho chữ lớn/viền điều khiển. Kiểm tra từng cặp màu trong token và ghi vào DESIGN_SYSTEM.md.
 - **Bàn phím**: mọi thao tác dùng được bằng Tab/Enter/Esc; focus ring 2px `--brand` offset 2px, không bao giờ `outline: none` mà không thay thế.
-- **Responsive**: chụp màn hình mỗi màn ở **1440, 1280, 768, 375px**; không cuộn ngang; chạm tối thiểu 44px trên mobile.
+- **Chỉ desktop**: chụp màn hình mỗi màn ở **1440 và 1280px**; không cuộn ngang. Không làm giao diện điện thoại.
 - **Tiếng Việt**: kiểm tra dấu không bị cắt ở line-height nhỏ; không viết hoa toàn bộ câu tiếng Việt dài.
 - **Hiệu năng**: không thêm ảnh nặng; font chỉ tải đúng weight dùng.
 - **Mỗi giai đoạn**: `npm run lint && npm run build` pass; chạy dev server (`.claude/launch.json` → `sscip-web`) với Core thật nếu có, chụp màn hình trước/sau.
@@ -168,7 +166,7 @@ Quy tắc: **chỉ một màu accent cho mỗi màn hình** (nút chính). Link 
 |---|---|---|
 | **R0** | Cập nhật `docs/DESIGN_SYSTEM.md` theo Phần C (token, chữ, hình khối, quy tắc "không quá AI", bảng tương phản) và đánh dấu **Đã khoá v2** sau khi user duyệt | User duyệt bản design system |
 | **R1** | Nền tảng: token trong `globals.css` + `tailwind.config.ts`, font (serif + Be Vietnam Pro), viết lại `components/ui/*` và `components/feedback/*` theo phong cách mới (giữ API) | lint/build pass, ảnh chụp bộ component trên một trang tạm `/_ui` (xoá trước khi merge hoặc chặn ở production) |
-| **R2** | Khung: header công khai, footer, `PortalShell` mới + topbar + **drawer mobile** | 3 portal dùng được ở 375px |
+| **R2** | Khung: header công khai, footer, `PortalShell` mới + topbar | 3 portal dùng được ở 1280px |
 | **R3** | Trang công khai: `/`, `/jobs` (bộ lọc + hàng việc làm), `/login`, `/register` | ảnh 4 cỡ màn |
 | **R4** | Student: `/student`, `/student/profile` | ảnh 4 cỡ màn, thao tác thêm/xoá kỹ năng vẫn chạy với Core thật |
 | **R5** | Rà soát: tương phản, bàn phím, empty/error mọi màn, so ảnh trước/sau, cập nhật memo | checklist Phần E đạt |

@@ -131,7 +131,7 @@ Captone1/
 
 > ❗ **Không sửa:** `frontend/src/lib/` (gọi API, đăng nhập), `frontend/src/middleware.ts` (phân quyền trang). Những phần này đã chạy ổn.
 > ❗ **Không viết lại từ đầu.** Logic gọi API trong `features/*/api`, `features/*/hooks` giữ nguyên — chỉ làm lại **giao diện** theo Figma.
-> ❗ **Mỗi màn bắt buộc có 3 trạng thái:** đang tải · không có dữ liệu · lỗi. Và phải xem được trên **điện thoại**.
+> ❗ **Mỗi màn bắt buộc có 3 trạng thái:** đang tải · không có dữ liệu · lỗi. Dự án chỉ làm cho **máy tính (desktop)**, không cần giao diện điện thoại.
 
 ## FE-1 — Bộ giao diện chung + Màn ứng viên
 
@@ -201,7 +201,7 @@ Chạy toàn bộ `docker compose up --build`, đi hết từng luồng như ng�
 
 | Người | Việc |
 |---|---|
-| FE-1 | Tối ưu ảnh (`next/image`), font; điểm Lighthouse ≥ 85 ở Trang chủ & Việc làm; kiểm tra trên điện thoại |
+| FE-1 | Tối ưu ảnh (`next/image`), font; điểm Lighthouse ≥ 85 ở Trang chủ & Việc làm; kiểm tra trên các màn hình máy tính phổ biến (1366px, 1920px) |
 | FE-2 | Không gọi API thừa (cache React Query); hiện khung xám (skeleton) khi tải; phân trang thay vì tải hết |
 | BE-1 | Bảo mật: giới hạn số lần đăng nhập sai, kiểm tra quyền **mọi** endpoint |
 | BE-2 | Thêm index MySQL cho tìm kiếm/lọc; API danh sách việc làm trả về < 300 ms |
