@@ -11,7 +11,7 @@
 
 ## 2. Thứ tự nguồn sự thật
 1. Yêu cầu hiện tại của user.
-2. Code thực tế + TypeORM migrations (`apps/core/src/migrations`) + API contract.
+2. Code thực tế + TypeORM migrations (`backend/core/src/migrations`) + API contract.
 3. `docs/PROJECT_MEMO.md`.
 4. `docs/ARCHITECTURE.md`, `docs/BUSINESS_RULES.md`, `docs/FEATURE_MAP.md`.
 5. `docs/CODE_CONVENTIONS.md`, `docs/DESIGN_SYSTEM.md`.
@@ -35,16 +35,16 @@ Không tự bịa field, endpoint, role, status, bảng DB. Thiếu thông tin �
 Bỏ qua: `node_modules`, `.next`, `dist`, `__pycache__`, `*.docx`, `*.pdf`, `*.xlsx`, `db/*.sql` cũ (Postgres, legacy).
 
 ## 4. Stack cố định (không được đổi khi chưa có ADR)
-- **Web** `apps/web`: Next.js 14 App Router, React 18, TypeScript strict, Tailwind CSS, TanStack React Query, Recharts. Student Portal + Employer Portal + Admin Panel trong 1 app.
-- **Core** `apps/core`: NestJS 10 modular monolith, TypeORM (migrations sở hữu schema), MySQL 8.4, @nestjs/jwt, bcryptjs, class-validator, amqplib (RabbitMQ), AWS SDK S3 (MinIO local).
-- **AI** `apps/ai`: Python 3.11 FastAPI, Pydantic v2, aiomysql, aio-pika, redis, boto3, pdfplumber, python-docx, rapidfuzz, httpx. LLM chỉ qua `LLM Gateway Adapter`, matching chỉ qua `OKF Adapter`.
+- **Web** `frontend`: Next.js 14 App Router, React 18, TypeScript strict, Tailwind CSS, TanStack React Query, Recharts. Student Portal + Employer Portal + Admin Panel trong 1 app.
+- **Core** `backend/core`: NestJS 10 modular monolith, TypeORM (migrations sở hữu schema), MySQL 8.4, @nestjs/jwt, bcryptjs, class-validator, amqplib (RabbitMQ), AWS SDK S3 (MinIO local).
+- **AI** `backend/ai`: Python 3.11 FastAPI, Pydantic v2, aiomysql, aio-pika, redis, boto3, pdfplumber, python-docx, rapidfuzz, httpx. LLM chỉ qua `LLM Gateway Adapter`, matching chỉ qua `OKF Adapter`.
 - **Infra**: Redis 7, RabbitMQ 3.13 (topic exchange, durable queue, DLQ), Docker Compose, GitHub Actions.
 - Không thêm thư viện mới (Zustand, Redux, Prisma, Axios thứ 2, shadcn...) nếu chưa ghi vào memo và được user đồng ý.
 
 ## 5. Kiến trúc tóm tắt (chi tiết: `docs/ARCHITECTURE.md`)
 ### Web — feature-first (Bulletproof React chuyển sang Next.js App Router)
 ```
-apps/web/src/
+frontend/src/
 ├── app/            # CHỈ routing: (public) (auth) student/ employer/ admin/ — page.tsx mỏng
 ├── features/<feature>/{api,components,hooks,types,utils}
 ├── components/{ui,layout,feedback}   # shared generic
@@ -57,7 +57,7 @@ Luồng dữ liệu: `page.tsx → feature component → feature hook (React Que
 
 ### Core — NestJS modular monolith, mỗi bounded context 1 module
 ```
-apps/core/src/
+backend/core/src/
 ├── main.ts  app.module.ts
 ├── config/                 # env validate
 ├── common/                 # guards, decorators, filters, interceptors, pagination, errors
@@ -75,7 +75,7 @@ Context: `auth, users, profile, skills, cvs, companies, jobs, applications, matc
 
 ### AI — FastAPI theo lớp
 ```
-apps/ai/app/
+backend/ai/app/
 ├── main.py  config.py
 ├── api/routes/          # internal HTTP (match)
 ├── consumers/           # RabbitMQ handlers, idempotent
@@ -106,9 +106,9 @@ Trước khi sửa: xem module đích + phụ thuộc trực tiếp, tìm code c
 Không: viết lại app, thêm HTTP client thứ 2, thêm state lib cho 1 feature, đổi schema ngoài migration, refactor ngoài phạm vi task, commit khi user chưa yêu cầu.
 
 ## 9. Kiểm tra (chạy thật, không tự nhận đã pass)
-- Web: `npm run lint` (tsc), `npm run build` trong `apps/web`.
-- Core: `npm run lint`, `npm test`, `npm run build` trong `apps/core`.
-- AI: `pytest` trong `apps/ai`.
+- Web: `npm run lint` (tsc), `npm run build` trong `frontend`.
+- Core: `npm run lint`, `npm test`, `npm run build` trong `backend/core`.
+- AI: `pytest` trong `backend/ai`.
 
 ## 10. Definition of Done
 Đúng module/feature sở hữu · không vi phạm hướng phụ thuộc · không trùng source of truth · đúng business rule · không lộ dữ liệu nhạy cảm · check đã chạy và pass · **`docs/PROJECT_MEMO.md` đã cập nhật** (log + NEXT TASK).

@@ -34,13 +34,13 @@ Sự kiện (topic exchange, durable queue + DLQ, consumer idempotent — ADR-04
 
 ---
 
-## 3. WEB — `apps/web` (Next.js 14 App Router, feature-first)
+## 3. WEB — `frontend` (Next.js 14 App Router, feature-first)
 
 Áp Bulletproof React lên App Router: thư mục `app/` của Next **chỉ là lớp routing/composition**, logic nằm ở `features/`.
 
 ### 3.1 Cây thư mục đích
 ```text
-apps/web/
+frontend/
 ├── middleware.ts                 # chặn route theo role (đọc cookie phiên), redirect /login
 └── src/
     ├── app/                      # LỚP APP: routes + layouts + providers
@@ -126,11 +126,11 @@ components, lib, hooks, types, utils, config  →  features  →  app
 
 ---
 
-## 4. CORE — `apps/core` (NestJS modular monolith)
+## 4. CORE — `backend/core` (NestJS modular monolith)
 
 ### 4.1 Cây thư mục đích
 ```text
-apps/core/src/
+backend/core/src/
 ├── main.ts                     # global prefix /api/v1, ValidationPipe, CORS, filter
 ├── app.module.ts
 ├── config/                     # configuration.ts + validate env
@@ -192,11 +192,11 @@ Quy tắc:
 
 ---
 
-## 5. AI — `apps/ai` (FastAPI)
+## 5. AI — `backend/ai` (FastAPI)
 
 ### 5.1 Cây thư mục đích
 ```text
-apps/ai/app/
+backend/ai/app/
 ├── main.py                 # tạo app, include routers, lifespan (db pool, mq, redis)
 ├── config.py               # pydantic-settings
 ├── api/

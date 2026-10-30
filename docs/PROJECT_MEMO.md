@@ -101,14 +101,15 @@ ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách �
 Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 
 ## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-10-30 · tách thư mục: apps/web → frontend/, apps/core+ai → backend/{core,ai}; PHAN_CONG.md (2 FE + 3 BE theo Figma CareerIgnite); docker-compose, ci.yml, docs cập nhật đường dẫn · chưa chạy lại build (cần npm install trong frontend/, backend/core)
 - 2026-10-29 · prompt làm lại giao diện · docs/prompts/UI_REDESIGN_PROMPT.md (thẩm định UI hiện tại + định hướng 'Bảng tin việc làm' + lộ trình R0–R5) · docs only
 - 2026-10-29 · 5.1 student profile · features/profile/*, app/student/profile, config/nav · lint + build pass
 - 2026-10-29 · 4.3 web auth · features/auth/{api,utils,components}, lib/api-client, components/layout/portal-shell, app/portal-frame + 3 portal layouts · lint + build pass
-- 2026-10-29 · 4.2 web shared UI · apps/web/src/components/{ui,feedback,layout}/*, providers.tsx · lint + build pass, tsc kiểm tra StatusBadge từ chối status sai
-- 2026-10-29 · 4.1 web scaffold · apps/web/src/**, tailwind/postcss config, tsconfig paths, package.json · lint + build pass, next start kiểm tra route + middleware
+- 2026-10-29 · 4.2 web shared UI · frontend/src/components/{ui,feedback,layout}/*, providers.tsx · lint + build pass, tsc kiểm tra StatusBadge từ chối status sai
+- 2026-10-29 · 4.1 web scaffold · frontend/src/**, tailwind/postcss config, tsconfig paths, package.json · lint + build pass, next start kiểm tra route + middleware
 - 2026-10-29 · 3.3 PII + LLM gateway · app/core/pii.py, app/adapters/llm_gateway.py, app/schemas/llm.py, ai_log_repository, tests/test_pii.py + test_llm_gateway.py · pytest 28 pass, 5 skip
-- 2026-10-29 · 3.2 AI integration tests · apps/ai/tests/integration/*, pytest.ini, ci.yml · local: 11 pass, 5 skip (không có DB)
-- 2026-10-29 · 3.1 AI layers · apps/ai/app/{api,consumers,services,adapters,repositories,core,schemas}, tests imports · pytest 11/11
+- 2026-10-29 · 3.2 AI integration tests · backend/ai/tests/integration/*, pytest.ini, ci.yml · local: 11 pass, 5 skip (không có DB)
+- 2026-10-29 · 3.1 AI layers · backend/ai/app/{api,consumers,services,adapters,repositories,core,schemas}, tests imports · pytest 11/11
 - 2026-10-29 · fix orderBy phân trang (jobs, admin users) + e2e /admin/users · CI PR #7 pass 4/4
 - 2026-10-29 · 2.10 boot smoke test · src/app.e2e-spec.ts, src/configure-app.ts, test/jest-e2e.json, ci.yml, package.json (supertest) · lint, test 61/61, build pass; e2e chưa chạy local
 - 2026-10-29 · 2.9 moderation + admin · modules/moderation/*, modules/admin/*, infrastructure/messaging/outbox-event.entity, data-source ENTITIES, xoá entities/index.ts · lint, test 61/61, build pass

@@ -19,14 +19,14 @@ Bạn là Software Architect cho dự án SSCIP (Next.js 14 + NestJS 10/TypeORM/
 
 QUY TẮC TOKEN:
 - Chỉ đọc AGENTS.md và docs/PROJECT_MEMO.md trước. Không quét toàn repo.
-- Chỉ mở thêm file khi thật cần: apps/*/package.json, requirements.txt, cây thư mục `apps/*/src` (chỉ tên file), apps/core/src/entities/index.ts, docs/IMPLEMENTATION_ROADMAP.md, docs/OPEN_DECISIONS.md.
+- Chỉ mở thêm file khi thật cần: apps/*/package.json, requirements.txt, cây thư mục `apps/*/src` (chỉ tên file), backend/core/src/entities/index.ts, docs/IMPLEMENTATION_ROADMAP.md, docs/OPEN_DECISIONS.md.
 - Không đọc *.docx, *.pdf, node_modules, db/*.sql cũ.
 
 NHIỆM VỤ: làm task Phase 0 trong PROJECT_MEMO.md (0.1 → 0.3), tạo/ghi đè:
 1. docs/ARCHITECTURE.md
    - Tổng quan C4 (context, container) bằng mermaid.
    - WEB: feature-first Bulletproof React áp cho Next.js App Router:
-     * apps/web/src/app/ chỉ routing, route groups (public), (auth), student/, employer/, admin/ với layout.tsx riêng; page.tsx mỏng, chỉ ghép feature.
+     * frontend/src/app/ chỉ routing, route groups (public), (auth), student/, employer/, admin/ với layout.tsx riêng; page.tsx mỏng, chỉ ghép feature.
      * src/features/<feature>/{api,components,hooks,types,utils} — chỉ tạo thư mục cần.
      * shared: src/components/{ui,layout,feedback}, src/lib/{api-client,query-client,auth}, hooks, types, utils, config.
      * Hướng phụ thuộc shared → features → app; cấm feature import nội bộ feature khác; cấu hình ESLint `import/no-restricted-paths` để cưỡng chế.
@@ -71,19 +71,19 @@ KẾT THÚC: cập nhật docs/PROJECT_MEMO.md (bảng trạng thái, NEXT TASK 
 
 ```
 Đọc AGENTS.md, docs/PROJECT_MEMO.md, docs/ARCHITECTURE.md (phần WEB).
-Làm task 4.1: chuyển apps/web sang cấu trúc src/ feature-first.
+Làm task 4.1: chuyển frontend sang cấu trúc src/ feature-first.
 1. Thêm Tailwind CSS, @tanstack/react-query, ESLint (next + import/no-restricted-paths).
 2. Tạo src/lib/api-client.ts (fetch, base URL từ env, JWT, refresh 1 lần khi 401, ApiError {code,message}), src/lib/query-client.ts, src/app/providers.tsx.
-3. Di chuyển 4 trang hiện có (/, /jobs, /login, /register) vào route groups, logic sang features/auth và features/jobs. Xóa apps/web/lib/api.ts cũ sau khi thay thế.
+3. Di chuyển 4 trang hiện có (/, /jobs, /login, /register) vào route groups, logic sang features/auth và features/jobs. Xóa frontend/lib/api.ts cũ sau khi thay thế.
 4. Tạo layout rỗng cho student/, employer/, admin/ + middleware.ts chặn role.
-5. Chạy npm run lint && npm run build trong apps/web. Cập nhật memo.
+5. Chạy npm run lint && npm run build trong frontend. Cập nhật memo.
 ```
 
 ## PROMPT 4 – Refactor 1 module Core (Phase 2.x, ví dụ jobs)
 
 ```
 Đọc AGENTS.md, docs/PROJECT_MEMO.md, phần CORE của docs/ARCHITECTURE.md, rule Job trong docs/BUSINESS_RULES.md.
-Refactor module jobs (apps/core/src/modules/jobs/jobs.ts) sang cấu trúc chuẩn: jobs.module.ts, jobs.controller.ts, jobs.service.ts, dto/, entities/ (chuyển entity Job từ entities/index.ts), domain/job-status.ts nếu có transition.
+Refactor module jobs (backend/core/src/modules/jobs/jobs.ts) sang cấu trúc chuẩn: jobs.module.ts, jobs.controller.ts, jobs.service.ts, dto/, entities/ (chuyển entity Job từ entities/index.ts), domain/job-status.ts nếu có transition.
 Giữ nguyên hành vi API. Query viết cho MySQL (FULLTEXT ngram). Viết jobs.service.spec.ts cho rule chính.
-Chạy npm run lint && npm test && npm run build trong apps/core. Cập nhật memo.
+Chạy npm run lint && npm test && npm run build trong backend/core. Cập nhật memo.
 ```

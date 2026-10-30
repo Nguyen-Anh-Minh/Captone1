@@ -1,6 +1,6 @@
 # BUSINESS_RULES.md — SSCIP
 
-> Trạng thái và quy tắc lấy từ code hiện tại (`apps/core/src/entities/index.ts`, các service). Không thêm status mới khi chưa có migration + cập nhật file này.
+> Trạng thái và quy tắc lấy từ code hiện tại (`backend/core/src/entities/index.ts`, các service). Không thêm status mới khi chưa có migration + cập nhật file này.
 
 ## 1. Role & tài khoản
 | Role (code) | Ý nghĩa | Ghi chú |

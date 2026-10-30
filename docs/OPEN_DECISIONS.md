@@ -12,7 +12,7 @@ Tài liệu này ghi nhận 8 vấn đề kỹ thuật và nghiệp vụ quan tr
 ## 1. OKF CONTRACT (INPUT, SCORING SCALE, VERSION STRING)
 
 ### Bối cảnh:
-OKF (Ontology-based Knowledge Framework) là thành phần lõi tính điểm Match Score giữa CV ứng viên và bản tin tuyển dụng (JD). Hiện tại AI Service đang sử dụng `apps/ai/app/okf/contract.py` ở chế độ stub.
+OKF (Ontology-based Knowledge Framework) là thành phần lõi tính điểm Match Score giữa CV ứng viên và bản tin tuyển dụng (JD). Hiện tại AI Service đang sử dụng `backend/ai/app/okf/contract.py` ở chế độ stub.
 
 ### Các lựa chọn:
 - **Lựa chọn A (Thang điểm 0 - 1.0 Chuẩn hoá):** Input gồm JSON profile + job skills, output trả về float `score` (0.0 đến 1.0), `scale_max: 1.0`, `version: "okf-v1.0"`. Quy đổi điểm hiển thị cho người dùng: `displayScore = round(score * 100)`.
@@ -25,7 +25,7 @@ OKF (Ontology-based Knowledge Framework) là thành phần lõi tính điểm Ma
 - *Lựa chọn C:* Minh bạch cao cho người dùng nhưng yêu cầu thuật toán OKF hỗ trợ chi tiết.
 
 ### Ảnh hưởng kỹ thuật:
-Ảnh hưởng trực tiếp đến `apps/ai/app/okf/adapter.py`, `apps/core/src/modules/match/match.ts` và bảng `match_results`.
+Ảnh hưởng trực tiếp đến `backend/ai/app/okf/adapter.py`, `backend/core/src/modules/match/match.ts` và bảng `match_results`.
 
 ### Đề xuất của Senior Architect:
 Áp dụng **Lựa chọn A** kết hợp khả năng mở rộng của **Lựa chọn C** (Adapter chấp nhận cả điểm tổng 0.0 - 1.0 và mảng `factors` chi tiết nếu OKF cung cấp). Phiên bản mặc định: `"okf-1.0.0"`.
@@ -52,7 +52,7 @@ Các tính năng nâng cao (Gợi ý sửa CV - ST-07, Phỏng vấn thử - ST-
 - *Lựa chọn C:* An toàn dữ liệu nhưng rủi ro cao về tài nguyên máy chủ Docker của sinh viên.
 
 ### Ảnh hưởng kỹ thuật:
-Được đóng gói trong `apps/ai/app/llm_gateway.py` thông qua biến môi trường `LLM_PROVIDER` (`gemini` | `openai` | `ollama` | `mock`).
+Được đóng gói trong `backend/ai/app/llm_gateway.py` thông qua biến môi trường `LLM_PROVIDER` (`gemini` | `openai` | `ollama` | `mock`).
 
 ### Đề xuất của Senior Architect:
 Mặc định phát triển hỗ trợ **Lựa chọn A (Gemini API)** và tự động fallback sang **Lựa chọn D (Mock/Rule-based)** khi không có API key hoặc hết quota mạng.

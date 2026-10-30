@@ -31,8 +31,8 @@ nhà tuyển dụng đăng tin và sàng lọc; admin kiểm duyệt.
 
 ## 0. Quy trình bắt buộc (tiết kiệm token)
 - Đọc AGENTS.md, docs/PROJECT_MEMO.md, rồi docs/prompts/UI_REDESIGN_PROMPT.md (file này, Phần C–F).
-- Chỉ đọc thêm: apps/web/src/** (cây thư mục + file bạn sửa), docs/DESIGN_SYSTEM.md, docs/FEATURE_MAP.md.
-- KHÔNG sửa apps/core, apps/ai, API, business rule, hooks/api của features (chỉ sửa lớp trình bày).
+- Chỉ đọc thêm: frontend/src/** (cây thư mục + file bạn sửa), docs/DESIGN_SYSTEM.md, docs/FEATURE_MAP.md.
+- KHÔNG sửa backend/core, backend/ai, API, business rule, hooks/api của features (chỉ sửa lớp trình bày).
 - Làm theo từng giai đoạn R0→R5 ở Phần F; mỗi giai đoạn xong: lint + build, chụp màn hình,
   cập nhật PROJECT_MEMO.md, dừng lại báo cáo.
 
