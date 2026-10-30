@@ -53,7 +53,7 @@ AI là một công cụ bên trong sản phẩm, không phải chủ đề trang
 
 ## 3. Kết quả mong đợi
 Một giao diện có cá tính rõ (Phần C), nhất quán từ trang công khai đến 3 portal, đẹp ở 1440px,
-dùng tốt ở 375px, đạt WCAG AA về tương phản, và đủ 3 trạng thái loading/empty/error ở mọi màn.
+dùng tốt trên desktop ≥ 1280px, đạt WCAG AA về tương phản, và đủ 3 trạng thái loading/empty/error ở mọi màn.
 ```
 
 ---
