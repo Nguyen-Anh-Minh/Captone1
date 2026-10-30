@@ -1,14 +1,54 @@
-import { ApiError } from '@/types/api';
+export function authErrorMessage(error: unknown): string {
+  if (!error) return '';
 
-/** Core auth messages (auth.service.ts) -> what the user should read. */
-const MESSAGES: Record<string, string> = {
-  'Invalid email or password': 'Email hoặc mật khẩu không đúng.',
-  'Account is locked': 'Tài khoản đã bị khoá. Vui lòng liên hệ quản trị viên.',
-  'Account is waiting for approval': 'Tài khoản nhà tuyển dụng đang chờ quản trị viên duyệt.',
-  'Email already registered': 'Email này đã được đăng ký.',
-};
+  const errObj = error as { status?: number; code?: string; message?: string };
+  const status = typeof errObj.status === 'number' ? errObj.status : null;
+  const message = typeof errObj.message === 'string' ? errObj.message : '';
+  const code = typeof errObj.code === 'string' ? errObj.code : '';
 
-export function authErrorMessage(error: Error): string {
-  if (error instanceof ApiError) return MESSAGES[error.message] ?? error.message;
-  return 'Không kết nối được máy chủ, vui lòng thử lại.';
+  // 1. Conflict: Email already registered
+  if (
+    status === 409 ||
+    code === 'CONFLICT' ||
+    message.toLowerCase().includes('already registered') ||
+    message.toLowerCase().includes('email already')
+  ) {
+    return 'Email này đã được đăng ký trên hệ thống. Vui lòng chọn email khác hoặc đăng nhập.';
+  }
+
+  // 2. Unauthorized: Invalid credentials
+  if (
+    status === 401 ||
+    code === 'UNAUTHORIZED' ||
+    message.toLowerCase().includes('invalid email or password') ||
+    message.toLowerCase().includes('unauthorized')
+  ) {
+    return 'Tên đăng nhập (email) hoặc mật khẩu không chính xác. Vui lòng thử lại.';
+  }
+
+  // 3. Forbidden: Locked or Pending approval
+  if (status === 403 || message.toLowerCase().includes('waiting for approval')) {
+    return 'Tài khoản nhà tuyển dụng đang chờ quản trị viên phê duyệt.';
+  }
+  if (status === 403 || message.toLowerCase().includes('locked')) {
+    return 'Tài khoản đã bị khoá. Vui lòng liên hệ quản trị viên.';
+  }
+
+  // 4. Bad request (Validation errors)
+  if (status === 400) {
+    if (message.toLowerCase().includes('email must be an email')) {
+      return 'Định dạng email không hợp lệ (ví dụ: ban@gmail.com).';
+    }
+    if (message.toLowerCase().includes('longer than or equal to 8')) {
+      return 'Mật khẩu phải chứa ít nhất 8 ký tự.';
+    }
+    return `Dữ liệu không hợp lệ: ${message}`;
+  }
+
+  // 5. If message exists and not generic network failure
+  if (message && !message.toLowerCase().includes('failed to fetch')) {
+    return message;
+  }
+
+  return 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng và thử lại.';
 }

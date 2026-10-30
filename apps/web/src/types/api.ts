@@ -1,8 +1,14 @@
 /** Error body returned by the Core exception filter: { code, message }. */
 export class ApiError extends Error {
-  constructor(public readonly status: number, public readonly code: string, message: string) {
+  public readonly status: number;
+  public readonly code: string;
+
+  constructor(status: number, code: string, message: string) {
     super(message);
+    this.status = status;
+    this.code = code;
     this.name = 'ApiError';
+    Object.setPrototypeOf(this, ApiError.prototype);
   }
 }
 

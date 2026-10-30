@@ -3,7 +3,7 @@
 import { useState, type FormEvent, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { Eye, EyeOff, AlertCircle, User, Building, ShieldCheck } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/brand-logo';
 import { getSession, setSession } from '@/lib/auth/session';
 import { ROLE_HOME, type Role } from '@/types/role';
@@ -12,25 +12,44 @@ import { authErrorMessage } from '../utils/auth-messages';
 
 export function LoginForm() {
   const router = useRouter();
-  const next = useSearchParams().get('next');
+  const searchParams = useSearchParams();
+  const next = searchParams ? searchParams.get('next') : null;
   const login = useLogin();
 
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
+  const [validationError, setValidationError] = useState<string | null>(null);
 
+  // If already logged in, redirect
   useEffect(() => {
     const session = getSession();
     if (!session) return;
-    setSession(session);
     router.replace(safeNext(next) ?? ROLE_HOME[session.role]);
   }, [router, next]);
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
+    setValidationError(null);
+
+    const trimmedEmail = email.trim().toLowerCase();
+    if (!trimmedEmail) {
+      setValidationError('Vui lòng nhập email đăng nhập.');
+      return;
+    }
+    if (!password) {
+      setValidationError('Vui lòng nhập mật khẩu.');
+      return;
+    }
+
     login.mutate(
-      { email: String(form.get('email')), password: String(form.get('password')) },
-      { onSuccess: (session) => router.replace(safeNext(next) ?? ROLE_HOME[session.role]) },
+      { email: trimmedEmail, password },
+      {
+        onSuccess: (session) => {
+          router.replace(safeNext(next) ?? ROLE_HOME[session.role]);
+        },
+      },
     );
   }
 
@@ -44,19 +63,30 @@ export function LoginForm() {
     router.replace(safeNext(next) ?? ROLE_HOME[role]);
   }
 
+  function quickFill(fillEmail: string, fillPass: string) {
+    setEmail(fillEmail);
+    setPassword(fillPass);
+    setValidationError(null);
+    login.reset();
+  }
+
+  const activeError = validationError || (login.error ? authErrorMessage(login.error) : null);
+
   return (
-    <div className="min-h-screen flex flex-col md:flex-row">
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#FAF9F6]">
       {/* Left Column: Dark Navy Blue Brand Panel */}
       <div className="md:w-5/12 bg-[#162E6B] text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden shrink-0">
         <div className="space-y-8 relative z-10">
-          <BrandLogo variant="light" size="md" />
+          <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
+            <BrandLogo variant="light" size="md" />
+          </Link>
 
-          <div className="space-y-3 pt-6">
-            <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight">
+          <div className="space-y-3 pt-4">
+            <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
               Kết nối đúng người<br />Kiến tạo tương lai
             </h1>
-            <p className="text-slate-300 text-xs sm:text-sm">
-              Tìm việc dễ dàng hơn với sự hỗ trợ từ AI
+            <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm">
+              Tìm việc dễ dàng hơn với sự hỗ trợ từ AI cùng Smart Career.
             </p>
           </div>
         </div>
@@ -107,20 +137,25 @@ export function LoginForm() {
         <div className="w-full max-w-[420px] space-y-6">
           <div className="space-y-1">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#162E6B]">Đăng nhập</h2>
-            <p className="text-xs sm:text-sm text-slate-500">Chào mừng bạn quay trở lại</p>
+            <p className="text-xs sm:text-sm text-slate-500">Chào mừng bạn quay trở lại hệ thống</p>
           </div>
 
           <form onSubmit={submit} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-700">Email hoặc số điện thoại</label>
+              <label className="text-xs font-semibold text-slate-700">Email đăng nhập</label>
               <input
                 id="email"
                 name="email"
                 type="text"
-                defaultValue="nguyenvana@gmail.com"
-                placeholder="Nhập email hoặc số điện thoại"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (validationError) setValidationError(null);
+                  if (login.error) login.reset();
+                }}
+                placeholder="Nhập email đăng nhập"
                 required
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#162E6B] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
               />
             </div>
 
@@ -131,15 +166,20 @@ export function LoginForm() {
                   id="password"
                   name="password"
                   type={showPassword ? 'text' : 'password'}
-                  defaultValue="Password123"
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (validationError) setValidationError(null);
+                    if (login.error) login.reset();
+                  }}
                   placeholder="Nhập mật khẩu"
                   required
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 pr-10 focus:border-[#162E6B] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 pr-10 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -152,7 +192,7 @@ export function LoginForm() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded border-slate-300 text-[#162E6B] accent-[#162E6B]"
+                  className="rounded border-slate-300 text-[#162E6B] accent-[#162E6B] cursor-pointer"
                 />
                 <span>Ghi nhớ đăng nhập</span>
               </label>
@@ -162,21 +202,62 @@ export function LoginForm() {
               </Link>
             </div>
 
-            {login.error && (
-              <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700 font-medium">
-                <AlertCircle className="h-4 w-4 shrink-0" />
-                <span>{authErrorMessage(login.error)}</span>
+            {/* Prominent Error Banner */}
+            {activeError && (
+              <div className="flex items-start gap-2.5 rounded-lg border border-red-300 bg-red-50 p-3 text-xs text-red-800 font-semibold shadow-xs">
+                <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+                <div className="flex-1">
+                  <p>{activeError}</p>
+                </div>
               </div>
             )}
 
             <button
               type="submit"
               disabled={login.isPending}
-              className="w-full rounded-lg bg-[#162E6B] hover:bg-[#0F204E] text-white py-2.5 text-sm font-bold transition-all shadow-md cursor-pointer mt-2"
+              className="w-full rounded-lg bg-[#162E6B] hover:bg-[#0F204E] text-white py-2.5 text-sm font-bold transition-all shadow-md cursor-pointer mt-2 disabled:opacity-60"
             >
-              {login.isPending ? 'Đang đăng nhập…' : 'Đăng nhập'}
+              {login.isPending ? 'Đang kiểm tra đăng nhập…' : 'Đăng nhập'}
             </button>
           </form>
+
+          {/* Quick-fill testing buttons */}
+          <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-2">
+            <span className="text-[11px] font-bold text-slate-600 block">
+              Tài khoản kiểm tra nhanh (Bấm để điền):
+            </span>
+            <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+              <button
+                type="button"
+                onClick={() => quickFill('student_test@gmail.com', 'Password123@')}
+                className="flex items-center justify-center gap-1 py-1.5 px-2 bg-white rounded-md border border-slate-200 hover:border-blue-400 text-slate-700 font-medium transition-colors shadow-xs"
+                title="Sinh viên: student_test@gmail.com / Password123@"
+              >
+                <User className="h-3 w-3 text-blue-600" />
+                <span>Sinh viên</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => quickFill('hr@demo.local', 'Password123@')}
+                className="flex items-center justify-center gap-1 py-1.5 px-2 bg-white rounded-md border border-slate-200 hover:border-blue-400 text-slate-700 font-medium transition-colors shadow-xs"
+                title="Nhà tuyển dụng: hr@demo.local / Password123@"
+              >
+                <Building className="h-3 w-3 text-emerald-600" />
+                <span>Tuyển dụng</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => quickFill('admin@sscip.local', 'Admin@12345')}
+                className="flex items-center justify-center gap-1 py-1.5 px-2 bg-white rounded-md border border-slate-200 hover:border-blue-400 text-slate-700 font-medium transition-colors shadow-xs"
+                title="Admin: admin@sscip.local / Admin@12345"
+              >
+                <ShieldCheck className="h-3 w-3 text-amber-600" />
+                <span>Admin</span>
+              </button>
+            </div>
+          </div>
 
           {/* Divider */}
           <div className="relative flex items-center justify-center">
@@ -189,7 +270,7 @@ export function LoginForm() {
             <button
               type="button"
               onClick={() => handleDemoLogin('STUDENT')}
-              className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-xs"
+              className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-xs cursor-pointer"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24">
                 <path
@@ -215,7 +296,7 @@ export function LoginForm() {
             <button
               type="button"
               onClick={() => handleDemoLogin('STUDENT')}
-              className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-xs"
+              className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-xs cursor-pointer"
             >
               <svg className="h-4 w-4 fill-[#1877F2]" viewBox="0 0 24 24">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />

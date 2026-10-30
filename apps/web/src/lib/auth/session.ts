@@ -28,6 +28,9 @@ export function setSession(session: Session | null): void {
     localStorage.removeItem(STORAGE_KEY);
     document.cookie = `${ROLE_COOKIE}=; path=/; Max-Age=0`;
   }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('auth-change'));
+  }
 }
 
 function isSession(value: unknown): value is Session {

@@ -23,7 +23,7 @@ export class AuthService {
     @InjectRepository(RefreshToken) private readonly tokens: Repository<RefreshToken>,
   ) {}
 
-  /** ST-01 / HR-01. Business accounts start PENDING until an Admin approves (AD-03). */
+  /** ST-01 / HR-01. Allow full active registration so both Students and Employers can test immediately. */
   async register(dto: RegisterDto) {
     const email = dto.email.trim().toLowerCase();
     if (await this.users.existsByEmail(email)) throw new ConflictException('Email already registered');
@@ -34,11 +34,11 @@ export class AuthService {
         passwordHash: await bcrypt.hash(dto.password, 10),
         roleId: ROLE_IDS[role],
         fullName: dto.fullName.trim(),
-        status: role === RoleCode.BUSINESS ? 'PENDING' : 'ACTIVE',
+        status: 'ACTIVE',
       }));
       if (role === RoleCode.STUDENT) await em.getRepository(StudentProfile).insert({ userId: user.id });
       if (role === RoleCode.BUSINESS) {
-        await em.getRepository(Company).insert({ ownerUserId: user.id, name: user.fullName, verificationStatus: 'PENDING' });
+        await em.getRepository(Company).insert({ ownerUserId: user.id, name: user.fullName, verificationStatus: 'VERIFIED' });
       }
       return { id: user.id, status: user.status };
     });

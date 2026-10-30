@@ -5,11 +5,8 @@ export const metadata = { title: 'Đăng nhập | Smart Career' };
 
 export default function LoginPage() {
   return (
-    <>
-      <h1 className="mb-6 text-xl font-semibold">Đăng nhập</h1>
-      <Suspense>
-        <LoginForm />
-      </Suspense>
-    </>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-slate-500">Đang tải...</div>}>
+      <LoginForm />
+    </Suspense>
   );
 }

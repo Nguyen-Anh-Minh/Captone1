@@ -1,8 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import {
   Search,
   MapPin,
@@ -10,8 +8,6 @@ import {
   Briefcase,
   Lightbulb,
   TrendingUp,
-  Building2,
-  ArrowRight,
 } from 'lucide-react';
 import { MatchBadge } from '@/components/ui/match-badge';
 
@@ -67,17 +63,8 @@ const MISSING_SKILLS = [
 ];
 
 export default function HomePage() {
-  const router = useRouter();
   const [keyword, setKeyword] = useState('');
   const [location, setLocation] = useState('');
-
-  function handleSearch(e: React.FormEvent) {
-    e.preventDefault();
-    const params = new URLSearchParams();
-    if (keyword) params.set('q', keyword);
-    if (location) params.set('location', location);
-    router.push(`/jobs?${params.toString()}`);
-  }
 
   return (
     <div className="space-y-10">
@@ -103,7 +90,7 @@ export default function HomePage() {
 
           {/* Floating Search Bar */}
           <form
-            onSubmit={handleSearch}
+            onSubmit={(e) => e.preventDefault()}
             className="mt-6 flex flex-col md:flex-row items-center bg-white rounded-xl md:rounded-full p-2 shadow-modal border border-white/20 max-w-3xl mx-auto text-slate-700"
           >
             <div className="flex items-center gap-2.5 px-4 py-2 w-full flex-1">
@@ -131,8 +118,10 @@ export default function HomePage() {
             </div>
 
             <button
-              type="submit"
-              className="w-full md:w-auto px-8 py-2.5 bg-[#162E6B] hover:bg-[#0F204E] text-white rounded-lg md:rounded-full text-xs sm:text-sm font-bold transition-all shadow-md cursor-pointer shrink-0"
+              type="button"
+              disabled
+              className="w-full md:w-auto px-8 py-2.5 bg-[#162E6B] opacity-90 text-white rounded-lg md:rounded-full text-xs sm:text-sm font-bold shadow-md cursor-not-allowed shrink-0"
+              title="Nút tạm thời khóa theo yêu cầu"
             >
               Tìm việc
             </button>
@@ -140,56 +129,56 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. 4 Feature Cards Bar (Overlapping container) */}
+      {/* 2. 4 Feature Cards Bar (Overlapping container) - Non clickable per request */}
       <section className="max-w-6xl mx-auto px-4 -mt-16 relative z-20">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-white rounded-2xl p-4 shadow-card border border-slate-200">
-          <Link
-            href="/student/cv"
-            className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/40 transition-all group"
+          <div
+            className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-white cursor-not-allowed select-none opacity-90"
+            title="Tạm khóa để bạn kiểm tra Đăng ký / Đăng nhập"
           >
-            <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
               <FileText className="h-5 w-5" />
             </div>
-            <span className="font-bold text-xs sm:text-sm text-slate-800 group-hover:text-blue-700">
+            <span className="font-bold text-xs sm:text-sm text-slate-800">
               AI phân tích CV
             </span>
-          </Link>
+          </div>
 
-          <Link
-            href="/jobs"
-            className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/40 transition-all group"
+          <div
+            className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-white cursor-not-allowed select-none opacity-90"
+            title="Tạm khóa để bạn kiểm tra Đăng ký / Đăng nhập"
           >
-            <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
               <Briefcase className="h-5 w-5" />
             </div>
-            <span className="font-bold text-xs sm:text-sm text-slate-800 group-hover:text-blue-700">
+            <span className="font-bold text-xs sm:text-sm text-slate-800">
               Gợi ý việc làm
             </span>
-          </Link>
+          </div>
 
-          <Link
-            href="/student/profile"
-            className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/40 transition-all group"
+          <div
+            className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-white cursor-not-allowed select-none opacity-90"
+            title="Tạm khóa để bạn kiểm tra Đăng ký / Đăng nhập"
           >
-            <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
               <Lightbulb className="h-5 w-5" />
             </div>
-            <span className="font-bold text-xs sm:text-sm text-slate-800 group-hover:text-blue-700">
+            <span className="font-bold text-xs sm:text-sm text-slate-800">
               Phân tích kỹ năng
             </span>
-          </Link>
+          </div>
 
-          <Link
-            href="/skill-trends"
-            className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/40 transition-all group"
+          <div
+            className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-white cursor-not-allowed select-none opacity-90"
+            title="Tạm khóa để bạn kiểm tra Đăng ký / Đăng nhập"
           >
-            <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
               <TrendingUp className="h-5 w-5" />
             </div>
-            <span className="font-bold text-xs sm:text-sm text-slate-800 group-hover:text-blue-700">
+            <span className="font-bold text-xs sm:text-sm text-slate-800">
               Xu hướng tuyển dụng
             </span>
-          </Link>
+          </div>
         </div>
       </section>
 
@@ -197,18 +186,18 @@ export default function HomePage() {
       <section className="max-w-6xl mx-auto px-4">
         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="text-lg font-bold text-navy-900">Việc làm nổi bật</h2>
-            <Link href="/jobs" className="text-xs font-semibold text-blue-600 hover:underline">
+            <h2 className="text-lg font-bold text-slate-900">Việc làm nổi bật</h2>
+            <span className="text-xs font-semibold text-slate-400 cursor-not-allowed select-none">
               Xem tất cả →
-            </Link>
+            </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             {FEATURED_JOBS.map((job) => (
-              <Link
+              <div
                 key={job.id}
-                href={`/jobs?q=${encodeURIComponent(job.title)}`}
-                className="rounded-xl border border-slate-200 p-3.5 hover:border-blue-300 hover:shadow-card transition-all flex flex-col justify-between space-y-3 bg-white group"
+                className="rounded-xl border border-slate-200 p-3.5 flex flex-col justify-between space-y-3 bg-white cursor-not-allowed select-none"
+                title="Tạm khóa để kiểm tra Đăng ký / Đăng nhập"
               >
                 <div className="flex items-start gap-3">
                   <div
@@ -217,7 +206,7 @@ export default function HomePage() {
                     {job.logoText}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-blue-600 truncate">
+                    <h3 className="font-bold text-xs sm:text-sm text-slate-900 truncate">
                       {job.title}
                     </h3>
                     <p className="text-[11px] text-slate-500 truncate">{job.company}</p>
@@ -230,7 +219,7 @@ export default function HomePage() {
                 <div>
                   <MatchBadge score={job.matchScore} />
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </div>
@@ -248,13 +237,13 @@ export default function HomePage() {
 
             <div className="flex flex-wrap gap-2 pt-2">
               {POPULAR_SKILLS.map((skill) => (
-                <Link
+                <span
                   key={skill}
-                  href={`/jobs?q=${encodeURIComponent(skill)}`}
-                  className="rounded-full bg-white text-navy-800 hover:bg-blue-50 px-4 py-1 text-xs font-bold transition-all shadow-sm"
+                  className="rounded-full bg-white text-[#162E6B] px-4 py-1 text-xs font-bold shadow-sm cursor-not-allowed select-none"
+                  style={{ color: '#162E6B' }}
                 >
                   {skill}
-                </Link>
+                </span>
               ))}
             </div>
           </div>
@@ -276,9 +265,9 @@ export default function HomePage() {
             </div>
 
             <div className="pt-2">
-              <Link href="/student/cv" className="text-xs font-bold text-blue-600 hover:underline">
+              <span className="text-xs font-bold text-slate-400 cursor-not-allowed select-none">
                 Xem chi tiết →
-              </Link>
+              </span>
             </div>
           </div>
         </div>

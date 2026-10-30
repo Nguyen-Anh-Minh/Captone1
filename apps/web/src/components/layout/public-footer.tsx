@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { BrandLogo } from '@/components/ui/brand-logo';
 
 export function PublicFooter() {
@@ -19,19 +18,19 @@ export function PublicFooter() {
             <h4 className="font-bold text-white text-sm">Về chúng tôi</h4>
             <ul className="space-y-1.5 text-xs text-slate-300">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <span className="cursor-not-allowed text-slate-300/80 select-none">
                   Giới thiệu
-                </Link>
+                </span>
               </li>
               <li>
-                <Link href="/skill-trends" className="hover:text-white transition-colors">
+                <span className="cursor-not-allowed text-slate-300/80 select-none">
                   Tin tức
-                </Link>
+                </span>
               </li>
               <li>
-                <Link href="/jobs" className="hover:text-white transition-colors">
+                <span className="cursor-not-allowed text-slate-300/80 select-none">
                   Liên hệ
-                </Link>
+                </span>
               </li>
             </ul>
           </div>
@@ -41,19 +40,19 @@ export function PublicFooter() {
             <h4 className="font-bold text-white text-sm">Hỗ trợ</h4>
             <ul className="space-y-1.5 text-xs text-slate-300">
               <li>
-                <Link href="/student" className="hover:text-white transition-colors">
+                <span className="cursor-not-allowed text-slate-300/80 select-none">
                   Câu hỏi thường gặp
-                </Link>
+                </span>
               </li>
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <span className="cursor-not-allowed text-slate-300/80 select-none">
                   Chính sách bảo mật
-                </Link>
+                </span>
               </li>
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <span className="cursor-not-allowed text-slate-300/80 select-none">
                   Điều khoản sử dụng
-                </Link>
+                </span>
               </li>
             </ul>
           </div>

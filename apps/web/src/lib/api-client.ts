@@ -54,10 +54,28 @@ function redirectToLogin(): void {
 
 async function parse<T>(res: Response): Promise<T> {
   if (res.ok) return (res.status === 204 ? undefined : await res.json()) as T;
-  const body = (await res.json().catch(() => ({}))) as { code?: unknown; message?: unknown };
-  throw new ApiError(
-    res.status,
-    typeof body.code === 'string' ? body.code : 'ERROR',
-    typeof body.message === 'string' ? body.message : 'Đã có lỗi xảy ra, vui lòng thử lại.',
-  );
+  const body = (await res.json().catch(() => ({}))) as {
+    code?: unknown;
+    message?: unknown;
+    error?: unknown;
+    statusCode?: unknown;
+  };
+
+  let message = 'Đã có lỗi xảy ra, vui lòng thử lại.';
+  if (typeof body.message === 'string' && body.message.trim()) {
+    message = body.message;
+  } else if (Array.isArray(body.message) && body.message.length > 0) {
+    message = body.message.map((m) => String(m)).join('; ');
+  } else if (typeof body.error === 'string' && body.error.trim()) {
+    message = body.error;
+  }
+
+  const code =
+    typeof body.code === 'string'
+      ? body.code
+      : typeof body.error === 'string'
+      ? body.error
+      : 'ERROR';
+
+  throw new ApiError(res.status, code, message);
 }

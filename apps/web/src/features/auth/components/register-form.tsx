@@ -2,53 +2,102 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { Eye, EyeOff, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Eye, EyeOff, AlertCircle, CheckCircle2, User, Building } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/brand-logo';
-import type { RegisterInput } from '../types';
+import { apiClient } from '@/lib/api-client';
+import { setSession, type Session } from '@/lib/auth/session';
+import { ROLE_HOME } from '@/types/role';
 import { useRegister } from '../api/auth-api';
 import { authErrorMessage } from '../utils/auth-messages';
 
 export function RegisterForm() {
+  const router = useRouter();
   const register = useRegister();
   const [role, setRole] = useState<'STUDENT' | 'BUSINESS'>('STUDENT');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(true);
-  const [mismatch, setMismatch] = useState(false);
+  const [customError, setCustomError] = useState<string | null>(null);
+  const [registeredSuccess, setRegisteredSuccess] = useState(false);
+  const [isAutoLoggingIn, setIsAutoLoggingIn] = useState(false);
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  // Form field states
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const password = String(form.get('password'));
-    const confirm = String(form.get('confirm'));
+    setCustomError(null);
 
-    if (password !== confirm) {
-      setMismatch(true);
+    const trimmedName = fullName.trim();
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!trimmedName) {
+      setCustomError('Vui lòng nhập họ và tên hoặc tên đơn vị.');
       return;
     }
-    setMismatch(false);
+    if (!trimmedEmail || !trimmedEmail.includes('@') || !trimmedEmail.includes('.')) {
+      setCustomError('Vui lòng nhập định dạng email hợp lệ (ví dụ: ban@gmail.com).');
+      return;
+    }
+    if (password.length < 8) {
+      setCustomError('Mật khẩu phải chứa ít nhất 8 ký tự.');
+      return;
+    }
+    if (password !== confirm) {
+      setCustomError('Mật khẩu xác nhận không trùng khớp.');
+      return;
+    }
+    if (!agreeTerms) {
+      setCustomError('Vui lòng tích chọn đồng ý với Điều khoản sử dụng và Chính sách bảo mật.');
+      return;
+    }
 
-    register.mutate({
-      fullName: String(form.get('fullName')),
-      email: String(form.get('email')),
-      password,
-      role,
-    });
+    register.mutate(
+      { fullName: trimmedName, email: trimmedEmail, password, role },
+      {
+        onSuccess: async () => {
+          setRegisteredSuccess(true);
+          setIsAutoLoggingIn(true);
+          try {
+            const session = await apiClient<Session>('/auth/login', {
+              method: 'POST',
+              body: JSON.stringify({ email: trimmedEmail, password }),
+            });
+            setSession(session);
+            setTimeout(() => {
+              router.replace(ROLE_HOME[session.role] || (role === 'BUSINESS' ? '/employer' : '/student'));
+            }, 1000);
+          } catch {
+            setIsAutoLoggingIn(false);
+          }
+        },
+      },
+    );
   }
 
+  // Determine active error message to display
+  const displayError = customError || (register.error ? authErrorMessage(register.error) : null);
+
   return (
-    <div className="min-h-screen flex flex-col md:flex-row">
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#FAF9F6]">
       {/* Left Column: Navy Blue Panel */}
       <div className="md:w-5/12 bg-[#162E6B] text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden shrink-0">
         <div className="space-y-8 relative z-10">
-          <BrandLogo variant="light" size="md" />
+          <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
+            <BrandLogo variant="light" size="md" />
+          </Link>
 
-          <div className="space-y-3 pt-6">
-            <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight">
+          <div className="space-y-3 pt-4">
+            <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
               Bắt đầu hành trình<br />sự nghiệp của bạn
             </h1>
-            <p className="text-slate-300 text-xs sm:text-sm">
-              Khám phá cơ hội, phát triển kỹ năng và chinh phục mục tiêu.
+            <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm">
+              Khám phá cơ hội, phát triển kỹ năng và chinh phục mục tiêu cùng Smart Career.
             </p>
           </div>
         </div>
@@ -95,65 +144,105 @@ export function RegisterForm() {
         <div className="w-full max-w-[440px] space-y-6">
           <div className="space-y-1">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#162E6B]">Tạo tài khoản</h2>
-            <p className="text-xs sm:text-sm text-slate-500">Đăng ký để trải nghiệm đầy đủ tính năng</p>
+            <p className="text-xs sm:text-sm text-slate-500">Đăng ký để trải nghiệm đầy đủ tính năng hệ thống</p>
           </div>
 
           {/* Role Segmented Switcher */}
-          <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-lg text-xs font-bold">
-            <button
-              type="button"
-              onClick={() => setRole('STUDENT')}
-              className={`py-2 rounded-md transition-all ${
-                role === 'STUDENT' ? 'bg-[#162E6B] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Người tìm việc
-            </button>
-            <button
-              type="button"
-              onClick={() => setRole('BUSINESS')}
-              className={`py-2 rounded-md transition-all ${
-                role === 'BUSINESS' ? 'bg-[#162E6B] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Nhà tuyển dụng
-            </button>
+          <div className="space-y-2">
+            <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl text-xs font-bold border border-slate-200">
+              <button
+                type="button"
+                onClick={() => {
+                  setRole('STUDENT');
+                  setCustomError(null);
+                }}
+                className={`py-2.5 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer select-none ${
+                  role === 'STUDENT'
+                    ? 'bg-[#162E6B] text-white shadow-sm ring-1 ring-[#162E6B]'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                }`}
+              >
+                <User className="h-4 w-4" />
+                <span>Người tìm việc</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setRole('BUSINESS');
+                  setCustomError(null);
+                }}
+                className={`py-2.5 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer select-none ${
+                  role === 'BUSINESS'
+                    ? 'bg-[#162E6B] text-white shadow-sm ring-1 ring-[#162E6B]'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                }`}
+              >
+                <Building className="h-4 w-4" />
+                <span>Nhà tuyển dụng</span>
+              </button>
+            </div>
+
+            <p className="text-[11px] text-slate-500 italic">
+              {role === 'STUDENT'
+                ? 'Đăng ký tài khoản dành cho sinh viên / ứng viên tìm kiếm việc làm & phân tích CV.'
+                : 'Đăng ký tài khoản dành cho nhà tuyển dụng đăng tin và tìm kiếm nhân tài.'}
+            </p>
           </div>
 
-          {register.isSuccess ? (
+          {registeredSuccess ? (
             <div className="space-y-4 text-center py-6 bg-emerald-50 rounded-xl p-6 border border-emerald-200">
-              <CheckCircle2 className="h-10 w-10 text-emerald-600 mx-auto" />
+              <CheckCircle2 className="h-12 w-12 text-emerald-600 mx-auto" />
               <h3 className="font-bold text-emerald-900 text-lg">Đăng ký thành công!</h3>
               <p className="text-xs text-emerald-800 leading-relaxed">
-                Tài khoản của bạn đã được khởi tạo. Bạn có thể đăng nhập ngay để khám phá việc làm và phân tích CV.
+                {isAutoLoggingIn
+                  ? `Đang tự động đăng nhập vào trang ${role === 'BUSINESS' ? 'Nhà tuyển dụng' : 'Người tìm việc'}…`
+                  : `Tài khoản ${role === 'BUSINESS' ? 'Nhà tuyển dụng' : 'Người tìm việc'} của bạn đã sẵn sàng.`}
               </p>
-              <Link href="/login" className="inline-block mt-2">
-                <button className="rounded-lg bg-[#162E6B] text-white px-6 py-2.5 text-xs font-bold shadow">
-                  Đến trang đăng nhập
+              <Link
+                href={role === 'BUSINESS' ? '/employer' : '/student'}
+                className="inline-block mt-2"
+              >
+                <button className="rounded-lg bg-[#162E6B] text-white px-6 py-2.5 text-xs font-bold shadow hover:bg-[#0F204E] transition-colors cursor-pointer">
+                  Đi đến trang quản lý ngay
                 </button>
               </Link>
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-3.5">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">Họ và tên</label>
+                <label className="text-xs font-semibold text-slate-700">
+                  {role === 'BUSINESS' ? 'Họ tên người đại diện / Tên công ty' : 'Họ và tên'}
+                </label>
                 <input
                   name="fullName"
                   type="text"
-                  placeholder="Nhập họ và tên"
+                  value={fullName}
+                  onChange={(e) => {
+                    setFullName(e.target.value);
+                    if (customError) setCustomError(null);
+                  }}
+                  placeholder={role === 'BUSINESS' ? 'Nhập tên công ty hoặc người đại diện' : 'Nhập họ và tên'}
                   required
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#162E6B] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">Email</label>
+                <label className="text-xs font-semibold text-slate-700">
+                  {role === 'BUSINESS' ? 'Email doanh nghiệp' : 'Email'}
+                </label>
                 <input
                   name="email"
                   type="email"
-                  placeholder="Nhập email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (customError) setCustomError(null);
+                  }}
+                  placeholder={role === 'BUSINESS' ? 'hr@congty.com' : 'Nhập email của bạn'}
                   required
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#162E6B] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
                 />
               </div>
 
@@ -162,8 +251,10 @@ export function RegisterForm() {
                 <input
                   name="phone"
                   type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                   placeholder="Nhập số điện thoại"
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#162E6B] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
                 />
               </div>
 
@@ -173,14 +264,20 @@ export function RegisterForm() {
                   <input
                     name="password"
                     type={showPassword ? 'text' : 'password'}
-                    placeholder="Nhập mật khẩu"
+                    value={password}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      if (customError) setCustomError(null);
+                    }}
+                    placeholder="Nhập mật khẩu (tối thiểu 8 ký tự)"
                     required
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 pr-10 focus:border-[#162E6B] focus:outline-none"
+                    minLength={8}
+                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 pr-10 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -193,23 +290,25 @@ export function RegisterForm() {
                   <input
                     name="confirm"
                     type={showConfirm ? 'text' : 'password'}
+                    value={confirm}
+                    onChange={(e) => {
+                      setConfirm(e.target.value);
+                      if (customError) setCustomError(null);
+                    }}
                     placeholder="Nhập lại mật khẩu"
                     required
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 pr-10 focus:border-[#162E6B] focus:outline-none"
+                    minLength={8}
+                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 pr-10 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirm(!showConfirm)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
                   >
                     {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
               </div>
-
-              {mismatch && (
-                <p className="text-xs text-red-600 font-semibold">Mật khẩu xác nhận không khớp!</p>
-              )}
 
               <div className="flex items-start gap-2 pt-1">
                 <input
@@ -218,27 +317,35 @@ export function RegisterForm() {
                   checked={agreeTerms}
                   onChange={(e) => setAgreeTerms(e.target.checked)}
                   required
-                  className="mt-0.5 rounded border-slate-300 text-[#162E6B] accent-[#162E6B]"
+                  className="mt-0.5 rounded border-slate-300 text-[#162E6B] accent-[#162E6B] cursor-pointer"
                 />
-                <label htmlFor="agree" className="text-[11px] text-slate-600 leading-tight cursor-pointer">
+                <label htmlFor="agree" className="text-[11px] text-slate-600 leading-tight cursor-pointer select-none">
                   Tôi đồng ý với <span className="font-semibold text-slate-800">Điều khoản sử dụng</span> và{' '}
                   <span className="font-semibold text-slate-800">Chính sách bảo mật</span>
                 </label>
               </div>
 
-              {register.error && (
-                <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-2.5 text-xs text-red-700 font-medium">
-                  <AlertCircle className="h-4 w-4 shrink-0" />
-                  <span>{authErrorMessage(register.error)}</span>
+              {/* Explicit, high-visibility error display */}
+              {displayError && (
+                <div className="flex items-start gap-2.5 rounded-lg border border-red-300 bg-red-50 p-3 text-xs text-red-800 font-semibold shadow-xs">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+                  <div className="flex-1 space-y-1">
+                    <p>{displayError}</p>
+                    {displayError.includes('đã được đăng ký') && (
+                      <Link href="/login" className="text-blue-700 underline font-bold block text-[11px]">
+                        → Chuyển đến trang đăng nhập
+                      </Link>
+                    )}
+                  </div>
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={register.isPending}
-                className="w-full rounded-lg bg-[#162E6B] hover:bg-[#0F204E] text-white py-2.5 text-sm font-bold transition-all shadow-md cursor-pointer mt-2"
+                className="w-full rounded-lg bg-[#162E6B] hover:bg-[#0F204E] text-white py-2.5 text-sm font-bold transition-all shadow-md cursor-pointer mt-2 disabled:opacity-60"
               >
-                {register.isPending ? 'Đang khởi tạo…' : 'Đăng ký'}
+                {register.isPending ? 'Đang tạo tài khoản…' : 'Đăng ký'}
               </button>
 
               <div className="text-center text-xs text-slate-500 pt-2">
