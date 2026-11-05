@@ -1,393 +1,217 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
-import {
-  Building2,
-  Plus,
-  Users,
-  Briefcase,
-  Eye,
-  CheckCircle2,
-  XCircle,
-  Clock,
-  Sparkles,
-  Calendar,
-  Send,
-  FileText,
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { DataTable } from '@/components/ui/data-table';
-import { PageHeader } from '@/components/layout/page-header';
-import { StatusBadge } from '@/components/feedback/status-badge';
-import { MatchBadge } from '@/components/ui/match-badge';
-import { Dialog } from '@/components/ui/dialog';
+import { Building2, CalendarRange, Minus, Plus, Users } from 'lucide-react';
 import { useToast } from '@/components/feedback/toast';
+import { ScButton } from '@/components/sc/button';
+import { ScCard } from '@/components/sc/card';
+import { ScFab } from '@/components/sc/fab';
+import { ScField, ScInput, ScSelect } from '@/components/sc/field';
 
-interface Applicant {
-  id: string;
-  name: string;
-  position: string;
-  appliedAt: string;
-  matchScore: number;
-  status: 'SUBMITTED' | 'UNDER_REVIEW' | 'INTERVIEW' | 'ACCEPTED' | 'REJECTED';
-  skills: string[];
-  missingSkills: string[];
-}
+/**
+ * FE-1 — Recruitment Posting theo UI Design Document v1.2, mục 2.1.15:
+ * 1. Chào "Xin chào,"  2. "Nhu cầu tuyển dụng": Chọn vị trí chuyên môn / Cấp bậc /
+ *    Thời gian tuyển dụng (date) / Số lượng cần tuyển (stepper - +) /
+ *    Khoảng ngân sách (2 ô số) + radio "Công ty" / "Cá nhân"  3. Nút "Lưu"
+ * 4. Minh hoạ đường chân trời  5. Floating button Trợ lý AI  6. Footer (qua layout).
+ * Lưu tạm phía client + toast (API tin tuyển dụng thuộc sprint sau).
+ */
 
-export default function EmployerDashboardPage() {
+const POSITIONS = [
+  'IT Support',
+  'Data Analyst Intern',
+  'Frontend Developer Intern',
+  'Backend Developer Intern',
+  'Software Tester',
+  'Business Analyst',
+];
+const LEVELS = ['Thực tập sinh', 'Fresher', 'Junior', 'Middle'];
+
+export default function RecruitmentPostingPage() {
   const toast = useToast();
-  const [selectedApplicants, setSelectedApplicants] = useState<string[]>([]);
-  const [previewApplicant, setPreviewApplicant] = useState<Applicant | null>(null);
-  const [postJobOpen, setPostJobOpen] = useState(false);
-  const [jobTitle, setJobTitle] = useState('');
 
-  const [applicants, setApplicants] = useState<Applicant[]>([
-    {
-      id: 'app-1',
-      name: 'Nguyễn Văn A',
-      position: 'Frontend React Intern',
-      appliedAt: '24/10/2026',
-      matchScore: 92,
-      status: 'UNDER_REVIEW',
-      skills: ['React.js', 'Next.js', 'TypeScript', 'Tailwind CSS'],
-      missingSkills: ['Unit Testing'],
-    },
-    {
-      id: 'app-2',
-      name: 'Trần Thị B',
-      position: 'Frontend React Intern',
-      appliedAt: '23/10/2026',
-      matchScore: 84,
-      status: 'INTERVIEW',
-      skills: ['React.js', 'JavaScript ES6', 'HTML5/CSS3'],
-      missingSkills: ['TypeScript nâng cao'],
-    },
-    {
-      id: 'app-3',
-      name: 'Lê Văn C',
-      position: 'Backend Node.js Intern',
-      appliedAt: '22/10/2026',
-      matchScore: 71,
-      status: 'SUBMITTED',
-      skills: ['Node.js', 'Express', 'MongoDB'],
-      missingSkills: ['Docker', 'PostgreSQL'],
-    },
-    {
-      id: 'app-4',
-      name: 'Phạm Minh D',
-      position: 'Data Analyst Fresher',
-      appliedAt: '20/10/2026',
-      matchScore: 48,
-      status: 'REJECTED',
-      skills: ['Excel cơ bản'],
-      missingSkills: ['Python', 'SQL', 'PowerBI'],
-    },
-  ]);
+  const [position, setPosition] = useState('');
+  const [level, setLevel] = useState('');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
+  const [headcount, setHeadcount] = useState(1);
+  const [budgetMin, setBudgetMin] = useState('5');
+  const [budgetMax, setBudgetMax] = useState('10');
+  const [budgetSource, setBudgetSource] = useState<'COMPANY' | 'PERSONAL'>('COMPANY');
 
-  function toggleApplicant(id: string) {
-    setSelectedApplicants((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
-  }
-
-  function toggleAll() {
-    if (selectedApplicants.length === applicants.length) {
-      setSelectedApplicants([]);
-    } else {
-      setSelectedApplicants(applicants.map((a) => a.id));
+  function save() {
+    if (!position) {
+      toast('Vui lòng chọn vị trí chuyên môn.', 'danger');
+      return;
     }
-  }
-
-  function updateStatus(id: string, newStatus: Applicant['status']) {
-    setApplicants((prev) =>
-      prev.map((a) => (a.id === id ? { ...a, status: newStatus } : a)),
-    );
-    if (previewApplicant?.id === id) {
-      setPreviewApplicant((prev) => (prev ? { ...prev, status: newStatus } : null));
-    }
-    const statusMsg =
-      newStatus === 'INTERVIEW'
-        ? 'Đã chuyển trạng thái: Mời phỏng vấn'
-        : newStatus === 'ACCEPTED'
-        ? 'Đã duyệt: Nhận thực tập'
-        : 'Đã từ chối ứng viên';
-    toast(statusMsg, newStatus === 'REJECTED' ? 'danger' : 'success');
-  }
-
-  function handleCreateJob() {
-    if (!jobTitle.trim()) return;
-    toast(`Đã tạo và gửi tin tuyển dụng "${jobTitle}" tới ban quản trị kiểm duyệt`, 'success');
-    setJobTitle('');
-    setPostJobOpen(false);
+    toast('Đã lưu nhu cầu tuyển dụng! Hệ thống sẽ gợi ý ứng viên phù hợp.', 'success');
   }
 
   return (
-    <div className="space-y-8">
-      <PageHeader
-        title="Quản trị Tuyển dụng Doanh nghiệp"
-        description="Theo dõi tin đăng tuyển dụng, thẩm định ứng viên dựa trên độ khớp kỹ năng OKF."
-        actions={
-          <Button
-            variant="primary"
-            leftIcon={<Plus className="h-4 w-4" strokeWidth={1.5} />}
-            onClick={() => setPostJobOpen(true)}
-          >
-            Đăng tin tuyển dụng mới
-          </Button>
-        }
-      />
-
-      {/* Metrics */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="rounded-card border border-border bg-surface p-4.5 shadow-subtle">
-          <span className="text-xs font-semibold text-muted block">Tin đang mở tuyển</span>
-          <span className="text-2xl sm:text-3xl font-extrabold font-mono text-main block mt-1">4</span>
-        </div>
-        <div className="rounded-card border border-border bg-surface p-4.5 shadow-subtle">
-          <span className="text-xs font-semibold text-muted block">Hồ sơ ứng tuyển mới</span>
-          <span className="text-2xl sm:text-3xl font-extrabold font-mono text-primary block mt-1">18</span>
-        </div>
-        <div className="rounded-card border border-border bg-surface p-4.5 shadow-subtle">
-          <span className="text-xs font-semibold text-muted block">Ứng viên khớp cao (&gt;80%)</span>
-          <span className="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-600 block mt-1">7</span>
-        </div>
-        <div className="rounded-card border border-border bg-surface p-4.5 shadow-subtle">
-          <span className="text-xs font-semibold text-muted block">Lịch phỏng vấn tuần này</span>
-          <span className="text-2xl sm:text-3xl font-extrabold font-mono text-main block mt-1">3</span>
-        </div>
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      {/* 1. Lời chào (mục 2.1.15.1) */}
+      <div>
+        <h1 className="text-2xl font-extrabold text-sc-ink">Xin chào,</h1>
+        <p className="mt-1 text-sm text-sc-muted">
+          Cho hệ thống biết nhu cầu tuyển dụng của bạn để nhận gợi ý ứng viên phù hợp nhất.
+        </p>
       </div>
 
-      {/* Applicants Table with Bulk Actions */}
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base font-bold text-main">Danh sách ứng viên nộp hồ sơ gần đây</h2>
-            <p className="text-xs text-muted">Được tự động xếp hạng theo độ khớp kỹ năng chuẩn hóa OKF</p>
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px]">
+        {/* 2. Nhu cầu tuyển dụng (mục 2.1.15.2–9) */}
+        <ScCard className="p-5 sm:p-6">
+          <h2 className="text-base font-bold text-sc-ink">Nhu cầu tuyển dụng</h2>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ScField label="Chọn vị trí chuyên môn" htmlFor="post-position">
+              <ScSelect id="post-position" value={position} onChange={(e) => setPosition(e.target.value)}>
+                <option value="">— Chọn vị trí —</option>
+                {POSITIONS.map((p) => (
+                  <option key={p} value={p}>{p}</option>
+                ))}
+              </ScSelect>
+            </ScField>
+            <ScField label="Cấp bậc" htmlFor="post-level">
+              <ScSelect id="post-level" value={level} onChange={(e) => setLevel(e.target.value)}>
+                <option value="">— Chọn cấp bậc —</option>
+                {LEVELS.map((l) => (
+                  <option key={l} value={l}>{l}</option>
+                ))}
+              </ScSelect>
+            </ScField>
           </div>
 
-          {selectedApplicants.length > 0 && (
-            <div className="flex items-center gap-2 text-xs bg-blue-50 px-3 py-1.5 rounded-control text-primary font-medium border border-blue-200">
-              <span className="font-bold">Đã chọn {selectedApplicants.length} ứng viên:</span>
+          {/* Thời gian tuyển dụng (input date + icon lịch) */}
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ScField label="Thời gian tuyển dụng — từ" htmlFor="post-from">
+              <div className="relative">
+                <ScInput
+                  id="post-from"
+                  type="date"
+                  value={fromDate}
+                  onChange={(e) => setFromDate(e.target.value)}
+                  className="pr-9"
+                />
+                <CalendarRange className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-sc-muted" strokeWidth={1.7} />
+              </div>
+            </ScField>
+            <ScField label="Đến" htmlFor="post-to">
+              <div className="relative">
+                <ScInput
+                  id="post-to"
+                  type="date"
+                  value={toDate}
+                  onChange={(e) => setToDate(e.target.value)}
+                  className="pr-9"
+                />
+                <CalendarRange className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-sc-muted" strokeWidth={1.7} />
+              </div>
+            </ScField>
+          </div>
+
+          {/* Số lượng cần tuyển — stepper -/+ (mục 2.1.15.6) */}
+          <ScField label="Số lượng cần tuyển" htmlFor="post-headcount" className="mt-4">
+            <div className="flex w-40 items-stretch overflow-hidden rounded-[4px] border-[0.5px] border-sc-input-line">
               <button
-                onClick={() => {
-                  selectedApplicants.forEach((id) => updateStatus(id, 'INTERVIEW'));
-                  setSelectedApplicants([]);
-                }}
-                className="underline hover:text-blue-800 cursor-pointer font-semibold"
+                type="button"
+                onClick={() => setHeadcount((n) => Math.max(1, n - 1))}
+                aria-label="Giảm số lượng"
+                className="cursor-pointer border-r border-sc-line px-3 text-sc-muted transition-colors hover:bg-sc-surface/40 hover:text-sc-primary"
               >
-                Gửi thư mời phỏng vấn hàng loạt
+                <Minus className="h-4 w-4" />
               </button>
-              <span>·</span>
+              <input
+                id="post-headcount"
+                type="number"
+                min={1}
+                value={headcount}
+                onChange={(e) => setHeadcount(Math.max(1, Number(e.target.value) || 1))}
+                className="w-full bg-white px-3 py-2.5 text-center text-sm text-sc-ink outline-none"
+              />
               <button
-                onClick={() => {
-                  selectedApplicants.forEach((id) => updateStatus(id, 'REJECTED'));
-                  setSelectedApplicants([]);
-                }}
-                className="underline hover:text-red-700 cursor-pointer text-red-600 font-semibold"
+                type="button"
+                onClick={() => setHeadcount((n) => n + 1)}
+                aria-label="Tăng số lượng"
+                className="cursor-pointer border-l border-sc-line px-3 text-sc-muted transition-colors hover:bg-sc-surface/40 hover:text-sc-primary"
               >
-                Từ chối hàng loạt
+                <Plus className="h-4 w-4" />
               </button>
             </div>
-          )}
-        </div>
+          </ScField>
 
-        <DataTable
-          caption="Danh sách ứng viên"
-          stickyHeader
-          columns={[
-            {
-              key: 'select',
-              header: (
-                <input
-                  type="checkbox"
-                  checked={selectedApplicants.length === applicants.length}
-                  onChange={toggleAll}
-                  className="h-3.5 w-3.5 rounded border-border text-primary accent-primary cursor-pointer"
-                />
-              ),
-              cell: (r) => (
-                <input
-                  type="checkbox"
-                  checked={selectedApplicants.includes(r.id)}
-                  onChange={() => toggleApplicant(r.id)}
-                  className="h-3.5 w-3.5 rounded border-border text-primary accent-primary cursor-pointer"
-                />
-              ),
-              className: 'w-10',
-            },
-            {
-              key: 'name',
-              header: 'Ứng viên',
-              cell: (r) => (
-                <div className="space-y-0.5">
-                  <span className="font-bold text-main block">{r.name}</span>
-                  <span className="text-[11px] text-muted">Mã hồ sơ: #{r.id}</span>
-                </div>
-              ),
-            },
-            {
-              key: 'position',
-              header: 'Vị trí nộp',
-              cell: (r) => <span className="text-slate-700 font-medium">{r.position}</span>,
-            },
-            {
-              key: 'matchScore',
-              header: 'Độ khớp OKF',
-              cell: (r) => <MatchBadge score={r.matchScore} />,
-            },
-            {
-              key: 'appliedAt',
-              header: 'Ngày nộp',
-              cell: (r) => <span className="text-muted text-xs font-mono">{r.appliedAt}</span>,
-            },
-            {
-              key: 'status',
-              header: 'Trạng thái',
-              cell: (r) => <StatusBadge kind="application" status={r.status} />,
-            },
-            {
-              key: 'action',
-              header: '',
-              align: 'right',
-              cell: (r) => (
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => setPreviewApplicant(r)}
-                  leftIcon={<Eye className="h-3.5 w-3.5" strokeWidth={1.5} />}
-                >
-                  Xem hồ sơ
-                </Button>
-              ),
-            },
-          ]}
-          rows={applicants}
-          rowKey={(r) => r.id}
-        />
+          {/* Ngân sách + nguồn (mục 2.1.15.7–8) */}
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ScField label="Ngân sách từ (triệu VNĐ/tháng)" htmlFor="budget-min">
+              <ScInput id="budget-min" type="number" min={0} value={budgetMin} onChange={(e) => setBudgetMin(e.target.value)} />
+            </ScField>
+            <ScField label="Đến (triệu VNĐ/tháng)" htmlFor="budget-max">
+              <ScInput id="budget-max" type="number" min={0} value={budgetMax} onChange={(e) => setBudgetMax(e.target.value)} />
+            </ScField>
+          </div>
+
+          <div className="mt-4">
+            <span className="mb-2 block text-[13px] font-semibold text-sc-ink">Nguồn ngân sách</span>
+            <div className="flex gap-6">
+              {(
+                [
+                  { key: 'COMPANY', label: 'Công ty', icon: Building2 },
+                  { key: 'PERSONAL', label: 'Cá nhân', icon: Users },
+                ] as const
+              ).map((opt) => (
+                <label key={opt.key} className="inline-flex cursor-pointer items-center gap-2 text-sm text-sc-ink">
+                  <input
+                    type="radio"
+                    name="budget-source"
+                    checked={budgetSource === opt.key}
+                    onChange={() => setBudgetSource(opt.key)}
+                    className="h-4 w-4 accent-sc-primary"
+                  />
+                  <opt.icon className="h-4 w-4 text-sc-muted" strokeWidth={1.7} />
+                  {opt.label}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <ScButton variant="primary" onClick={save}>
+              Lưu
+            </ScButton>
+          </div>
+        </ScCard>
+
+        {/* 4. Minh hoạ (mục 2.1.15.10) */}
+        <aside className="lg:sticky lg:top-36 lg:self-start">
+          <ScCard className="flex flex-col items-center gap-4 p-6 text-center">
+            <svg viewBox="0 0 200 120" className="w-full max-w-[220px]" aria-hidden="true">
+              {/* skyline + người */}
+              <rect x="0" y="96" width="200" height="24" fill="#153178" opacity="0.9" />
+              <rect x="18" y="52" width="26" height="44" fill="#D0E7FF" />
+              <rect x="52" y="36" width="30" height="60" fill="#FFFFFF" stroke="#E0E0E0" />
+              <rect x="90" y="58" width="24" height="38" fill="#D0E7FF" />
+              <rect x="122" y="28" width="34" height="68" fill="#FFFFFF" stroke="#E0E0E0" />
+              <rect x="164" y="62" width="22" height="34" fill="#D0E7FF" />
+              {/* ô cửa sổ */}
+              <g fill="#153178" opacity="0.55">
+                <rect x="58" y="44" width="6" height="6" /><rect x="70" y="44" width="6" height="6" />
+                <rect x="58" y="58" width="6" height="6" /><rect x="70" y="58" width="6" height="6" />
+                <rect x="130" y="38" width="6" height="6" /><rect x="142" y="38" width="6" height="6" />
+                <rect x="130" y="52" width="6" height="6" /><rect x="142" y="52" width="6" height="6" />
+              </g>
+              {/* người vest */}
+              <circle cx="100" cy="70" r="7" fill="#F2C9A9" />
+              <path d="M88 96 C88 82 94 78 100 78 C106 78 112 82 112 96 Z" fill="#153178" />
+              <path d="M100 78 L97 83 L100 92 L103 83 Z" fill="#FFFFFF" />
+            </svg>
+            <h3 className="text-sm font-bold text-sc-ink">Tuyển đúng người, nhanh hơn</h3>
+            <p className="text-xs leading-relaxed text-sc-muted">
+              Cung cấp đầy đủ nhu cầu tuyển dụng để hệ thống chấm điểm độ phù hợp và xếp hạng ứng viên tự động.
+            </p>
+          </ScCard>
+        </aside>
       </div>
 
-      {/* Candidate CV Detail Modal */}
-      {previewApplicant && (
-        <Dialog
-          open={Boolean(previewApplicant)}
-          onClose={() => setPreviewApplicant(null)}
-          title={`Hồ sơ ứng viên: ${previewApplicant.name}`}
-          description={`Ứng tuyển vị trí: ${previewApplicant.position} · Nộp ngày ${previewApplicant.appliedAt}`}
-          maxWidth="lg"
-          footer={
-            <div className="flex w-full items-center justify-between">
-              <Button variant="secondary" size="sm" onClick={() => setPreviewApplicant(null)}>
-                Đóng
-              </Button>
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="danger"
-                  size="sm"
-                  onClick={() => updateStatus(previewApplicant.id, 'REJECTED')}
-                >
-                  Từ chối
-                </Button>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  onClick={() => updateStatus(previewApplicant.id, 'INTERVIEW')}
-                >
-                  Mời phỏng vấn
-                </Button>
-              </div>
-            </div>
-          }
-        >
-          <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-card border border-blue-200 bg-blue-50/60 p-4">
-              <div>
-                <span className="text-xs text-muted block font-medium">Độ khớp tiêu chuẩn OKF</span>
-                <span className="text-3xl font-extrabold font-mono text-primary">{previewApplicant.matchScore}%</span>
-              </div>
-              <MatchBadge score={previewApplicant.matchScore} />
-            </div>
-
-            <div className="space-y-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-main">Kỹ năng ứng viên sở hữu:</h4>
-              <div className="flex flex-wrap gap-1.5">
-                {previewApplicant.skills.map((s) => (
-                  <span key={s} className="rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 text-xs font-semibold">
-                    ✓ {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-main">Khoảng cách kỹ năng cần bổ sung:</h4>
-              <div className="flex flex-wrap gap-1.5">
-                {previewApplicant.missingSkills.map((s) => (
-                  <span key={s} className="rounded-full bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 text-xs font-semibold">
-                    ! {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-control border border-border bg-slate-50 p-3 text-xs text-slate-700 leading-relaxed">
-              <strong className="block text-main mb-1">Ghi chú từ thuật toán đối soát OKF:</strong>
-              Ứng viên có kiến thức nền tảng tốt, đã có 2 dự án cá nhân thực tế. Khuyến nghị mời phỏng vấn kỹ thuật trực tuyến vòng 1.
-            </div>
-          </div>
-        </Dialog>
-      )}
-
-      {/* Post Job Modal */}
-      {postJobOpen && (
-        <Dialog
-          open={postJobOpen}
-          onClose={() => setPostJobOpen(false)}
-          title="Đăng tin tuyển dụng thực tập / Fresher mới"
-          description="Tin đăng sẽ được kiểm duyệt và gắn thẻ kỹ năng tự động theo chuẩn OKF."
-          maxWidth="md"
-          footer={
-            <div className="flex justify-end gap-2">
-              <Button variant="secondary" size="sm" onClick={() => setPostJobOpen(false)}>
-                Huỷ
-              </Button>
-              <Button variant="primary" size="sm" onClick={handleCreateJob}>
-                Tạo tin đăng
-              </Button>
-            </div>
-          }
-        >
-          <div className="space-y-3">
-            <div>
-              <label className="text-xs font-semibold text-main block mb-1">Tiêu đề vị trí tuyển dụng</label>
-              <input
-                type="text"
-                value={jobTitle}
-                onChange={(e) => setJobTitle(e.target.value)}
-                placeholder="VD: Thực tập sinh Frontend React.js"
-                className="w-full rounded-control border border-border p-2 text-xs text-main focus:border-primary focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-main block mb-1">Mức phụ cấp dự kiến</label>
-              <input
-                type="text"
-                defaultValue="5.000.000 - 8.000.000 VNĐ"
-                className="w-full rounded-control border border-border p-2 text-xs text-main focus:border-primary focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-main block mb-1">Kỹ năng yêu cầu chính</label>
-              <input
-                type="text"
-                defaultValue="React, TypeScript, CSS, Git"
-                className="w-full rounded-control border border-border p-2 text-xs text-main focus:border-primary focus:outline-none"
-              />
-            </div>
-          </div>
-        </Dialog>
-      )}
+      <ScFab />
     </div>
   );
 }

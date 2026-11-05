@@ -37,6 +37,25 @@ export default {
           'low-bg': '#FEE2E2',
           'low-border': '#FCA5A5',
         },
+        // Bổ sung FE-1 (thêm mới, KHÔNG đổi token gốc ở trên): bảng màu đúng
+        // UI Design Document v1.2 — mục 2.1.20 Style Guide (C1SE.100).
+        // Dùng cho thư viện components/sc/* và các trang redesign.
+        sc: {
+          primary: '#153178', // Primary (Dark Blue)
+          'primary-hover': '#0C2973', // Primary hover/pressed
+          surface: '#D0E7FF', // Light Blue (surface, disabled bg, match badge bg)
+          line: '#E0E0E0', // Border light gray
+          muted: '#6F779C', // Text gray (muted)
+          ink: '#000000', // Text dark
+          'success-bg': '#CBEAC7',
+          'success-text': '#5F9864',
+          'error-bg': '#F8DBDB',
+          'danger-text': '#D04848',
+          'danger-border': '#FDEAEA',
+          'chip-text': '#908C8C', // Chip unselected text/border
+          'input-line': '#31318A', // Input border 0.5px
+          placeholder: '#A2A0A0',
+        },
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'sans-serif'],
