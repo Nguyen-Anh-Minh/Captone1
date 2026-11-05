@@ -1,0 +1,63 @@
+import type { Roadmap } from '../types';
+
+/** Sample data shown until the roadmap API exists (content taken from Figma frame 7). */
+export const SAMPLE_ROADMAP: Roadmap = {
+  targetJob: null,
+  items: [
+    {
+      id: 1,
+      skillName: 'Docker',
+      priority: 'HIGH',
+      weekFrom: 1,
+      weekTo: 3,
+      neededFor: ['IT Support', 'Software Developer'],
+      resources: ['Docker cơ bản (video)', 'Docker for Beginners (thực hành)'],
+      practice: 'Đóng gói một web app bằng Dockerfile và chạy bằng Docker Compose',
+      status: 'DONE',
+    },
+    {
+      id: 2,
+      skillName: 'Linux',
+      priority: 'HIGH',
+      weekFrom: 4,
+      weekTo: 5,
+      neededFor: ['IT Support'],
+      resources: ['Linux Command Line cho người mới', 'Bài tập Bash Script cơ bản'],
+      practice: 'Viết script sao lưu thư mục và lên lịch chạy bằng cron',
+      status: 'IN_PROGRESS',
+    },
+    {
+      id: 3,
+      skillName: 'Testing',
+      priority: 'MEDIUM',
+      weekFrom: 6,
+      weekTo: 8,
+      neededFor: ['Software Tester'],
+      resources: ['Kiểm thử phần mềm cơ bản', 'Viết test case thực tế'],
+      practice: 'Viết bộ test case cho chức năng đăng nhập',
+      status: 'TODO',
+    },
+    {
+      id: 4,
+      skillName: 'Selenium',
+      priority: 'MEDIUM',
+      weekFrom: 9,
+      weekTo: 10,
+      neededFor: ['Software Tester'],
+      resources: ['Selenium WebDriver nhập môn'],
+      practice: 'Tự động hoá kịch bản đăng nhập bằng Selenium',
+      status: 'TODO',
+    },
+    {
+      id: 5,
+      skillName: 'Figma',
+      priority: 'LOW',
+      weekFrom: 11,
+      weekTo: 12,
+      neededFor: ['UI/UX Designer'],
+      resources: ['Figma cho người mới bắt đầu'],
+      practice: 'Thiết kế lại giao diện trang đăng nhập',
+      status: 'TODO',
+    },
+  ],
+};
