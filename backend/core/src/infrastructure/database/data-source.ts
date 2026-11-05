@@ -1,8 +1,10 @@
 import { DataSource, DataSourceOptions } from 'typeorm';
 import { ApplicationStatusHistory } from '../../modules/applications/entities/application-status-history.entity';
 import { Application } from '../../modules/applications/entities/application.entity';
+import { AuthToken } from '../../modules/auth/entities/auth-token.entity';
 import { RefreshToken } from '../../modules/auth/entities/refresh-token.entity';
 import { Company } from '../../modules/companies/entities/company.entity';
+import { SkillRoadmap, SkillRoadmapItem } from '../../modules/competency/entities/skill-roadmap.entity';
 import { Cv, CvVersion } from '../../modules/cvs/entities/cv.entity';
 import { Bookmark } from '../../modules/jobs/entities/bookmark.entity';
 import { JobPosting, JobSkill } from '../../modules/jobs/entities/job-posting.entity';
@@ -16,12 +18,15 @@ import { User } from '../../modules/users/entities/user.entity';
 import { OutboxEvent } from '../messaging/outbox-event.entity';
 import { InitialSchema1793232000000 } from '../../migrations/0001-initial-schema';
 import { SeedReferenceData1793232000001 } from '../../migrations/0002-seed-reference-data';
+import { AuthTokens1793232000002 } from '../../migrations/0003-auth-tokens';
+import { SkillRoadmaps1793232000003 } from '../../migrations/0004-skill-roadmaps';
 
 /** Single source of DB options for the Nest app and the TypeORM CLI (ADR-05, ADR-10). */
 /** Every entity lives in the module that owns its table (ARCHITECTURE §4.2). */
 const ENTITIES = [
-  User, RefreshToken, StudentProfile, Skill, StudentSkill, Cv, CvVersion, Company, JobPosting, JobSkill, Bookmark,
+  User, RefreshToken, AuthToken, StudentProfile, Skill, StudentSkill, Cv, CvVersion, Company, JobPosting, JobSkill, Bookmark,
   Application, ApplicationStatusHistory, Notification, ModerationRecord, OutboxEvent, MatchResult,
+  SkillRoadmap, SkillRoadmapItem,
 ];
 
 export const dataSourceOptions: DataSourceOptions = {
@@ -30,7 +35,7 @@ export const dataSourceOptions: DataSourceOptions = {
   charset: 'utf8mb4_0900_ai_ci',
   timezone: 'Z',
   entities: ENTITIES,
-  migrations: [InitialSchema1793232000000, SeedReferenceData1793232000001],
+  migrations: [InitialSchema1793232000000, SeedReferenceData1793232000001, AuthTokens1793232000002, SkillRoadmaps1793232000003],
   migrationsTableName: 'migrations',
   synchronize: false,
 };

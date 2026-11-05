@@ -15,6 +15,7 @@ export class User {
   @Column({ name: 'full_name' }) fullName: string;
   @Column({ type: 'varchar', nullable: true }) phone: string | null;
   @Column() status: 'PENDING' | 'ACTIVE' | 'LOCKED';
+  @Column({ name: 'email_verified_at', type: 'datetime', precision: 3, nullable: true }) emailVerifiedAt: Date | null;
   @Column({ name: 'last_login_at', type: 'datetime', precision: 3, nullable: true }) lastLoginAt: Date | null;
   @CreateDateColumn({ name: 'created_at', type: 'datetime', precision: 3 }) createdAt: Date;
   @UpdateDateColumn({ name: 'updated_at', type: 'datetime', precision: 3 }) updatedAt: Date;
