@@ -10,8 +10,8 @@
 | `/jobs` | jobs | jobs | `GET /jobs?q&page&size...` (có) |
 | `/jobs/[id]` | jobs (+ match, bookmarks ghép ở page) | jobs | `GET /jobs/:id` (có) |
 | `/login` | auth | auth | `POST /auth/login` (có) |
-| `/register` | auth | auth | `POST /auth/register` (có) |
-| — | auth | auth | `POST /auth/refresh`, `POST /auth/logout`, `GET /auth/me` (có); email verify TBD |
+| `/register` | auth | auth | `POST /auth/register` (có) — body thêm `companyName?` cho BUSINESS; BUSINESS → `PENDING` |
+| — | auth | auth | `POST /auth/refresh`, `POST /auth/logout`, `GET /auth/me` (có, thêm `emailVerifiedAt`); `POST /auth/verify-email`, `POST /auth/resend-verification` (có) — trang web `/verify-email?token=` TBD (FE-1) |
 
 ## Student Portal (`/student`, role STUDENT)
 | Route | Web feature | Core module | Endpoint |
@@ -23,7 +23,7 @@
 | `/student/jobs/[id]` | jobs + match + applications (ghép ở page) | match, applications | `GET /match?...` (có), `POST /applications` (có) |
 | `/student/applications` | applications | applications | `GET /applications/me`, `POST /applications/:id/withdraw` (có) |
 | `/student/interviews` | interviews | interviews | TBD |
-| `/student/roadmap` | competency | competency | TBD (Should/Could) |
+| `/student/roadmap` | roadmap | competency | `GET /students/me/roadmap?jobId`, `POST /students/me/roadmap/refresh?jobId`, `PUT /students/me/roadmap/items/:id` (có) — xem hợp đồng bên dưới |
 | `/student/notifications` | notifications | notifications | `GET /notifications?unread`, `PATCH /notifications/:id/read` (có) |
 
 ## Employer Portal (`/employer`, role BUSINESS — xem BUSINESS_RULES §1)
@@ -47,3 +47,38 @@
 
 ## Khái niệm phụ (không thành feature top-level)
 CV version, job skill, application status history, match breakdown, outbox event, refresh token, moderation record.
+
+## Hợp đồng API — BE-1 (2026-11-05)
+
+### Xác thực email (ST-22)
+- `POST /auth/register` → `201 { "id": "uuid", "status": "ACTIVE" | "PENDING", "emailVerified": false }`. Gửi email chứa link `${APP_WEB_URL}/verify-email?token=...` (hiệu lực 24 h).
+- `POST /auth/verify-email` `{ "token": "..." }` → `204`; link sai / đã dùng / hết hạn → `400 { code, message: "Verification link is invalid or has expired" }`.
+- `POST /auth/resend-verification` `{ "email": "..." }` → luôn `204` (không lộ email nào đã đăng ký); link cũ bị vô hiệu.
+- `POST /auth/login`: khi `REQUIRE_EMAIL_VERIFICATION=true` và chưa xác thực → `403 "Email is not verified"` (xét trước `PENDING`).
+
+### Lộ trình học (ST-12, module `competency`)
+`GET /students/me/roadmap?jobId=<uuid tuỳ chọn>` — không có `jobId` = so với mọi tin đang mở. Lần đầu gọi sẽ tạo lộ trình; tin không mở → 404.
+```json
+{
+  "id": "uuid", "title": "Lộ trình cho IT Support", "jobId": "uuid" | null,
+  "createdAt": "...", "updatedAt": "...",
+  "source": "CORE_SKILL_GAP",
+  "progress": { "completed": 1, "total": 5, "percent": 20 },
+  "totalWeeks": 12,
+  "items": [{
+    "id": "17", "skillId": 13, "skillName": "Docker",
+    "priority": 1, "displayOrder": 1,
+    "currentLevel": null, "targetLevel": 3, "demandCount": 4,
+    "estimatedHours": 30, "weekFrom": 1, "weekTo": 3,
+    "learningGuidance": "Cần cho: IT Support, DevOps và 2 việc khác",
+    "status": "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED", "completedAt": null
+  }]
+}
+```
+- `priority`: 1 (học trước) … 4 — kỹ năng bắt buộc trước kỹ năng ưu tiên, kỹ năng nhiều tin cần trước. Tuần học ước tính 10 giờ/mức × 10 giờ/tuần **[TO BE CONFIRMED]**.
+- `POST /students/me/roadmap/refresh?jobId` → `200` cùng dạng; tính lại sau khi sinh viên thêm kỹ năng, giữ trạng thái kỹ năng còn thiếu và giữ kỹ năng đã `COMPLETED`.
+- `PUT /students/me/roadmap/items/:id` `{ "status": "COMPLETED" }` → `200` cùng dạng; item của người khác → 404.
+- Gợi ý tài liệu / bài thực hành (Figma) chưa có nguồn dữ liệu → chờ BE-3. Khoảng cách kỹ năng hiện tính trong Core (job_skills so với student_skills); khi BE-3 có skill-gap AI thì `source` đổi theo.
+
+### CV
+`GET /cvs` và `GET /cvs/:cvId/versions/:versionId` **không còn trả `storageKey`** (đường dẫn thật trong bucket); chỉ `downloadUrl` ký 5 phút.

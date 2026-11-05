@@ -1,18 +1,26 @@
-import { ConflictException, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'crypto';
-import { DataSource, IsNull, Repository } from 'typeorm';
+import { DataSource, EntityManager, IsNull, MoreThan, Repository } from 'typeorm';
+import { MailService } from '../../infrastructure/mail/mail.service';
 import { Company } from '../companies/entities/company.entity';
 import { StudentProfile } from '../profile/entities/student-profile.entity';
 import { ROLE_IDS, RoleCode, roleFromId, User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
+import { AuthToken } from './entities/auth-token.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
 
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
+
+/** P-03 (OPEN_DECISIONS §7): email verification links live 24 hours. */
+export const EMAIL_TOKEN_TTL_MS = 24 * 3_600_000;
+
+/** Login is refused until the email is verified only when this flag is on (see .env.example). */
+const verificationRequired = () => process.env.REQUIRE_EMAIL_VERIFICATION === 'true';
 
 @Injectable()
 export class AuthService {
@@ -20,28 +28,38 @@ export class AuthService {
     private readonly ds: DataSource,
     private readonly jwt: JwtService,
     private readonly users: UsersService,
+    private readonly mail: MailService,
     @InjectRepository(RefreshToken) private readonly tokens: Repository<RefreshToken>,
+    @InjectRepository(AuthToken) private readonly authTokens: Repository<AuthToken>,
   ) {}
 
-  /** ST-01 / HR-01. Allow full active registration so both Students and Employers can test immediately. */
+  /**
+   * ST-01 / HR-01. Students are ACTIVE at once; an employer account and its company stay PENDING
+   * until an Admin approves them (PATCH /admin/users/:id/status APPROVE also verifies the company).
+   * A verification link is e-mailed to every new account (ST-22).
+   */
   async register(dto: RegisterDto) {
     const email = dto.email.trim().toLowerCase();
     if (await this.users.existsByEmail(email)) throw new ConflictException('Email already registered');
     const role = dto.role as RoleCode;
-    return this.ds.transaction(async (em) => {
-      const user = await em.getRepository(User).save(em.getRepository(User).create({
+    const { user, token } = await this.ds.transaction(async (em) => {
+      const saved = await em.getRepository(User).save(em.getRepository(User).create({
         email,
         passwordHash: await bcrypt.hash(dto.password, 10),
         roleId: ROLE_IDS[role],
         fullName: dto.fullName.trim(),
-        status: 'ACTIVE',
+        status: role === RoleCode.BUSINESS ? 'PENDING' : 'ACTIVE',
+        emailVerifiedAt: null,
       }));
-      if (role === RoleCode.STUDENT) await em.getRepository(StudentProfile).insert({ userId: user.id });
+      if (role === RoleCode.STUDENT) await em.getRepository(StudentProfile).insert({ userId: saved.id });
       if (role === RoleCode.BUSINESS) {
-        await em.getRepository(Company).insert({ ownerUserId: user.id, name: user.fullName, verificationStatus: 'VERIFIED' });
+        const name = dto.companyName?.trim() || saved.fullName;
+        await em.getRepository(Company).insert({ ownerUserId: saved.id, name, verificationStatus: 'PENDING' });
       }
-      return { id: user.id, status: user.status };
+      return { user: saved, token: await this.newEmailToken(em, saved.id) };
     });
+    await this.sendVerificationMail(user, token);
+    return { id: user.id, status: user.status, emailVerified: false };
   }
 
   async login(dto: LoginDto) {
@@ -51,9 +69,40 @@ export class AuthService {
       throw new UnauthorizedException('Invalid email or password');
     }
     if (user.status === 'LOCKED') throw new ForbiddenException('Account is locked');
+    if (verificationRequired() && !user.emailVerifiedAt) throw new ForbiddenException('Email is not verified');
     if (user.status === 'PENDING') throw new ForbiddenException('Account is waiting for approval');
     await this.users.touchLastLogin(user.id);
     return this.issueTokens(user.id, roleFromId(user.roleId));
+  }
+
+  /** ST-22: a valid, unused, unexpired link marks the email as verified. Links are single-use. */
+  async verifyEmail(token: string) {
+    const row = await this.authTokens.findOne({
+      where: { tokenHash: sha256(token), purpose: 'EMAIL_VERIFY', usedAt: IsNull(), expiresAt: MoreThan(new Date()) },
+    });
+    if (!row) throw new BadRequestException('Verification link is invalid or has expired');
+    const now = new Date();
+    await this.ds.transaction(async (em) => {
+      await em.getRepository(AuthToken).update(row.id, { usedAt: now });
+      await em.getRepository(User).update({ id: row.userId, emailVerifiedAt: IsNull() }, { emailVerifiedAt: now });
+    });
+  }
+
+  /**
+   * Sends a fresh link and voids the previous ones. Always succeeds from the caller's view,
+   * so the endpoint does not reveal which emails are registered.
+   */
+  async resendVerification(rawEmail: string) {
+    const user = await this.users.findByEmail(rawEmail.trim().toLowerCase());
+    if (!user || user.emailVerifiedAt || user.status === 'LOCKED') return;
+    const token = await this.ds.transaction(async (em) => {
+      await em.getRepository(AuthToken).update(
+        { userId: user.id, purpose: 'EMAIL_VERIFY', usedAt: IsNull() },
+        { usedAt: new Date() },
+      );
+      return this.newEmailToken(em, user.id);
+    });
+    await this.sendVerificationMail(user, token);
   }
 
   /** Refresh-token rotation: the old token is revoked, a new pair is issued. */
@@ -73,6 +122,29 @@ export class AuthService {
   /** Called when an Admin locks an account (AD-03): existing sessions stop working at refresh. */
   async revokeAll(userId: string) {
     await this.tokens.update({ userId, revokedAt: IsNull() }, { revokedAt: new Date() });
+  }
+
+  /** Stores only the hash; the raw token leaves the server once, in the e-mail link. */
+  private async newEmailToken(em: EntityManager, userId: string): Promise<string> {
+    const token = randomBytes(32).toString('base64url');
+    await em.getRepository(AuthToken).insert({
+      userId,
+      purpose: 'EMAIL_VERIFY',
+      tokenHash: sha256(token),
+      expiresAt: new Date(Date.now() + EMAIL_TOKEN_TTL_MS),
+    });
+    return token;
+  }
+
+  private async sendVerificationMail(user: Pick<User, 'email' | 'fullName'>, token: string) {
+    const base = process.env.APP_WEB_URL ?? 'http://localhost:3000';
+    const link = `${base}/verify-email?token=${encodeURIComponent(token)}`;
+    await this.mail.send({
+      to: user.email,
+      subject: 'Xác thực email tài khoản Smart Career',
+      text: `Chào ${user.fullName},\n\nBấm vào liên kết sau để xác thực email (hiệu lực 24 giờ):\n${link}\n\n` +
+        'Nếu bạn không đăng ký tài khoản, hãy bỏ qua email này.',
+    });
   }
 
   private async issueTokens(userId: string, role: RoleCode) {

@@ -200,3 +200,20 @@ Code (`RoleCode.BUSINESS`) và tài liệu User Story v1.1 (`EMPLOYER`, membersh
 
 ### Đề xuất:
 B nếu làm cùng lúc migration MySQL (Phase 1.2) để không phải đổi 2 lần.
+
+---
+
+## 10. NHÀ CUNG CẤP GỬI EMAIL (ST-22, ST-23)
+
+### Bối cảnh:
+Xác thực email đã có (`POST /auth/verify-email`), nhưng chưa chọn dịch vụ gửi mail. `MailService` (`backend/core/src/infrastructure/mail/mail.service.ts`) hiện chỉ có transport `log`: môi trường dev ghi email (kèm link) ra log server; production không gửi gì và log cảnh báo.
+
+### Các lựa chọn:
+- **A — SMTP (Gmail App Password / Mailtrap cho dev)** qua thư viện `nodemailer`: đơn giản, miễn phí ở quy mô capstone; cần thêm 1 thư viện (phải được nhóm đồng ý theo AGENTS §4).
+- **B — API dịch vụ (Resend / SendGrid / Brevo)** gọi bằng `fetch`: không thêm thư viện, có gói miễn phí, cần API key và tên miền gửi.
+
+### Đề xuất:
+B (Brevo hoặc Resend) để không thêm dependency; chỉ cần sửa `MailService.send`. Cho tới khi chốt: để `REQUIRE_EMAIL_VERIFICATION=false` để demo không bị chặn đăng nhập.
+
+### Quyết định cần phê duyệt:
+- Nhà cung cấp, địa chỉ người gửi, và có bật `REQUIRE_EMAIL_VERIFICATION=true` cho bản demo không.

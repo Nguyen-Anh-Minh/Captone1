@@ -9,6 +9,15 @@ import { JobDto } from './dto/job.dto';
 import { Bookmark } from './entities/bookmark.entity';
 import { JobPosting, JobSkill } from './entities/job-posting.entity';
 
+export interface JobSkillRequirement {
+  jobId: string;
+  jobTitle: string;
+  skillId: number;
+  skillName: string;
+  requirement: 'REQUIRED' | 'PREFERRED';
+  minProficiency: number | null;
+}
+
 @Injectable()
 export class JobsService {
   constructor(
@@ -92,6 +101,22 @@ export class JobsService {
   /** Moderation queue, oldest first (AD-04). */
   listPending(): Promise<JobPosting[]> {
     return this.jobs.find({ where: { status: 'PENDING' }, relations: { company: true, skills: { skill: true } }, order: { createdAt: 'ASC' } });
+  }
+
+  /** Skill requirements of open jobs, for the learning roadmap (ST-12): one job, or all when jobId is omitted. */
+  async openJobSkillRequirements(jobId?: string): Promise<JobSkillRequirement[]> {
+    const qb = this.jobs.manager.getRepository(JobSkill).createQueryBuilder('js')
+      .innerJoin('js.job', 'j').innerJoin('js.skill', 's')
+      .select(['js.job_id AS jobId', 'j.title AS jobTitle', 'js.skill_id AS skillId', 's.canonical_name AS skillName'])
+      .addSelect(['js.requirement AS requirement', 'js.min_proficiency AS minProficiency'])
+      .where(`j.status = 'PUBLISHED'`).andWhere('(j.expires_at IS NULL OR j.expires_at > UTC_TIMESTAMP(3))');
+    if (jobId) qb.andWhere('js.job_id = :jobId', { jobId });
+    const rows = await qb.getRawMany<JobSkillRequirement>();
+    return rows.map((r) => ({
+      ...r,
+      skillId: Number(r.skillId),
+      minProficiency: r.minProficiency == null ? null : Number(r.minProficiency),
+    }));
   }
 
   /** Job with its company, any status; null when it does not exist. */
