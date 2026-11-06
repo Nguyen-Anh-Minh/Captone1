@@ -127,9 +127,11 @@ export function ScPublicHeader({
   return (
     <header className="sticky top-0 z-40 border-b border-sc-line bg-white shadow-sm">
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
-        <Link href="/" aria-label="Về trang chủ" className="shrink-0 transition-opacity hover:opacity-90">
-          <BrandLogo variant="dark" size="sm" />
-        </Link>
+        <BrandLogo
+          variant="dark"
+          size="sm"
+          className="shrink-0 transition-opacity hover:opacity-90"
+        />
 
         <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex" aria-label="Menu chính">
           {navLinks}

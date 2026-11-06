@@ -20,7 +20,7 @@ class Settings:
     match_cache_ttl: int = int(os.getenv("MATCH_CACHE_TTL_SECONDS", str(24 * 3600)))
     llm_provider: str = os.getenv("LLM_PROVIDER", "")
     llm_api_key: str = os.getenv("LLM_API_KEY", "")
-    llm_model: str = os.getenv("LLM_MODEL", "")
+    llm_model: str = os.getenv("LLM_MODEL", "gemini-3.8-flash")
 
 
 settings = Settings()

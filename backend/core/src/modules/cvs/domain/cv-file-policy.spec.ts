@@ -12,8 +12,8 @@ describe('cvFileProblem', () => {
   });
 
   it('rejects files over 5 MB', () => {
-    expect(cvFileProblem(file(PDF, '%PDF', MAX_CV_BYTES + 1))).toBe('TOO_LARGE');
-    expect(cvFileProblem(file(PDF, '%PDF', MAX_CV_BYTES))).toBeNull();
+    expect(cvFileProblem(file(PDF, '%PDF-1.7', MAX_CV_BYTES + 1))).toBe('TOO_LARGE');
+    expect(cvFileProblem(file(PDF, '%PDF-1.7', MAX_CV_BYTES))).toBeNull();
   });
 
   it('rejects other MIME types', () => {

@@ -8,13 +8,13 @@ import { NotificationEventsConsumer } from './notification-events.consumer';
 
 describe('NotificationEventsConsumer', () => {
   let notifications: jest.Mocked<Pick<NotificationsService, 'notify'>>;
-  let cvs: jest.Mocked<Pick<CvsService, 'findVersionWithOwner'>>;
+  let cvs: jest.Mocked<Pick<CvsService, 'findVersionWithOwner' | 'syncParsedProfile'>>;
   let applications: jest.Mocked<Pick<ApplicationsService, 'findWithJob'>>;
   let consumer: NotificationEventsConsumer;
 
   beforeEach(() => {
     notifications = { notify: jest.fn() };
-    cvs = { findVersionWithOwner: jest.fn() };
+    cvs = { findVersionWithOwner: jest.fn(), syncParsedProfile: jest.fn() };
     applications = { findWithJob: jest.fn() };
     consumer = new NotificationEventsConsumer(
       {} as MessagingService,
@@ -31,6 +31,7 @@ describe('NotificationEventsConsumer', () => {
     expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({
       userId: 's1', type: 'CV_PARSED', body: '"My CV" v2 is ready.', dedupeKey: 'cv-parsed:v1:PARSED',
     }));
+    expect(cvs.syncParsedProfile).toHaveBeenCalledWith('v1');
   });
 
   it('cv.parsed FAILED asks the student to upload again', async () => {

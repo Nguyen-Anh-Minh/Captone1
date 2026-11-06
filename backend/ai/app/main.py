@@ -5,9 +5,8 @@ import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
- feat/be3-match-completion
-from .api.routes import health, match, chat
-from .api.routes import cv, health, match main
+
+from .api.routes import assistant, cv, health, match
 from .consumers.runner import run_consumers
 from .core.logging import configure_logging
 
@@ -23,6 +22,6 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="SSCIP AI Service", lifespan=lifespan)
 app.include_router(health.router)
-app.include_router(match.router) feat/be3-match-completion
-app.include_router(chat.router)
-app.include_router(cv.router) main
+app.include_router(match.router)
+app.include_router(cv.router)
+app.include_router(assistant.router)

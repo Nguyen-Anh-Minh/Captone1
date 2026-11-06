@@ -1,8 +1,6 @@
-import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
+import { IsOptional, IsString, IsUUID, MaxLength, MinLength } from 'class-validator';
 
 export class ChatDto {
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(1000)
-  message: string;
+  @IsString() @MinLength(1) @MaxLength(1000) message: string;
+  @IsOptional() @IsUUID() conversationId?: string;
 }

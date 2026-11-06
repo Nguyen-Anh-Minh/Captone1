@@ -1,4 +1,3 @@
-import { AssistantModule } from './modules/assistant/assistant.module';
 import { Controller, Get, Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ScheduleModule } from '@nestjs/schedule';
@@ -7,6 +6,7 @@ import { AuthGuard, Public } from './common/auth';
 import { dataSourceOptions } from './infrastructure/database/data-source';
 import { AdminModule } from './modules/admin/admin.module';
 import { ApplicationsModule } from './modules/applications/applications.module';
+import { AssistantModule } from './modules/assistant/assistant.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CompaniesModule } from './modules/companies/companies.module';
 import { CompetencyModule } from './modules/competency/competency.module';
@@ -30,8 +30,8 @@ class HealthController {
     ScheduleModule.forRoot(),
     TypeOrmModule.forRoot({ ...dataSourceOptions, migrationsRun: true }),
     InfrastructureModule, AuthModule, SkillsModule, ProfileModule, CvsModule, CompaniesModule, JobsModule, ApplicationsModule,
-    NotificationsModule, NotificationEventsModule, AdminModule, MatchModule, CompetencyModule, InterviewsModule,
     AssistantModule,
+    NotificationsModule, NotificationEventsModule, AdminModule, MatchModule, CompetencyModule, InterviewsModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
