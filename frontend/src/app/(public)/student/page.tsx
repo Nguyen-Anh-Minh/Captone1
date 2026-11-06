@@ -83,7 +83,7 @@ export default function StudentDashboardPage() {
         <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5">
           <h2 className="text-sm font-bold text-slate-900">Kỹ năng còn thiếu</h2>
           {gaps.isPending && <p className="text-xs text-slate-500">Đang tải…</p>}
-          {gaps.isError && <p className="text-xs text-slate-500">Chưa có lộ trình học — hãy cập nhật kỹ năng ở Hồ sơ năng lực.</p>}
+          {gaps.isError && <p className="text-xs text-slate-500">Chưa có lộ trình học — hãy cập nhật thông tin ở Hồ sơ.</p>}
           {gaps.isSuccess && gaps.data.length === 0 && <p className="text-xs text-slate-500">Bạn đã có đủ kỹ năng các tin đang mở yêu cầu.</p>}
           <div className="space-y-3">
             {gaps.data?.map((s) => (

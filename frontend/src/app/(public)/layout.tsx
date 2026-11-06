@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
-import { ScPublicHeader } from '@/components/sc/public-header';
 import { ScPublicFooter } from '@/components/sc/public-footer';
-import { NotificationBell } from '@/features/notifications/components/notification-bell';
+import { PortalHeader } from '@/app/portal-header';
 
 /**
  * FE-1 — Khu công khai theo UI Design Document v1.2: Header 1 (mục 2.1.1) + nội dung + Footer (mục 2.1.3).
@@ -10,7 +9,7 @@ import { NotificationBell } from '@/features/notifications/components/notificati
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-white">
-      <ScPublicHeader portal="candidate" actions={<NotificationBell />} />
+      <PortalHeader portal="candidate" />
       <main className="w-full flex-1">{children}</main>
       <ScPublicFooter />
     </div>

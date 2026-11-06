@@ -4,6 +4,7 @@ import {
 import { DataSource, EntityManager, Repository } from 'typeorm';
 import * as outbox from '../../infrastructure/messaging/outbox';
 import { StorageService } from '../../infrastructure/storage/storage.service';
+import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
 import { ProfileService } from '../profile/profile.service';
 import { CvsService } from './cvs.service';
 import { MAX_CV_BYTES } from './domain/cv-file-policy';
@@ -39,6 +40,7 @@ describe('CvsService.upload', () => {
       profiles as unknown as ProfileService,
       cvs as unknown as Repository<Cv>,
       {} as Repository<CvVersion>,
+      {} as AiClient,
     );
   });
 
@@ -92,6 +94,7 @@ describe('CvsService reads never expose the storage key', () => {
       {} as ProfileService,
       cvs as unknown as Repository<Cv>,
       { findOneBy: jest.fn().mockResolvedValue(version) } as unknown as Repository<CvVersion>,
+      {} as AiClient,
     );
   });
 

@@ -12,6 +12,7 @@ SECTION_HEADINGS = {
     "experience": ["experience", "work experience", "kinh nghiệm", "kinh nghiệm làm việc"],
     "projects": ["projects", "dự án"],
     "skills": ["skills", "technical skills", "kỹ năng"],
+    "languages": ["languages", "language", "ngoại ngữ", "ngôn ngữ"],
     "certifications": ["certifications", "certificates", "chứng chỉ"],
 }
 _YEAR_RANGE = re.compile(r"(20\d{2}|19\d{2})\s*[-–]\s*(20\d{2}|19\d{2}|present|nay|hiện tại)", re.I)
@@ -69,11 +70,16 @@ def ats_score(sections: dict[str, str], text: str) -> int:
 def parse_cv(text: str, skills: SkillDictionary) -> tuple[dict[str, Any], dict[int, str]]:
     """Rule-based parse. The LLM (if enabled) can enrich parsed_data; skills always go through the dictionary."""
     sections = split_sections(text)
-    found = skills.find_in_text(sections.get("skills") or text)
-    for sid, key in skills.find_in_text(text).items():  # skills mentioned elsewhere in the CV
-        found.setdefault(sid, key)
+    skill_text = "\n".join(part for part in (sections.get("skills"), sections.get("languages")) if part)
+    search_text = skill_text or text
+    found: dict[int, str] = {}
+    for line in search_text.splitlines():
+        for skill_id, _ in skills.find_in_text(line).items():
+            found.setdefault(skill_id, line.strip()[:300])
     parsed = {
-        "sections": {k: v[:4000] for k, v in sections.items() if k != "header"},
+        # Preserve the text under detected headings verbatim. Core displays these
+        # extracted facts to the CV owner; it does not infer profile preferences.
+        "sections": {k: v[:4000] for k, v in sections.items() if v.strip()},
         "experience_months": estimate_experience_months(sections.get("experience", "")),
         "raw_text": text[:20000],
         "skills": [skills.names[sid] for sid in found],

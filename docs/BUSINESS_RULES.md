@@ -25,6 +25,12 @@ stateDiagram-v2
 - Chỉ PDF/DOCX (kiểm tra mimetype + magic bytes) → sai **415**; > 5 MB → **413**.
 - Mỗi lần upload tạo version mới (`versionNo` tăng), lưu file + version + outbox trong 1 transaction.
 - Chỉ chủ CV xem được; file chỉ qua signed URL 5 phút.
+- Mỗi sinh viên có tối đa một CV đang hoạt động. Upload file mới tạo version mới trong CV đó; không tạo CV container thứ hai. Backend tuần tự hóa thao tác tạo theo account và trả `409` nếu đã tồn tại CV hoạt động.
+- Chủ CV được đổi tên bằng `PATCH /cvs/:cvId` và xóa bằng `DELETE /cvs/:cvId`. Xóa là soft-delete (`deleted_at`): CV biến mất khỏi danh sách hoạt động, còn các version được giữ để không phá tham chiếu từ application/match history. Version của CV đã xóa không được dùng cho match/ứng tuyển mới; lịch sử cũ vẫn đọc được.
+- Khi AI parse CV thành công, Core đồng bộ nội dung các mục trích nguyên văn trong CV vào `student_profiles.cv_facts` và kỹ năng có trong CV vào `student_skills`; chỉ giữ kỹ năng tìm thấy trong version mới nhất và lưu nguồn version. Cấp độ/số năm đã do sinh viên khai báo được giữ lại với kỹ năng còn xuất hiện; nếu CV có kỹ năng mới mà chưa khai báo mức độ thì proficiency để `NULL`, không tự gán cấp độ. Các trường định hướng `headline`, `field`, `location`, `summary` vẫn do sinh viên xác nhận, không suy ra từ CV.
+- Nếu sinh viên không có CV version đã phân tích thuộc CV đang hoạt động, `/student/profile` hiển thị danh sách kỹ năng rỗng; FE chỉ hiển thị kỹ năng có `source_cv_version_id` khớp version parse mới nhất. Trang không hiển thị văn bản trích từ CV hay cấp độ kỹ năng. Dữ liệu seed cũ không được hiển thị như dữ liệu thực của sinh viên.
+- Ứng tuyển chỉ được xác nhận sau khi Core tạo application thành công. FE đọc `GET /applications/me` để hiện “Đã ứng tuyển” và khóa nút; Core vẫn chặn đơn trùng và trả `409` làm nguồn chuẩn.
+- Headline, chuyên ngành định hướng và địa điểm mong muốn là lựa chọn của sinh viên, không tự điền từ CV. Học vấn/kinh nghiệm/dự án/chứng chỉ cần hợp đồng trích xuất riêng có bằng chứng trước khi cập nhật vào hồ sơ.
 - PII được che trước khi gửi LLM.
 
 ## 3. Job posting

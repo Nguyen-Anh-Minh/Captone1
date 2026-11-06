@@ -23,6 +23,21 @@ export interface Cv {
   versions?: CvVersion[];
 }
 
+export interface CvExtractedSkill {
+  id: number;
+  name: string;
+  confidence: number | null;
+  evidence: string | null;
+  /** Current student-declared level, or null when the skill is not in the profile yet. */
+  proficiency: number | null;
+}
+
+export interface CvSkillExtraction {
+  versionId: string;
+  status: ParseStatus | 'NOT_FOUND';
+  skills: CvExtractedSkill[];
+}
+
 export interface SkillGapItem {
   name: string;
   category?: string;

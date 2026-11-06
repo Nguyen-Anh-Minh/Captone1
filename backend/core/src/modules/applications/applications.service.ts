@@ -40,7 +40,7 @@ export class ApplicationsService {
     const job = await this.jobs.findWithCompany(dto.jobId);
     if (!job) throw new NotFoundException('Job not found');
     if (!isJobOpen(job)) throw new UnprocessableEntityException('Job is not accepting applications');
-    const cv = await this.cvs.findVersionWithOwner(dto.cvVersionId);
+      const cv = await this.cvs.findVersionWithOwner(dto.cvVersionId, true);
     if (!cv || cv.studentId !== studentId) throw new ForbiddenException('CV version not owned');
     if (await this.apps.exist({ where: { studentId, jobId: dto.jobId } })) throw new ConflictException('Already applied');
 

@@ -12,6 +12,7 @@ export const jobKeys = {
   cvOptions: ['jobs', 'cv-options'] as const,
   match: (cvVersionId: string, jobId: string) => ['jobs', 'match', cvVersionId, jobId] as const,
   gaps: ['jobs', 'skill-gaps'] as const,
+  applications: ['applications', 'me'] as const,
 };
 
 function toParams(query: JobQuery): URLSearchParams {
@@ -88,6 +89,18 @@ export function useCvOptions(enabled: boolean) {
   });
 }
 
+/** Applied job ids are sourced from the student's persisted applications (GET /applications/me). */
+export function useAppliedJobIds(enabled: boolean) {
+  return useQuery({
+    queryKey: jobKeys.applications,
+    queryFn: async () => {
+      const applications = await apiClient<{ jobId: string }[]>('/applications/me');
+      return applications.map((application) => application.jobId);
+    },
+    enabled,
+  });
+}
+
 /** Match của 1 CV version với tin (GET /match). Chỉ gọi khi đã có CV version. */
 export function useMatch(cvVersionId: string | undefined, jobId: string) {
   return useQuery({
@@ -104,7 +117,7 @@ export function useApply() {
   return useMutation({
     mutationFn: (body: { jobId: string; cvVersionId: string; coverLetter?: string }) =>
       apiClient<{ id: string }>('/applications', { method: 'POST', body: JSON.stringify(body) }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['applications'] }),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: jobKeys.applications }),
   });
 }
 

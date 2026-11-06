@@ -33,6 +33,7 @@ export class NotificationEventsConsumer implements OnApplicationBootstrap {
     if (!found) return;
     const v = found.version;
     const parsed = e.status === 'PARSED';
+    if (parsed) await this.cvs.syncParsedProfile(e.cvVersionId);
     await this.notifications.notify({
       userId: found.studentId, type: 'CV_PARSED',
       title: parsed ? 'Your CV has been analysed' : 'CV analysis failed',

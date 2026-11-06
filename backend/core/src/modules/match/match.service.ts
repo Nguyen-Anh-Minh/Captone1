@@ -18,7 +18,7 @@ export class MatchService {
    * which serves from Redis or calls OKF through the OKF Adapter (Design §3.4).
    */
   async get(studentId: string, cvVersionId: string, jobId: string) {
-    const found = await this.cvs.findVersionWithOwner(cvVersionId);
+    const found = await this.cvs.findVersionWithOwner(cvVersionId, true);
     if (!found) throw new NotFoundException('CV version not found');
     if (found.studentId !== studentId) throw new ForbiddenException();
     const { parseStatus } = found.version;

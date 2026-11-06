@@ -6,6 +6,7 @@ export class StudentSkill {
   @PrimaryColumn({ name: 'student_id', type: 'uuid' }) studentId: string;
   @PrimaryColumn({ name: 'skill_id', type: 'int' }) skillId: number;
   @ManyToOne(() => Skill) @JoinColumn({ name: 'skill_id' }) skill: Skill;
-  @Column({ type: 'smallint' }) proficiency: number;
+  @Column({ name: 'source_cv_version_id', type: 'char', length: 36, nullable: true }) sourceCvVersionId: string | null;
+  @Column({ type: 'smallint', nullable: true }) proficiency: number | null;
   @Column({ type: 'decimal', precision: 3, scale: 1, nullable: true }) years: string | null;
 }

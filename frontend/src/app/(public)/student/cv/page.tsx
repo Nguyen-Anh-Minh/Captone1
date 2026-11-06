@@ -9,7 +9,7 @@ export const metadata = { title: 'CV của tôi | Smart Career' };
 /**
  * FE-1 — CV Management (UI Design Document v1.2, mục 2.1.10), nối API thật:
  * CV + phiên bản + trạng thái phân tích + tải xuống qua `features/cvs` (Core /cvs, BE-1).
- * "Mong muốn công việc" và "Kỹ năng" nằm ở Hồ sơ năng lực (/student/profile — GET/PUT /students/me/profile, skills),
+ * "Mong muốn công việc" và "Kỹ năng" nằm ở Hồ sơ (/student/profile — GET/PUT /students/me/profile, skills),
  * không lưu tạm phía client nữa.
  */
 export default function StudentCvPage() {
@@ -18,7 +18,7 @@ export default function StudentCvPage() {
       <div>
         <h1 className="text-2xl font-extrabold text-sc-ink">CV của tôi</h1>
         <p className="mt-1 text-sm text-sc-muted">
-          Tải CV để AI phân tích kỹ năng, tính độ phù hợp với từng việc làm và gợi ý lộ trình học.
+          Kỹ năng có trong CV sẽ tự cập nhật vào hồ sơ sau khi phân tích hoàn tất.
         </p>
       </div>
 
@@ -28,9 +28,9 @@ export default function StudentCvPage() {
         <aside className="space-y-4 lg:sticky lg:top-36 lg:self-start">
           <ScCard className="p-5">
             <UserRound className="h-6 w-6 text-sc-primary" strokeWidth={1.7} />
-            <h2 className="mt-2 text-sm font-bold text-sc-ink">Hồ sơ năng lực & kỹ năng</h2>
+            <h2 className="mt-2 text-sm font-bold text-sc-ink">Hồ sơ</h2>
             <p className="mt-1 text-xs leading-relaxed text-sc-muted">
-              Vị trí mong muốn, ngành, địa điểm và kỹ năng (mức 1–5) dùng để tính độ phù hợp và lộ trình học.
+              Kỹ năng trong CV được cập nhật tự động; vị trí mong muốn, ngành và địa điểm do bạn xác nhận.
             </p>
             <Link href="/student/profile" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-sc-primary hover:underline">
               Cập nhật hồ sơ <ArrowRight className="h-3.5 w-3.5" />
