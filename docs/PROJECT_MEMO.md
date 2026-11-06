@@ -55,12 +55,21 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 | Web 4.3: `useCurrentUser` (`/auth/me`), `useLogout` (gọi `/auth/logout`, xoá session + cache), thông báo lỗi auth tiếng Việt, refresh hỏng → `/login?next=`, `PortalShell` nhận `account`/`onLogout` và được ghép ở `src/app/portal-frame.tsx` (shared không import feature), login chuyển hướng nếu đã đăng nhập (ghi lại cookie role để tránh vòng lặp) | DONE | 2026-10-29 · cùng branch `feat/web-shared-ui`, chưa commit. lint + build pass. Chưa thử đăng nhập thật (Docker tắt) |
 | Web 5.1: Student hồ sơ & kỹ năng (`/student/profile`, `features/profile`: form hồ sơ, danh sách kỹ năng, thêm từ catalog mức 1–5 + số năm, xoá có ConfirmDialog, toast) | DONE | 2026-10-29 · cùng branch `feat/web-shared-ui`, chưa commit. lint + build pass. Chưa thử với Core thật |
 | Web: Student / Employer / Admin portal (phần còn lại) | TODO | tiếp 5.2 |
+| BE-3: đọc CV, `/match`, `/assistant/chat`, skill gap | TODO | task BE3.1–BE3.6 ở mục 6; code có sẵn nhưng PARTIAL/MISSING |   
 
 ## 6. NEXT TASK
 *Đề xuất trước 5.2 (chờ user chọn):* làm lại giao diện theo `docs/prompts/UI_REDESIGN_PROMPT.md` — giai đoạn R0 (cập nhật DESIGN_SYSTEM.md, chờ duyệt) → R5. Nếu làm, R0–R4 đi trước 5.2.
 
 **Phase 5 – Task 5.2:** Student — CV (`/student/cvs`): `features/cvs` dùng `GET/POST /cvs`, `POST /cvs/consent`, `POST /cvs/:cvId/versions` (multipart `file`, 202), `GET /cvs/:cvId/versions/:versionId` (có `downloadUrl` 5 phút). Màn: danh sách CV + version với `StatusBadge kind="cv"`; tạo CV (tên ≤ 120); upload: kiểm tra client PDF/DOCX ≤ 5 MB trước khi gửi, nếu 428 → mở `Dialog` thông báo xử lý AI (nội dung theo OPEN_DECISIONS §4, chưa chốt → ghi "TBD" rõ ràng) → đồng ý gọi consent rồi upload lại; trạng thái UPLOADED/PARSING tự refetch mỗi 5 s cho tới PARSED/FAILED (`refetchInterval` có điều kiện); nút "Tải xuống" mở `downloadUrl`. `apiClient` cần hỗ trợ FormData (đã bỏ content-type khi body là FormData — kiểm tra). Thêm "CV" vào nav STUDENT. Đọc: Core `modules/cvs/*`, BUSINESS_RULES §2, FEATURE_MAP. Chạy lint + build.
 *Còn treo: commit + mở PR cho Task 4.2, 4.3, 5.1 (branch `feat/web-shared-ui`). Thử với Core thật khi có Docker.*
+**BE-3 (song song Phase 5 — do BE-3 phụ trách):**
+- **BE3.1:** Chốt LLM provider vào `OPEN_DECISIONS.md` §2 (Gemini + fallback Mock, hoặc theo quyết định nhóm). Ghi rõ biến môi trường `LLM_PROVIDER`, `LLM_API_KEY`.
+- **BE3.2:** Hoàn thiện đọc CV — consumer RabbitMQ idempotent theo `cv_version_id` (`backend/ai/app/consumers/cv_uploaded.py`), parse PDF/DOCX qua `pdfplumber`/`python-docx` trong `run_in_executor` (`services/cv_parser.py`), chuẩn hóa skill bằng `rapidfuzz` + alias (`services/skill_normalizer.py`). Chạy thật với RabbitMQ: upload CV → `UPLOADED → PARSING → PARSED|FAILED`; upload trùng 2 lần → không tạo dữ liệu trùng. Không log nội dung CV.
+- **BE3.3:** Hoàn thiện `GET /match` — bỏ nhãn `STUB-NOT-OKF` khi OKF thật sẵn sàng (nếu chưa, giữ nhãn); trả thêm `matchedSkills`/`missingSkills` (dùng bảng `match_skill_details`); cache Redis đúng key `match:{cvVersion}:{jobId}:{jobRevision}:{modelVersion}`, TTL 24h (P-04). Đọc `modules/match/*`, `services/matching.py`, `adapters/okf/{contract,stub}.py`.
+- **BE3.4:** Thêm `POST /assistant/chat` — route public ở Core, gọi AI qua `infrastructure/ai-client`; AI dùng `LlmGateway` (mask PII qua `core/pii.py` trước khi gửi LLM); lưu lịch sử chat vào bảng `assistant_messages` (**gửi thiết kế bảng cho BE-2 trước**, không tự viết migration); AI lỗi → response thân thiện, không treo trang.
+- **BE3.5:** Expose service gợi ý kỹ năng thiếu cho BE-1 (`services/skill_gap.py`) — hợp đồng `getMissingSkills(userId) → string[]`. BE-1 gọi qua service, không truy cập thẳng bảng AI.
+- **BE3.6:** Ghép nối, kiểm luồng #2 (CV & % phù hợp) và #5 (AI) theo bảng GHÉP NỐI trong `PHAN_CONG.md`; tối ưu cache Redis + xử lý lỗi AI thân thiện.
+*Lưu ý: mỗi task nhỏ tạo nhánh riêng `feat/be3-<tên>`, mở PR, 1 người review, CI xanh mới merge. Cập nhật mục 5 + 10 sau mỗi task.*
 
 ## 7. Lộ trình (mỗi dòng = 1 task nhỏ, làm tuần tự)
 **Phase 0 – Nền tảng tài liệu**
@@ -129,3 +138,4 @@ Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 - 2026-10-29 · 1.1 MySQL compose · docker-compose.yml, .env.example · `docker compose config` OK
 - 2026-10-29 · Phase 0 (0.1–0.3) · docs/ARCHITECTURE, FEATURE_MAP, BUSINESS_RULES, CODE_CONVENTIONS, TESTING_AND_QUALITY, DESIGN_SYSTEM · docs only
 - 2026-10-29 · Tạo AGENTS.md, CLAUDE.md, PROJECT_MEMO.md, prompt tái thiết kế · docs only · n/a
+- 2026-11-05 · BE-3 khởi động: đọc tài liệu, xác định 6 task BE-3, thêm vào NEXT TASK · docs only
