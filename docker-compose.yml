@@ -2,7 +2,6 @@ name: sscip
 services:
   mysql:
     image: mysql:8.4
-    # Schema is created by TypeORM migrations in the Core Service (ADR-05), not by init scripts.
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_0900_ai_ci
@@ -56,14 +55,12 @@ services:
     build: ./backend/core
     env_file: .env
     environment:
-      NODE_ENV: development   # local: migrations 0002/0006 create the demo accounts + data
-      DATABASE_URL: mysql://${MYSQL_USER:-sscip}:${MYSQL_PASSWORD:-sscip}@mysql:3306/${MYSQL_DATABASE:-sscip}
-      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
-      REDIS_URL: redis://redis:6379
-      AI_SERVICE_URL: http://ai:8000
-      WEB_ORIGIN: http://localhost:3000
-      S3_ENDPOINT: http://minio:9000
-      S3_PUBLIC_ENDPOINT: http://localhost:9000   # host in signed CV download links (browser side)
+      DATABASE_URL: "mysql://${MYSQL_USER:-sscip}:${MYSQL_PASSWORD:-sscip}@mysql:3306/${MYSQL_DATABASE:-sscip}"
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+      REDIS_URL: "redis://redis:6379"
+      AI_SERVICE_URL: "http://ai:8000"
+      WEB_ORIGIN: "http://localhost:3000"
+      S3_ENDPOINT: "http://minio:9000"
     ports: ["3001:3001"]
     depends_on:
       mysql: { condition: service_healthy }
@@ -73,11 +70,11 @@ services:
     build: ./backend/ai
     env_file: .env
     environment:
-      DATABASE_URL: mysql://${MYSQL_USER:-sscip}:${MYSQL_PASSWORD:-sscip}@mysql:3306/${MYSQL_DATABASE:-sscip}
-      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
-      REDIS_URL: redis://redis:6379/0
-      S3_ENDPOINT: http://minio:9000
-    expose: ["8000"]          # internal only: not published to the host (Design 2.8)
+      DATABASE_URL: "mysql://${MYSQL_USER:-sscip}:${MYSQL_PASSWORD:-sscip}@mysql:3306/${MYSQL_DATABASE:-sscip}"
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672/"
+      REDIS_URL: "redis://redis:6379/0"
+      S3_ENDPOINT: "http://minio:9000"
+    expose: ["8000"]
     depends_on:
       mysql: { condition: service_healthy }
       rabbitmq: { condition: service_healthy }
@@ -86,7 +83,7 @@ services:
     build:
       context: ./frontend
       args:
-        NEXT_PUBLIC_API_URL: http://localhost:3001/api/v1
+        NEXT_PUBLIC_API_URL: "http://localhost:3001/api/v1"
     ports: ["3000:3000"]
     depends_on: [core]
 
