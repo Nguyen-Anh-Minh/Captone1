@@ -1,277 +1,194 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
-  Search,
-  MapPin,
-  FileText,
+  ArrowRight,
   Briefcase,
-  Lightbulb,
-  TrendingUp,
+  Building2,
+  Cpu,
+  HeartPulse,
+  Landmark,
+  MapPin,
+  Palette,
+  PenTool,
+  Search,
+  Users,
 } from 'lucide-react';
-import { MatchBadge } from '@/components/ui/match-badge';
+import { ScRoleSelectDialog } from '@/components/sc/role-select-dialog';
+import { getSession } from '@/lib/auth/session';
 
-const FEATURED_JOBS = [
-  {
-    id: 'fpt-1',
-    title: 'IT Support',
-    company: 'FPT Software',
-    logoBg: 'bg-[#9A3412]',
-    logoText: 'FPT',
-    location: 'Đà Nẵng',
-    jobType: 'Full-time',
-    matchScore: 92,
-  },
-  {
-    id: 'vng-1',
-    title: 'Software Tester',
-    company: 'VNG Corporation',
-    logoBg: 'bg-[#C2410C]',
-    logoText: 'VNG',
-    location: 'Hà Nội',
-    jobType: 'Full-time',
-    matchScore: 87,
-  },
-  {
-    id: 'tma-1',
-    title: 'Business Analyst',
-    company: 'TMA Solutions',
-    logoBg: 'bg-[#0284C7]',
-    logoText: 'TMA',
-    location: 'Hồ Chí Minh',
-    jobType: 'Full-time',
-    matchScore: 85,
-  },
-  {
-    id: 'nash-1',
-    title: 'Frontend Developer',
-    company: 'NashTech',
-    logoBg: 'bg-[#B91C1C]',
-    logoText: 'Nash',
-    location: 'Đà Nẵng',
-    jobType: 'Full-time',
-    matchScore: 80,
-  },
+/**
+ * FE-1 — Trang chủ theo UI Design Document v1.2, mục 2.1.4:
+ * 1. Header 1 (qua layout)  2. Hero: ảnh nền thành phố + lớp phủ tối
+ * 3. Tiêu đề "Tìm công việc phù hợp với bạn" (2.5rem, đậm, trắng)
+ * 4. Mô tả trắng  5. Thanh tìm kiếm (2 ô + "Tìm kiếm")
+ * 6. "Top ngành nghề nổi bật": 8 thẻ ngành (icon + tên + số việc làm)
+ * 7. "Nhà tuyển dụng nổi bật": 5 logo (FPT Software, SHB, LG, MB, GREEN SM)
+ * 8. Footer (qua layout). Thêm: Role Selection modal (mục 2.1.8) cho khách.
+ */
+
+const INDUSTRIES = [
+  { name: 'CNTT & Phần mềm', jobs: '1274 việc làm', icon: Cpu },
+  { name: 'Kinh doanh', jobs: '1043 việc làm', icon: Briefcase },
+  { name: 'Marketing', jobs: '862 việc làm', icon: PenTool },
+  { name: 'Kế toán', jobs: '721 việc làm', icon: Landmark },
+  { name: 'Nhân sự', jobs: '540 việc làm', icon: Users },
+  { name: 'Thiết kế', jobs: '418 việc làm', icon: Palette },
+  { name: 'Kỹ thuật', jobs: '386 việc làm', icon: Building2 },
+  { name: 'Y tế', jobs: '254 việc làm', icon: HeartPulse },
 ];
 
-const POPULAR_SKILLS = ['Python', 'SQL', 'Javascript', 'React', 'Java', 'AWS'];
-
-const MISSING_SKILLS = [
-  { name: 'SQL', score: 85 },
-  { name: 'Python', score: 70 },
-  { name: 'React', score: 40 },
+const COMPANIES = [
+  { name: 'FPT Software', abbr: 'FPT', bg: 'bg-[#0F4C81]' },
+  { name: 'SHB', abbr: 'SHB', bg: 'bg-[#0B6E4F]' },
+  { name: 'LG Electronics', abbr: 'LG', bg: 'bg-[#A50034]' },
+  { name: 'MB Bank', abbr: 'MB', bg: 'bg-[#1D4ED8]' },
+  { name: 'GREEN SM', abbr: 'GSM', bg: 'bg-[#15803D]' },
 ];
 
 export default function HomePage() {
+  const router = useRouter();
   const [keyword, setKeyword] = useState('');
   const [location, setLocation] = useState('');
+  // Role Selection (mục 2.1.8): tự mở 1 lần sau khi vào trang chủ nếu khách chưa đăng nhập.
+  const [roleDialogOpen, setRoleDialogOpen] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if (!getSession()) setRoleDialogOpen(true);
+    }, 800);
+    return () => clearTimeout(t);
+  }, []);
+
+  function submitSearch(e: React.FormEvent) {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (keyword.trim()) params.set('q', keyword.trim());
+    if (location.trim()) params.set('location', location.trim());
+    router.push(params.toString() ? `/jobs?${params.toString()}` : '/jobs');
+  }
 
   return (
-    <div className="space-y-10">
-      {/* 1. Hero Section with Cityscape Silhouette Backdrop */}
-      <section className="relative overflow-hidden rounded-b-2xl bg-gradient-to-b from-[#102252] via-[#162E6B] to-[#1E3A8A] text-white pt-14 pb-24 px-4 sm:px-6 text-center">
-        {/* Cityscape Silhouette Vector */}
-        <div className="absolute inset-x-0 bottom-0 h-44 opacity-20 pointer-events-none flex items-end justify-center">
-          <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 200">
+    <div className="bg-white">
+      {/* ===== Hero: ảnh nền thành phố + lớp phủ tối (mục 2.1.4.2) ===== */}
+      <section className="relative overflow-hidden bg-sc-primary text-white">
+        {/* Skyline thành phố vector + lớp phủ tối */}
+        <div className="pointer-events-none absolute inset-0 opacity-25" aria-hidden="true">
+          <svg className="absolute bottom-0 h-48 w-full" preserveAspectRatio="none" viewBox="0 0 1200 200">
             <path
-              fill="#FFFFFF"
+              fill="#000000"
               d="M0,200 L0,140 L50,140 L50,100 L90,100 L90,140 L130,140 L130,60 L180,60 L180,140 L230,140 L230,90 L280,90 L280,140 L340,140 L340,40 L400,40 L400,140 L470,140 L470,70 L530,70 L530,140 L600,140 L600,30 L660,30 L660,140 L720,140 L720,80 L780,80 L780,140 L840,140 L840,50 L910,50 L910,140 L970,140 L970,100 L1030,100 L1030,140 L1090,140 L1090,70 L1150,70 L1150,140 L1200,140 L1200,200 Z"
             />
           </svg>
+          <svg className="absolute bottom-0 h-28 w-full opacity-70" preserveAspectRatio="none" viewBox="0 0 1200 100">
+            <path fill="#000000" d="M0,100 L0,60 L80,60 L80,30 L160,30 L160,60 L260,60 L260,10 L340,10 L340,60 L460,60 L460,40 L560,40 L560,60 L700,60 L700,20 L780,20 L780,60 L900,60 L900,45 L1000,45 L1000,60 L1200,60 L1200,100 Z" />
+          </svg>
         </div>
+        <div className="absolute inset-0 bg-black/30" aria-hidden="true" />
 
-        <div className="relative z-10 max-w-4xl mx-auto space-y-4">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        <div className="relative z-10 mx-auto max-w-4xl space-y-5 px-4 pb-24 pt-16 text-center sm:pt-20">
+          <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-[2.5rem]">
             Tìm công việc phù hợp với bạn
           </h1>
-          <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-white/90">
             Khám phá cơ hội nghề nghiệp, phân tích kỹ năng và định hướng phát triển nghề nghiệp.
           </p>
 
-          {/* Floating Search Bar */}
+          {/* Thanh tìm kiếm: 2 ô + nút (mục 2.1.4.5) */}
           <form
-            onSubmit={(e) => e.preventDefault()}
-            className="mt-6 flex flex-col md:flex-row items-center bg-white rounded-xl md:rounded-full p-2 shadow-modal border border-white/20 max-w-3xl mx-auto text-slate-700"
+            onSubmit={submitSearch}
+            role="search"
+            aria-label="Tìm việc làm"
+            className="mx-auto mt-8 flex max-w-3xl flex-col items-stretch gap-2 rounded-[8px] bg-white p-2 text-sc-ink shadow-modal md:flex-row md:items-center md:rounded-full"
           >
-            <div className="flex items-center gap-2.5 px-4 py-2 w-full flex-1">
-              <Search className="h-4 w-4 text-slate-400 shrink-0" />
+            <div className="flex flex-1 items-center gap-2.5 px-4 py-2">
+              <Search className="h-4 w-4 shrink-0 text-sc-muted" strokeWidth={1.8} />
               <input
                 type="text"
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
                 placeholder="Vị trí, kỹ năng hoặc từ khóa"
-                className="w-full text-xs sm:text-sm bg-transparent border-none outline-none placeholder:text-slate-400"
+                aria-label="Vị trí, kỹ năng hoặc từ khóa"
+                className="w-full bg-transparent text-sm outline-none placeholder:text-sc-placeholder"
               />
             </div>
-
-            <div className="hidden md:block h-7 w-[1px] bg-slate-200" />
-
-            <div className="flex items-center gap-2.5 px-4 py-2 w-full md:w-60">
-              <MapPin className="h-4 w-4 text-slate-400 shrink-0" />
+            <div className="hidden h-7 w-px bg-sc-line md:block" />
+            <div className="flex items-center gap-2.5 px-4 py-2 md:w-56">
+              <MapPin className="h-4 w-4 shrink-0 text-sc-muted" strokeWidth={1.8} />
               <input
                 type="text"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="Địa điểm"
-                className="w-full text-xs sm:text-sm bg-transparent border-none outline-none placeholder:text-slate-400"
+                aria-label="Địa điểm"
+                className="w-full bg-transparent text-sm outline-none placeholder:text-sc-placeholder"
               />
             </div>
-
             <button
-              type="button"
-              disabled
-              className="w-full md:w-auto px-8 py-2.5 bg-[#162E6B] opacity-90 text-white rounded-lg md:rounded-full text-xs sm:text-sm font-bold shadow-md cursor-not-allowed shrink-0"
-              title="Nút tạm thời khóa theo yêu cầu"
+              type="submit"
+              className="shrink-0 rounded-[4px] bg-sc-primary px-8 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sc-primary-hover md:rounded-full"
             >
-              Tìm việc
+              Tìm kiếm
             </button>
           </form>
         </div>
       </section>
 
-      {/* 2. 4 Feature Cards Bar (Overlapping container) - Non clickable per request */}
-      <section className="max-w-6xl mx-auto px-4 -mt-16 relative z-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-white rounded-2xl p-4 shadow-card border border-slate-200">
-          <div
-            className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-white cursor-not-allowed select-none opacity-90"
-            title="Tạm khóa để bạn kiểm tra Đăng ký / Đăng nhập"
-          >
-            <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-              <FileText className="h-5 w-5" />
-            </div>
-            <span className="font-bold text-xs sm:text-sm text-slate-800">
-              AI phân tích CV
-            </span>
-          </div>
-
-          <div
-            className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-white cursor-not-allowed select-none opacity-90"
-            title="Tạm khóa để bạn kiểm tra Đăng ký / Đăng nhập"
-          >
-            <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-              <Briefcase className="h-5 w-5" />
-            </div>
-            <span className="font-bold text-xs sm:text-sm text-slate-800">
-              Gợi ý việc làm
-            </span>
-          </div>
-
-          <div
-            className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-white cursor-not-allowed select-none opacity-90"
-            title="Tạm khóa để bạn kiểm tra Đăng ký / Đăng nhập"
-          >
-            <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-              <Lightbulb className="h-5 w-5" />
-            </div>
-            <span className="font-bold text-xs sm:text-sm text-slate-800">
-              Phân tích kỹ năng
-            </span>
-          </div>
-
-          <div
-            className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-white cursor-not-allowed select-none opacity-90"
-            title="Tạm khóa để bạn kiểm tra Đăng ký / Đăng nhập"
-          >
-            <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-              <TrendingUp className="h-5 w-5" />
-            </div>
-            <span className="font-bold text-xs sm:text-sm text-slate-800">
-              Xu hướng tuyển dụng
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Việc làm nổi bật Section */}
-      <section className="max-w-6xl mx-auto px-4">
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="text-lg font-bold text-slate-900">Việc làm nổi bật</h2>
-            <span className="text-xs font-semibold text-slate-400 cursor-not-allowed select-none">
-              Xem tất cả →
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {FEATURED_JOBS.map((job) => (
-              <div
-                key={job.id}
-                className="rounded-xl border border-slate-200 p-3.5 flex flex-col justify-between space-y-3 bg-white cursor-not-allowed select-none"
-                title="Tạm khóa để kiểm tra Đăng ký / Đăng nhập"
-              >
-                <div className="flex items-start gap-3">
-                  <div
-                    className={`h-11 w-11 rounded-lg ${job.logoBg} text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs`}
-                  >
-                    {job.logoText}
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-bold text-xs sm:text-sm text-slate-900 truncate">
-                      {job.title}
-                    </h3>
-                    <p className="text-[11px] text-slate-500 truncate">{job.company}</p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">
-                      {job.location} · {job.jobType}
-                    </p>
-                  </div>
-                </div>
-
-                <div>
-                  <MatchBadge score={job.matchScore} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Bottom Grid (2 Cards) */}
-      <section className="max-w-6xl mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {/* Left Card: Navy Blue Card */}
-          <div className="rounded-2xl bg-[#162E6B] text-white p-6 sm:p-7 shadow-sm space-y-4 flex flex-col justify-between">
-            <div>
-              <h3 className="font-bold text-base sm:text-lg">Kỹ năng đang được tuyển dụng nhiều</h3>
-              <p className="text-xs text-slate-300 mt-1">Các công nghệ có tần suất xuất hiện cao nhất thị trường</p>
-            </div>
-
-            <div className="flex flex-wrap gap-2 pt-2">
-              {POPULAR_SKILLS.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full bg-white text-[#162E6B] px-4 py-1 text-xs font-bold shadow-sm cursor-not-allowed select-none"
-                  style={{ color: '#162E6B' }}
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Card: White Card with Progress Bars */}
-          <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-sm space-y-4 flex flex-col justify-between">
-            <h3 className="font-bold text-base sm:text-lg text-slate-900">Bạn đang thiếu kỹ năng nào?</h3>
-
-            <div className="space-y-3">
-              {MISSING_SKILLS.map((s) => (
-                <div key={s.name} className="flex items-center gap-3 text-xs font-semibold text-slate-700">
-                  <span className="w-16 shrink-0">{s.name}</span>
-                  <div className="flex-1 bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                    <div className="bg-[#162E6B] h-full rounded-full" style={{ width: `${s.score}%` }} />
-                  </div>
-                  <span className="w-10 text-right font-mono text-slate-500">{s.score}%</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-2">
-              <span className="text-xs font-bold text-slate-400 cursor-not-allowed select-none">
-                Xem chi tiết →
+      {/* ===== Top ngành nghề nổi bật (mục 2.1.4.6–7): 8 thẻ ngành ===== */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <h2 className="text-2xl font-extrabold text-sc-ink">Top ngành nghề nổi bật</h2>
+        <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
+          {INDUSTRIES.map((ind) => (
+            <button
+              key={ind.name}
+              type="button"
+              onClick={() => router.push(`/jobs?q=${encodeURIComponent(ind.name)}`)}
+              className="group flex flex-col items-start gap-3 rounded-[8px] border border-sc-line bg-white p-4 text-left transition-all hover:border-sc-primary hover:shadow-[0_4px_16px_rgba(21,49,120,0.10)]"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-[8px] bg-sc-surface text-sc-primary transition-colors group-hover:bg-sc-primary group-hover:text-white">
+                <ind.icon className="h-5 w-5" strokeWidth={1.7} />
               </span>
-            </div>
-          </div>
+              <span>
+                <span className="block text-sm font-bold text-sc-ink">{ind.name}</span>
+                <span className="mt-0.5 block text-xs text-sc-muted">{ind.jobs}</span>
+              </span>
+            </button>
+          ))}
         </div>
       </section>
+
+      {/* ===== Nhà tuyển dụng nổi bật (mục 2.1.4.8–9): 5 logo ===== */}
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-extrabold text-sc-ink">Nhà tuyển dụng nổi bật</h2>
+          <button
+            type="button"
+            onClick={() => router.push('/jobs')}
+            className="inline-flex items-center gap-1 text-[13px] text-sc-muted transition-colors hover:text-sc-primary"
+          >
+            Xem tất cả <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+        <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
+          {COMPANIES.map((c) => (
+            <button
+              key={c.name}
+              type="button"
+              onClick={() => router.push(`/jobs?q=${encodeURIComponent(c.name)}`)}
+              className="flex flex-col items-center gap-3 rounded-[8px] border border-sc-line bg-white p-5 transition-all hover:border-sc-primary hover:shadow-[0_4px_16px_rgba(21,49,120,0.10)]"
+            >
+              <span className={`flex h-12 w-12 items-center justify-center rounded-[8px] ${c.bg} text-sm font-extrabold tracking-wide text-white`}>
+                {c.abbr}
+              </span>
+              <span className="text-xs font-semibold text-sc-ink">{c.name}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Role Selection modal (mục 2.1.8) — khách vào trang chủ */}
+      <ScRoleSelectDialog open={roleDialogOpen} onClose={() => setRoleDialogOpen(false)} />
     </div>
   );
 }

@@ -1,6 +1,18 @@
 import type { ReactNode } from 'react';
-import { PortalFrame } from '../portal-frame';
+import { ScPublicHeader } from '@/components/sc/public-header';
+import { ScPublicFooter } from '@/components/sc/public-footer';
 
-export default function Layout({ children }: { children: ReactNode }) {
-  return <PortalFrame role="BUSINESS">{children}</PortalFrame>;
+/**
+ * FE-1 — Khu Nhà tuyển dụng theo UI Design Document v1.2:
+ * Header 2 (mục 2.1.2) + nội dung + Footer. Lỗi chuyển hướng vai trò
+ * vẫn do middleware gốc đảm nhiệm (không đổi).
+ */
+export default function EmployerLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-screen flex-col bg-white">
+      <ScPublicHeader portal="employer" />
+      <main className="w-full flex-1">{children}</main>
+      <ScPublicFooter />
+    </div>
+  );
 }

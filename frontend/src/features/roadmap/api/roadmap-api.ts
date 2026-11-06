@@ -1,34 +1,48 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { Roadmap, RoadmapItemStatus } from '../types';
-import { SAMPLE_ROADMAP } from './sample-roadmap';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { apiClient } from '@/lib/api-client';
+import type { Page } from '@/types/api';
+import type { Roadmap, RoadmapItemStatus, TargetJob } from '../types';
 
 export const roadmapKeys = {
-  mine: ['roadmap', 'me'] as const,
+  all: ['roadmap'] as const,
+  mine: (jobId: string | null) => ['roadmap', 'me', jobId ?? 'ALL'] as const,
+  targets: ['roadmap', 'target-jobs'] as const,
 };
 
-/**
- * TBD on Core (BE-1, module `competency`). Until `GET /students/me/roadmap` exists this returns
- * sample data and the screen shows a "Dữ liệu mẫu" notice. To wire it, replace the queryFn with
- * `apiClient<Roadmap>('/students/me/roadmap')` and set ROADMAP_API_READY to true.
- */
-export const ROADMAP_API_READY = false;
+const query = (jobId: string | null) => (jobId ? `?jobId=${encodeURIComponent(jobId)}` : '');
 
-export function useMyRoadmap() {
+/** GET /students/me/roadmap — Core builds it on the first call. jobId null = all open jobs. */
+export function useMyRoadmap(jobId: string | null) {
   return useQuery({
-    queryKey: roadmapKeys.mine,
-    queryFn: async (): Promise<Roadmap> => structuredClone(SAMPLE_ROADMAP),
-    staleTime: Infinity,
+    queryKey: roadmapKeys.mine(jobId),
+    queryFn: () => apiClient<Roadmap>(`/students/me/roadmap${query(jobId)}`),
+    placeholderData: keepPreviousData,
   });
 }
 
-/** TBD: `PUT /students/me/roadmap/items/:id` { status }. Updates the cached sample until then. */
-export function useUpdateRoadmapItem() {
+/** Recompute after the student adds skills; progress of skills still missing is kept. */
+export function useRefreshRoadmap(jobId: string | null) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (input: { id: number; status: RoadmapItemStatus }) => input,
-    onSuccess: ({ id, status }) =>
-      queryClient.setQueryData<Roadmap>(roadmapKeys.mine, (old) =>
-        old && { ...old, items: old.items.map((item) => (item.id === id ? { ...item, status } : item)) },
-      ),
+    mutationFn: () => apiClient<Roadmap>(`/students/me/roadmap/refresh${query(jobId)}`, { method: 'POST' }),
+    onSuccess: (roadmap) => queryClient.setQueryData(roadmapKeys.mine(jobId), roadmap),
+  });
+}
+
+export function useUpdateRoadmapItem(jobId: string | null) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, status }: { id: string; status: RoadmapItemStatus }) =>
+      apiClient<Roadmap>(`/students/me/roadmap/items/${id}`, { method: 'PUT', body: JSON.stringify({ status }) }),
+    onSuccess: (roadmap) => queryClient.setQueryData(roadmapKeys.mine(jobId), roadmap),
+  });
+}
+
+/** Newest open jobs for the "Vị trí mục tiêu" picker (Core caps size at 50). */
+export function useTargetJobs() {
+  return useQuery({
+    queryKey: roadmapKeys.targets,
+    queryFn: async () => (await apiClient<Page<TargetJob>>('/jobs?size=50')).items,
+    staleTime: 5 * 60_000,
   });
 }

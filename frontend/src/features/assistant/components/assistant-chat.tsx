@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Bot, Info, Loader2, SendHorizontal, Sparkles } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/field';
+import { Bot, Info, Loader2, Send, Sparkles, User } from 'lucide-react';
+import { ScBadge } from '@/components/sc/badge';
+import { ScButton } from '@/components/sc/button';
+import { ScCard } from '@/components/sc/card';
+import { ScChip } from '@/components/sc/chip';
 import { cn } from '@/utils/cn';
 import { ASSISTANT_API_READY, ASSISTANT_DISABLED_REPLY, useAssistantChat } from '../api/assistant-api';
 import type { ChatMessage } from '../types';
@@ -29,7 +31,7 @@ const MAX_LENGTH = 1000;
 let nextId = 0;
 const newId = () => `m${Date.now()}-${(nextId += 1)}`;
 
-/** "Trợ lý AI" screen (Figma frame 9): quick prompts on the left, chat on the right. */
+/** "Trợ lý AI" (UI Design Document v1.2, 2.1.14). POST /assistant/chat is TBD, so replies say it is not enabled. */
 export function AssistantChat() {
   const chat = useAssistantChat();
   const [messages, setMessages] = useState<ChatMessage[]>([GREETING]);
@@ -51,10 +53,12 @@ export function AssistantChat() {
       {
         onSuccess: (res) => {
           if (res) setConversationId(res.conversationId);
-          const reply: ChatMessage = res
-            ? { id: newId(), role: 'assistant', content: res.reply }
-            : { id: newId(), role: 'assistant', content: ASSISTANT_DISABLED_REPLY, system: true };
-          setMessages((prev) => [...prev, reply]);
+          setMessages((prev) => [
+            ...prev,
+            res
+              ? { id: newId(), role: 'assistant', content: res.reply }
+              : { id: newId(), role: 'assistant', content: ASSISTANT_DISABLED_REPLY, system: true },
+          ]);
         },
         onError: (e) =>
           setMessages((prev) => [
@@ -71,47 +75,35 @@ export function AssistantChat() {
   }
 
   return (
-    <div className="grid grid-cols-[280px_1fr] gap-5">
-      <aside className="space-y-5">
-        <section className="rounded-card border border-primary/30 bg-surface p-5 shadow-subtle">
-          <h2 className="flex items-center gap-2 text-base font-semibold text-navy-800">
-            <Sparkles className="h-4 w-4" strokeWidth={1.5} />
+    <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[300px_1fr]">
+      <aside className="space-y-4">
+        <ScCard className="p-5">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-sc-ink">
+            <Sparkles className="h-4 w-4 text-sc-primary" strokeWidth={1.8} />
             Gợi ý nhanh
           </h2>
-          <ul className="mt-3 flex flex-col items-start gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             {QUICK_PROMPTS.map((p) => (
-              <li key={p}>
-                <button
-                  type="button"
-                  onClick={() => send(p)}
-                  disabled={chat.isPending}
-                  className="rounded-full border border-border px-3 py-1 text-left text-xs text-slate-700 transition-colors hover:border-primary/40 hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
-                >
-                  {p}
-                </button>
-              </li>
+              <ScChip key={p} label={p} onSelect={chat.isPending ? undefined : () => send(p)} />
             ))}
-          </ul>
-        </section>
-        <p className="px-1 text-xs leading-relaxed text-muted">
+          </div>
+        </ScCard>
+        <p className="px-1 text-xs leading-relaxed text-sc-muted">
           AI chỉ gợi ý, quyết định phụ thuộc vào bạn. Thông tin cá nhân (tên, SĐT, email…) được che trước khi gửi cho AI.
         </p>
       </aside>
 
-      <section className="flex h-[calc(100vh-220px)] min-h-[520px] flex-col rounded-card border border-primary/30 bg-surface shadow-subtle">
-        <header className="flex items-center gap-2 border-b border-border px-5 py-4">
-          <span
-            className={cn('h-2.5 w-2.5 rounded-full', ASSISTANT_API_READY ? 'bg-match-high' : 'bg-slate-300')}
-            aria-hidden="true"
-          />
-          <h2 className="text-base font-semibold text-navy-800">Trợ lý AI</h2>
-          {!ASSISTANT_API_READY && <span className="text-xs text-muted">· chưa được bật</span>}
+      <ScCard className="flex h-[calc(100vh-260px)] min-h-[520px] flex-col">
+        <header className="flex items-center gap-2 border-b border-sc-line px-5 py-4">
+          <span className={cn('h-2.5 w-2.5 rounded-full', ASSISTANT_API_READY ? 'bg-sc-success-text' : 'bg-sc-line')} aria-hidden="true" />
+          <h2 className="text-sm font-bold text-sc-ink">Trợ lý AI</h2>
+          {!ASSISTANT_API_READY && <ScBadge kind="neutral" icon={null}>Chưa được bật</ScBadge>}
         </header>
 
         {!ASSISTANT_API_READY && (
-          <div className="mx-5 mt-4 flex items-start gap-2 rounded-control border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-            Tính năng Trợ lý AI chưa được bật. Bạn vẫn có thể thử giao diện, nhưng câu hỏi chưa được gửi tới AI.
+          <div className="mx-5 mt-4 flex items-start gap-2 rounded-[8px] bg-sc-surface/40 p-3 text-xs leading-relaxed text-sc-ink">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sc-primary" strokeWidth={1.8} />
+            Tính năng Trợ lý AI chưa được bật (nhóm đang chọn nhà cung cấp AI). Bạn vẫn thử được giao diện, nhưng câu hỏi chưa được gửi tới AI.
           </div>
         )}
 
@@ -120,18 +112,18 @@ export function AssistantChat() {
             <MessageBubble key={m.id} message={m} />
           ))}
           {chat.isPending && (
-            <div className="flex items-center gap-2 text-xs text-muted">
-              <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
+            <div className="flex items-center gap-2 text-xs text-sc-muted">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.8} />
               Trợ lý đang trả lời…
             </div>
           )}
         </div>
 
-        <form onSubmit={onSubmit} className="flex items-end gap-3 border-t border-border p-4">
+        <form onSubmit={onSubmit} className="flex items-end gap-2.5 border-t border-sc-line p-4">
           <label htmlFor="assistant-input" className="sr-only">
             Nhập câu hỏi
           </label>
-          <Textarea
+          <textarea
             id="assistant-input"
             rows={2}
             maxLength={MAX_LENGTH}
@@ -143,37 +135,37 @@ export function AssistantChat() {
                 send(draft);
               }
             }}
-            placeholder="Hỏi về kỹ năng, CV, việc làm… (Enter để gửi, Shift+Enter xuống dòng)"
-            className="resize-none"
+            placeholder="Nhập câu hỏi của bạn ... (Enter để gửi, Shift+Enter xuống dòng)"
+            className="w-full resize-none rounded-[4px] border-[0.5px] border-sc-input-line bg-white px-3 py-2.5 text-sm text-sc-ink outline-none placeholder:text-sc-placeholder focus:ring-2 focus:ring-sc-primary/25"
           />
-          <Button
-            type="submit"
-            disabled={!draft.trim() || chat.isPending}
-            leftIcon={<SendHorizontal className="h-4 w-4" strokeWidth={1.5} />}
-          >
+          <ScButton type="submit" disabled={!draft.trim() || chat.isPending} leftIcon={<Send className="h-4 w-4" />}>
             Gửi
-          </Button>
+          </ScButton>
         </form>
-      </section>
+      </ScCard>
     </div>
   );
 }
 
 function MessageBubble({ message }: { message: ChatMessage }) {
   const mine = message.role === 'user';
+  const Icon = mine ? User : Bot;
   return (
-    <div className={cn('flex gap-2', mine ? 'justify-end' : 'justify-start')}>
-      {!mine && (
-        <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-light text-navy-800">
-          <Bot className="h-4 w-4" strokeWidth={1.5} />
-        </span>
-      )}
+    <div className={cn('flex items-start gap-2', mine && 'flex-row-reverse')}>
+      <span
+        className={cn(
+          'flex h-7 w-7 shrink-0 items-center justify-center rounded-full',
+          mine ? 'bg-sc-primary text-white' : 'bg-sc-surface text-sc-primary',
+        )}
+      >
+        <Icon className="h-4 w-4" strokeWidth={1.8} />
+      </span>
       <p
         className={cn(
-          'max-w-[75%] whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm leading-relaxed',
-          mine && 'rounded-br-sm bg-navy-800 text-white',
-          !mine && !message.system && 'rounded-bl-sm bg-slate-100 text-main',
-          message.system && 'rounded-bl-sm border border-amber-200 bg-amber-50 text-amber-900',
+          'max-w-[75%] whitespace-pre-line rounded-[12px] px-4 py-2.5 text-sm leading-relaxed',
+          mine && 'bg-sc-primary text-white',
+          !mine && !message.system && 'bg-sc-surface/50 text-sc-ink',
+          message.system && 'border border-sc-line bg-white text-sc-muted',
         )}
       >
         {message.content}

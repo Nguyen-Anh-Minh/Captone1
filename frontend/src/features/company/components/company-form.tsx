@@ -2,13 +2,18 @@
 
 import { useState, type FormEvent } from 'react';
 import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
-import { StatusBadge } from '@/components/feedback/status-badge';
+import { statusLabel } from '@/components/feedback/status-badge';
 import { useToast } from '@/components/feedback/toast';
-import { Button } from '@/components/ui/button';
-import { Field, Input, Select, Textarea } from '@/components/ui/field';
+import { ScBadge, type ScBadgeKind } from '@/components/sc/badge';
+import { ScButton } from '@/components/sc/button';
+import { ScCard } from '@/components/sc/card';
+import { ScField, ScInput, ScSelect, ScTextarea } from '@/components/sc/field';
 import { useMyCompany, useUpdateCompany } from '../api/company-api';
-import { SIZE_RANGES, type Company, type CompanyInput } from '../types';
+import { SIZE_RANGES, type Company, type CompanyInput, type CompanyVerification } from '../types';
 
+const VERIFICATION_KIND: Record<CompanyVerification, ScBadgeKind> = { PENDING: 'neutral', VERIFIED: 'success', REJECTED: 'error' };
+
+/** Company profile of the signed-in employer (GET/PUT /companies/me). */
 export function CompanyForm() {
   const query = useMyCompany();
   if (query.isPending) return <LoadingSkeleton rows={3} className="[&>div]:h-32" />;
@@ -56,48 +61,55 @@ function CompanyEditor({ company }: { company: Company }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="max-w-3xl space-y-5 rounded-card border border-border bg-surface p-6 shadow-subtle">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-navy-800">Hồ sơ công ty</h2>
-        <StatusBadge kind="company" status={company.verificationStatus} />
-      </div>
-      {company.verificationStatus === 'PENDING' && (
-        <p className="rounded-control bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
-          Công ty đang chờ Admin xác minh. Tin tuyển dụng chỉ hiển thị sau khi được duyệt.
-        </p>
-      )}
-      <Field label="Tên công ty" id="company-name" required error={nameError}>
-        <Input id="company-name" maxLength={200} value={values.name} onChange={(e) => set('name', e.target.value)} />
-      </Field>
-      <div className="grid grid-cols-2 gap-4">
-        <Field label="Lĩnh vực" id="company-industry">
-          <Input id="company-industry" value={values.industry} onChange={(e) => set('industry', e.target.value)} />
-        </Field>
-        <Field label="Quy mô (nhân sự)" id="company-size">
-          <Select id="company-size" value={values.sizeRange} onChange={(e) => set('sizeRange', e.target.value)}>
-            <option value="">Chọn quy mô</option>
-            {SIZE_RANGES.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        <Field label="Địa chỉ" id="company-location">
-          <Input id="company-location" value={values.location} onChange={(e) => set('location', e.target.value)} />
-        </Field>
-        <Field label="Website" id="company-website">
-          <Input id="company-website" type="url" placeholder="https://" value={values.website} onChange={(e) => set('website', e.target.value)} />
-        </Field>
-      </div>
-      <Field label="Giới thiệu công ty" id="company-description">
-        <Textarea id="company-description" rows={5} value={values.description} onChange={(e) => set('description', e.target.value)} />
-      </Field>
-      <div className="flex justify-end">
-        <Button type="submit" loading={update.isPending}>
-          Lưu thông tin
-        </Button>
-      </div>
-    </form>
+    <ScCard className="max-w-3xl p-5 sm:p-6">
+      <form onSubmit={onSubmit} noValidate className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-bold text-sc-ink">Hồ sơ công ty</h2>
+          <ScBadge kind={VERIFICATION_KIND[company.verificationStatus]} icon={null}>
+            {statusLabel('company', company.verificationStatus)}
+          </ScBadge>
+        </div>
+        {company.verificationStatus === 'PENDING' && (
+          <p className="rounded-[8px] bg-sc-surface/40 p-3 text-xs text-sc-ink">
+            Công ty đang chờ Admin xác minh. Tin tuyển dụng chỉ hiển thị sau khi được duyệt.
+          </p>
+        )}
+        <ScField label="Tên công ty" htmlFor="company-name">
+          <ScInput id="company-name" maxLength={200} value={values.name} onChange={(e) => set('name', e.target.value)} />
+          {nameError && (
+            <p role="alert" className="text-xs font-medium text-sc-danger-text">
+              {nameError}
+            </p>
+          )}
+        </ScField>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <ScField label="Lĩnh vực" htmlFor="company-industry">
+            <ScInput id="company-industry" value={values.industry} onChange={(e) => set('industry', e.target.value)} />
+          </ScField>
+          <ScField label="Quy mô (nhân sự)" htmlFor="company-size">
+            <ScSelect id="company-size" value={values.sizeRange} onChange={(e) => set('sizeRange', e.target.value)}>
+              <option value="">— Chọn quy mô —</option>
+              {SIZE_RANGES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </ScSelect>
+          </ScField>
+          <ScField label="Địa chỉ" htmlFor="company-location">
+            <ScInput id="company-location" value={values.location} onChange={(e) => set('location', e.target.value)} />
+          </ScField>
+          <ScField label="Website" htmlFor="company-website">
+            <ScInput id="company-website" type="url" placeholder="https://" value={values.website} onChange={(e) => set('website', e.target.value)} />
+          </ScField>
+        </div>
+        <ScField label="Giới thiệu công ty" htmlFor="company-description">
+          <ScTextarea id="company-description" rows={5} value={values.description} onChange={(e) => set('description', e.target.value)} />
+        </ScField>
+        <ScButton type="submit" disabled={update.isPending}>
+          {update.isPending ? 'Đang lưu…' : 'Lưu thông tin'}
+        </ScButton>
+      </form>
+    </ScCard>
   );
 }

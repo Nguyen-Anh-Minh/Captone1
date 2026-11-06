@@ -1,348 +1,248 @@
 'use client';
 
-import { useState, useMemo, type FormEvent } from 'react';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { ArrowUpDown, Briefcase, Search, Bookmark, Sparkles, Filter, Check } from 'lucide-react';
-import { EmptyState, ErrorState, LoadingSkeleton } from '@/components/feedback/states';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/field';
-import { Pagination } from '@/components/ui/pagination';
-import { useToast } from '@/components/feedback/toast';
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import {
+  AlertCircle,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  RefreshCw,
+} from 'lucide-react';
 import { useJobs } from '../api/jobs-api';
-import { JobCard } from './job-card';
-import { JobFilters, type FilterState } from './job-filters';
-import { JobDetailDialog } from './job-detail-dialog';
 import type { JobSummary } from '../types';
+import { ScButton } from '@/components/sc/button';
+import { ScCard } from '@/components/sc/card';
+import { ScChip } from '@/components/sc/chip';
+import { ScDonut } from '@/components/sc/donut';
+import { ScFab } from '@/components/sc/fab';
+import { ScProgress } from '@/components/sc/progress';
+import { LoadingSkeleton } from '@/components/feedback/states';
+import { ScJobCard } from './job-card';
 
-const POPULAR_TAGS = [
-  { label: 'Tất cả', q: '' },
-  { label: 'React / Next.js', q: 'React' },
-  { label: 'Node.js / Express', q: 'Node' },
-  { label: 'Python / AI', q: 'Python' },
-  { label: 'Fresher', q: 'Fresher' },
-  { label: 'Thực tập sinh', q: 'Intern' },
-  { label: 'Remote', q: 'Remote' },
+/**
+ * FE-1 — Job Search theo UI Design Document v1.2, mục 2.1.9:
+ * 1. "Việc làm tốt nhất" (h2 1.5rem đậm, màu Primary)
+ * 2. Lọc "Lọc theo: Mức lương" + "Xem tất cả" (13px, xám)
+ * 3. Job card x6, 2 cột (radius 8px)
+ * 4. Thẻ tóm tắt: donut "Độ phù hợp của bạn" 40% "Trung bình" + gợi ý + "Cập nhật hồ sơ"
+ * 5. Thẻ kỹ năng còn thiếu: SQL 85%, Python 70%, React 40%, Docker 50% + "Xem lộ trình học"
+ * 6. Floating button "Trợ lý AI".
+ * Dữ liệu thật qua useJobs (GET /jobs) — đủ 3 trạng thái tải/lỗi/rỗng.
+ */
+
+type SortKey = 'salary' | 'newest';
+
+const SORT_LABEL: Record<SortKey, string> = {
+  salary: 'Lọc theo: Mức lương',
+  newest: 'Lọc theo: Mới nhất',
+};
+
+const MISSING_SKILLS = [
+  { name: 'SQL', score: 85 },
+  { name: 'Python', score: 70 },
+  { name: 'React', score: 40 },
+  { name: 'Docker', score: 50 },
 ];
+
+const PAGE_SIZE = 6;
 
 export function JobSearch() {
   const router = useRouter();
-  const pathname = usePathname();
   const searchParams = useSearchParams();
-  const toast = useToast();
   const q = searchParams.get('q') ?? '';
-  const page = Number(searchParams.get('page') ?? '1');
+  const location = searchParams.get('location') ?? '';
 
-  const [sortBy, setSortBy] = useState<'match' | 'newest'>('match');
-  const [savedJobIds, setSavedJobIds] = useState<string[]>([]);
-  const [onlySaved, setOnlySaved] = useState(false);
-  const [selectedJob, setSelectedJob] = useState<{
-    job: JobSummary;
-    score: number;
-    reason: string;
-  } | null>(null);
+  const [sort, setSort] = useState<SortKey>('salary');
+  const [page, setPage] = useState(1);
+  const [favorites, setFavorites] = useState<string[]>([]);
 
-  const [filters, setFilters] = useState<FilterState>({
-    jobTypes: [],
-    locations: [],
-    isRemoteOnly: false,
-    minMatch: 0,
-  });
+  // useJobs trả Page.size của server — mình chỉ cắt 6 thẻ/trang theo design (2 cột x 3 hàng).
+  const query = useJobs({ q, page });
 
-  const jobs = useJobs({ q, page });
+  useEffect(() => {
+    setPage(1);
+  }, [q, location]);
 
-  function submitSearch(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const value = String(new FormData(e.currentTarget).get('q') ?? '').trim();
-    applySearchParam(value);
+  function toggleFavorite(id: string) {
+    setFavorites((prev) => (prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]));
   }
 
-  function applySearchParam(val: string) {
-    const params = new URLSearchParams(searchParams);
-    if (val) {
-      params.set('q', val);
-    } else {
-      params.delete('q');
+  const items: JobSummary[] = query.data?.items ?? [];
+  const serverTotal = query.data?.total ?? 0;
+
+  const sorted = useMemo(() => {
+    const copy = [...items];
+    if (sort === 'salary') {
+      copy.sort((a, b) => (b.salaryMax ?? b.salaryMin ?? -1) - (a.salaryMax ?? a.salaryMin ?? -1));
     }
-    params.delete('page');
-    router.push(params.toString() ? `${pathname}?${params.toString()}` : pathname);
-  }
+    return copy;
+  }, [items, sort]);
 
-  function handlePageChange(newPage: number) {
-    const params = new URLSearchParams(searchParams);
-    if (newPage > 1) {
-      params.set('page', String(newPage));
-    } else {
-      params.delete('page');
-    }
-    router.push(params.toString() ? `${pathname}?${params.toString()}` : pathname);
-  }
-
-  function handleSaveToggle(jobId: string) {
-    setSavedJobIds((prev) => {
-      const exists = prev.includes(jobId);
-      if (exists) {
-        toast('Đã bỏ lưu tin tuyển dụng', 'neutral');
-        return prev.filter((id) => id !== jobId);
-      } else {
-        toast('Đã lưu tin tuyển dụng vào danh sách yêu thích', 'success');
-        return [...prev, jobId];
-      }
-    });
-  }
-
-  // Filter and sort items locally based on filter state & sort selection
-  const filteredAndSortedItems = useMemo(() => {
-    if (!jobs.data?.items) return [];
-
-    let items = [...jobs.data.items];
-
-    // Filter by saved only if active
-    if (onlySaved) {
-      items = items.filter((j) => savedJobIds.includes(j.id));
-    }
-
-    // Filter by job types
-    if (filters.jobTypes.length > 0) {
-      items = items.filter((j) => filters.jobTypes.includes(j.jobType));
-    }
-
-    // Filter by locations
-    if (filters.locations.length > 0) {
-      items = items.filter((j) =>
-        filters.locations.some((loc) => j.location.toLowerCase().includes(loc.toLowerCase())),
-      );
-    }
-
-    // Filter by remote
-    if (filters.isRemoteOnly) {
-      items = items.filter((j) => j.isRemote);
-    }
-
-    // Assign mock OKF match scores for sorting demonstration
-    const withScores = items.map((j) => {
-      const matchScore = (j.id.charCodeAt(0) % 35) + 65;
-      return { ...j, _matchScore: matchScore };
-    });
-
-    // Filter by minimum match
-    const matchFiltered =
-      filters.minMatch > 0
-        ? withScores.filter((j) => j._matchScore >= filters.minMatch)
-        : withScores;
-
-    // Sort
-    if (sortBy === 'match') {
-      matchFiltered.sort((a, b) => b._matchScore - a._matchScore);
-    } else {
-      matchFiltered.sort((a, b) => {
-        const da = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
-        const db = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
-        return db - da;
-      });
-    }
-
-    return matchFiltered;
-  }, [jobs.data?.items, filters, sortBy, onlySaved, savedJobIds]);
+  const visible = sorted.slice(0, PAGE_SIZE);
+  const totalPages = Math.max(1, Math.ceil(serverTotal / PAGE_SIZE));
 
   return (
-    <div className="space-y-6">
-      {/* Search Header Bar with Tags */}
-      <div className="rounded-card border border-border bg-surface p-5 sm:p-6 shadow-subtle space-y-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-main">
-            Sàn Việc làm & Thực tập Chuẩn hóa OKF
-          </h1>
-          <p className="text-xs sm:text-sm text-muted mt-1">
-            Tìm kiếm cơ hội phù hợp với năng lực kỹ thuật của bạn, đối soát trực tiếp theo chuẩn thị trường thực tế.
-          </p>
-        </div>
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
+        {/* ===== Cột trái: danh sách việc làm ===== */}
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-2xl font-extrabold text-sc-primary">
+              {q ? `Kết quả cho "${q}"` : 'Việc làm tốt nhất'}
+            </h2>
 
-        <form onSubmit={submitSearch} className="flex flex-col sm:flex-row gap-2.5" role="search">
-          <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" strokeWidth={1.5} />
-            <Input
-              id="q"
-              name="q"
-              defaultValue={q}
-              key={q}
-              placeholder="Tìm theo vị trí thực tập, kỹ năng (React, Python, Java...) hoặc tên công ty"
-              className="pl-10 h-11 text-sm bg-slate-50/50"
-            />
-          </div>
-          <Button type="submit" variant="primary" size="md" className="shrink-0 h-11 px-6 font-semibold">
-            Tìm việc ngay
-          </Button>
-        </form>
-
-        {/* Quick Filter Tags */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="text-xs font-semibold text-muted mr-1">Từ khoá nổi bật:</span>
-          {POPULAR_TAGS.map((tag) => {
-            const isSelected = (!tag.q && !q) || (tag.q && q.toLowerCase() === tag.q.toLowerCase());
-            return (
-              <button
-                key={tag.label}
-                type="button"
-                onClick={() => applySearchParam(tag.q)}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer border ${
-                  isSelected
-                    ? 'bg-primary text-white border-primary shadow-xs'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-main'
-                }`}
-              >
-                {tag.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Main 2-column layout: Left Filter, Right Content */}
-      <div className="flex flex-col lg:flex-row gap-6 items-start">
-        {/* Left Column: Filters */}
-        <JobFilters
-          filters={filters}
-          onChange={setFilters}
-          onReset={() =>
-            setFilters({
-              jobTypes: [],
-              locations: [],
-              isRemoteOnly: false,
-              minMatch: 0,
-            })
-          }
-        />
-
-        {/* Right Column: Results & Sorting */}
-        <div className="flex-1 w-full space-y-4">
-          {/* Controls bar: Results count, Saved jobs filter & Sort */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-            <div className="flex items-center gap-3">
-              <span className="text-sm font-bold text-main">
-                {jobs.isSuccess
-                  ? `${filteredAndSortedItems.length} vị trí phù hợp`
-                  : 'Đang tải danh sách việc làm…'}
-              </span>
-              {q && (
-                <span className="text-xs text-muted">
-                  cho từ khoá &ldquo;<strong className="text-main font-medium">{q}</strong>&rdquo;
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-3">
-              {/* Toggle Saved jobs button */}
-              <button
-                type="button"
-                onClick={() => setOnlySaved(!onlySaved)}
-                className={`inline-flex items-center gap-1.5 rounded-control px-2.5 py-1 text-xs font-medium border transition-colors cursor-pointer ${
-                  onlySaved
-                    ? 'border-blue-300 bg-blue-50 text-primary'
-                    : 'border-border bg-white text-muted hover:text-main hover:bg-slate-50'
-                }`}
-              >
-                <Bookmark className="h-3.5 w-3.5" fill={onlySaved ? 'currentColor' : 'none'} />
-                <span>Đã lưu ({savedJobIds.length})</span>
-              </button>
-
-              {/* Sorting select */}
-              <div className="flex items-center gap-2 text-xs">
-                <ArrowUpDown className="h-3.5 w-3.5 text-muted" strokeWidth={1.5} />
-                <span className="text-muted hidden sm:inline">Sắp xếp:</span>
+            <div className="flex items-center gap-4">
+              {/* Lọc (mục 2.1.9.2) */}
+              <div className="relative">
                 <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as 'match' | 'newest')}
-                  className="rounded-control border border-border bg-surface px-2.5 py-1 text-xs text-main font-medium focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as SortKey)}
+                  aria-label="Lọc danh sách việc làm"
+                  className="cursor-pointer appearance-none rounded-[4px] border border-sc-line bg-white py-2 pl-3 pr-8 text-[13px] text-sc-ink outline-none focus:ring-2 focus:ring-sc-primary/25"
                 >
-                  <option value="match">Độ phù hợp OKF cao nhất</option>
-                  <option value="newest">Tin mới đăng nhất</option>
+                  {(Object.keys(SORT_LABEL) as SortKey[]).map((k) => (
+                    <option key={k} value={k}>
+                      {SORT_LABEL[k]}
+                    </option>
+                  ))}
                 </select>
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-sc-muted" />
               </div>
+
+              <Link
+                href="/jobs"
+                className="inline-flex items-center gap-1 text-[13px] text-sc-muted transition-colors hover:text-sc-primary"
+              >
+                Xem tất cả <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
 
-          {/* Results State */}
-          {jobs.isPending && <LoadingSkeleton rows={4} />}
+          {/* 3 trạng thái dữ liệu */}
+          {query.isPending && <LoadingSkeleton rows={3} />}
 
-          {jobs.isError && (
-            <ErrorState
-              title="Không thể tải danh sách việc làm"
-              message={jobs.error.message}
-              onRetry={() => jobs.refetch()}
-            />
+          {query.isError && (
+            <div className="flex flex-col items-center gap-3 rounded-[8px] border border-dashed border-sc-line bg-white p-8 text-center">
+              <AlertCircle className="h-8 w-8 text-sc-danger-text" strokeWidth={1.5} />
+              <div>
+                <p className="text-sm font-bold text-sc-ink">Không tải được danh sách việc làm</p>
+                <p className="mt-1 text-xs text-sc-muted">
+                  Máy chủ chưa phản hồi (kiểm tra backend Core ở cổng 3001 đã chạy chưa).
+                </p>
+              </div>
+              <ScButton variant="outline" onClick={() => query.refetch()} leftIcon={<RefreshCw className="h-4 w-4" />}>
+                Thử lại
+              </ScButton>
+            </div>
           )}
 
-          {jobs.isSuccess && filteredAndSortedItems.length === 0 && (
-            <EmptyState
-              icon={<Briefcase className="h-6 w-6 text-slate-400" strokeWidth={1.5} />}
-              title={onlySaved ? 'Chưa có việc làm nào được lưu' : 'Không tìm thấy việc làm phù hợp'}
-              description={
-                onlySaved
-                  ? 'Bấm vào biểu tượng dấu trang trên các thẻ việc làm để lưu lại và xem sau.'
-                  : 'Thử tìm kiếm với từ khoá mở rộng hơn hoặc xoá bớt các điều kiện lọc.'
-              }
-              action={
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => {
-                    setOnlySaved(false);
-                    setFilters({
-                      jobTypes: [],
-                      locations: [],
-                      isRemoteOnly: false,
-                      minMatch: 0,
-                    });
-                    if (q) router.push(pathname);
-                  }}
-                >
-                  Xoá bộ lọc và xem tất cả
-                </Button>
-              }
-            />
+          {query.isSuccess && visible.length === 0 && (
+            <div className="rounded-[8px] border border-dashed border-sc-line bg-white p-8 text-center">
+              <p className="text-sm font-bold text-sc-ink">Chưa có việc làm phù hợp</p>
+              <p className="mt-1 text-xs text-sc-muted">Thử từ khoá khác hoặc xoá bộ lọc để xem tất cả.</p>
+            </div>
           )}
 
-          {jobs.isSuccess && filteredAndSortedItems.length > 0 && (
-            <div className="space-y-3">
-              {filteredAndSortedItems.map((job) => (
-                <JobCard
-                  key={job.id}
-                  job={job}
-                  matchScore={job._matchScore}
-                  isSaved={savedJobIds.includes(job.id)}
-                  onSaveToggle={handleSaveToggle}
-                  onSelect={(selected, score, reason) =>
-                    setSelectedJob({ job: selected, score, reason })
-                  }
-                />
-              ))}
-
-              {/* Pagination */}
-              {jobs.data.total > 10 && (
-                <div className="pt-4 border-t border-border">
-                  <Pagination
-                    page={page}
-                    size={10}
-                    total={jobs.data.total}
-                    onPageChange={handlePageChange}
+          {/* Lưới 2 cột x 3 hàng (mục 2.1.9.4) */}
+          {query.isSuccess && visible.length > 0 && (
+            <>
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                {visible.map((job) => (
+                  <ScJobCard
+                    key={job.id}
+                    job={job}
+                    favored={favorites.includes(job.id)}
+                    onToggleFavorite={toggleFavorite}
                   />
+                ))}
+              </div>
+
+              {/* Phân trang */}
+              {totalPages > 1 && (
+                <div className="flex items-center justify-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    disabled={page <= 1}
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    className="cursor-pointer rounded-[4px] border border-sc-line p-2 text-sc-muted transition-colors hover:border-sc-primary hover:text-sc-primary disabled:cursor-not-allowed disabled:opacity-40"
+                    aria-label="Trang trước"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <span className="text-[13px] text-sc-muted">
+                    Trang <b className="text-sc-ink">{page}</b> / {totalPages} · {serverTotal} việc làm
+                  </span>
+                  <button
+                    type="button"
+                    disabled={page >= totalPages}
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    className="cursor-pointer rounded-[4px] border border-sc-line p-2 text-sc-muted transition-colors hover:border-sc-primary hover:text-sc-primary disabled:cursor-not-allowed disabled:opacity-40"
+                    aria-label="Trang sau"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
                 </div>
               )}
-            </div>
+            </>
           )}
         </div>
+
+        {/* ===== Cột phải: độ phù hợp + kỹ năng còn thiếu ===== */}
+        <aside className="space-y-4 lg:sticky lg:top-36 lg:self-start">
+          {/* Thẻ tóm tắt (mục 2.1.9.5–7) */}
+          <ScCard className="p-5">
+            <h3 className="text-sm font-bold text-sc-ink">Độ phù hợp của bạn</h3>
+            <div className="mt-4 flex justify-center">
+              <ScDonut value={40} centerLabel="Trung bình" size={128} />
+            </div>
+            <p className="mt-4 text-center text-xs text-sc-muted">
+              Cập nhật kỹ năng để tăng độ phù hợp
+            </p>
+            <ScButton variant="primary" fullWidth href="/student/cv" className="mt-4">
+              Cập nhật hồ sơ
+            </ScButton>
+          </ScCard>
+
+          {/* Kỹ năng còn thiếu (mục 2.1.9.8–11) */}
+          <ScCard className="p-5">
+            <h3 className="text-sm font-bold text-sc-ink">Các kỹ năng còn thiếu</h3>
+            <div className="mt-4 space-y-3">
+              {MISSING_SKILLS.map((s) => (
+                <div key={s.name}>
+                  <div className="mb-1 flex items-center justify-between text-xs">
+                    <span className="font-medium text-sc-ink">{s.name}</span>
+                    <span className="text-sc-muted">{s.score}%</span>
+                  </div>
+                  <ScProgress value={s.score} />
+                </div>
+              ))}
+            </div>
+            <ScButton variant="outline" fullWidth href="/roadmap" className="mt-5">
+              Xem lộ trình học
+            </ScButton>
+          </ScCard>
+
+          {/* Gợi ý từ khoá nhanh */}
+          <ScCard className="p-5">
+            <h3 className="text-sm font-bold text-sc-ink">Tìm theo ngành</h3>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {['CNTT', 'Kinh doanh', 'Marketing', 'Kế toán', 'Nhân sự'].map((tag) => (
+                <ScChip
+                  key={tag}
+                  label={tag}
+                  selected={q === tag}
+                  onSelect={() => router.push(`/jobs?q=${encodeURIComponent(tag)}`)}
+                />
+              ))}
+            </div>
+          </ScCard>
+        </aside>
       </div>
 
-      {/* Interactive Job Detail & Quick Apply Dialog */}
-      <JobDetailDialog
-        job={selectedJob?.job ?? null}
-        matchScore={selectedJob?.score ?? 80}
-        matchReason={selectedJob?.reason}
-        open={Boolean(selectedJob)}
-        onClose={() => setSelectedJob(null)}
-        isSaved={selectedJob ? savedJobIds.includes(selectedJob.job.id) : false}
-        onSaveToggle={handleSaveToggle}
-      />
+      <ScFab />
     </div>
   );
 }

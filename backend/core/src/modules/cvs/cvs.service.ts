@@ -11,6 +11,11 @@ import { ProfileService } from '../profile/profile.service';
 import { cvFileProblem } from './domain/cv-file-policy';
 import { Cv, CvVersion } from './entities/cv.entity';
 
+/** The bucket key is the file's real location: it never leaves the server (ADR-08), only signed URLs do. */
+function withoutStorageKey({ storageKey: _key, ...version }: CvVersion): Omit<CvVersion, 'storageKey'> {
+  return version;
+}
+
 @Injectable()
 export class CvsService {
   constructor(
@@ -21,8 +26,11 @@ export class CvsService {
     @InjectRepository(CvVersion) private readonly versions: Repository<CvVersion>,
   ) {}
 
-  list(studentId: string) {
-    return this.cvs.find({ where: { studentId, deletedAt: IsNull() }, relations: { versions: true }, order: { createdAt: 'DESC' } });
+  async list(studentId: string) {
+    const cvs = await this.cvs.find({
+      where: { studentId, deletedAt: IsNull() }, relations: { versions: true }, order: { createdAt: 'DESC' },
+    });
+    return cvs.map((cv) => ({ ...cv, versions: cv.versions.map(withoutStorageKey) }));
   }
 
   create(studentId: string, name: string) { return this.cvs.save(this.cvs.create({ studentId, name, isDefault: false })); }
@@ -73,6 +81,6 @@ export class CvsService {
     await this.owned(studentId, cvId);
     const v = await this.versions.findOneBy({ id: versionId, cvId });
     if (!v) throw new NotFoundException();
-    return { ...v, downloadUrl: await this.storage.signedUrl(v.storageKey) };
+    return { ...withoutStorageKey(v), downloadUrl: await this.storage.signedUrl(v.storageKey) };
   }
 }

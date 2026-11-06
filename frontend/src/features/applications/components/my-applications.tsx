@@ -1,53 +1,44 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Inbox } from 'lucide-react';
-import { EmptyState, ErrorState, LoadingSkeleton } from '@/components/feedback/states';
+import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { useToast } from '@/components/feedback/toast';
+import { ScButton } from '@/components/sc/button';
+import { ScCard } from '@/components/sc/card';
 import { ConfirmDialog } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
 import { cn } from '@/utils/cn';
 import { useMyApplications, useWithdrawApplication } from '../api/applications-api';
 import type { ApplicationFilter, MyApplication } from '../types';
 import { countByFilter, matchesFilter } from '../utils/status';
 import { ApplicationCard } from './application-card';
 
-const FILTERS: { key: ApplicationFilter; label: string; summary: string }[] = [
-  { key: 'ALL', label: 'Tất cả', summary: 'Tổng đơn đã nộp' },
-  { key: 'PROCESSING', label: 'Đang xử lý', summary: 'Đang xử lý' },
-  { key: 'INTERVIEW', label: 'Mời phỏng vấn', summary: 'Mời phỏng vấn' },
-  { key: 'ACCEPTED', label: 'Đã nhận', summary: 'Đã nhận' },
+const TABS: { key: ApplicationFilter; label: string }[] = [
+  { key: 'ALL', label: 'Tất cả' },
+  { key: 'PROCESSING', label: 'Đang xử lý' },
+  { key: 'INTERVIEW', label: 'Mời phỏng vấn' },
+  { key: 'ACCEPTED', label: 'Đã nhận' },
+  { key: 'REJECTED', label: 'Từ chối' },
 ];
 
-/** "Đơn ứng tuyển" screen (Figma frame 8). */
+const STATS: { key: ApplicationFilter; label: string }[] = [
+  { key: 'ALL', label: 'Tổng đơn đã nộp' },
+  { key: 'PROCESSING', label: 'Đang xử lý' },
+  { key: 'INTERVIEW', label: 'Mời phỏng vấn' },
+  { key: 'ACCEPTED', label: 'Đã nhận' },
+];
+
+/** "Đơn ứng tuyển của tôi" (UI Design Document v1.2, 2.1.13) on GET /applications/me. */
 export function MyApplications() {
-  const router = useRouter();
   const toast = useToast();
   const query = useMyApplications();
   const withdraw = useWithdrawApplication();
   const [filter, setFilter] = useState<ApplicationFilter>('ALL');
   const [pending, setPending] = useState<MyApplication | null>(null);
 
-  if (query.isPending) return <LoadingSkeleton rows={4} className="[&>div]:h-36" />;
-  if (query.isError) return <ErrorState message={query.error.message} onRetry={() => query.refetch()} />;
+  if (query.isPending) return <LoadingSkeleton rows={4} className="mt-6 [&>div]:h-32" />;
+  if (query.isError) return <ErrorState className="mt-6" message={query.error.message} onRetry={() => query.refetch()} />;
 
   const apps = query.data;
-  if (apps.length === 0) {
-    return (
-      <EmptyState
-        icon={<Inbox className="h-5 w-5" strokeWidth={1.5} />}
-        title="Bạn chưa nộp đơn ứng tuyển nào"
-        description="Tìm việc làm phù hợp với kỹ năng của bạn và ứng tuyển ngay."
-        action={
-          <Button size="sm" onClick={() => router.push('/jobs')}>
-            Tìm việc làm
-          </Button>
-        }
-      />
-    );
-  }
-
   const counts = countByFilter(apps);
   const visible = apps.filter((a) => matchesFilter(a, filter));
 
@@ -63,47 +54,53 @@ export function MyApplications() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-4 gap-4">
-        {FILTERS.map((f) => (
-          <div key={f.key} className="rounded-card border border-primary/30 bg-surface px-4 py-4 text-center shadow-subtle">
-            <p className="text-sm text-muted">{f.summary}</p>
-            <p className="mt-1 text-2xl font-bold text-navy-800">{counts[f.key]}</p>
-          </div>
+    <>
+      <div className="mt-6 grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+        {STATS.map((s) => (
+          <ScCard key={s.key} className="p-4">
+            <span className="block text-xs font-medium text-sc-muted">{s.label}</span>
+            <span className="mt-1 block text-3xl font-extrabold text-sc-primary">{counts[s.key]}</span>
+          </ScCard>
         ))}
       </div>
 
-      <section className="space-y-4 rounded-card border border-border bg-surface/60 p-5">
-        <div role="tablist" aria-label="Lọc đơn ứng tuyển" className="flex flex-wrap gap-2">
-          {FILTERS.map((f) => (
-            <button
-              key={f.key}
-              type="button"
-              role="tab"
-              aria-selected={filter === f.key}
-              onClick={() => setFilter(f.key)}
-              className={cn(
-                'rounded-full border px-4 py-1.5 text-sm transition-colors cursor-pointer',
-                filter === f.key
-                  ? 'border-navy-800 bg-navy-800 font-semibold text-white'
-                  : 'border-border bg-surface text-muted hover:text-main',
-              )}
-            >
-              {f.label} ({counts[f.key]})
-            </button>
-          ))}
-        </div>
+      <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Lọc đơn ứng tuyển">
+        {TABS.map((t) => (
+          <button
+            key={t.key}
+            type="button"
+            role="tab"
+            aria-selected={filter === t.key}
+            onClick={() => setFilter(t.key)}
+            className={cn(
+              'cursor-pointer rounded-[16px] border-[0.5px] px-4 py-1.5 text-xs font-medium transition-colors',
+              filter === t.key
+                ? 'border-sc-primary bg-sc-primary text-white'
+                : 'border-sc-chip-text bg-white text-sc-chip-text hover:border-sc-primary hover:text-sc-primary',
+            )}
+          >
+            {t.label} ({counts[t.key]})
+          </button>
+        ))}
+      </div>
 
-        {visible.length === 0 ? (
-          <EmptyState title="Không có đơn nào ở mục này" description="Chọn mục khác để xem các đơn còn lại." />
-        ) : (
-          <div className="space-y-4">
-            {visible.map((app) => (
-              <ApplicationCard key={app.id} application={app} onWithdraw={setPending} />
-            ))}
-          </div>
+      <div className="mt-5 space-y-3.5">
+        {visible.map((app) => (
+          <ApplicationCard key={app.id} application={app} onWithdraw={setPending} />
+        ))}
+
+        {visible.length === 0 && (
+          <ScCard className="p-8 text-center">
+            <p className="text-sm font-bold text-sc-ink">
+              {apps.length === 0 ? 'Bạn chưa nộp đơn ứng tuyển nào' : 'Chưa có đơn nào ở trạng thái này'}
+            </p>
+            <p className="mt-1 text-xs text-sc-muted">Khám phá việc làm và nộp đơn ngay hôm nay.</p>
+            <ScButton href="/jobs" className="mt-4">
+              Xem việc làm
+            </ScButton>
+          </ScCard>
         )}
-      </section>
+      </div>
 
       <ConfirmDialog
         open={pending !== null}
@@ -119,6 +116,6 @@ export function MyApplications() {
         onConfirm={confirmWithdraw}
         onCancel={() => setPending(null)}
       />
-    </div>
+    </>
   );
 }

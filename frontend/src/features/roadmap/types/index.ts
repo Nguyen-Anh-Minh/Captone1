@@ -1,35 +1,45 @@
-/**
- * Shapes for the learning roadmap (Figma frame 7).
- * The Core endpoints do not exist yet (FEATURE_MAP: `GET /students/me/roadmap`,
- * `PUT /students/me/roadmap/items/:id` — TBD, owner BE-1). Fields here are the FE proposal;
- * align them with BE-1's contract in docs/FEATURE_MAP.md before wiring the API.
- */
+/** Shapes of the Core roadmap endpoints (module competency, ST-12). Contract: docs/FEATURE_MAP.md "Hợp đồng API — BE-1". */
 
-export type RoadmapPriority = 'HIGH' | 'MEDIUM' | 'LOW';
-export type RoadmapItemStatus = 'TODO' | 'IN_PROGRESS' | 'DONE';
+export type RoadmapItemStatus = 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED';
 
 export interface RoadmapItem {
-  id: number;
+  id: string;
+  skillId: number;
   skillName: string;
-  priority: RoadmapPriority;
-  /** Suggested study window, in weeks from the start of the roadmap. */
+  /** 1 (learn first) … 4 */
+  priority: number;
+  displayOrder: number;
+  currentLevel: number | null;
+  targetLevel: number;
+  demandCount: number;
+  estimatedHours: number | null;
   weekFrom: number;
   weekTo: number;
-  /** Job titles that ask for this skill. */
-  neededFor: string[];
-  resources: string[];
-  practice: string | null;
+  learningGuidance: string | null;
   status: RoadmapItemStatus;
+  completedAt: string | null;
 }
 
 export interface Roadmap {
-  /** Target job the roadmap was built for, or null for "all open jobs". */
-  targetJob: { id: string; title: string } | null;
+  id: string;
+  title: string;
+  jobId: string | null;
+  createdAt: string;
+  updatedAt: string;
+  /** 'CORE_SKILL_GAP' until BE-3 provides AI skill gaps. */
+  source: string;
+  progress: { completed: number; total: number; percent: number };
+  totalWeeks: number;
   items: RoadmapItem[];
 }
 
-export const PRIORITY_LABEL: Record<RoadmapPriority, string> = {
-  HIGH: 'Ưu tiên cao',
-  MEDIUM: 'Ưu tiên vừa',
-  LOW: 'Ưu tiên thấp',
-};
+/** Open job offered as a roadmap target (from public GET /jobs). */
+export interface TargetJob {
+  id: string;
+  title: string;
+  company: { name: string };
+}
+
+export function priorityLabel(priority: number): string {
+  return priority <= 2 ? 'Ưu tiên cao' : 'Ưu tiên vừa';
+}

@@ -7,7 +7,7 @@ export interface UserSearch { q?: string; role?: RoleCode; status?: string; page
 
 const PAGE_SIZE = 20;
 
-export type UserSummary = Pick<User, 'id' | 'email' | 'fullName' | 'roleId' | 'status'>;
+export type UserSummary = Pick<User, 'id' | 'email' | 'fullName' | 'roleId' | 'status' | 'emailVerifiedAt'>;
 
 /** Read access to accounts shared by auth and admin. Writes stay in the use case that owns them. */
 @Injectable()
@@ -20,15 +20,19 @@ export class UsersService {
 
   /** Includes the password hash, which is excluded from every other read. */
   findCredentials(email: string): Promise<User | null> {
-    return this.users.findOne({ where: { email }, select: ['id', 'roleId', 'status', 'passwordHash'] });
+    return this.users.findOne({ where: { email }, select: ['id', 'roleId', 'status', 'emailVerifiedAt', 'passwordHash'] });
   }
 
   findById(id: string): Promise<User | null> {
     return this.users.findOneBy({ id });
   }
 
+  findByEmail(email: string): Promise<User | null> {
+    return this.users.findOneBy({ email });
+  }
+
   findSummary(id: string): Promise<UserSummary | null> {
-    return this.users.findOne({ where: { id }, select: ['id', 'email', 'fullName', 'roleId', 'status'] });
+    return this.users.findOne({ where: { id }, select: ['id', 'email', 'fullName', 'roleId', 'status', 'emailVerifiedAt'] });
   }
 
   /** AD-02: newest first, 20 per page. */

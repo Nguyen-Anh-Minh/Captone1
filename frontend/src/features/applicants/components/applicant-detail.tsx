@@ -1,102 +1,114 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { useRouter } from 'next/navigation';
-import { CalendarDays, FileText, Mail } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowLeft, CalendarDays, FileText, Mail } from 'lucide-react';
 import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
-import { StatusBadge } from '@/components/feedback/status-badge';
+import { statusLabel } from '@/components/feedback/status-badge';
 import { useToast } from '@/components/feedback/toast';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { ScBadge, ScMatchBadge } from '@/components/sc/badge';
+import { ScButton } from '@/components/sc/button';
+import { ScCard } from '@/components/sc/card';
+import { ScField, ScInput, ScTextarea } from '@/components/sc/field';
 import { ConfirmDialog } from '@/components/ui/dialog';
-import { Field, Input, Textarea } from '@/components/ui/field';
 import { cn } from '@/utils/cn';
 import { formatDate, initialOf } from '@/utils/format';
-import { matchTone } from '@/utils/match';
+import { applicationBadgeKind } from '@/utils/status-kind';
 import { useApplicant, useApplicants, useChangeApplicantStatus } from '../api/applicants-api';
 import { MAX_NOTE_LENGTH, type Applicant, type HrTargetStatus } from '../types';
 import { ACTION_LABEL, ACTION_TOAST, canMove, interviewNote, type InterviewMode } from '../utils/transitions';
+import { applicantHref } from './applicants-list';
 
-/** "Chi tiết ứng viên" (Figma frame "Chi tiết ứng viên"). */
-export function ApplicantDetail({ jobId, applicationId }: { jobId: string; applicationId: string }) {
-  const { applicant, ...query } = useApplicant(jobId, applicationId);
+/** "Chi tiết ứng viên" (UI Design Document v1.2, 2.1.18). The application is read from its job's list. */
+export function ApplicantDetail({ jobId, applicationId }: { jobId: string | null; applicationId: string }) {
+  const { applicant, ...query } = useApplicant(jobId ?? '', applicationId);
+  const back = jobId ? `/employer/applicants?jobId=${jobId}` : '/employer/applicants';
 
-  if (query.isPending) return <LoadingSkeleton rows={3} className="[&>div]:h-40" />;
-  if (query.isError) return <ErrorState message={query.error.message} onRetry={() => query.refetch()} />;
-  if (!applicant) {
-    return <ErrorState title="Không tìm thấy ứng viên" message="Hồ sơ không tồn tại, đã bị rút hoặc không thuộc tin này." />;
+  let body;
+  if (!jobId) {
+    body = <ErrorState title="Thiếu thông tin tin tuyển dụng" message="Hãy mở ứng viên từ danh sách ứng viên của một tin." />;
+  } else if (query.isPending) {
+    body = <LoadingSkeleton rows={3} className="[&>div]:h-40" />;
+  } else if (query.isError) {
+    body = <ErrorState message={query.error.message} onRetry={() => query.refetch()} />;
+  } else if (!applicant) {
+    body = <ErrorState title="Không tìm thấy ứng viên" message="Hồ sơ không tồn tại, đã bị rút hoặc không thuộc tin này." />;
+  } else {
+    body = (
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px]">
+        <div className="space-y-5">
+          <ProfileHeader applicant={applicant} />
+          <ScCard className="p-5 sm:p-6">
+            <h2 className="text-base font-bold text-sc-ink">Thư giới thiệu</h2>
+            {applicant.coverLetter ? (
+              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-sc-ink">{applicant.coverLetter}</p>
+            ) : (
+              <p className="mt-3 text-sm text-sc-muted">Ứng viên không gửi thư giới thiệu.</p>
+            )}
+            <div className="mt-5 flex items-start gap-2 rounded-[8px] bg-sc-surface/40 p-3 text-xs leading-relaxed text-sc-ink">
+              <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sc-primary" strokeWidth={1.8} />
+              Xem / tải CV, kinh nghiệm và chứng chỉ của ứng viên cần API cho nhà tuyển dụng (link CV tạm 5 phút) — chưa có ở Core.
+            </div>
+          </ScCard>
+          <StatusActions applicant={applicant} />
+        </div>
+        <OtherApplicants jobId={jobId} currentId={applicant.id} />
+      </div>
+    );
   }
 
   return (
-    <div className="grid grid-cols-[1fr_360px] gap-6">
-      <div className="space-y-5">
-        <ProfileHeader applicant={applicant} />
-        <section className="rounded-card border border-border bg-surface p-6 shadow-subtle">
-          <h2 className="text-lg font-semibold text-navy-800">Thư giới thiệu</h2>
-          {applicant.coverLetter ? (
-            <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700">{applicant.coverLetter}</p>
-          ) : (
-            <p className="mt-3 text-sm text-muted">Ứng viên không gửi thư giới thiệu.</p>
-          )}
-          <div className="mt-5 flex items-start gap-2 rounded-control border border-dashed border-border bg-slate-50 px-4 py-3 text-xs text-muted">
-            <FileText className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
-            Xem / tải CV, kinh nghiệm và chứng chỉ của ứng viên cần API cho nhà tuyển dụng (link CV tạm 5 phút) — chưa có ở
-            Core, đã ghi nhận cho BE-1/BE-2.
-          </div>
-        </section>
-        <OtherApplicants jobId={jobId} currentId={applicant.id} />
-      </div>
-      <StatusPanel applicant={applicant} />
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <Link href={back} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-sc-primary hover:underline">
+        <ArrowLeft className="h-4 w-4" />
+        Quay lại danh sách ứng viên
+      </Link>
+      <div className="mt-4">{body}</div>
     </div>
   );
 }
 
 function ProfileHeader({ applicant: a }: { applicant: Applicant }) {
   return (
-    <section className="rounded-card border border-border bg-surface p-6 shadow-subtle">
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-navy-800 text-lg font-bold text-white">
-            {initialOf(a.fullName)}
-          </span>
-          <div>
-            <h2 className="text-xl font-bold text-navy-800">{a.fullName}</h2>
-            <p className="mt-1 flex items-center gap-4 text-xs text-muted">
-              <span className="inline-flex items-center gap-1">
-                <Mail className="h-3.5 w-3.5" strokeWidth={1.5} />
-                {a.email}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CalendarDays className="h-3.5 w-3.5" strokeWidth={1.5} />
-                Nộp ngày {formatDate(a.appliedAt)}
-              </span>
-            </p>
+    <ScCard className="p-5 sm:p-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-sc-primary text-2xl font-extrabold text-white">
+          {initialOf(a.fullName)}
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl font-extrabold text-sc-ink">{a.fullName}</h1>
+            <ScBadge kind={applicationBadgeKind(a.status)} icon={null}>
+              {statusLabel('application', a.status)}
+            </ScBadge>
+            {a.matchScore != null && <ScMatchBadge score={a.matchScore} suffix="phù hợp" />}
           </div>
-        </div>
-        <div className="flex flex-col items-end gap-2">
-          <StatusBadge kind="application" status={a.status} />
-          {a.matchScore != null ? (
-            <Badge tone={matchTone(a.matchScore)}>{a.matchScore}% phù hợp</Badge>
-          ) : (
-            <span className="text-xs text-muted">Chưa có % phù hợp</span>
+          <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-sc-muted">
+            <span className="inline-flex items-center gap-1.5">
+              <Mail className="h-4 w-4" strokeWidth={1.7} />
+              {a.email}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarDays className="h-4 w-4" strokeWidth={1.7} />
+              Nộp ngày {formatDate(a.appliedAt)}
+            </span>
+          </div>
+          {a.matchScore != null && (
+            <p className="mt-3 text-xs text-sc-muted">Điểm phù hợp là gợi ý của AI ({a.scoreLabel}), chỉ để tham khảo.</p>
           )}
         </div>
       </div>
-      {a.matchScore != null && (
-        <p className="mt-4 text-xs text-muted">Điểm phù hợp là gợi ý của AI ({a.scoreLabel}), chỉ để tham khảo.</p>
-      )}
-    </section>
+    </ScCard>
   );
 }
 
 const TIME_SLOTS = ['09:00', '14:00', '15:30'];
 
-function StatusPanel({ applicant: a }: { applicant: Applicant }) {
+function StatusActions({ applicant: a }: { applicant: Applicant }) {
   const toast = useToast();
   const change = useChangeApplicantStatus();
-  const [confirm, setConfirm] = useState<Exclude<HrTargetStatus, 'INTERVIEW'> | null>(null);
+  const [confirm, setConfirm] = useState<'ACCEPTED' | 'REJECTED' | null>(null);
   const [note, setNote] = useState('');
-
   const final = a.status === 'ACCEPTED' || a.status === 'REJECTED' || a.status === 'WITHDRAWN';
 
   function move(toStatus: HrTargetStatus, withNote?: string, done?: () => void) {
@@ -115,43 +127,38 @@ function StatusPanel({ applicant: a }: { applicant: Applicant }) {
   }
 
   return (
-    <aside className="space-y-5">
+    <>
       {canMove(a.status, 'INTERVIEW') && <InterviewForm pending={change.isPending} onSubmit={(n, done) => move('INTERVIEW', n, done)} />}
 
-      <section className="space-y-3 rounded-card border border-border bg-surface p-5 shadow-subtle">
-        <h2 className="text-base font-semibold text-navy-800">Cập nhật trạng thái</h2>
+      <ScCard className="p-5 sm:p-6">
+        <h2 className="text-base font-bold text-sc-ink">Cập nhật trạng thái</h2>
         {final ? (
-          <p className="text-sm text-muted">Hồ sơ đã ở trạng thái cuối, không thể thay đổi thêm.</p>
+          <p className="mt-2 text-sm text-sc-muted">Hồ sơ đã ở trạng thái cuối, không thể thay đổi thêm.</p>
         ) : (
           <>
-            <Field label="Ghi chú gửi ứng viên (không bắt buộc)" id="status-note" hint={`${note.length}/${MAX_NOTE_LENGTH}`}>
-              <Textarea id="status-note" rows={3} maxLength={MAX_NOTE_LENGTH} value={note} onChange={(e) => setNote(e.target.value)} />
-            </Field>
-            <div className="flex flex-col gap-2">
+            <ScField label="Ghi chú gửi ứng viên (không bắt buộc)" htmlFor="status-note" hint={`${note.length}/${MAX_NOTE_LENGTH}`} className="mt-4">
+              <ScTextarea id="status-note" maxLength={MAX_NOTE_LENGTH} value={note} onChange={(e) => setNote(e.target.value)} />
+            </ScField>
+            <div className="mt-4 flex flex-wrap gap-2.5">
               {canMove(a.status, 'UNDER_REVIEW') && (
-                <Button variant="secondary" disabled={change.isPending} onClick={() => move('UNDER_REVIEW', note)}>
+                <ScButton variant="outline" disabled={change.isPending} onClick={() => move('UNDER_REVIEW', note)}>
                   {ACTION_LABEL.UNDER_REVIEW}
-                </Button>
+                </ScButton>
               )}
               {canMove(a.status, 'ACCEPTED') && (
-                <Button disabled={change.isPending} onClick={() => setConfirm('ACCEPTED')}>
+                <ScButton disabled={change.isPending} onClick={() => setConfirm('ACCEPTED')}>
                   {ACTION_LABEL.ACCEPTED}
-                </Button>
+                </ScButton>
               )}
               {canMove(a.status, 'REJECTED') && (
-                <Button
-                  variant="outline"
-                  className="border-danger text-danger hover:bg-rose-50"
-                  disabled={change.isPending}
-                  onClick={() => setConfirm('REJECTED')}
-                >
+                <ScButton variant="danger" disabled={change.isPending} onClick={() => setConfirm('REJECTED')}>
                   Từ chối ứng viên
-                </Button>
+                </ScButton>
               )}
             </div>
           </>
         )}
-      </section>
+      </ScCard>
 
       <ConfirmDialog
         open={confirm !== null}
@@ -163,7 +170,7 @@ function StatusPanel({ applicant: a }: { applicant: Applicant }) {
         onConfirm={() => confirm && move(confirm, note)}
         onCancel={() => setConfirm(null)}
       />
-    </aside>
+    </>
   );
 }
 
@@ -174,7 +181,6 @@ function InterviewForm({ pending, onSubmit }: { pending: boolean; onSubmit: (not
   const [place, setPlace] = useState('');
   const [extra, setExtra] = useState('');
   const [error, setError] = useState<string>();
-
   const today = new Date().toISOString().slice(0, 10);
 
   function submit(e: FormEvent) {
@@ -193,107 +199,119 @@ function InterviewForm({ pending, onSubmit }: { pending: boolean; onSubmit: (not
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-4 rounded-card border border-border bg-surface p-5 shadow-subtle">
-      <h2 className="text-base font-semibold text-navy-800">Đặt lịch phỏng vấn</h2>
-      <Field label="Ngày phỏng vấn" id="interview-date" required>
-        <Input id="interview-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} />
-      </Field>
-      <fieldset>
-        <legend className="mb-1.5 text-sm font-medium text-main">Giờ</legend>
-        <div className="flex gap-2">
-          {TIME_SLOTS.map((slot) => (
-            <button
-              key={slot}
-              type="button"
-              aria-pressed={time === slot}
-              onClick={() => setTime(slot)}
-              className={cn(
-                'flex-1 rounded-control border py-1.5 text-sm transition-colors cursor-pointer',
-                time === slot ? 'border-navy-800 bg-navy-800 font-semibold text-white' : 'border-primary/30 text-navy-800 hover:bg-primary-light',
-              )}
-            >
-              {slot.replace(/^0/, '')}
-            </button>
+    <ScCard className="p-5 sm:p-6">
+      <form onSubmit={submit} noValidate>
+        <h2 className="text-base font-bold text-sc-ink">Đặt lịch phỏng vấn</h2>
+
+        <ScField label="Ngày phỏng vấn" htmlFor="interview-date" className="mt-4 max-w-xs">
+          <ScInput id="interview-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} />
+        </ScField>
+
+        <div className="mt-4">
+          <span className="mb-2 block text-[13px] font-semibold text-sc-ink">Khung giờ</span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {TIME_SLOTS.map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setTime(t)}
+                aria-pressed={time === t}
+                className={cn(
+                  'cursor-pointer rounded-[4px] border px-5 py-2 text-sm font-semibold transition-colors',
+                  time === t
+                    ? 'border-sc-primary bg-sc-primary text-white'
+                    : 'border-sc-line bg-white text-sc-ink hover:border-sc-primary hover:text-sc-primary',
+                )}
+              >
+                {t.replace(/^0/, '')}
+              </button>
+            ))}
+            <label htmlFor="interview-time" className="text-xs text-sc-muted">
+              hoặc
+            </label>
+            <ScInput id="interview-time" type="time" value={time} onChange={(e) => setTime(e.target.value)} className="w-32 py-2" />
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-6">
+          {(
+            [
+              { key: 'ONSITE', label: 'Trực tiếp' },
+              { key: 'ONLINE', label: 'Online' },
+            ] as const
+          ).map((m) => (
+            <label key={m.key} className="inline-flex cursor-pointer items-center gap-2 text-sm text-sc-ink">
+              <input type="radio" name="interview-mode" checked={mode === m.key} onChange={() => setMode(m.key)} className="h-4 w-4 accent-sc-primary" />
+              {m.label}
+            </label>
           ))}
         </div>
-        <div className="mt-2 flex items-center gap-2">
-          <label htmlFor="interview-time" className="text-xs text-muted">
-            Hoặc giờ khác
-          </label>
-          <Input id="interview-time" type="time" value={time} onChange={(e) => setTime(e.target.value)} className="w-32 py-1.5" />
+
+        <ScField label={mode === 'ONLINE' ? 'Link phỏng vấn' : 'Địa điểm'} htmlFor="interview-place" className="mt-4 max-w-md">
+          <ScInput
+            id="interview-place"
+            value={place}
+            onChange={(e) => setPlace(e.target.value)}
+            placeholder={mode === 'ONSITE' ? 'Ví dụ: Văn phòng Đà Nẵng, tầng 5' : 'Ví dụ: Google Meet / Zoom link'}
+          />
+        </ScField>
+        <ScField label="Lưu ý cho ứng viên" htmlFor="interview-extra" className="mt-4">
+          <ScTextarea id="interview-extra" value={extra} placeholder="Ví dụ: Mang theo CMND và bảng điểm." onChange={(e) => setExtra(e.target.value)} />
+        </ScField>
+
+        {error && (
+          <p role="alert" className="mt-3 text-xs font-medium text-sc-danger-text">
+            {error}
+          </p>
+        )}
+        <div className="mt-6">
+          <ScButton type="submit" disabled={pending}>
+            {pending ? 'Đang gửi…' : 'Gửi lời mời phỏng vấn'}
+          </ScButton>
         </div>
-      </fieldset>
-      <fieldset>
-        <legend className="mb-1.5 text-sm font-medium text-main">Hình thức</legend>
-        <div className="flex gap-2">
-          {(['ONLINE', 'ONSITE'] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              aria-pressed={mode === m}
-              onClick={() => setMode(m)}
-              className={cn(
-                'rounded-full border px-4 py-1 text-sm transition-colors cursor-pointer',
-                mode === m ? 'border-primary/40 bg-primary-light font-semibold text-navy-800' : 'border-border text-muted',
-              )}
-            >
-              {m === 'ONLINE' ? 'Online' : 'Trực tiếp'}
-            </button>
-          ))}
-        </div>
-      </fieldset>
-      <Field label={mode === 'ONLINE' ? 'Link phỏng vấn' : 'Địa điểm'} id="interview-place" required>
-        <Input
-          id="interview-place"
-          value={place}
-          placeholder={mode === 'ONLINE' ? 'https://meet.google.com/…' : 'VD: Tầng 3, toà nhà ABC, Đà Nẵng'}
-          onChange={(e) => setPlace(e.target.value)}
-        />
-      </Field>
-      <Field label="Lưu ý cho ứng viên" id="interview-extra">
-        <Textarea id="interview-extra" rows={2} value={extra} placeholder="VD: Mang theo CMND và bảng điểm." onChange={(e) => setExtra(e.target.value)} />
-      </Field>
-      {error && (
-        <p role="alert" className="text-xs font-medium text-danger">
-          {error}
+        <p className="mt-3 text-[11px] leading-relaxed text-sc-muted">
+          Lời mời được gửi kèm thông báo đổi trạng thái. Lưu lịch riêng và đồng bộ Google Calendar sẽ có khi API phỏng vấn sẵn sàng.
         </p>
-      )}
-      <Button type="submit" className="w-full" loading={pending}>
-        Gửi lời mời phỏng vấn
-      </Button>
-      <p className="text-[11px] leading-relaxed text-muted">
-        Lời mời được gửi kèm thông báo đổi trạng thái. Lưu lịch riêng & đồng bộ Google Calendar sẽ có khi API phỏng vấn sẵn sàng.
-      </p>
-    </form>
+      </form>
+    </ScCard>
   );
 }
 
 function OtherApplicants({ jobId, currentId }: { jobId: string; currentId: string }) {
-  const router = useRouter();
   const query = useApplicants(jobId, { sort: 'matchScore' });
   const others = (query.data ?? []).filter((a) => a.id !== currentId).slice(0, 5);
-  if (others.length === 0) return null;
 
   return (
-    <section className="rounded-card border border-border bg-surface p-6 shadow-subtle">
-      <h2 className="text-lg font-semibold text-navy-800">Ứng viên khác cho vị trí này</h2>
-      <ul className="mt-3 divide-y divide-border">
-        {others.map((o) => (
-          <li key={o.id}>
-            <button
-              type="button"
-              onClick={() => router.push(`/employer/jobs/${jobId}/applicants/${o.id}`)}
-              className="flex w-full items-center justify-between py-2.5 text-left cursor-pointer hover:bg-slate-50"
-            >
-              <span className="font-medium text-navy-800">{o.fullName}</span>
-              <span className="flex items-center gap-2">
-                {o.matchScore != null && <Badge tone={matchTone(o.matchScore)}>{o.matchScore}%</Badge>}
-                <StatusBadge kind="application" status={o.status} />
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <aside className="lg:sticky lg:top-24 lg:self-start">
+      <ScCard className="p-5">
+        <h2 className="text-sm font-bold text-sc-ink">Ứng viên khác cho vị trí này</h2>
+        {others.length === 0 ? (
+          <p className="mt-3 text-xs text-sc-muted">Chưa có ứng viên khác.</p>
+        ) : (
+          <ul className="mt-3 space-y-2.5">
+            {others.map((o) => (
+              <li key={o.id}>
+                <Link
+                  href={applicantHref(o)}
+                  className="flex items-center justify-between gap-3 rounded-[8px] border border-sc-line px-3.5 py-3 transition-colors hover:border-sc-primary"
+                >
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sc-surface text-xs font-extrabold text-sc-primary">
+                      {initialOf(o.fullName)}
+                    </span>
+                    <span className="truncate text-[13px] font-semibold text-sc-ink">{o.fullName}</span>
+                  </span>
+                  {o.matchScore != null && (
+                    <ScBadge kind="match" icon={null}>
+                      {o.matchScore}%
+                    </ScBadge>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </ScCard>
+    </aside>
   );
 }

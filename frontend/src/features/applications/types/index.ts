@@ -35,4 +35,4 @@ export interface MyApplication {
 }
 
 /** Filter tabs of the "Đơn ứng tuyển" screen (Figma frame 8). */
-export type ApplicationFilter = 'ALL' | 'PROCESSING' | 'INTERVIEW' | 'ACCEPTED';
+export type ApplicationFilter = 'ALL' | 'PROCESSING' | 'INTERVIEW' | 'ACCEPTED' | 'REJECTED';

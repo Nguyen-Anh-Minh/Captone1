@@ -1,13 +1,21 @@
-import { PageHeader } from '@/components/layout/page-header';
-import { FirstJobApplicants } from '@/features/employer-jobs/components/job-switcher';
+import { ApplicantsList } from '@/features/applicants/components/applicants-list';
+import { JobSwitcher } from '@/features/employer-jobs/components/job-switcher';
 
 export const metadata = { title: 'Ứng viên | Smart Career' };
 
-export default function Page() {
+/** FE-1 layout (UI Design Document v1.2, 2.1.16) + FE-2 data from GET /companies/me/jobs/:jobId/applications. */
+export default function Page({ searchParams }: { searchParams: { jobId?: string } }) {
+  const jobId = searchParams.jobId ?? null;
   return (
-    <div className="space-y-6">
-      <PageHeader title="Ứng viên" description="Chọn một tin tuyển dụng để xem ứng viên." />
-      <FirstJobApplicants />
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-extrabold text-sc-ink">Các ứng viên đã tìm được</h1>
+          <p className="mt-1 text-sm text-sc-muted">Xếp hạng theo độ phù hợp kỹ năng với tin tuyển dụng của bạn.</p>
+        </div>
+        <JobSwitcher jobId={jobId} />
+      </div>
+      <ApplicantsList key={jobId ?? 'none'} jobId={jobId} />
     </div>
   );
 }

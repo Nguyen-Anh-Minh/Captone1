@@ -10,7 +10,8 @@
 | `ADMIN` | Quản trị | không đăng ký công khai |
 
 User status: `PENDING → ACTIVE ⇄ LOCKED` (Admin đổi qua `PATCH /admin/users/:id/status`, có thông báo).
-Đăng nhập: `LOCKED` → 403 "Account is locked"; `PENDING` → 403 "Account is waiting for approval"; sai mật khẩu → 401 chung.
+Đăng nhập: `LOCKED` → 403 "Account is locked"; email chưa xác thực (chỉ khi `REQUIRE_EMAIL_VERIFICATION=true`) → 403 "Email is not verified"; `PENDING` → 403 "Account is waiting for approval"; sai mật khẩu → 401 chung.
+Xác thực email (ST-22): mỗi tài khoản mới nhận link 1 lần dùng, hết hạn 24 h; DB chỉ lưu SHA-256 của token (`auth_tokens`).
 
 ## 2. CV
 ```mermaid
@@ -42,7 +43,7 @@ stateDiagram-v2
 - `salaryMin ≤ salaryMax` (422). Chỉ công ty sở hữu mới sửa/đóng (403).
 
 ## 4. Company
-`verification_status`: `PENDING → VERIFIED | REJECTED`. Endpoint duyệt công ty: TBD.
+`verification_status`: `PENDING → VERIFIED | REJECTED`. Công ty được tạo `PENDING` lúc nhà tuyển dụng đăng ký; Admin `APPROVE` tài khoản (`PATCH /admin/users/:id/status`) thì công ty thành `VERIFIED`. Endpoint riêng cho danh sách / từ chối công ty: TBD (BE-2).
 
 ## 5. Application
 ```mermaid

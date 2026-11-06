@@ -53,4 +53,10 @@ export class ProfileService {
     const profile = await this.profiles.findOneBy({ userId });
     return profile?.aiConsentAt != null;
   }
+
+  /** skillId -> proficiency (1–5) of the student's declared skills, for the skill gap (ST-12). */
+  async skillLevels(userId: string): Promise<Map<number, number>> {
+    const rows = await this.studentSkills.find({ where: { studentId: userId }, select: ['skillId', 'proficiency'] });
+    return new Map(rows.map((r) => [r.skillId, r.proficiency]));
+  }
 }
