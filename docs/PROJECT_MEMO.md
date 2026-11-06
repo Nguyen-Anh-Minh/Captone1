@@ -108,6 +108,7 @@ ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách �
 Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 
 ## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-11-06 · sửa hydration do `<Link>` lồng nhau trong header: dùng trực tiếp link có sẵn của `BrandLogo` · components/sc/public-header.tsx · chưa chạy lint/build
 - 2026-11-06 · tích hợp và chạy thử Gemini Trợ lý AI; sửa chuẩn hóa history dict và tăng giới hạn lượt hội thoại cho khớp câu trả lời AI · modules/assistant, AI assistant route/schema, llm_gateway, FE assistant · người dùng xác nhận chat trả lời; không đưa `.env`/API key vào Git
 - 2026-11-06 · đổi CV→hồ sơ sang tự đồng bộ sau parse; hiển thị văn bản trích nguyên văn, mức độ skill chưa khai báo, khóa nút ứng tuyển theo đơn đã nộp · migration 0008, modules/profile/cvs/notification events, AI route/parser, profile/jobs UI, docs · Docker build Core/Web/AI pass; migration 0008 trong MySQL; Core health OK; chưa chạy test suite/thử CV thật
 - 2026-11-06 · profile bỏ khối trích văn bản CV, bỏ UI cấp độ và form khai báo skill · giữ danh sách skill lấy từ CV; bỏ các component/hook khai báo cấp độ không còn dùng · Docker Web build pass, restarted Web with `--no-deps` only
