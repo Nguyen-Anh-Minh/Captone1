@@ -32,9 +32,9 @@ export function ProfileForm({ profile }: { profile: StudentProfile }) {
   return (
     <form onSubmit={submit} className="space-y-4 rounded-card border border-border bg-surface p-6">
       <div className="border-b border-border pb-3">
-        <h2 className="text-base font-semibold text-main">Thông tin định hướng</h2>
+        <h2 className="text-base font-semibold text-main">Thông tin định hướng do bạn xác nhận</h2>
         <p className="mt-0.5 text-xs text-muted">
-          Thông tin cơ bản giúp hệ thống lọc và gợi ý các công việc phù hợp với khu vực và chuyên ngành của bạn.
+          Hãy đối chiếu nội dung trước khi dùng; tài khoản demo có thể chứa dữ liệu mẫu. Tiêu đề, chuyên ngành và địa điểm là mục tiêu của bạn, không tự suy ra từ CV.
         </p>
       </div>
 

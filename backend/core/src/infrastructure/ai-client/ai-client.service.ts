@@ -9,6 +9,28 @@ export class AiClient {
   private failures = 0;
   private openUntil = 0;
 
+  async get<T>(path: string, timeoutMs = 8000): Promise<T> {
+    if (Date.now() < this.openUntil) throw new ServiceUnavailableException('AI features are temporarily unavailable');
+    try {
+      const res = await fetch(`${process.env.AI_SERVICE_URL ?? 'http://localhost:8000'}${path}`, {
+        method: 'GET',
+        headers: { 'x-internal-token': process.env.INTERNAL_SERVICE_TOKEN ?? '' },
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (res.status >= 500) this.trip();
+        throw new HttpException(data, res.status);
+      }
+      this.failures = 0;
+      return data as T;
+    } catch (e) {
+      if (e instanceof HttpException) throw e;
+      this.trip();
+      throw new ServiceUnavailableException('AI features are temporarily unavailable');
+    }
+  }
+
   async post<T>(path: string, body: unknown, timeoutMs = 8000): Promise<T> {
     if (Date.now() < this.openUntil) throw new ServiceUnavailableException('AI features are temporarily unavailable');
     try {

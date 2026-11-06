@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
-import type { Cv, CvAnalysisReport, CvVersion } from '../types';
+import type { Cv, CvAnalysisReport, CvSkillExtraction, CvVersion } from '../types';
 
 export const cvKeys = {
   all: ['cvs'] as const,
@@ -8,6 +8,7 @@ export const cvKeys = {
   detail: (id: string) => ['cvs', id] as const,
   version: (cvId: string, versionId: string) => ['cvs', cvId, 'versions', versionId] as const,
   report: (versionId: string) => ['cvs', 'report', versionId] as const,
+  extractedSkills: (cvId: string, versionId: string) => ['cvs', cvId, 'versions', versionId, 'extracted-skills'] as const,
 };
 
 const isProcessing = (cvs: Cv[] | undefined) =>
@@ -30,6 +31,31 @@ export function useCvDownloadUrl() {
   });
 }
 
+export function useCvExtractedSkills(cvId: string, versionId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: cvKeys.extractedSkills(cvId, versionId),
+    queryFn: () => apiClient<CvSkillExtraction>(`/cvs/${cvId}/versions/${versionId}/extracted-skills`),
+    enabled: enabled && Boolean(cvId && versionId),
+  });
+}
+
+export function useApplyExtractedCvSkills(cvId: string, versionId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (skills: Array<{ skillId: number; proficiency: number; years?: number }>) =>
+      apiClient<void>(`/cvs/${cvId}/versions/${versionId}/apply-skills`, {
+        method: 'POST',
+        body: JSON.stringify({ skills }),
+      }),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['profile', 'me'] }),
+        queryClient.invalidateQueries({ queryKey: cvKeys.extractedSkills(cvId, versionId) }),
+      ]);
+    },
+  });
+}
+
 export function useCreateCv() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -38,6 +64,23 @@ export function useCreateCv() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: cvKeys.list() });
     },
+  });
+}
+
+export function useRenameCv() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ cvId, name }: { cvId: string; name: string }) =>
+      apiClient<Cv>(`/cvs/${cvId}`, { method: 'PATCH', body: JSON.stringify({ name }) }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: cvKeys.list() }),
+  });
+}
+
+export function useDeleteCv() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (cvId: string) => apiClient<void>(`/cvs/${cvId}`, { method: 'DELETE' }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: cvKeys.list() }),
   });
 }
 

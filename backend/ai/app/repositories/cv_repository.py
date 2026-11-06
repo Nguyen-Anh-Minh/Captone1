@@ -41,6 +41,21 @@ async def parse_state(version_id: str) -> tuple[str, dict[str, Any]] | None:
     return (row["parse_status"], loads_json(row["parsed_data"]) or {}) if row else None
 
 
+async def extracted_skills(version_id: str) -> list[dict[str, Any]]:
+    """Return normalized CV skills and whether each is already in the student's profile."""
+    return await fetch(
+        """SELECT s.id, s.canonical_name AS name, cs.confidence, cs.evidence, ss.proficiency
+             FROM cv_skills cs
+             JOIN skills s ON s.id = cs.skill_id
+             JOIN cv_versions v ON v.id = cs.cv_version_id
+             JOIN cvs c ON c.id = v.cv_id
+             LEFT JOIN student_skills ss ON ss.student_id = c.student_id AND ss.skill_id = cs.skill_id
+            WHERE cs.cv_version_id = %s
+            ORDER BY s.canonical_name""",
+        version_id,
+    )
+
+
 async def match_skills(version_id: str) -> list[dict[str, Any]]:
     """CV skills with the student's self-declared proficiency, if any."""
     return await fetch(

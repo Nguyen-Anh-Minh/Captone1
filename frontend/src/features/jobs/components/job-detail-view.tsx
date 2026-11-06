@@ -15,7 +15,7 @@ import {
   MapPin,
   RefreshCw,
 } from 'lucide-react';
-import { useBookmarkIds, useCvOptions, useJob, useJobs, useMatch, useToggleBookmark } from '../api/jobs-api';
+import { useAppliedJobIds, useBookmarkIds, useCvOptions, useJob, useJobs, useMatch, useToggleBookmark } from '../api/jobs-api';
 import type { MatchResult } from '../types';
 import { JOB_TYPE_LABEL, formatSalary } from '../utils/format';
 import { ApplyDialog } from './apply-dialog';
@@ -59,6 +59,7 @@ export function JobDetailView({ jobId }: { jobId: string }) {
   const latestCv = (cvs.data?.find((v) => v.parseStatus === 'PARSED') ?? cvs.data?.[0])?.versionId;
   const match = useMatch(latestCv, jobId);
   const bookmarks = useBookmarkIds(isStudent);
+  const appliedJobs = useAppliedJobIds(isStudent);
   const toggleBookmark = useToggleBookmark();
   const [applyOpen, setApplyOpen] = useState(false);
 
@@ -97,10 +98,12 @@ export function JobDetailView({ jobId }: { jobId: string }) {
     .toUpperCase();
   const score = match.data?.status === 'SUCCESS' ? match.data.displayScore : null;
   const saved = bookmarks.data?.includes(data.id) ?? false;
+  const hasApplied = appliedJobs.data?.includes(data.id) ?? false;
   const loginHref = `/login?next=${encodeURIComponent(pathname)}`;
 
   function startApply() {
     if (!isStudent) return router.push(loginHref);
+    if (hasApplied) return;
     setApplyOpen(true);
   }
 
@@ -163,8 +166,8 @@ export function JobDetailView({ jobId }: { jobId: string }) {
                 <ScButton variant="outline" onClick={toggleSave} aria-pressed={saved} leftIcon={<Heart className={`h-4 w-4 ${saved ? 'fill-current' : ''}`} />}>
                   {saved ? 'Đã lưu' : 'Lưu'}
                 </ScButton>
-                <ScButton variant="primary" onClick={startApply}>
-                  Ứng tuyển ngay
+                <ScButton variant="primary" onClick={startApply} disabled={hasApplied || (isStudent && appliedJobs.isPending)}>
+                  {hasApplied ? 'Đã ứng tuyển' : isStudent && appliedJobs.isPending ? 'Đang kiểm tra…' : 'Ứng tuyển ngay'}
                 </ScButton>
               </div>
             </div>

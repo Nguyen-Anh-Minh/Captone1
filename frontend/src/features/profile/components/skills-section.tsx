@@ -1,18 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import { Award, Plus, Trash2 } from 'lucide-react';
-import { EmptyState, ErrorState, LoadingSkeleton } from '@/components/feedback/states';
+import { Award, FileCheck2, Trash2 } from 'lucide-react';
+import { EmptyState } from '@/components/feedback/states';
 import { useToast } from '@/components/feedback/toast';
-import { Badge } from '@/components/ui/badge';
 import { ConfirmDialog } from '@/components/ui/dialog';
-import { useRemoveSkill, useSkillCatalog } from '../api/profile-api';
+import { useRemoveSkill } from '../api/profile-api';
 import type { StudentSkill } from '../types';
-import { addableSkills, formatYears, PROFICIENCY_LABEL } from '../utils/skills';
-import { AddSkillForm } from './add-skill-form';
+import { formatYears } from '../utils/skills';
 
-export function SkillsSection({ skills }: { skills: StudentSkill[] }) {
-  const catalog = useSkillCatalog();
+export function SkillsSection({ skills, hasParsedCv }: { skills: StudentSkill[]; hasParsedCv: boolean }) {
   const remove = useRemoveSkill();
   const toast = useToast();
   const [pending, setPending] = useState<StudentSkill | null>(null);
@@ -29,17 +26,19 @@ export function SkillsSection({ skills }: { skills: StudentSkill[] }) {
   return (
     <section className="space-y-4 rounded-card border border-border bg-surface p-6">
       <div className="border-b border-border pb-3">
-        <h2 className="text-base font-semibold text-main">Danh mục Kỹ năng đã có</h2>
+        <h2 className="text-base font-semibold text-main">Kỹ năng trong hồ sơ</h2>
         <p className="mt-0.5 text-xs text-muted">
-          Khai báo mức độ thành thạo và kinh nghiệm để thuật toán OKF đối chiếu chính xác với các tin tuyển dụng.
+          Kỹ năng được đồng bộ tự động từ CV đã phân tích.
         </p>
       </div>
 
       {skills.length === 0 ? (
         <EmptyState
           icon={<Award className="h-6 w-6" strokeWidth={1.5} />}
-          title="Chưa có kỹ năng nào trong hồ sơ"
-          description="Hãy thêm các ngôn ngữ lập trình, thư viện, hoặc công cụ bạn đã từng sử dụng để tăng độ chính xác khi gợi ý việc."
+          title={hasParsedCv ? 'CV chưa có kỹ năng nhận diện được' : 'Chưa có CV đã phân tích'}
+          description={hasParsedCv
+            ? 'Không tìm thấy kỹ năng trong các mục kỹ năng/ngoại ngữ của CV.'
+            : 'Danh sách kỹ năng sẽ trống cho đến khi bạn tải CV lên và AI phân tích thành công.'}
         />
       ) : (
         <ul className="divide-y divide-border/70">
@@ -47,13 +46,13 @@ export function SkillsSection({ skills }: { skills: StudentSkill[] }) {
             <li key={s.id} className="flex items-center justify-between gap-4 py-3">
               <div className="space-y-0.5 min-w-0">
                 <span className="font-semibold text-main text-sm block truncate">{s.name}</span>
-                <span className="text-xs text-muted block">{formatYears(s.years)}</span>
+                {formatYears(s.years) && <span className="text-xs text-muted block">{formatYears(s.years)}</span>}
+                <span className="text-xs text-muted inline-flex items-center gap-1">
+                  {s.sourceCvVersionId ? <><FileCheck2 className="h-3 w-3" /> Có trong CV</> : 'Nguồn chưa được xác minh'}
+                </span>
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
-                <Badge tone="primary">
-                  Cấp độ {s.proficiency}/5 · {PROFICIENCY_LABEL[s.proficiency]}
-                </Badge>
                 <button
                   onClick={() => setPending(s)}
                   className="rounded-control p-1 text-muted hover:bg-slate-100 hover:text-danger transition-colors cursor-pointer"
@@ -66,16 +65,6 @@ export function SkillsSection({ skills }: { skills: StudentSkill[] }) {
           ))}
         </ul>
       )}
-
-      {/* Form thêm kỹ năng */}
-      <div className="border-t border-border pt-4">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-muted mb-3">
-          Thêm kỹ năng mới vào hồ sơ
-        </h3>
-        {catalog.isPending && <LoadingSkeleton rows={1} />}
-        {catalog.isError && <ErrorState message={catalog.error.message} onRetry={() => catalog.refetch()} />}
-        {catalog.isSuccess && <AddSkillForm options={addableSkills(catalog.data, skills)} />}
-      </div>
 
       <ConfirmDialog
         open={pending !== null}

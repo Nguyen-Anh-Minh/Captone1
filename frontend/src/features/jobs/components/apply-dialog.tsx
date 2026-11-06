@@ -7,7 +7,7 @@ import { ScButton } from '@/components/sc/button';
 import { ScField, ScSelect, ScTextarea } from '@/components/sc/field';
 import { Dialog } from '@/components/ui/dialog';
 import { ApiError } from '@/types/api';
-import { useApply, useCvOptions } from '../api/jobs-api';
+import { useAppliedJobIds, useApply, useCvOptions } from '../api/jobs-api';
 import type { ParseStatus } from '../types';
 
 const MAX_COVER_LETTER = 4000;
@@ -22,13 +22,15 @@ const PARSE_LABEL: Record<ParseStatus, string> = {
 export function ApplyDialog({ jobId, jobTitle, open, onClose }: { jobId: string; jobTitle: string; open: boolean; onClose: () => void }) {
   const toast = useToast();
   const cvs = useCvOptions(open);
+  const appliedJobs = useAppliedJobIds(open);
   const apply = useApply();
   const [cvVersionId, setCvVersionId] = useState('');
   const [coverLetter, setCoverLetter] = useState('');
   const selected = cvVersionId || cvs.data?.[0]?.versionId || '';
+  const hasApplied = appliedJobs.data?.includes(jobId) ?? false;
 
   function submit() {
-    if (!selected) return;
+    if (!selected || hasApplied) return;
     apply.mutate(
       { jobId, cvVersionId: selected, coverLetter: coverLetter.trim() || undefined },
       {
@@ -54,14 +56,15 @@ export function ApplyDialog({ jobId, jobTitle, open, onClose }: { jobId: string;
           <ScButton variant="outline" onClick={onClose}>
             Huỷ
           </ScButton>
-          <ScButton onClick={submit} disabled={!selected || apply.isPending}>
-            {apply.isPending ? 'Đang gửi…' : 'Nộp đơn'}
+          <ScButton onClick={submit} disabled={!selected || hasApplied || appliedJobs.isPending || apply.isPending}>
+            {hasApplied ? 'Đã ứng tuyển' : apply.isPending ? 'Đang gửi…' : 'Nộp đơn'}
           </ScButton>
         </div>
       }
     >
       {cvs.isPending && <p className="text-sm text-sc-muted">Đang tải CV của bạn…</p>}
       {cvs.isError && <p className="text-sm text-sc-danger-text">{cvs.error.message}</p>}
+      {hasApplied && <p className="text-sm font-semibold text-sc-primary">Bạn đã nộp đơn cho công việc này.</p>}
       {cvs.isSuccess && cvs.data.length === 0 && (
         <p className="text-sm text-sc-muted">
           Bạn chưa có CV nào.{' '}

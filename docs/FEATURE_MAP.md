@@ -17,8 +17,8 @@
 | Route | Web feature | Core module | Endpoint |
 |---|---|---|---|
 | `/student/dashboard` | ghép ở app (applications, match, notifications) | — | dùng endpoint các feature |
-| `/student/profile` | profile, skills | profile | `GET/PUT /students/me/profile`, `GET /skills`, `PUT/DELETE /students/me/skills/:skillId` (có) |
-| `/student/cvs` | cvs | cvs | `GET/POST /cvs`, `POST /cvs/consent`, `POST /cvs/:cvId/versions` (202), `GET /cvs/:cvId/versions/:versionId` (có) |
+| `/student/profile` | profile, skills, cvs (tự đồng bộ dữ kiện CV sau parse) | profile, cvs → AI | `GET/PUT /students/me/profile`, `GET /skills`, `PUT/DELETE /students/me/skills/:skillId`; sự kiện `cv.parsed` đồng bộ mục CV nguyên văn và skills có trong CV vào hồ sơ |
+| `/student/cv` | cvs | cvs | `GET/POST /cvs`, `PATCH/DELETE /cvs/:cvId`, `POST /cvs/consent`, `POST /cvs/:cvId/versions` (202), `GET /cvs/:cvId/versions/:versionId` (có) |
 | `/student/jobs` | jobs, bookmarks | jobs | `GET /students/me/bookmarks`, `POST/DELETE /jobs/:id/bookmark` (có) |
 | `/student/jobs/[id]` | jobs + match + applications (ghép ở page) | match, applications | `GET /match?...` (có), `POST /applications` (có) |
 | `/applications` (header FE-1, cần đăng nhập STUDENT) | applications | applications | `GET /applications/me` (có `canWithdraw`), `POST /applications/:id/withdraw` (có) |
@@ -82,6 +82,11 @@ CV version, job skill, application status history, match breakdown, outbox event
 
 ### CV
 `GET /cvs` và `GET /cvs/:cvId/versions/:versionId` **không còn trả `storageKey`** (đường dẫn thật trong bucket); chỉ `downloadUrl` ký 5 phút.
+- Mỗi sinh viên có tối đa một CV đang hoạt động. `POST /cvs` trả `409` nếu đã có; cập nhật tệp bằng `POST /cvs/:cvId/versions` để giữ lịch sử phiên bản.
+- `PATCH /cvs/:cvId` `{ "name": "CV Frontend" }` đổi tên CV của chính chủ sở hữu. `DELETE /cvs/:cvId` trả `204` và soft-delete CV; các version được giữ để bảo toàn đơn ứng tuyển đã tham chiếu. Version của CV đã xóa không được dùng cho match/ứng tuyển mới.
+- `GET /cvs/:cvId/versions/:versionId/extracted-skills` yêu cầu phiên bản thuộc CV của sinh viên hiện tại; Core gọi AI Service nội bộ và trả kỹ năng chuẩn hóa cùng dòng bằng chứng từ CV.
+- `GET /internal/ai/cv-versions/:versionId/profile-data` (chỉ nội bộ) trả các mục văn bản đã parse, không trả toàn bộ raw text. Sau sự kiện `cv.parsed`, Core lưu `cv_facts`, `cv_source_version_id` và thay skills trong hồ sơ theo CV đó; proficiency không được CV nêu thì để null.
+- `POST /cvs/:cvId/versions/:versionId/apply-skills` body `{ "skills": [{ "skillId": 3, "proficiency": 3, "years": 1.5 }] }`. Chỉ nhận skillId xuất hiện trong bản CV đã phân tích. Trong transaction, Core thay toàn bộ tập `student_skills` bằng danh sách sinh viên đã xem/chọn; mỗi row lưu `source_cv_version_id`. Không có kỹ năng được chọn nghĩa là làm rỗng danh sách sau xác nhận rõ ràng. Cấp độ và năm kinh nghiệm do sinh viên khai báo, AI không suy đoán.
 
 ## Hợp đồng API — BE-2 (2026-11-05)
 
