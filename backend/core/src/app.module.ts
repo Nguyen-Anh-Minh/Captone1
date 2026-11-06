@@ -11,6 +11,7 @@ import { CompaniesModule } from './modules/companies/companies.module';
 import { CompetencyModule } from './modules/competency/competency.module';
 import { CvsModule } from './modules/cvs/cvs.module';
 import { InfrastructureModule } from './infrastructure/infrastructure.module';
+import { InterviewsModule } from './modules/interviews/interviews.module';
 import { JobsModule } from './modules/jobs/jobs.module';
 import { MatchModule } from './modules/match/match.module';
 import { NotificationEventsModule } from './modules/notifications/events/notification-events.module';
@@ -28,7 +29,7 @@ class HealthController {
     ScheduleModule.forRoot(),
     TypeOrmModule.forRoot({ ...dataSourceOptions, migrationsRun: true }),
     InfrastructureModule, AuthModule, SkillsModule, ProfileModule, CvsModule, CompaniesModule, JobsModule, ApplicationsModule,
-    NotificationsModule, NotificationEventsModule, AdminModule, MatchModule, CompetencyModule,
+    NotificationsModule, NotificationEventsModule, AdminModule, MatchModule, CompetencyModule, InterviewsModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: AuthGuard }],

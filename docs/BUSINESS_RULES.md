@@ -43,7 +43,7 @@ stateDiagram-v2
 - `salaryMin ≤ salaryMax` (422). Chỉ công ty sở hữu mới sửa/đóng (403).
 
 ## 4. Company
-`verification_status`: `PENDING → VERIFIED | REJECTED`. Công ty được tạo `PENDING` lúc nhà tuyển dụng đăng ký; Admin `APPROVE` tài khoản (`PATCH /admin/users/:id/status`) thì công ty thành `VERIFIED`. Endpoint riêng cho danh sách / từ chối công ty: TBD (BE-2).
+`verification_status`: `PENDING → VERIFIED | REJECTED`. Công ty được tạo `PENDING` lúc nhà tuyển dụng đăng ký. Hai cách duyệt, cùng kết quả: Admin `APPROVE` tài khoản (`PATCH /admin/users/:id/status`) hoặc `APPROVE` công ty (`PATCH /admin/companies/:id/verification`) → công ty `VERIFIED` (`verified_at`) và tài khoản chủ `ACTIVE`. `REJECT` công ty → `REJECTED`, tài khoản chủ giữ `PENDING` (không đăng nhập được) — xem OPEN_DECISIONS §11. Chỉ duyệt công ty `PENDING` (422). Trang chủ chỉ hiện công ty `VERIFIED`.
 
 ## 5. Application
 ```mermaid
@@ -62,7 +62,24 @@ stateDiagram-v2
 - Nguồn chuẩn: `applications/status-machine.ts` (`HR_TRANSITIONS`, `STUDENT_WITHDRAWABLE`, `canHrMove`). FE **không** tự định nghĩa lại — dùng bản sao read-only trong `features/applicants/utils` sinh từ đây hoặc API trả `allowedTransitions` (đề xuất).
 - Nộp đơn: job `PUBLISHED` chưa hết hạn (422), CV version thuộc student (403), mỗi job 1 đơn (409). `matchScore` lấy từ `match_results` SUCCESS mới nhất (có thể null).
 - Đổi status: optimistic (`WHERE status = cũ`) → 409 nếu bị đổi đồng thời; ghi history + outbox `application.status_changed`.
-- HR không thấy đơn `WITHDRAWN`.
+- HR không thấy đơn `WITHDRAWN` (danh sách và chi tiết → 404).
+- API trả `allowedTransitions` (HR) và `canWithdraw` (student) sinh từ status machine — FE không tự định nghĩa lại.
+- Sang trạng thái cuối (`ACCEPTED | REJECTED | WITHDRAWN`) → huỷ các phỏng vấn `SCHEDULED | RESCHEDULED` của đơn trong cùng transaction.
+
+## 5b. Interview (HR-09)
+```mermaid
+stateDiagram-v2
+  [*] --> SCHEDULED: HR tạo (đơn ở INTERVIEW; UNDER_REVIEW tự chuyển INTERVIEW)
+  SCHEDULED --> RESCHEDULED: HR đổi lịch
+  RESCHEDULED --> RESCHEDULED: HR đổi lịch
+  SCHEDULED --> CANCELLED: HR huỷ / đơn kết thúc
+  RESCHEDULED --> CANCELLED: HR huỷ / đơn kết thúc
+  SCHEDULED --> DONE: HR hoàn tất (sau giờ hẹn)
+  RESCHEDULED --> DONE: HR hoàn tất (sau giờ hẹn)
+```
+- Nguồn chuẩn: `interviews/domain/interview-rules.ts`. Giờ hẹn phải ở tương lai (422); 15–480 phút; mỗi đơn tối đa 1 lịch chưa diễn ra (409).
+- Chỉ HR của công ty sở hữu tin; student chỉ xem lịch của mình. Mỗi thay đổi → thông báo cho ứng viên.
+- Đồng bộ Google Calendar (HR-09.2), nhắc lịch 24 h (P-11): chưa làm (`calendar_event_id`, `reminder_sent_at` đã có cột).
 
 ## 6. Match Score
 - Kết quả `match_results.status`: `SUCCESS | NO_RESULT | FAILED`.
@@ -84,6 +101,8 @@ Tạo từ sự kiện (cv.parsed, application.status_changed, account status...
 | Sửa thông tin công ty của mình | | | ✓ | |
 | Tạo / sửa / đóng job của công ty mình | | | ✓ | |
 | Xem đơn & đổi status (job của mình) | | | ✓ | |
+| Đặt / đổi / huỷ lịch phỏng vấn (đơn của job mình) | | | ✓ | |
+| Xem lịch phỏng vấn của mình | | ✓ | | |
 | Quản lý user, duyệt job/công ty, thống kê, AI logs | | | | ✓ |
 | Thông báo của mình | | ✓ | ✓ | ✓ |
 
@@ -98,3 +117,6 @@ Tạo từ sự kiện (cv.parsed, application.status_changed, account status...
 | `canModerateJob(job)` | `status === 'PENDING'` |
 | `canUploadCv(profile)` | `aiConsentAt != null` |
 | `isFinalApplicationStatus(s)` | `ACCEPTED | REJECTED | WITHDRAWN` |
+| `canScheduleInterview(app)` | `app.status === 'INTERVIEW'` |
+| `canReschedule(i)` / `canCancel(i)` | `i.status` ∈ `SCHEDULED | RESCHEDULED` |
+| `canComplete(i)` | đang hoạt động và `scheduledAt ≤ now` |

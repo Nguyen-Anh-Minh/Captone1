@@ -20,6 +20,9 @@ export class ApplicationsController {
     return this.svc.candidates(u.id, jobId, q);
   }
 
+  @Roles(RoleCode.BUSINESS) @Get('companies/me/applications/:id')
+  candidate(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string) { return this.svc.candidateDetail(u.id, id); }
+
   @Roles(RoleCode.BUSINESS) @Patch('applications/:id/status')
   changeStatus(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Body() dto: ChangeStatusDto) {
     return this.svc.changeStatus(u.id, id, dto);

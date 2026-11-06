@@ -9,6 +9,13 @@ import { JobDto } from './dto/job.dto';
 import { Bookmark } from './entities/bookmark.entity';
 import { JobPosting, JobSkill } from './entities/job-posting.entity';
 
+/** SQL predicate of isJobOpen() for query builders aliased `j` (BUSINESS_RULES §9). */
+const OPEN_JOB_SQL = `(j.status = 'PUBLISHED' AND (j.expires_at IS NULL OR j.expires_at > UTC_TIMESTAMP(3)))`;
+
+export interface TopCompany { id: string; name: string; logoUrl: string | null; industry: string | null; location: string | null; openJobs: number; }
+export interface HomeSummary { totalJobs: number; fields: { field: string; jobCount: number }[]; topCompanies: TopCompany[]; }
+export interface ApplicationCounts { applicationCount: number; newApplicationCount: number; }
+
 export interface JobSkillRequirement {
   jobId: string;
   jobTitle: string;
@@ -32,14 +39,39 @@ export class JobsService {
    * ft_jobs_text (ADR-03); OpenSearch can replace it later without changing the API.
    */
   async search(q: JobQuery) {
-    const qb = this.jobs.createQueryBuilder('j').innerJoinAndSelect('j.company', 'c')
-      .where(`j.status = 'PUBLISHED'`).andWhere('(j.expires_at IS NULL OR j.expires_at > UTC_TIMESTAMP(3))');
+    const qb = this.jobs.createQueryBuilder('j').innerJoinAndSelect('j.company', 'c').where(OPEN_JOB_SQL);
     if (q.q) qb.andWhere('MATCH (j.title, j.description, j.requirements) AGAINST (:q IN BOOLEAN MODE)', { q: q.q });
     if (q.field) qb.andWhere('j.field = :field', { field: q.field });
     if (q.location) qb.andWhere('j.location LIKE :loc', { loc: `%${q.location}%` });
     if (q.jobType) qb.andWhere('j.job_type = :t', { t: q.jobType });
-    const [items, total] = await qb.orderBy('j.publishedAt', 'DESC').skip((q.page - 1) * q.size).take(q.size).getManyAndCount();
+    if (q.salaryMin != null) qb.andWhere('j.salary_max >= :smin', { smin: q.salaryMin });
+    if (q.salaryMax != null) qb.andWhere('j.salary_min <= :smax', { smax: q.salaryMax });
+    if (q.companyId) qb.andWhere('j.company_id = :cid', { cid: q.companyId });
+    // Property names (not column names) in orderBy: TypeORM requires them with skip/take + joins.
+    if (q.sort === 'salary') qb.orderBy('j.salaryMax', 'DESC').addOrderBy('j.publishedAt', 'DESC');
+    else qb.orderBy('j.publishedAt', 'DESC');
+    const [items, total] = await qb.skip((q.page - 1) * q.size).take(q.size).getManyAndCount();
     return { items, total, page: q.page, size: q.size };
+  }
+
+  /** Home page (Figma "Trang chủ"): open jobs per field (ngành) and TOP verified companies by open jobs. */
+  async homeSummary(topLimit = 8): Promise<HomeSummary> {
+    const byField = await this.jobs.createQueryBuilder('j')
+      .select('j.field', 'field').addSelect('COUNT(*)', 'jobCount')
+      .where(OPEN_JOB_SQL).groupBy('j.field').orderBy('COUNT(*)', 'DESC').addOrderBy('j.field', 'ASC')
+      .getRawMany<{ field: string; jobCount: string }>();
+    const top = await this.jobs.createQueryBuilder('j').innerJoin('j.company', 'c')
+      .select(['c.id AS `id`', 'c.name AS `name`', 'c.logo_url AS `logoUrl`', 'c.industry AS `industry`', 'c.location AS `location`'])
+      .addSelect('COUNT(*)', 'openJobs')
+      .where(OPEN_JOB_SQL).andWhere(`c.verification_status = 'VERIFIED'`)
+      .groupBy('c.id').orderBy('COUNT(*)', 'DESC').addOrderBy('c.name', 'ASC').limit(topLimit)
+      .getRawMany<Omit<TopCompany, 'openJobs'> & { openJobs: string }>();
+    const fields = byField.map((f) => ({ field: f.field, jobCount: Number(f.jobCount) }));
+    return {
+      totalJobs: fields.reduce((sum, f) => sum + f.jobCount, 0),
+      fields,
+      topCompanies: top.map((c) => ({ ...c, openJobs: Number(c.openJobs) })),
+    };
   }
 
   async detail(id: string) {
@@ -48,9 +80,12 @@ export class JobsService {
     return job;
   }
 
+  /** Employer "Tuyển dụng" list: own jobs with applicant counts (withdrawn excluded; "new" = SUBMITTED). */
   async myJobs(userId: string) {
     const company = await this.companies.findMine(userId);
-    return this.jobs.find({ where: { companyId: company.id }, relations: { skills: { skill: true } }, order: { createdAt: 'DESC' } });
+    const jobs = await this.jobs.find({ where: { companyId: company.id }, relations: { skills: { skill: true } }, order: { createdAt: 'DESC' } });
+    const counts = await this.applicationCounts(jobs.map((j) => j.id));
+    return jobs.map((j) => ({ ...j, ...(counts.get(j.id) ?? { applicationCount: 0, newApplicationCount: 0 }) }));
   }
 
   /** HR-03: new postings wait for Admin moderation (AD-04). */
@@ -109,7 +144,7 @@ export class JobsService {
       .innerJoin('js.job', 'j').innerJoin('js.skill', 's')
       .select(['js.job_id AS jobId', 'j.title AS jobTitle', 'js.skill_id AS skillId', 's.canonical_name AS skillName'])
       .addSelect(['js.requirement AS requirement', 'js.min_proficiency AS minProficiency'])
-      .where(`j.status = 'PUBLISHED'`).andWhere('(j.expires_at IS NULL OR j.expires_at > UTC_TIMESTAMP(3))');
+      .where(OPEN_JOB_SQL);
     if (jobId) qb.andWhere('js.job_id = :jobId', { jobId });
     const rows = await qb.getRawMany<JobSkillRequirement>();
     return rows.map((r) => ({
@@ -131,6 +166,17 @@ export class JobsService {
     if (!job) throw new NotFoundException();
     if (job.companyId !== company.id) throw new ForbiddenException();
     return job;
+  }
+
+  /** Read-only aggregate over `applications` (owned by the applications module, which depends on this one). */
+  private async applicationCounts(jobIds: string[]): Promise<Map<string, ApplicationCounts>> {
+    if (!jobIds.length) return new Map();
+    const rows: { jobId: string; total: string; fresh: string }[] = await this.jobs.manager.query(
+      `SELECT job_id AS jobId, COUNT(*) AS total, CAST(SUM(status = 'SUBMITTED') AS UNSIGNED) AS fresh
+         FROM applications WHERE job_id IN (?) AND status <> 'WITHDRAWN' GROUP BY job_id`,
+      [jobIds],
+    );
+    return new Map(rows.map((r) => [r.jobId, { applicationCount: Number(r.total), newApplicationCount: Number(r.fresh) }]));
   }
 
   private checkSalary(dto: JobDto) {
