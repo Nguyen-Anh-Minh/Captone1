@@ -7,12 +7,22 @@ import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 export class StorageService implements OnModuleInit {
   private readonly log = new Logger(StorageService.name);
   private readonly bucket = process.env.S3_BUCKET ?? 'cvs';
-  private readonly s3 = new S3Client({
-    endpoint: process.env.S3_ENDPOINT,
-    region: process.env.S3_REGION ?? 'us-east-1',
-    forcePathStyle: true,
-    credentials: { accessKeyId: process.env.S3_ACCESS_KEY ?? '', secretAccessKey: process.env.S3_SECRET_KEY ?? '' },
-  });
+  private readonly s3 = StorageService.client(process.env.S3_ENDPOINT);
+  /**
+   * Signs download links for the browser. Inside Docker S3_ENDPOINT is the internal host (http://minio:9000),
+   * which a browser cannot reach, so links are signed for S3_PUBLIC_ENDPOINT (e.g. http://localhost:9000).
+   * The signature covers the host, so the link must be signed with the host the browser will call.
+   */
+  private readonly presigner = StorageService.client(process.env.S3_PUBLIC_ENDPOINT || process.env.S3_ENDPOINT);
+
+  private static client(endpoint: string | undefined) {
+    return new S3Client({
+      endpoint,
+      region: process.env.S3_REGION ?? 'us-east-1',
+      forcePathStyle: true,
+      credentials: { accessKeyId: process.env.S3_ACCESS_KEY ?? '', secretAccessKey: process.env.S3_SECRET_KEY ?? '' },
+    });
+  }
 
   async onModuleInit() {
     try {
@@ -29,6 +39,6 @@ export class StorageService implements OnModuleInit {
 
   /** Short-lived signed URL, only returned after an ownership check. */
   signedUrl(key: string, seconds = 300) {
-    return getSignedUrl(this.s3, new GetObjectCommand({ Bucket: this.bucket, Key: key }), { expiresIn: seconds });
+    return getSignedUrl(this.presigner, new GetObjectCommand({ Bucket: this.bucket, Key: key }), { expiresIn: seconds });
   }
 }

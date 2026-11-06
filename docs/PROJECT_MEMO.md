@@ -108,6 +108,7 @@ ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách �
 Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 
 ## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-11-06 · chạy local bằng Docker · docker-compose: core `NODE_ENV: development` (Dockerfile đặt production → migration 0002/0006 bỏ qua tài khoản + dữ liệu demo), `S3_PUBLIC_ENDPOINT=http://localhost:9000`; StorageService ký link tải bằng endpoint công khai (link `minio:9000` trình duyệt không mở được) · CI
 - 2026-11-06 · ghép nối FE ↔ BE · frontend: features/{jobs,cvs,applicants,applications,admin-companies,notifications}, app/(public)/page, app/student/{page,cv/page}, components/layout/portal-shell, components/sc/public-header (slot actions), hooks/use-session-role; core: link thông báo · tsc stub + spec runner; next build/CI chưa chạy
 - 2026-11-06 · FE-2 gộp FE-1 redesign · app/(public)/{applications,roadmap,assistant}, app/employer/**, features/{applications,roadmap,assistant,employer-jobs,applicants,company} dùng components/sc, roadmap → API BE-1, app/signed-in-gate.tsx · lint + build (xem bên dưới)
 - 2026-11-05 · BE-2 jobs/applications/interviews/admin + DB · migrations 0005-0006, modules/{jobs,companies,applications,interviews,notifications,moderation,admin}/*, app.module, data-source, app.e2e-spec, docs FEATURE_MAP (hợp đồng BE-2)/BUSINESS_RULES (§4, §5b)/OPEN_DECISIONS §11 · tsc (stub) + spec runner tạm 89 pass; npm lint/test/build và migration MySQL CHƯA chạy
