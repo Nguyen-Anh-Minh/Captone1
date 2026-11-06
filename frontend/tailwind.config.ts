@@ -10,6 +10,11 @@ export default {
         main: '#0F172A',
         muted: '#64748B',
         border: '#E2E8F0',
+        // Semantic colours (DESIGN_SYSTEM §2, same values as globals.css): used by Button danger, Field errors…
+        success: '#15803D',
+        warning: '#B45309',
+        danger: '#B91C1C',
+        info: '#2563EB',
         navy: {
           900: '#0F204E',
           800: '#162E6B',

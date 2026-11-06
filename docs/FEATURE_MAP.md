@@ -21,18 +21,18 @@
 | `/student/cvs` | cvs | cvs | `GET/POST /cvs`, `POST /cvs/consent`, `POST /cvs/:cvId/versions` (202), `GET /cvs/:cvId/versions/:versionId` (có) |
 | `/student/jobs` | jobs, bookmarks | jobs | `GET /students/me/bookmarks`, `POST/DELETE /jobs/:id/bookmark` (có) |
 | `/student/jobs/[id]` | jobs + match + applications (ghép ở page) | match, applications | `GET /match?...` (có), `POST /applications` (có) |
-| `/student/applications` | applications | applications | `GET /applications/me`, `POST /applications/:id/withdraw` (có) |
+| `/applications` (header FE-1, cần đăng nhập STUDENT) | applications | applications | `GET /applications/me` (có `canWithdraw`), `POST /applications/:id/withdraw` (có) |
 | `/student/interviews` | interviews | interviews | `GET /students/me/interviews` (có) |
-| `/student/roadmap` | roadmap | competency | `GET /students/me/roadmap?jobId`, `POST /students/me/roadmap/refresh?jobId`, `PUT /students/me/roadmap/items/:id` (có) — xem hợp đồng bên dưới |
+| `/roadmap` (header FE-1, cần đăng nhập STUDENT) | roadmap | competency | `GET /students/me/roadmap?jobId`, `POST /students/me/roadmap/refresh?jobId`, `PUT /students/me/roadmap/items/:id` (có) — xem hợp đồng bên dưới |
+| `/assistant` (header FE-1, cần đăng nhập STUDENT) | assistant | (AI) | `POST /assistant/chat` TBD (BE-3) — UI báo "chưa được bật" |
 | `/student/notifications` | notifications | notifications | `GET /notifications?unread`, `GET /notifications/unread-count`, `PATCH /notifications/:id/read`, `POST /notifications/read-all` (có) |
 
 ## Employer Portal (`/employer`, role BUSINESS — xem BUSINESS_RULES §1)
 | Route | Web feature | Core module | Endpoint |
 |---|---|---|---|
-| `/employer/dashboard` | ghép ở app | — | — |
 | `/employer/company` | company | companies (hiện ở jobs.ts) | `GET/PUT /companies/me` (có) |
-| `/employer/jobs` | employer-jobs | jobs | `GET/POST /companies/me/jobs`, `PUT /companies/me/jobs/:id`, `POST /companies/me/jobs/:id/close` (có) |
-| `/employer/jobs/[id]/applicants` | applicants | applications | `GET /companies/me/jobs/:jobId/applications`, `GET /companies/me/applications/:id`, `PATCH /applications/:id/status` (có) |
+| `/employer` (form đăng tin + "Tin đã đăng"), `/employer/jobs/[id]/edit` | employer-jobs | jobs | `GET/POST /companies/me/jobs` (có `applicationCount`, `newApplicationCount`), `PUT /companies/me/jobs/:id`, `POST /companies/me/jobs/:id/close` (có) |
+| `/employer/applicants?jobId`, `/employer/applicants/[applicationId]?jobId` | applicants | applications | `GET /companies/me/jobs/:jobId/applications`, `GET /companies/me/applications/:id`, `PATCH /applications/:id/status` (có) |
 | `/employer/interviews` | interviews | interviews | `POST /companies/me/applications/:applicationId/interviews`, `GET /companies/me/interviews`, `PATCH /companies/me/interviews/:id`, `POST /companies/me/interviews/:id/cancel`, `POST /companies/me/interviews/:id/complete` (có) |
 | `/employer/notifications` | notifications | notifications | như trên |
 
