@@ -37,7 +37,7 @@ export class NotificationEventsConsumer implements OnApplicationBootstrap {
       userId: found.studentId, type: 'CV_PARSED',
       title: parsed ? 'Your CV has been analysed' : 'CV analysis failed',
       body: parsed ? `"${v.cv.name}" v${v.versionNo} is ready.` : 'Please check the file and upload it again.',
-      link: `/cvs/${v.cvId}`, dedupeKey: `cv-parsed:${v.id}:${e.status}`,
+      link: '/student/cv', dedupeKey: `cv-parsed:${v.id}:${e.status}`,
     });
   }
 
@@ -46,7 +46,7 @@ export class NotificationEventsConsumer implements OnApplicationBootstrap {
     if (!a) return;
     await this.notifications.notify({
       userId: a.studentId, type: 'APPLICATION_STATUS', title: 'Application updated',
-      body: `Your application for "${a.job.title}" is now ${e.to}.`, link: '/applications',
+      body: `Your application for "${a.job.title}" is now ${e.to}.`, link: '/student/applications',
       dedupeKey: `app:${a.id}:${e.to}:${e.eventId}`,
     });
   }

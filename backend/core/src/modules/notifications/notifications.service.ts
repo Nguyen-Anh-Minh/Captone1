@@ -23,6 +23,15 @@ export class NotificationsService {
     });
   }
 
+  /** Badge on the bell icon (ST-18.1). */
+  async unreadCount(userId: string): Promise<{ unread: number }> {
+    return { unread: await this.repo.countBy({ userId, readAt: IsNull() }) };
+  }
+
+  async markAllRead(userId: string): Promise<void> {
+    await this.repo.update({ userId, readAt: IsNull() }, { readAt: new Date() });
+  }
+
   async markRead(userId: string, id: string) {
     const r = await this.repo.update({ id, userId }, { readAt: new Date() });
     if (!r.affected) throw new NotFoundException();

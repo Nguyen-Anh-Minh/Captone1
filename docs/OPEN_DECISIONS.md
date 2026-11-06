@@ -217,3 +217,13 @@ B (Brevo hoặc Resend) để không thêm dependency; chỉ cần sửa `MailSe
 
 ### Quyết định cần phê duyệt:
 - Nhà cung cấp, địa chỉ người gửi, và có bật `REQUIRE_EMAIL_VERIFICATION=true` cho bản demo không.
+
+---
+
+## 11. BE-2: CÁC ĐIỂM CẦN NHÓM XÁC NHẬN (2026-11-05)
+
+1. **Bảng chat Trợ lý AI** (`assistant_conversations`, `assistant_messages` — migration 0005) do BE-2 thiết kế trước khi nhận thiết kế của BE-3: `conversations(id, user_id, title, created_at, updated_at)`, `messages(id, conversation_id, role USER|ASSISTANT, content, provider_model, tokens_in, tokens_out, created_at)`. **BE-3 xác nhận** hoặc gửi PR sửa cho BE-2. Nội dung lưu là câu người dùng gõ; việc che PII áp dụng khi gửi LLM (`app/core/pii.py`) — cần quyết định có lưu bản đã che hay không (Luật 91/2025/QH15).
+2. **Từ chối công ty**: hiện tài khoản chủ giữ `PENDING` nên không đăng nhập được để thấy thông báo. Lựa chọn: (a) giữ nguyên + gửi email lý do khi có nhà cung cấp mail (§10); (b) cho đăng nhập để sửa hồ sơ và gửi duyệt lại (cần trạng thái mới). Đề xuất (a).
+3. **Logo công ty**: thêm cột `companies.logo_url` (URL công khai). Dữ liệu mẫu dùng ảnh chữ cái sinh từ `ui-avatars.com`. Upload logo lên MinIO (bucket công khai riêng) chưa làm.
+4. **Lương**: lưu VND/tháng (số nguyên). Lọc `salaryMin` loại tin không ghi lương ("Thoả thuận") — FE xác nhận đúng ý Figma.
+5. **D-1 (§5)** vẫn chưa chốt: sửa tin `PUBLISHED` vẫn giữ `PUBLISHED` + phát `job.updated` như cũ.

@@ -2,12 +2,14 @@ import { Injectable, NotFoundException, UnprocessableEntityException } from '@ne
 import { DataSource } from 'typeorm';
 import { enqueueEvent } from '../../infrastructure/messaging/outbox';
 import { AuthService } from '../auth/auth.service';
+import { CompaniesService } from '../companies/companies.service';
 import { Company } from '../companies/entities/company.entity';
 import { JobPosting } from '../jobs/entities/job-posting.entity';
 import { JobsService } from '../jobs/jobs.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { ROLE_IDS, User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
+import { ModerateCompanyDto } from './dto/moderate-company.dto';
 import { ModerateJobDto } from './dto/moderate-job.dto';
 import { ModerateUserDto } from './dto/moderate-user.dto';
 import { ModerationRecord } from './entities/moderation-record.entity';
@@ -25,6 +27,7 @@ export class ModerationService {
     private readonly users: UsersService,
     private readonly jobs: JobsService,
     private readonly notifications: NotificationsService,
+    private readonly companies: CompaniesService,
   ) {}
 
   /** AD-03: approving an employer also verifies its company; locking revokes sessions. */
@@ -35,12 +38,37 @@ export class ModerationService {
     await this.ds.transaction(async (em) => {
       await em.getRepository(User).update(userId, { status: next });
       if (dto.action === 'APPROVE' && user.roleId === ROLE_IDS.BUSINESS) {
-        await em.getRepository(Company).update({ ownerUserId: userId }, { verificationStatus: 'VERIFIED' });
+        await em.getRepository(Company).update({ ownerUserId: userId }, { verificationStatus: 'VERIFIED', verifiedAt: new Date() });
       }
       await em.getRepository(ModerationRecord).insert({ adminId, targetType: 'USER', targetId: userId, action: dto.action, reason: dto.reason ?? null });
     });
     if (dto.action === 'LOCK') await this.auth.revokeAll(userId);
     await this.notifications.notify({ userId, type: 'ACCOUNT', title: 'Account status changed', body: `Your account is now ${next}.` });
+  }
+
+  /**
+   * AD-03.1 "Duyệt công ty". APPROVE verifies the company and activates a PENDING owner account (same effect as
+   * approving the account). REJECT keeps the owner PENDING, so it cannot sign in; the reason is recorded.
+   */
+  async moderateCompany(adminId: string, companyId: string, dto: ModerateCompanyDto) {
+    const company = await this.companies.findById(companyId);
+    if (!company) throw new NotFoundException();
+    if (company.verificationStatus !== 'PENDING') throw new UnprocessableEntityException('Company is not pending verification');
+    const approve = dto.action === 'APPROVE';
+    await this.ds.transaction(async (em) => {
+      await em.getRepository(Company).update(companyId, approve
+        ? { verificationStatus: 'VERIFIED', verifiedAt: new Date() }
+        : { verificationStatus: 'REJECTED' });
+      if (approve) await em.getRepository(User).update({ id: company.ownerUserId, status: 'PENDING' }, { status: 'ACTIVE' });
+      await em.getRepository(ModerationRecord).insert({
+        adminId, targetType: 'COMPANY', targetId: companyId, action: dto.action, reason: dto.reason ?? null,
+      });
+    });
+    await this.notifications.notify({
+      userId: company.ownerUserId, type: 'MODERATION',
+      title: approve ? 'Company verified' : 'Company verification rejected',
+      body: approve ? `"${company.name}" is verified. You can now post jobs.` : `"${company.name}" was rejected: ${dto.reason}`,
+    });
   }
 
   /** AD-04 */

@@ -9,6 +9,10 @@ import { JobPosting } from '../jobs/entities/job-posting.entity';
 import { JobsService } from '../jobs/jobs.service';
 import { MatchService } from '../match/match.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { ProfileService } from '../profile/profile.service';
+import { User } from '../users/entities/user.entity';
+import { UsersService } from '../users/users.service';
+import { StorageService } from '../../infrastructure/storage/storage.service';
 import { ApplicationsService } from './applications.service';
 import { ApplicationStatusHistory } from './entities/application-status-history.entity';
 import { Application } from './entities/application.entity';
@@ -21,7 +25,11 @@ describe('ApplicationsService', () => {
   let cvs: jest.Mocked<Pick<CvsService, 'findVersionWithOwner'>>;
   let match: jest.Mocked<Pick<MatchService, 'latestScore'>>;
   let notifications: jest.Mocked<Pick<NotificationsService, 'notify'>>;
-  let apps: { exist: jest.Mock; findOneBy: jest.Mock };
+  let apps: { exist: jest.Mock; findOneBy: jest.Mock; findOne: jest.Mock };
+  let history: { find: jest.Mock };
+  let users: jest.Mocked<Pick<UsersService, 'findById'>>;
+  let profiles: jest.Mocked<Pick<ProfileService, 'get'>>;
+  let storage: jest.Mocked<Pick<StorageService, 'signedUrl'>>;
   let txRepo: { save: jest.Mock; create: jest.Mock; insert: jest.Mock; update: jest.Mock };
   let enqueue: jest.SpyInstance;
   let service: ApplicationsService;
@@ -31,7 +39,11 @@ describe('ApplicationsService', () => {
     cvs = { findVersionWithOwner: jest.fn().mockResolvedValue({ version: {} as CvVersion, studentId: 's1' }) };
     match = { latestScore: jest.fn().mockResolvedValue(82) };
     notifications = { notify: jest.fn() };
-    apps = { exist: jest.fn().mockResolvedValue(false), findOneBy: jest.fn() };
+    apps = { exist: jest.fn().mockResolvedValue(false), findOneBy: jest.fn(), findOne: jest.fn() };
+    history = { find: jest.fn().mockResolvedValue([]) };
+    users = { findById: jest.fn().mockResolvedValue({ id: 's1', fullName: 'Mai', email: 'mai@x.vn', phone: null } as User) };
+    profiles = { get: jest.fn().mockRejectedValue(new NotFoundException()) };
+    storage = { signedUrl: jest.fn().mockResolvedValue('https://signed') };
     txRepo = {
       save: jest.fn(async (a) => ({ ...a, id: 'a1' })), create: jest.fn((a) => a),
       insert: jest.fn(), update: jest.fn().mockResolvedValue({ affected: 1 }),
@@ -45,8 +57,11 @@ describe('ApplicationsService', () => {
       cvs as unknown as CvsService,
       match as unknown as MatchService,
       notifications as unknown as NotificationsService,
+      users as unknown as UsersService,
+      profiles as unknown as ProfileService,
+      storage as unknown as StorageService,
       apps as unknown as Repository<Application>,
-      {} as Repository<ApplicationStatusHistory>,
+      history as unknown as Repository<ApplicationStatusHistory>,
     );
   });
 
@@ -89,12 +104,12 @@ describe('ApplicationsService', () => {
 
   describe('changeStatus', () => {
     it('rejects transitions the status machine does not allow', async () => {
-      apps.findOneBy.mockResolvedValue({ id: 'a1', jobId: 'j1', status: 'SUBMITTED' });
+      apps.findOne.mockResolvedValue({ id: 'a1', jobId: 'j1', status: 'SUBMITTED' });
       await expect(service.changeStatus('hr1', 'a1', { toStatus: 'ACCEPTED' })).rejects.toBeInstanceOf(UnprocessableEntityException);
     });
 
     it('writes history and enqueues application.status_changed', async () => {
-      apps.findOneBy.mockResolvedValue({ id: 'a1', jobId: 'j1', status: 'SUBMITTED' });
+      apps.findOne.mockResolvedValue({ id: 'a1', jobId: 'j1', status: 'SUBMITTED' });
       await service.changeStatus('hr1', 'a1', { toStatus: 'UNDER_REVIEW', note: 'ok' });
       expect(jobs.findOwned).toHaveBeenCalledWith('hr1', 'j1');
       expect(txRepo.update).toHaveBeenCalledWith({ id: 'a1', status: 'SUBMITTED' }, { status: 'UNDER_REVIEW' });
@@ -105,10 +120,38 @@ describe('ApplicationsService', () => {
     });
 
     it('returns 409 when someone else changed the application first', async () => {
-      apps.findOneBy.mockResolvedValue({ id: 'a1', jobId: 'j1', status: 'SUBMITTED' });
+      apps.findOne.mockResolvedValue({ id: 'a1', jobId: 'j1', status: 'SUBMITTED' });
       txRepo.update.mockResolvedValue({ affected: 0 });
       await expect(service.changeStatus('hr1', 'a1', { toStatus: 'UNDER_REVIEW' })).rejects.toBeInstanceOf(ConflictException);
       expect(enqueue).not.toHaveBeenCalled();
+    });
+
+    it('moving to a final status cancels the upcoming interviews in the same transaction', async () => {
+      apps.findOne.mockResolvedValue({ id: 'a1', jobId: 'j1', status: 'INTERVIEW' });
+      await service.changeStatus('hr1', 'a1', { toStatus: 'REJECTED' });
+      expect(txRepo.update).toHaveBeenCalledWith(
+        expect.objectContaining({ applicationId: 'a1' }), { status: 'CANCELLED', cancelReason: 'Application REJECTED' });
+    });
+
+    it('a withdrawn application is invisible to HR (404)', async () => {
+      apps.findOne.mockResolvedValue({ id: 'a1', jobId: 'j1', status: 'WITHDRAWN' });
+      await expect(service.changeStatus('hr1', 'a1', { toStatus: 'UNDER_REVIEW' })).rejects.toBeInstanceOf(NotFoundException);
+    });
+  });
+
+  describe('candidateDetail', () => {
+    it('returns candidate, signed CV link and the allowed next statuses', async () => {
+      apps.findOne.mockResolvedValue({ id: 'a1', jobId: 'j1', studentId: 's1', cvVersionId: 'v1', status: 'UNDER_REVIEW' });
+      cvs.findVersionWithOwner.mockResolvedValue({
+        version: { id: 'v1', versionNo: 2, parseStatus: 'PARSED', storageKey: 'k', cv: { name: 'CV IT' } } as unknown as CvVersion,
+        studentId: 's1',
+      });
+      const d = await service.candidateDetail('hr1', 'a1');
+      expect(jobs.findOwned).toHaveBeenCalledWith('hr1', 'j1');
+      expect(d.candidate).toEqual({ id: 's1', fullName: 'Mai', email: 'mai@x.vn', phone: null });
+      expect(d.profile).toBeNull();
+      expect(d.cv).toMatchObject({ versionId: 'v1', name: 'CV IT', downloadUrl: 'https://signed' });
+      expect(d.allowedTransitions).toEqual(['INTERVIEW', 'ACCEPTED', 'REJECTED']);
     });
   });
 });

@@ -32,6 +32,13 @@ describe('Core boot (e2e)', () => {
     expect(res.body).toMatchObject({ items: expect.any(Array), page: 1, size: 20 });
   });
 
+  it('GET /home/summary aggregates open jobs (BE-2 demo data from 0006)', async () => {
+    const res = await request(app.getHttpServer()).get('/api/v1/home/summary').expect(200);
+    expect(res.body).toMatchObject({ totalJobs: expect.any(Number), fields: expect.any(Array), topCompanies: expect.any(Array) });
+    const filtered = await request(app.getHttpServer()).get('/api/v1/jobs?salaryMin=1000000&sort=salary&page=1&size=5').expect(200);
+    expect(filtered.body).toMatchObject({ items: expect.any(Array), page: 1, size: 5 });
+  });
+
   it('protected route without token -> 401 { code, message }', async () => {
     const res = await request(app.getHttpServer()).get('/api/v1/students/me/profile').expect(401);
     expect(res.body).toEqual({ code: 'UNAUTHORIZED', message: 'Missing access token' });
@@ -48,5 +55,8 @@ describe('Core boot (e2e)', () => {
     const users = await request(app.getHttpServer()).get('/api/v1/admin/users?status=ACTIVE')
       .set('Authorization', `Bearer ${login.body.accessToken}`).expect(200);
     expect(users.body.items.map((u: { email: string }) => u.email)).toContain('admin@sscip.local');
+    const companies = await request(app.getHttpServer()).get('/api/v1/admin/companies?status=PENDING')
+      .set('Authorization', `Bearer ${login.body.accessToken}`).expect(200);
+    expect(companies.body).toMatchObject({ items: expect.any(Array), total: expect.any(Number) });
   });
 });

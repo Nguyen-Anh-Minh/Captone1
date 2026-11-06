@@ -9,6 +9,9 @@ import { JobsService } from './jobs.service';
 export class JobsController {
   constructor(private readonly svc: JobsService) {}
 
+  /** Figma "Trang chủ": job count per field + TOP companies. */
+  @Public() @Get('home/summary') home() { return this.svc.homeSummary(); }
+
   @Public() @Get('jobs') search(@Query() q: JobQuery) { return this.svc.search(q); }
   @Public() @Get('jobs/:id') detail(@Param('id', ParseUUIDPipe) id: string) { return this.svc.detail(id); }
 

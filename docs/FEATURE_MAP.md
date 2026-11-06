@@ -6,8 +6,8 @@
 ## Public / Auth
 | Route | Web feature | Core module | Endpoint |
 |---|---|---|---|
-| `/` | jobs (featured) | jobs | `GET /jobs` (có) |
-| `/jobs` | jobs | jobs | `GET /jobs?q&page&size...` (có) |
+| `/` | jobs (featured) | jobs | `GET /home/summary` (có), `GET /jobs` (có) |
+| `/jobs` | jobs | jobs | `GET /jobs?q&field&location&jobType&salaryMin&salaryMax&companyId&sort&page&size` (có) |
 | `/jobs/[id]` | jobs (+ match, bookmarks ghép ở page) | jobs | `GET /jobs/:id` (có) |
 | `/login` | auth | auth | `POST /auth/login` (có) |
 | `/register` | auth | auth | `POST /auth/register` (có) — body thêm `companyName?` cho BUSINESS; BUSINESS → `PENDING` |
@@ -21,27 +21,27 @@
 | `/student/cvs` | cvs | cvs | `GET/POST /cvs`, `POST /cvs/consent`, `POST /cvs/:cvId/versions` (202), `GET /cvs/:cvId/versions/:versionId` (có) |
 | `/student/jobs` | jobs, bookmarks | jobs | `GET /students/me/bookmarks`, `POST/DELETE /jobs/:id/bookmark` (có) |
 | `/student/jobs/[id]` | jobs + match + applications (ghép ở page) | match, applications | `GET /match?...` (có), `POST /applications` (có) |
-| `/applications` (header FE-1, cần đăng nhập STUDENT) | applications | applications | `GET /applications/me`, `POST /applications/:id/withdraw` (có) |
-| `/student/interviews` | interviews | interviews | TBD |
+| `/applications` (header FE-1, cần đăng nhập STUDENT) | applications | applications | `GET /applications/me` (có `canWithdraw`), `POST /applications/:id/withdraw` (có) |
+| `/student/interviews` | interviews | interviews | `GET /students/me/interviews` (có) |
 | `/roadmap` (header FE-1, cần đăng nhập STUDENT) | roadmap | competency | `GET /students/me/roadmap?jobId`, `POST /students/me/roadmap/refresh?jobId`, `PUT /students/me/roadmap/items/:id` (có) — xem hợp đồng bên dưới |
 | `/assistant` (header FE-1, cần đăng nhập STUDENT) | assistant | (AI) | `POST /assistant/chat` TBD (BE-3) — UI báo "chưa được bật" |
-| `/student/notifications` | notifications | notifications | `GET /notifications?unread`, `PATCH /notifications/:id/read` (có) |
+| `/student/notifications` | notifications | notifications | `GET /notifications?unread`, `GET /notifications/unread-count`, `PATCH /notifications/:id/read`, `POST /notifications/read-all` (có) |
 
 ## Employer Portal (`/employer`, role BUSINESS — xem BUSINESS_RULES §1)
 | Route | Web feature | Core module | Endpoint |
 |---|---|---|---|
 | `/employer/company` | company | companies (hiện ở jobs.ts) | `GET/PUT /companies/me` (có) |
-| `/employer` (form đăng tin + "Tin đã đăng"), `/employer/jobs/[id]/edit` | employer-jobs | jobs | `GET/POST /companies/me/jobs`, `PUT /companies/me/jobs/:id`, `POST /companies/me/jobs/:id/close` (có) |
-| `/employer/applicants?jobId`, `/employer/applicants/[applicationId]?jobId` | applicants | applications | `GET /companies/me/jobs/:jobId/applications`, `PATCH /applications/:id/status` (có) |
-| `/employer/interviews` | interviews | interviews | TBD |
+| `/employer` (form đăng tin + "Tin đã đăng"), `/employer/jobs/[id]/edit` | employer-jobs | jobs | `GET/POST /companies/me/jobs` (có `applicationCount`, `newApplicationCount`), `PUT /companies/me/jobs/:id`, `POST /companies/me/jobs/:id/close` (có) |
+| `/employer/applicants?jobId`, `/employer/applicants/[applicationId]?jobId` | applicants | applications | `GET /companies/me/jobs/:jobId/applications`, `GET /companies/me/applications/:id`, `PATCH /applications/:id/status` (có) |
+| `/employer/interviews` | interviews | interviews | `POST /companies/me/applications/:applicationId/interviews`, `GET /companies/me/interviews`, `PATCH /companies/me/interviews/:id`, `POST /companies/me/interviews/:id/cancel`, `POST /companies/me/interviews/:id/complete` (có) |
 | `/employer/notifications` | notifications | notifications | như trên |
 
 ## Admin Panel (`/admin`, role ADMIN)
 | Route | Web feature | Core module | Endpoint |
 |---|---|---|---|
-| `/admin/dashboard` | admin-stats | admin | `GET /admin/stats` (có) |
+| `/admin/dashboard` | admin-stats | admin | `GET /admin/stats?days` (có) |
 | `/admin/users` | admin-users | admin | `GET /admin/users`, `PATCH /admin/users/:id/status` (có) |
-| `/admin/companies` | admin-moderation | moderation | TBD (duyệt công ty) |
+| `/admin/companies` | admin-moderation | moderation | `GET /admin/companies?status&q&page&size`, `PATCH /admin/companies/:id/verification` (có) |
 | `/admin/moderation` | admin-moderation | admin → moderation | `GET /admin/jobs/pending`, `PATCH /admin/jobs/:id/moderation` (có) |
 | `/admin/ai-logs` | ai-logs | admin | `GET /admin/ai-logs` (có) |
 
@@ -82,3 +82,58 @@ CV version, job skill, application status history, match breakdown, outbox event
 
 ### CV
 `GET /cvs` và `GET /cvs/:cvId/versions/:versionId` **không còn trả `storageKey`** (đường dẫn thật trong bucket); chỉ `downloadUrl` ký 5 phút.
+
+## Hợp đồng API — BE-2 (2026-11-05)
+
+Lỗi luôn là `{ code, message }`. Tiền tố `/api/v1`. Dữ liệu mẫu: migration `0006` (xem PHAN_CONG BE-2).
+
+### Trang chủ (public)
+`GET /home/summary` →
+```json
+{ "totalJobs": 20,
+  "fields": [{ "field": "Công nghệ thông tin", "jobCount": 8 }],
+  "topCompanies": [{ "id": "uuid", "name": "Sao Việt Software", "logoUrl": "https://...", "industry": "...", "location": "Đà Nẵng", "openJobs": 5 }] }
+```
+Chỉ đếm tin `PUBLISHED` chưa hết hạn; TOP = công ty `VERIFIED`, nhiều tin đang mở nhất (8 công ty).
+
+### Việc làm (public)
+`GET /jobs` — tham số (tất cả tuỳ chọn): `q` (FULLTEXT tiêu đề/mô tả/yêu cầu), `field` (ngành, khớp đúng), `location` (chứa), `jobType` (`INTERNSHIP|FRESHER|PART_TIME`), `salaryMin` (tin có `salaryMax ≥ salaryMin`; tin không ghi lương bị loại), `salaryMax` (tin có `salaryMin ≤ salaryMax`), `companyId`, `sort` (`newest` mặc định | `salary`), `page` (1), `size` (20, ≤ 50) → `{ items: Job[] (kèm company), total, page, size }`.
+`GET /jobs/:id` → job + `company` + `skills[{ skillId, requirement, minProficiency, skill{ canonicalName } }]`; tin không mở → 404.
+
+### Ứng tuyển (STUDENT)
+- `POST /applications` `{ jobId, cvVersionId, coverLetter? }` → 201 application. 404 job không có · 422 job không mở · 403 CV không phải của mình · 409 đã nộp.
+- `GET /applications/me` → mỗi đơn có `job{ company }`, `history[]`, **`canWithdraw`** (FE dùng để hiện nút Rút đơn).
+- `POST /applications/:id/withdraw` → 204; chỉ `SUBMITTED | UNDER_REVIEW` (422). Rút đơn huỷ lịch phỏng vấn sắp tới.
+
+### Nhà tuyển dụng (BUSINESS)
+- `GET/PUT /companies/me` — `PUT` body `{ name, industry?, sizeRange?, location?, website?, description?, logoUrl? }`.
+- `GET /companies/me/jobs` → mỗi tin thêm `applicationCount` (không tính `WITHDRAWN`) và `newApplicationCount` (`SUBMITTED`).
+- `GET /companies/me/jobs/:jobId/applications?sort=matchScore|appliedAt&minScore&status` → mỗi ứng viên có `fullName`, `email`, `matchScore`, **`allowedTransitions`**.
+- `GET /companies/me/applications/:id` (Chi tiết ứng viên) →
+```json
+{ "id": "uuid", "status": "UNDER_REVIEW", "matchScore": 82, "job": { "...": "..." },
+  "candidate": { "id": "uuid", "fullName": "...", "email": "...", "phone": null },
+  "profile": { "headline": "...", "field": "...", "location": "...", "summary": "...", "skills": [{ "id": 1, "name": "React", "proficiency": 3, "years": null }] },
+  "cv": { "versionId": "uuid", "name": "CV IT", "versionNo": 2, "parseStatus": "PARSED", "downloadUrl": "signed, 5 phút" },
+  "history": [{ "fromStatus": null, "toStatus": "SUBMITTED", "changedAt": "..." }],
+  "allowedTransitions": ["INTERVIEW", "ACCEPTED", "REJECTED"], "scoreLabel": "AI recommendation" }
+```
+  Đơn `WITHDRAWN` hoặc của công ty khác → 404 / 403.
+- `PATCH /applications/:id/status` `{ toStatus: UNDER_REVIEW|INTERVIEW|ACCEPTED|REJECTED, note? }` — chỉ qua status machine (422); đổi đồng thời → 409. Sang `ACCEPTED/REJECTED` thì lịch phỏng vấn sắp tới bị huỷ.
+
+### Phỏng vấn (HR-09)
+- `POST /companies/me/applications/:applicationId/interviews` `{ scheduledAt (ISO, tương lai), durationMin? (15–480, mặc định 30), mode: ONLINE|ONSITE, locationOrLink, note? }` → 201 interview `SCHEDULED`. Đơn `UNDER_REVIEW` được chuyển sang `INTERVIEW` qua status machine trước; trạng thái khác → 422; đã có lịch chưa diễn ra → 409 (dùng đổi lịch).
+- `GET /companies/me/interviews?applicationId&from&to` → interview + `application{ job }` + `candidateName`, sớm nhất trước.
+- `PATCH /companies/me/interviews/:id` `{ scheduledAt, durationMin?, mode?, locationOrLink?, note? }` → `RESCHEDULED`.
+- `POST /companies/me/interviews/:id/cancel` `{ reason? }` → 204 `CANCELLED`. `POST /companies/me/interviews/:id/complete` → `DONE` (chỉ khi đã tới giờ).
+- `GET /students/me/interviews` (STUDENT) → `[{ id, scheduledAt, durationMin, mode, locationOrLink, note, status, cancelReason, application{ id, status }, job{ id, title }, company{ id, name, logoUrl } }]`.
+- Mỗi lần tạo / đổi / huỷ → ứng viên nhận thông báo `INTERVIEW` (link `/student/interviews`).
+
+### Thông báo
+`GET /notifications/unread-count` → `{ "unread": 3 }` · `POST /notifications/read-all` → 204. Đơn đổi trạng thái → thông báo `APPLICATION_STATUS` cho ứng viên (qua outbox → RabbitMQ).
+
+### Admin (ADMIN)
+- `GET /admin/stats?days=30` (7–90) → các khoá cũ (`students, businesses, publishedJobs, pendingJobs, applications, cvUploads`) + `pendingCompanies, verifiedCompanies, lockedUsers, upcomingInterviews`, `applicationsByStatus[{ status, total }]`, `jobsByField[{ field, total }]` (top 10), `daily[{ day: "YYYY-MM-DD", newUsers, newApplications }]` (đủ `days` ngày, ngày trống = 0) cho Recharts.
+- `GET /admin/companies?status=PENDING|VERIFIED|REJECTED&q&page&size` → `{ items: [company + ownerEmail, ownerName, ownerStatus], total, page, size }`.
+- `PATCH /admin/companies/:id/verification` `{ action: APPROVE|REJECT, reason (bắt buộc khi REJECT) }` → `APPROVE`: công ty `VERIFIED` + tài khoản chủ `PENDING → ACTIVE`; `REJECT`: công ty `REJECTED`, tài khoản giữ `PENDING`. Chỉ công ty `PENDING` (422). Có moderation record + thông báo.
+- Khoá/mở tài khoản `PATCH /admin/users/:id/status`, duyệt tin `GET /admin/jobs/pending`, `PATCH /admin/jobs/:id/moderation` — giữ nguyên.
