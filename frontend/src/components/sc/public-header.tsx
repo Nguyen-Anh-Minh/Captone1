@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { LayoutDashboard, LogOut, MapPin, Search } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/brand-logo';
@@ -39,7 +40,8 @@ const EMPLOYER_NAV: NavItem[] = [
   { label: 'Ứng viên', href: '/employer/applicants' },
 ];
 
-export function ScPublicHeader({ portal = 'candidate' }: { portal?: 'candidate' | 'employer' }) {
+/** `actions`: slot rendered for signed-in users (e.g. the notification bell composed in the app layer). */
+export function ScPublicHeader({ portal = 'candidate', actions }: { portal?: 'candidate' | 'employer'; actions?: ReactNode }) {
   const router = useRouter();
   const [session, setSessionState] = useState<Session | null>(null);
 
@@ -126,6 +128,7 @@ export function ScPublicHeader({ portal = 'candidate' }: { portal?: 'candidate' 
 
           {session ? (
             <>
+              {actions}
               <Link
                 href={ROLE_HOME[session.role] || '/'}
                 className="inline-flex items-center gap-1.5 rounded-[4px] bg-sc-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sc-primary-hover"

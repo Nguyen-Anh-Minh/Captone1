@@ -1,29 +1,131 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
 import type { Page } from '@/types/api';
-import type { JobDetail, JobQuery, JobSummary } from '../types';
+import type { ApplyCvOption, HomeSummary, JobDetail, JobQuery, JobSummary, MatchResult, ParseStatus, SkillGap } from '../types';
 
 export const jobKeys = {
   all: ['jobs'] as const,
   list: (query: JobQuery) => ['jobs', 'list', query] as const,
+  detail: (id: string) => ['jobs', 'detail', id] as const,
+  home: ['jobs', 'home-summary'] as const,
+  bookmarks: ['jobs', 'bookmarks'] as const,
+  cvOptions: ['jobs', 'cv-options'] as const,
+  match: (cvVersionId: string, jobId: string) => ['jobs', 'match', cvVersionId, jobId] as const,
+  gaps: ['jobs', 'skill-gaps'] as const,
 };
 
-export function useJobs(query: JobQuery) {
+function toParams(query: JobQuery): URLSearchParams {
   const params = new URLSearchParams();
-  if (query.q) params.set('q', query.q);
-  if (query.page && query.page > 1) params.set('page', String(query.page));
+  for (const [key, value] of Object.entries(query)) {
+    if (value !== undefined && value !== null && value !== '') params.set(key, String(value));
+  }
+  return params;
+}
+
+/** GET /jobs with every Core filter (keyword, field, location, type, salary, company, sort, paging). */
+export function useJobs(query: JobQuery) {
   return useQuery({
     queryKey: jobKeys.list(query),
-    queryFn: () => apiClient<Page<JobSummary>>(`/jobs?${params}`),
+    queryFn: () => apiClient<Page<JobSummary>>(`/jobs?${toParams(query)}`),
     placeholderData: keepPreviousData,
   });
 }
 
-/** Bổ sung FE-1 (thêm mới, không đổi hook cũ): GET /jobs/:id — đã (có) trong FEATURE_MAP. */
 export function useJob(id: string) {
   return useQuery({
-    queryKey: ['jobs', 'detail', id] as const,
+    queryKey: jobKeys.detail(id),
     queryFn: () => apiClient<JobDetail>(`/jobs/${id}`),
     enabled: Boolean(id),
+  });
+}
+
+/** Trang chủ: số việc làm theo ngành + công ty TOP (GET /home/summary). */
+export function useHomeSummary() {
+  return useQuery({ queryKey: jobKeys.home, queryFn: () => apiClient<HomeSummary>('/home/summary') });
+}
+
+/** Ids of the student's saved jobs (GET /students/me/bookmarks). */
+export function useBookmarkIds(enabled: boolean) {
+  return useQuery({
+    queryKey: jobKeys.bookmarks,
+    queryFn: async () => (await apiClient<{ id: string }[]>('/students/me/bookmarks')).map((j) => j.id),
+    enabled,
+  });
+}
+
+export function useToggleBookmark() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ jobId, saved }: { jobId: string; saved: boolean }) =>
+      apiClient<void>(`/jobs/${jobId}/bookmark`, { method: saved ? 'DELETE' : 'POST' }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: jobKeys.bookmarks }),
+  });
+}
+
+interface CvWithVersions {
+  name: string;
+  versions?: { id: string; versionNo: number; parseStatus: ParseStatus; createdAt?: string }[];
+}
+
+/** The student's CV versions, newest first (GET /cvs) — used to apply and to compute the match. */
+export function useCvOptions(enabled: boolean) {
+  return useQuery({
+    queryKey: jobKeys.cvOptions,
+    enabled,
+    queryFn: async (): Promise<ApplyCvOption[]> => {
+      const cvs = await apiClient<CvWithVersions[]>('/cvs');
+      return cvs
+        .flatMap((cv) =>
+          (cv.versions ?? []).map((v) => ({
+            versionId: v.id,
+            label: `${cv.name} · bản ${v.versionNo}`,
+            parseStatus: v.parseStatus,
+            createdAt: v.createdAt ?? null,
+          })),
+        )
+        .sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''));
+    },
+  });
+}
+
+/** Match của 1 CV version với tin (GET /match). Chỉ gọi khi đã có CV version. */
+export function useMatch(cvVersionId: string | undefined, jobId: string) {
+  return useQuery({
+    queryKey: jobKeys.match(cvVersionId ?? '', jobId),
+    queryFn: () => apiClient<MatchResult>(`/match?cvVersionId=${cvVersionId}&jobId=${jobId}`),
+    enabled: Boolean(cvVersionId && jobId),
+    retry: false,
+    refetchInterval: (q) => (q.state.data?.status === 'PROCESSING' ? 5000 : false),
+  });
+}
+
+export function useApply() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { jobId: string; cvVersionId: string; coverLetter?: string }) =>
+      apiClient<{ id: string }>('/applications', { method: 'POST', body: JSON.stringify(body) }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['applications'] }),
+  });
+}
+
+interface RoadmapLite {
+  items: { skillName: string; status: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED' }[];
+}
+
+const GAP_PROGRESS = { NOT_STARTED: 0, IN_PROGRESS: 50, COMPLETED: 100 } as const;
+
+/** Kỹ năng còn thiếu của sinh viên, lấy từ lộ trình học (BE-1: GET /students/me/roadmap). */
+export function useSkillGaps(enabled: boolean, limit = 4) {
+  return useQuery({
+    queryKey: jobKeys.gaps,
+    enabled,
+    retry: false,
+    queryFn: async (): Promise<SkillGap[]> => {
+      const roadmap = await apiClient<RoadmapLite>('/students/me/roadmap');
+      return roadmap.items
+        .filter((i) => i.status !== 'COMPLETED')
+        .slice(0, limit)
+        .map((i) => ({ skillName: i.skillName, progress: GAP_PROGRESS[i.status] }));
+    },
   });
 }

@@ -116,7 +116,7 @@ export class InterviewsService {
   private notifyStudent(app: Application, interview: Interview, event: string, body: string) {
     return this.notifications.notify({
       userId: app.studentId, type: 'INTERVIEW', title: 'Interview update', body,
-      link: '/student/interviews', dedupeKey: `interview:${interview.id}:${event}`,
+      link: '/applications', dedupeKey: `interview:${interview.id}:${event}`,
     });
   }
 }

@@ -1,10 +1,12 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
-import type { Applicant, ApplicantQuery, ChangeStatusInput } from '../types';
+import type { Applicant, ApplicantDetail, ApplicantQuery, ChangeStatusInput, Interview, ScheduleInterviewInput } from '../types';
 
 export const applicantKeys = {
   all: ['applicants'] as const,
   byJob: (jobId: string, query: ApplicantQuery) => ['applicants', jobId, query] as const,
+  detail: (id: string) => ['applicants', 'detail', id] as const,
+  interviews: (applicationId: string) => ['applicants', 'interviews', applicationId] as const,
 };
 
 export function useApplicants(jobId: string, query: ApplicantQuery) {
@@ -19,10 +21,41 @@ export function useApplicants(jobId: string, query: ApplicantQuery) {
   });
 }
 
-/** One applicant, read from the job's list (Core has no GET for a single application for HR). */
-export function useApplicant(jobId: string, applicationId: string) {
-  const query = useApplicants(jobId, { sort: 'matchScore' });
-  return { ...query, applicant: query.data?.find((a) => a.id === applicationId) };
+/** "Chi tiết ứng viên": GET /companies/me/applications/:id (profile, skills, CV link 5 phút, allowedTransitions). */
+export function useApplicant(applicationId: string) {
+  return useQuery({
+    queryKey: applicantKeys.detail(applicationId),
+    queryFn: () => apiClient<ApplicantDetail>(`/companies/me/applications/${applicationId}`),
+    enabled: Boolean(applicationId),
+  });
+}
+
+/** Lịch phỏng vấn của 1 đơn: GET /companies/me/interviews?applicationId. */
+export function useApplicationInterviews(applicationId: string) {
+  return useQuery({
+    queryKey: applicantKeys.interviews(applicationId),
+    queryFn: () => apiClient<Interview[]>(`/companies/me/interviews?applicationId=${applicationId}`),
+    enabled: Boolean(applicationId),
+  });
+}
+
+/** POST /companies/me/applications/:id/interviews — đơn UNDER_REVIEW được Core chuyển sang INTERVIEW. */
+export function useScheduleInterview() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ applicationId, ...body }: ScheduleInterviewInput) =>
+      apiClient<Interview>(`/companies/me/applications/${applicationId}/interviews`, { method: 'POST', body: JSON.stringify(body) }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: applicantKeys.all }),
+  });
+}
+
+export function useCancelInterview() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, reason }: { id: string; reason?: string }) =>
+      apiClient<void>(`/companies/me/interviews/${id}/cancel`, { method: 'POST', body: JSON.stringify({ reason }) }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: applicantKeys.all }),
+  });
 }
 
 export function useChangeApplicantStatus() {

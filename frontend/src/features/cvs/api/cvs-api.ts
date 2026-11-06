@@ -10,10 +10,23 @@ export const cvKeys = {
   report: (versionId: string) => ['cvs', 'report', versionId] as const,
 };
 
+const isProcessing = (cvs: Cv[] | undefined) =>
+  (cvs ?? []).some((cv) => (cv.versions ?? []).some((v) => v.parseStatus === 'UPLOADED' || v.parseStatus === 'PARSING'));
+
+/** GET /cvs — refetches every 5 s while a version is still being parsed (UPLOADED / PARSING). */
 export function useMyCvs() {
   return useQuery({
     queryKey: cvKeys.list(),
     queryFn: () => apiClient<Cv[]>('/cvs'),
+    refetchInterval: (q) => (isProcessing(q.state.data) ? 5000 : false),
+  });
+}
+
+/** Signed download link (5 minutes) of one version: GET /cvs/:cvId/versions/:versionId. */
+export function useCvDownloadUrl() {
+  return useMutation({
+    mutationFn: async ({ cvId, versionId }: { cvId: string; versionId: string }) =>
+      (await apiClient<CvVersion>(`/cvs/${cvId}/versions/${versionId}`)).downloadUrl ?? null,
   });
 }
 

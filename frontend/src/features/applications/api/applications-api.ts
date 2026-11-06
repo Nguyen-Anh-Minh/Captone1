@@ -1,10 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
-import type { MyApplication } from '../types';
+import type { MyApplication, MyInterview } from '../types';
 
 export const applicationKeys = {
   mine: ['applications', 'me'] as const,
+  interviews: ['applications', 'interviews'] as const,
 };
+
+export function useMyInterviews() {
+  return useQuery({
+    queryKey: applicationKeys.interviews,
+    queryFn: () => apiClient<MyInterview[]>('/students/me/interviews'),
+  });
+}
 
 export function useMyApplications() {
   return useQuery({

@@ -15,7 +15,7 @@ import { formatDate, initialOf } from '@/utils/format';
 import { applicationBadgeKind } from '@/utils/status-kind';
 import { useApplicants, useChangeApplicantStatus } from '../api/applicants-api';
 import type { Applicant, ApplicantSort, ApplicationStatus } from '../types';
-import { ACTION_LABEL, ACTION_TOAST, canMove } from '../utils/transitions';
+import { ACTION_LABEL, ACTION_TOAST } from '../utils/transitions';
 
 const STATUS_FILTERS: { value: '' | ApplicationStatus; label: string }[] = [
   { value: '', label: 'Tất cả trạng thái' },
@@ -136,18 +136,18 @@ function ApplicantRow({ applicant: a }: { applicant: Applicant }) {
           </Link>
 
           <span className="flex shrink-0 items-center gap-2.5">
-            {canMove(a.status, 'UNDER_REVIEW') && (
+            {a.allowedTransitions.includes('UNDER_REVIEW') && (
               <ScButton variant="outline" className="px-4 py-2 text-xs" disabled={change.isPending} onClick={review}>
                 {ACTION_LABEL.UNDER_REVIEW}
               </ScButton>
             )}
             {/* Interviews need a date and place: they are scheduled on the detail page. */}
-            {canMove(a.status, 'INTERVIEW') && (
+            {a.allowedTransitions.includes('INTERVIEW') && (
               <ScButton variant="outline" className="px-4 py-2 text-xs" href={href}>
                 {ACTION_LABEL.INTERVIEW}
               </ScButton>
             )}
-            {canMove(a.status, 'REJECTED') && (
+            {a.allowedTransitions.includes('REJECTED') && (
               <ScButton variant="danger" className="px-4 py-2 text-xs" disabled={change.isPending} onClick={() => setConfirmReject(true)}>
                 {ACTION_LABEL.REJECTED}
               </ScButton>

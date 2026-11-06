@@ -16,6 +16,7 @@ import {
   Users,
 } from 'lucide-react';
 import { ScRoleSelectDialog } from '@/components/sc/role-select-dialog';
+import { useHomeSummary } from '@/features/jobs/api/jobs-api';
 import { getSession } from '@/lib/auth/session';
 
 /**
@@ -26,29 +27,34 @@ import { getSession } from '@/lib/auth/session';
  * 6. "Top ngành nghề nổi bật": 8 thẻ ngành (icon + tên + số việc làm)
  * 7. "Nhà tuyển dụng nổi bật": 5 logo (FPT Software, SHB, LG, MB, GREEN SM)
  * 8. Footer (qua layout). Thêm: Role Selection modal (mục 2.1.8) cho khách.
+ * Ngành + số việc làm và công ty nổi bật lấy từ GET /home/summary (BE-2), không còn số liệu mẫu.
  */
 
-const INDUSTRIES = [
-  { name: 'CNTT & Phần mềm', jobs: '1274 việc làm', icon: Cpu },
-  { name: 'Kinh doanh', jobs: '1043 việc làm', icon: Briefcase },
-  { name: 'Marketing', jobs: '862 việc làm', icon: PenTool },
-  { name: 'Kế toán', jobs: '721 việc làm', icon: Landmark },
-  { name: 'Nhân sự', jobs: '540 việc làm', icon: Users },
-  { name: 'Thiết kế', jobs: '418 việc làm', icon: Palette },
-  { name: 'Kỹ thuật', jobs: '386 việc làm', icon: Building2 },
-  { name: 'Y tế', jobs: '254 việc làm', icon: HeartPulse },
+/** Icon theo tên ngành (field do nhà tuyển dụng nhập); ngành lạ dùng icon chung. */
+const FIELD_ICONS: [RegExp, typeof Briefcase][] = [
+  [/công nghệ|cntt|phần mềm|it\b/i, Cpu],
+  [/kinh doanh|bán hàng/i, Briefcase],
+  [/marketing|truyền thông/i, PenTool],
+  [/kế toán|kiểm toán|tài chính|ngân hàng/i, Landmark],
+  [/nhân sự/i, Users],
+  [/thiết kế/i, Palette],
+  [/y tế/i, HeartPulse],
 ];
+const iconOfField = (field: string) => FIELD_ICONS.find(([re]) => re.test(field))?.[1] ?? Building2;
 
-const COMPANIES = [
-  { name: 'FPT Software', abbr: 'FPT', bg: 'bg-[#0F4C81]' },
-  { name: 'SHB', abbr: 'SHB', bg: 'bg-[#0B6E4F]' },
-  { name: 'LG Electronics', abbr: 'LG', bg: 'bg-[#A50034]' },
-  { name: 'MB Bank', abbr: 'MB', bg: 'bg-[#1D4ED8]' },
-  { name: 'GREEN SM', abbr: 'GSM', bg: 'bg-[#15803D]' },
-];
+const abbrOf = (name: string) =>
+  name
+    .split(' ')
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase();
 
 export default function HomePage() {
   const router = useRouter();
+  const summary = useHomeSummary();
+  const fields = (summary.data?.fields ?? []).slice(0, 8);
+  const companies = (summary.data?.topCompanies ?? []).slice(0, 5);
   const [keyword, setKeyword] = useState('');
   const [location, setLocation] = useState('');
   // Role Selection (mục 2.1.8): tự mở 1 lần sau khi vào trang chủ nếu khách chưa đăng nhập.
@@ -138,23 +144,36 @@ export default function HomePage() {
       {/* ===== Top ngành nghề nổi bật (mục 2.1.4.6–7): 8 thẻ ngành ===== */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <h2 className="text-2xl font-extrabold text-sc-ink">Top ngành nghề nổi bật</h2>
-        <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
-          {INDUSTRIES.map((ind) => (
-            <button
-              key={ind.name}
-              type="button"
-              onClick={() => router.push(`/jobs?q=${encodeURIComponent(ind.name)}`)}
-              className="group flex flex-col items-start gap-3 rounded-[8px] border border-sc-line bg-white p-4 text-left transition-all hover:border-sc-primary hover:shadow-[0_4px_16px_rgba(21,49,120,0.10)]"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-[8px] bg-sc-surface text-sc-primary transition-colors group-hover:bg-sc-primary group-hover:text-white">
-                <ind.icon className="h-5 w-5" strokeWidth={1.7} />
-              </span>
-              <span>
-                <span className="block text-sm font-bold text-sc-ink">{ind.name}</span>
-                <span className="mt-0.5 block text-xs text-sc-muted">{ind.jobs}</span>
-              </span>
+        {summary.isPending && <p className="mt-6 text-sm text-sc-muted">Đang tải ngành nghề…</p>}
+        {summary.isError && (
+          <p className="mt-6 text-sm text-sc-muted">
+            Không tải được dữ liệu (backend Core cổng 3001 chưa chạy?).{' '}
+            <button type="button" onClick={() => summary.refetch()} className="font-semibold text-sc-primary underline">
+              Thử lại
             </button>
-          ))}
+          </p>
+        )}
+        {summary.isSuccess && fields.length === 0 && <p className="mt-6 text-sm text-sc-muted">Chưa có tin tuyển dụng nào đang mở.</p>}
+        <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
+          {fields.map((ind) => {
+            const Icon = iconOfField(ind.field);
+            return (
+              <button
+                key={ind.field}
+                type="button"
+                onClick={() => router.push(`/jobs?field=${encodeURIComponent(ind.field)}`)}
+                className="group flex flex-col items-start gap-3 rounded-[8px] border border-sc-line bg-white p-4 text-left transition-all hover:border-sc-primary hover:shadow-[0_4px_16px_rgba(21,49,120,0.10)]"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-[8px] bg-sc-surface text-sc-primary transition-colors group-hover:bg-sc-primary group-hover:text-white">
+                  <Icon className="h-5 w-5" strokeWidth={1.7} />
+                </span>
+                <span>
+                  <span className="block text-sm font-bold text-sc-ink">{ind.field}</span>
+                  <span className="mt-0.5 block text-xs text-sc-muted">{ind.jobCount.toLocaleString('vi-VN')} việc làm</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -171,17 +190,23 @@ export default function HomePage() {
           </button>
         </div>
         <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
-          {COMPANIES.map((c) => (
+          {companies.map((c) => (
             <button
-              key={c.name}
+              key={c.id}
               type="button"
-              onClick={() => router.push(`/jobs?q=${encodeURIComponent(c.name)}`)}
+              onClick={() => router.push(`/jobs?companyId=${c.id}`)}
               className="flex flex-col items-center gap-3 rounded-[8px] border border-sc-line bg-white p-5 transition-all hover:border-sc-primary hover:shadow-[0_4px_16px_rgba(21,49,120,0.10)]"
             >
-              <span className={`flex h-12 w-12 items-center justify-center rounded-[8px] ${c.bg} text-sm font-extrabold tracking-wide text-white`}>
-                {c.abbr}
-              </span>
-              <span className="text-xs font-semibold text-sc-ink">{c.name}</span>
+              {c.logoUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element -- external company logo URL (companies.logo_url)
+                <img src={c.logoUrl} alt={c.name} className="h-12 w-12 rounded-[8px] object-cover" />
+              ) : (
+                <span className="flex h-12 w-12 items-center justify-center rounded-[8px] bg-sc-primary text-sm font-extrabold tracking-wide text-white">
+                  {abbrOf(c.name)}
+                </span>
+              )}
+              <span className="text-center text-xs font-semibold text-sc-ink">{c.name}</span>
+              <span className="text-[11px] text-sc-muted">{c.openJobs} việc đang tuyển</span>
             </button>
           ))}
         </div>

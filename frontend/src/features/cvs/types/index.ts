@@ -4,7 +4,8 @@ export interface CvVersion {
   id: string;
   cvId: string;
   versionNo: number;
-  storageKey: string;
+  /** Not returned any more (BE-1: no bucket path leaves Core); kept optional for old callers. */
+  storageKey?: string;
   mimeType: string;
   fileSize: number;
   checksum: string;

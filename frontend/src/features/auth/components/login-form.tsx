@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Eye, EyeOff, AlertCircle, User, Building, ShieldCheck } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/brand-logo';
-import { getSession, setSession } from '@/lib/auth/session';
-import { ROLE_HOME, type Role } from '@/types/role';
+import { getSession } from '@/lib/auth/session';
+import { ROLE_HOME } from '@/types/role';
 import { useLogin } from '../api/auth-api';
 import { authErrorMessage } from '../utils/auth-messages';
 
@@ -51,16 +51,6 @@ export function LoginForm() {
         },
       },
     );
-  }
-
-  function handleDemoLogin(role: Role) {
-    const mockSession = {
-      accessToken: 'demo-token-' + role.toLowerCase(),
-      refreshToken: 'demo-refresh-' + role.toLowerCase(),
-      role,
-    };
-    setSession(mockSession);
-    router.replace(safeNext(next) ?? ROLE_HOME[role]);
   }
 
   function quickFill(fillEmail: string, fillPass: string) {
@@ -224,14 +214,14 @@ export function LoginForm() {
           {/* Quick-fill testing buttons */}
           <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-2">
             <span className="text-[11px] font-bold text-slate-600 block">
-              Tài khoản kiểm tra nhanh (Bấm để điền):
+              Tài khoản demo (dữ liệu mẫu migration 0006 — bấm để điền):
             </span>
             <div className="grid grid-cols-3 gap-1.5 text-[11px]">
               <button
                 type="button"
-                onClick={() => quickFill('student_test@gmail.com', 'Password123@')}
+                onClick={() => quickFill('student@sscip.local', 'Student@12345')}
                 className="flex items-center justify-center gap-1 py-1.5 px-2 bg-white rounded-md border border-slate-200 hover:border-blue-400 text-slate-700 font-medium transition-colors shadow-xs"
-                title="Sinh viên: student_test@gmail.com / Password123@"
+                title="Sinh viên: student@sscip.local / Student@12345"
               >
                 <User className="h-3 w-3 text-blue-600" />
                 <span>Sinh viên</span>
@@ -239,9 +229,9 @@ export function LoginForm() {
 
               <button
                 type="button"
-                onClick={() => quickFill('hr@demo.local', 'Password123@')}
+                onClick={() => quickFill('hr@sscip.local', 'Business@12345')}
                 className="flex items-center justify-center gap-1 py-1.5 px-2 bg-white rounded-md border border-slate-200 hover:border-blue-400 text-slate-700 font-medium transition-colors shadow-xs"
-                title="Nhà tuyển dụng: hr@demo.local / Password123@"
+                title="Nhà tuyển dụng: hr@sscip.local / Business@12345"
               >
                 <Building className="h-3 w-3 text-emerald-600" />
                 <span>Tuyển dụng</span>
@@ -269,8 +259,9 @@ export function LoginForm() {
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
-              onClick={() => handleDemoLogin('STUDENT')}
-              className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-xs cursor-pointer"
+              disabled
+              title="Chưa hỗ trợ — Core chưa có đăng nhập Google/Facebook (OAuth)"
+              className="flex cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 opacity-60 shadow-xs"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24">
                 <path
@@ -295,8 +286,9 @@ export function LoginForm() {
 
             <button
               type="button"
-              onClick={() => handleDemoLogin('STUDENT')}
-              className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-xs cursor-pointer"
+              disabled
+              title="Chưa hỗ trợ — Core chưa có đăng nhập Google/Facebook (OAuth)"
+              className="flex cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 opacity-60 shadow-xs"
             >
               <svg className="h-4 w-4 fill-[#1877F2]" viewBox="0 0 24 24">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />

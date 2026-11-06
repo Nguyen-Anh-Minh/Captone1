@@ -32,6 +32,23 @@ export interface MyApplication {
     company: { id: string; name: string };
   };
   history: StatusHistoryEntry[];
+  /** From the Core status machine (BE-2): show the "Rút đơn" button only when true. */
+  canWithdraw: boolean;
+}
+
+/** GET /students/me/interviews (BE-2, HR-09). */
+export interface MyInterview {
+  id: string;
+  scheduledAt: string;
+  durationMin: number;
+  mode: 'ONLINE' | 'ONSITE';
+  locationOrLink: string | null;
+  note: string | null;
+  status: 'SCHEDULED' | 'RESCHEDULED' | 'CANCELLED' | 'DONE';
+  cancelReason: string | null;
+  application: { id: string; status: ApplicationStatus };
+  job: { id: string; title: string };
+  company: { id: string; name: string; logoUrl: string | null };
 }
 
 /** Filter tabs of the "Đơn ứng tuyển" screen (Figma frame 8). */

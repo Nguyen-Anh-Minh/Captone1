@@ -7,8 +7,8 @@ import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { cn } from '@/utils/cn';
-import { useMyApplications, useWithdrawApplication } from '../api/applications-api';
-import type { ApplicationFilter, MyApplication } from '../types';
+import { useMyApplications, useMyInterviews, useWithdrawApplication } from '../api/applications-api';
+import type { ApplicationFilter, MyApplication, MyInterview } from '../types';
 import { countByFilter, matchesFilter } from '../utils/status';
 import { ApplicationCard } from './application-card';
 
@@ -64,6 +64,8 @@ export function MyApplications() {
         ))}
       </div>
 
+      <MyInterviews />
+
       <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Lọc đơn ứng tuyển">
         {TABS.map((t) => (
           <button
@@ -117,5 +119,55 @@ export function MyApplications() {
         onCancel={() => setPending(null)}
       />
     </>
+  );
+}
+
+const INTERVIEW_LABEL: Record<MyInterview['status'], string> = {
+  SCHEDULED: 'Đã hẹn',
+  RESCHEDULED: 'Đã đổi lịch',
+  CANCELLED: 'Đã huỷ',
+  DONE: 'Đã phỏng vấn',
+};
+
+/** "Lịch phỏng vấn" — GET /students/me/interviews (BE-2). Upcoming first, past ones hidden after 7 days. */
+function MyInterviews() {
+  const query = useMyInterviews();
+  if (query.isPending || query.isError) return null;
+  const weekAgo = Date.now() - 7 * 86_400_000;
+  const items = query.data
+    .filter((i) => new Date(i.scheduledAt).getTime() >= weekAgo)
+    .sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt));
+  if (items.length === 0) return null;
+
+  return (
+    <ScCard className="mt-6 p-5">
+      <h2 className="text-base font-bold text-sc-ink">Lịch phỏng vấn</h2>
+      <ul className="mt-3 space-y-2.5">
+        {items.map((i) => (
+          <li key={i.id} className="rounded-[8px] border border-sc-line px-4 py-3 text-[13px]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold text-sc-ink">
+                {i.job.title} · {i.company.name}
+              </span>
+              <span
+                className={cn(
+                  'rounded-[12px] px-2.5 py-0.5 text-xs font-semibold',
+                  i.status === 'CANCELLED' ? 'bg-sc-error-bg text-sc-danger-text' : 'bg-sc-surface text-sc-primary',
+                )}
+              >
+                {INTERVIEW_LABEL[i.status]}
+              </span>
+            </div>
+            <p className="mt-1 text-sc-muted">
+              {new Date(i.scheduledAt).toLocaleString('vi-VN', { dateStyle: 'full', timeStyle: 'short' })} · {i.durationMin} phút ·{' '}
+              {i.mode === 'ONLINE' ? 'Online' : 'Trực tiếp'}
+              {i.locationOrLink && ` · ${i.locationOrLink}`}
+            </p>
+            {i.note && <p className="mt-1 whitespace-pre-line text-sc-ink">{i.note}</p>}
+            {i.cancelReason && <p className="mt-1 text-sc-danger-text">Lý do huỷ: {i.cancelReason}</p>}
+          </li>
+        ))}
+      </ul>
+    </ScCard>
   );
 }

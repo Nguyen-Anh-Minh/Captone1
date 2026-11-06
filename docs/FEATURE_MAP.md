@@ -22,7 +22,7 @@
 | `/student/jobs` | jobs, bookmarks | jobs | `GET /students/me/bookmarks`, `POST/DELETE /jobs/:id/bookmark` (có) |
 | `/student/jobs/[id]` | jobs + match + applications (ghép ở page) | match, applications | `GET /match?...` (có), `POST /applications` (có) |
 | `/applications` (header FE-1, cần đăng nhập STUDENT) | applications | applications | `GET /applications/me` (có `canWithdraw`), `POST /applications/:id/withdraw` (có) |
-| `/student/interviews` | interviews | interviews | `GET /students/me/interviews` (có) |
+| `/applications` → mục "Lịch phỏng vấn" | applications | interviews | `GET /students/me/interviews` (có) — không có route riêng `/student/interviews` |
 | `/roadmap` (header FE-1, cần đăng nhập STUDENT) | roadmap | competency | `GET /students/me/roadmap?jobId`, `POST /students/me/roadmap/refresh?jobId`, `PUT /students/me/roadmap/items/:id` (có) — xem hợp đồng bên dưới |
 | `/assistant` (header FE-1, cần đăng nhập STUDENT) | assistant | (AI) | `POST /assistant/chat` TBD (BE-3) — UI báo "chưa được bật" |
 | `/student/notifications` | notifications | notifications | `GET /notifications?unread`, `GET /notifications/unread-count`, `PATCH /notifications/:id/read`, `POST /notifications/read-all` (có) |
@@ -127,7 +127,7 @@ Chỉ đếm tin `PUBLISHED` chưa hết hạn; TOP = công ty `VERIFIED`, nhi�
 - `PATCH /companies/me/interviews/:id` `{ scheduledAt, durationMin?, mode?, locationOrLink?, note? }` → `RESCHEDULED`.
 - `POST /companies/me/interviews/:id/cancel` `{ reason? }` → 204 `CANCELLED`. `POST /companies/me/interviews/:id/complete` → `DONE` (chỉ khi đã tới giờ).
 - `GET /students/me/interviews` (STUDENT) → `[{ id, scheduledAt, durationMin, mode, locationOrLink, note, status, cancelReason, application{ id, status }, job{ id, title }, company{ id, name, logoUrl } }]`.
-- Mỗi lần tạo / đổi / huỷ → ứng viên nhận thông báo `INTERVIEW` (link `/student/interviews`).
+- Mỗi lần tạo / đổi / huỷ → ứng viên nhận thông báo `INTERVIEW` (link `/applications`).
 
 ### Thông báo
 `GET /notifications/unread-count` → `{ "unread": 3 }` · `POST /notifications/read-all` → 204. Đơn đổi trạng thái → thông báo `APPLICATION_STATUS` cho ứng viên (qua outbox → RabbitMQ).
@@ -137,3 +137,19 @@ Chỉ đếm tin `PUBLISHED` chưa hết hạn; TOP = công ty `VERIFIED`, nhi�
 - `GET /admin/companies?status=PENDING|VERIFIED|REJECTED&q&page&size` → `{ items: [company + ownerEmail, ownerName, ownerStatus], total, page, size }`.
 - `PATCH /admin/companies/:id/verification` `{ action: APPROVE|REJECT, reason (bắt buộc khi REJECT) }` → `APPROVE`: công ty `VERIFIED` + tài khoản chủ `PENDING → ACTIVE`; `REJECT`: công ty `REJECTED`, tài khoản giữ `PENDING`. Chỉ công ty `PENDING` (422). Có moderation record + thông báo.
 - Khoá/mở tài khoản `PATCH /admin/users/:id/status`, duyệt tin `GET /admin/jobs/pending`, `PATCH /admin/jobs/:id/moderation` — giữ nguyên.
+
+## Ghép nối FE ↔ BE (2026-11-06)
+Route FE thật mà link thông báo trỏ tới: `/applications` (đơn + lịch phỏng vấn của ứng viên), `/student/cv`, `/employer/applicants?jobId=` (ứng viên mới).
+| Màn | Endpoint đã gắn |
+|---|---|
+| Trang chủ | `GET /home/summary` (ngành → `/jobs?field=`, công ty → `/jobs?companyId=`) |
+| Việc làm | `GET /jobs?q&location&field&companyId&jobType&sort&page&size=6`, bookmark `GET /students/me/bookmarks`, `POST/DELETE /jobs/:id/bookmark`, kỹ năng thiếu `GET /students/me/roadmap` |
+| Chi tiết việc làm | `GET /jobs/:id`, việc tương tự `GET /jobs?field`, `GET /cvs` + `GET /match` (% phù hợp, kỹ năng khớp/thiếu), `POST /applications` |
+| CV của tôi | `GET/POST /cvs`, `POST /cvs/:id/versions` (428 → `POST /cvs/consent` → gửi lại), tự làm mới khi đang phân tích, `GET /cvs/:id/versions/:vid` (link tải 5 phút) |
+| Tổng quan sinh viên | `GET /auth/me`, `/applications/me`, `/students/me/interviews`, `/jobs`, `/students/me/roadmap` |
+| Đơn ứng tuyển | `GET /applications/me` (`canWithdraw`), `GET /students/me/interviews` |
+| Chi tiết ứng viên (HR) | `GET /companies/me/applications/:id` (`allowedTransitions`, CV), `GET /companies/me/interviews?applicationId`, `POST /companies/me/applications/:id/interviews`, `POST /companies/me/interviews/:id/cancel` |
+| Tin đã đăng (HR) | `GET /companies/me/jobs` (`applicationCount`, `newApplicationCount`) |
+| Admin → Duyệt công ty | `GET /admin/companies?status`, `PATCH /admin/companies/:id/verification` |
+| Chuông thông báo (header + sidebar) | `GET /notifications/unread-count`, `GET /notifications`, `PATCH /notifications/:id/read`, `POST /notifications/read-all` |
+Chưa gắn được vì BE chưa có: `POST /assistant/chat` (BE-3), đăng nhập Google/Facebook, xu hướng kỹ năng (`/skill-trends` vẫn là dữ liệu mẫu), phân tích CV chi tiết kiểu "báo cáo" (component `cv-report` cũ không còn dùng).

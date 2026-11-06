@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   AlertCircle,
   ChevronDown,
@@ -11,12 +10,13 @@ import {
   ChevronRight,
   RefreshCw,
 } from 'lucide-react';
-import { useJobs } from '../api/jobs-api';
-import type { JobSummary } from '../types';
+import { useBookmarkIds, useHomeSummary, useJobs, useSkillGaps, useToggleBookmark } from '../api/jobs-api';
+import type { JobSort, JobSummary, JobType } from '../types';
+import { useSessionRole } from '@/hooks/use-session-role';
+import { useToast } from '@/components/feedback/toast';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
 import { ScChip } from '@/components/sc/chip';
-import { ScDonut } from '@/components/sc/donut';
 import { ScFab } from '@/components/sc/fab';
 import { ScProgress } from '@/components/sc/progress';
 import { LoadingSkeleton } from '@/components/feedback/states';
@@ -30,59 +30,74 @@ import { ScJobCard } from './job-card';
  * 4. Thẻ tóm tắt: donut "Độ phù hợp của bạn" 40% "Trung bình" + gợi ý + "Cập nhật hồ sơ"
  * 5. Thẻ kỹ năng còn thiếu: SQL 85%, Python 70%, React 40%, Docker 50% + "Xem lộ trình học"
  * 6. Floating button "Trợ lý AI".
- * Dữ liệu thật qua useJobs (GET /jobs) — đủ 3 trạng thái tải/lỗi/rỗng.
+ * Dữ liệu thật: GET /jobs (lọc + sắp xếp + phân trang ở Core), bookmark, kỹ năng thiếu từ lộ trình (BE-1).
+ * Bộ lọc nằm trên URL (?q&location&field&companyId&jobType) nên trang chủ / thẻ ngành link thẳng vào được.
  */
 
-type SortKey = 'salary' | 'newest';
-
-const SORT_LABEL: Record<SortKey, string> = {
-  salary: 'Lọc theo: Mức lương',
+const SORT_LABEL: Record<JobSort, string> = {
   newest: 'Lọc theo: Mới nhất',
+  salary: 'Lọc theo: Mức lương',
 };
 
-const MISSING_SKILLS = [
-  { name: 'SQL', score: 85 },
-  { name: 'Python', score: 70 },
-  { name: 'React', score: 40 },
-  { name: 'Docker', score: 50 },
-];
+const JOB_TYPES: JobType[] = ['INTERNSHIP', 'FRESHER', 'PART_TIME'];
+const asJobType = (v: string | null): JobType | undefined => JOB_TYPES.find((t) => t === v);
 
 const PAGE_SIZE = 6;
 
 export function JobSearch() {
   const router = useRouter();
+  const pathname = usePathname();
+  const toast = useToast();
   const searchParams = useSearchParams();
   const q = searchParams.get('q') ?? '';
   const location = searchParams.get('location') ?? '';
+  const field = searchParams.get('field') ?? '';
+  const companyId = searchParams.get('companyId') ?? '';
+  const jobType = asJobType(searchParams.get('jobType'));
 
-  const [sort, setSort] = useState<SortKey>('salary');
+  const [sort, setSort] = useState<JobSort>('newest');
   const [page, setPage] = useState(1);
-  const [favorites, setFavorites] = useState<string[]>([]);
+  const role = useSessionRole();
+  const isStudent = role === 'STUDENT';
 
-  // useJobs trả Page.size của server — mình chỉ cắt 6 thẻ/trang theo design (2 cột x 3 hàng).
-  const query = useJobs({ q, page });
+  const query = useJobs({
+    q: q || undefined,
+    location: location || undefined,
+    field: field || undefined,
+    companyId: companyId || undefined,
+    jobType,
+    sort,
+    page,
+    size: PAGE_SIZE,
+  });
+  const bookmarks = useBookmarkIds(isStudent);
+  const toggleBookmark = useToggleBookmark();
+  const gaps = useSkillGaps(isStudent);
+  const home = useHomeSummary();
 
   useEffect(() => {
     setPage(1);
-  }, [q, location]);
+  }, [q, location, field, companyId, jobType, sort]);
 
   function toggleFavorite(id: string) {
-    setFavorites((prev) => (prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]));
+    if (!isStudent) {
+      router.push(`/login?next=${encodeURIComponent(pathname)}`);
+      return;
+    }
+    const saved = bookmarks.data?.includes(id) ?? false;
+    toggleBookmark.mutate(
+      { jobId: id, saved },
+      {
+        onSuccess: () => toast(saved ? 'Đã bỏ lưu việc làm.' : 'Đã lưu việc làm.', 'success'),
+        onError: (e) => toast(e.message, 'danger'),
+      },
+    );
   }
 
-  const items: JobSummary[] = query.data?.items ?? [];
+  const visible: JobSummary[] = query.data?.items ?? [];
   const serverTotal = query.data?.total ?? 0;
-
-  const sorted = useMemo(() => {
-    const copy = [...items];
-    if (sort === 'salary') {
-      copy.sort((a, b) => (b.salaryMax ?? b.salaryMin ?? -1) - (a.salaryMax ?? a.salaryMin ?? -1));
-    }
-    return copy;
-  }, [items, sort]);
-
-  const visible = sorted.slice(0, PAGE_SIZE);
   const totalPages = Math.max(1, Math.ceil(serverTotal / PAGE_SIZE));
+  const heading = q ? `Kết quả cho "${q}"` : field ? `Việc làm ngành ${field}` : 'Việc làm tốt nhất';
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -91,7 +106,7 @@ export function JobSearch() {
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-2xl font-extrabold text-sc-primary">
-              {q ? `Kết quả cho "${q}"` : 'Việc làm tốt nhất'}
+              {heading}
             </h2>
 
             <div className="flex items-center gap-4">
@@ -99,11 +114,11 @@ export function JobSearch() {
               <div className="relative">
                 <select
                   value={sort}
-                  onChange={(e) => setSort(e.target.value as SortKey)}
+                  onChange={(e) => setSort(e.target.value === 'salary' ? 'salary' : 'newest')}
                   aria-label="Lọc danh sách việc làm"
                   className="cursor-pointer appearance-none rounded-[4px] border border-sc-line bg-white py-2 pl-3 pr-8 text-[13px] text-sc-ink outline-none focus:ring-2 focus:ring-sc-primary/25"
                 >
-                  {(Object.keys(SORT_LABEL) as SortKey[]).map((k) => (
+                  {(Object.keys(SORT_LABEL) as JobSort[]).map((k) => (
                     <option key={k} value={k}>
                       {SORT_LABEL[k]}
                     </option>
@@ -154,7 +169,7 @@ export function JobSearch() {
                   <ScJobCard
                     key={job.id}
                     job={job}
-                    favored={favorites.includes(job.id)}
+                    favored={bookmarks.data?.includes(job.id) ?? false}
                     onToggleFavorite={toggleFavorite}
                   />
                 ))}
@@ -192,49 +207,57 @@ export function JobSearch() {
 
         {/* ===== Cột phải: độ phù hợp + kỹ năng còn thiếu ===== */}
         <aside className="space-y-4 lg:sticky lg:top-36 lg:self-start">
-          {/* Thẻ tóm tắt (mục 2.1.9.5–7) */}
+          {/* Độ phù hợp: tính theo CV thật ở trang chi tiết (GET /match), không hiển thị số giả ở đây */}
           <ScCard className="p-5">
             <h3 className="text-sm font-bold text-sc-ink">Độ phù hợp của bạn</h3>
-            <div className="mt-4 flex justify-center">
-              <ScDonut value={40} centerLabel="Trung bình" size={128} />
-            </div>
-            <p className="mt-4 text-center text-xs text-sc-muted">
-              Cập nhật kỹ năng để tăng độ phù hợp
+            <p className="mt-3 text-xs leading-relaxed text-sc-muted">
+              {isStudent
+                ? 'Mở một việc làm để xem % phù hợp được AI tính từ CV mới nhất của bạn.'
+                : 'Đăng nhập bằng tài khoản ứng viên và tải CV để xem % phù hợp với từng việc làm.'}
             </p>
-            <ScButton variant="primary" fullWidth href="/student/cv" className="mt-4">
-              Cập nhật hồ sơ
+            <ScButton variant="primary" fullWidth href={isStudent ? '/student/cv' : '/login?next=/jobs'} className="mt-4">
+              {isStudent ? 'Cập nhật CV' : 'Đăng nhập'}
             </ScButton>
           </ScCard>
 
-          {/* Kỹ năng còn thiếu (mục 2.1.9.8–11) */}
-          <ScCard className="p-5">
-            <h3 className="text-sm font-bold text-sc-ink">Các kỹ năng còn thiếu</h3>
-            <div className="mt-4 space-y-3">
-              {MISSING_SKILLS.map((s) => (
-                <div key={s.name}>
-                  <div className="mb-1 flex items-center justify-between text-xs">
-                    <span className="font-medium text-sc-ink">{s.name}</span>
-                    <span className="text-sc-muted">{s.score}%</span>
-                  </div>
-                  <ScProgress value={s.score} />
+          {/* Kỹ năng còn thiếu (mục 2.1.9.8–11) — từ lộ trình học (BE-1) */}
+          {isStudent && (
+            <ScCard className="p-5">
+              <h3 className="text-sm font-bold text-sc-ink">Các kỹ năng còn thiếu</h3>
+              {gaps.isPending && <LoadingSkeleton rows={2} className="mt-4" />}
+              {gaps.isError && <p className="mt-3 text-xs text-sc-muted">Chưa tạo được lộ trình học (cần hồ sơ kỹ năng và tin đang mở).</p>}
+              {gaps.isSuccess && gaps.data.length === 0 && (
+                <p className="mt-3 text-xs text-sc-muted">Bạn đã có đủ kỹ năng mà các tin đang mở yêu cầu.</p>
+              )}
+              {gaps.isSuccess && gaps.data.length > 0 && (
+                <div className="mt-4 space-y-3">
+                  {gaps.data.map((s) => (
+                    <div key={s.skillName}>
+                      <div className="mb-1 flex items-center justify-between text-xs">
+                        <span className="font-medium text-sc-ink">{s.skillName}</span>
+                        <span className="text-sc-muted">{s.progress}%</span>
+                      </div>
+                      <ScProgress value={s.progress} />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-            <ScButton variant="outline" fullWidth href="/roadmap" className="mt-5">
-              Xem lộ trình học
-            </ScButton>
-          </ScCard>
+              )}
+              <ScButton variant="outline" fullWidth href="/roadmap" className="mt-5">
+                Xem lộ trình học
+              </ScButton>
+            </ScCard>
+          )}
 
           {/* Gợi ý từ khoá nhanh */}
           <ScCard className="p-5">
             <h3 className="text-sm font-bold text-sc-ink">Tìm theo ngành</h3>
             <div className="mt-3 flex flex-wrap gap-2">
-              {['CNTT', 'Kinh doanh', 'Marketing', 'Kế toán', 'Nhân sự'].map((tag) => (
+              {(home.data?.fields ?? []).slice(0, 8).map((f) => (
                 <ScChip
-                  key={tag}
-                  label={tag}
-                  selected={q === tag}
-                  onSelect={() => router.push(`/jobs?q=${encodeURIComponent(tag)}`)}
+                  key={f.field}
+                  label={`${f.field} (${f.jobCount})`}
+                  selected={field === f.field}
+                  onSelect={() => router.push(field === f.field ? '/jobs' : `/jobs?field=${encodeURIComponent(f.field)}`)}
                 />
               ))}
             </div>

@@ -4,25 +4,13 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
-import {
-  Briefcase,
-  Compass,
-  FileCheck2,
-  FileText,
-  Home,
-  LogOut,
-  Menu,
-  Settings,
-  TrendingUp,
-  User,
-  X,
-  Star,
-  Award,
-} from 'lucide-react';
+import { LogOut, Menu, X } from 'lucide-react';
+import { PORTAL_NAV } from '@/config/nav';
+import type { Role } from '@/types/role';
 import { cn } from '@/utils/cn';
 
 interface PortalShellProps {
-  role: string;
+  role: Role;
   account?: ReactNode;
   onLogout: () => void;
   loggingOut?: boolean;
@@ -31,6 +19,7 @@ interface PortalShellProps {
 
 export function PortalShell({
   role,
+  account,
   onLogout,
   loggingOut = false,
   children,
@@ -38,14 +27,8 @@ export function PortalShell({
   const pathname = usePathname();
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
-  const navItems = [
-    { href: '/student', label: 'Trang chủ' },
-    { href: '/student/cv', label: 'Phân tích kỹ năng' },
-    { href: '/skill-trends', label: 'Xu hướng tuyển dụng' },
-    { href: '/student/profile', label: 'Hồ sơ của tôi' },
-    { href: '/jobs', label: 'Đơn ứng tuyển' },
-    { href: '/styleguide', label: 'Cài đặt' },
-  ];
+  // Menu theo vai trò (config/nav — FEATURE_MAP), không còn menu sinh viên cứng cho mọi portal.
+  const navItems = PORTAL_NAV[role].items;
 
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between p-4 bg-white">
@@ -60,15 +43,10 @@ export function PortalShell({
           <span className="font-extrabold text-[#162E6B] text-lg tracking-tight">CareerAI</span>
         </Link>
 
-        {/* User Card matching Image 5: Initial N + Ngân Thi, Job Seeker */}
-        <div className="flex items-center gap-3 p-2 rounded-xl bg-slate-50 border border-slate-100">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#162E6B] text-white font-bold text-sm">
-            N
-          </div>
-          <div className="min-w-0">
-            <div className="font-bold text-xs sm:text-sm text-slate-900 truncate">Ngân Thi</div>
-            <div className="text-[11px] text-slate-500">Job Seeker</div>
-          </div>
+        {/* Tài khoản đang đăng nhập (GET /auth/me, ghép ở app/portal-frame) + chuông thông báo */}
+        <div className="rounded-xl border border-slate-100 bg-slate-50 p-2.5">
+          {account ?? <div className="h-9 animate-pulse rounded bg-slate-100" />}
+          <div className="mt-1 text-[11px] text-slate-500">{PORTAL_NAV[role].title}</div>
         </div>
 
         {/* Navigation Links matching Image 5 */}
