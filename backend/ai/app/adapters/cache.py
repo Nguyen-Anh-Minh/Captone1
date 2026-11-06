@@ -11,9 +11,12 @@ from ..config import settings
 _redis = aioredis.from_url(settings.redis_url, decode_responses=True)
 
 
-def match_key(cv_version_id: str, job_id: str, content_hash: str) -> str:
-    """A new CV version or job content changes the key, so stale results are never served."""
-    return f"match:{cv_version_id}:{job_id}:{content_hash}"
+def match_key(cv_version_id: str, job_id: str, content_hash: str, model_version: str = "unknown") -> str:
+    """
+    A new CV version, job content, or model version changes the key, 
+    so stale results are never served.
+    """
+    return f"match:{cv_version_id}:{job_id}:{content_hash}:{model_version}"
 
 
 async def get_match(key: str) -> dict[str, Any] | None:
@@ -32,4 +35,4 @@ async def invalidate_cv(cv_version_id: str) -> None:
 
 async def invalidate_job(job_id: str) -> None:
     async for k in _redis.scan_iter(f"match:*:{job_id}:*"):
-        await _redis.delete(k)
+     await _redis.delete(k)

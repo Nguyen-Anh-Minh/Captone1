@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import time
 from typing import Any
+from rapidfuzz import fuzz
 
 from ..adapters import cache
 from ..adapters.okf.adapter import OkfAdapter, OkfUnavailable
@@ -16,9 +17,20 @@ from ..repositories.ai_log_repository import log_ai
 
 
 def split_skills(job_skills: list[dict[str, Any]], cv_skill_names: set[str]) -> tuple[list[str], list[str]]:
-    """Matched / missing job skills by name, for display only (never changes the OKF score)."""
-    matched = [s["name"] for s in job_skills if s["name"].lower() in cv_skill_names]
-    missing = [s["name"] for s in job_skills if s["name"].lower() not in cv_skill_names]
+    """
+    Matched / missing job skills by name, for display only (never changes the OKF score).
+    Sử dụng rapidfuzz để so khớp mờ (VD: 'ReactJS' khớp với 'React').
+    """
+    matched = []
+    missing = []
+    for s in job_skills:
+        job_skill_name = s["name"]
+        # Nếu độ tương đồng >= 85% thì coi là khớp
+        is_matched = any(fuzz.ratio(job_skill_name.lower(), cv_skill.lower()) >= 85 for cv_skill in cv_skill_names)
+        if is_matched:
+            matched.append(job_skill_name)
+        else:
+            missing.append(job_skill_name)
     return matched, missing
 
 
@@ -32,7 +44,10 @@ class MatchingService:
         if not job:
             return {"status": "NO_RESULT", "reason": "job_not_available"}
 
-        key = cache.match_key(cv_version_id, job_id, job["content_hash"])
+        # Lấy model version để đưa vào cache key (tránh dùng lại cache cũ khi đổi model)
+        model_ver = getattr(self.adapter, 'version', 'unknown')
+        key = cache.match_key(cv_version_id, job_id, job["content_hash"], model_ver)
+        
         if cached := await cache.get_match(key):
             await log_ai("MATCH", status="SUCCESS", latency_ms=_ms(started), user_id=user_id,
                          ref_id=cv_version_id, cache_hit=True)
@@ -60,6 +75,7 @@ class MatchingService:
                          ref_id=cv_version_id, error_code=str(e)[:60])
             return {"status": "FAILED", "message": "Matching is temporarily not available"}
 
+        # Ưu tiên kết quả từ OKF, nếu OKF không trả về thì dùng hàm split_skills đã nâng cấp
         if out.matched_skills is not None and out.missing_skills is not None:
             matched, missing, source = out.matched_skills, out.missing_skills, "okf"
         else:
@@ -85,4 +101,4 @@ class MatchingService:
 
 
 def _ms(started: float) -> int:
-    return int((time.perf_counter() - started) * 1000)
+ return int((time.perf_counter() - started) * 1000)
