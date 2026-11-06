@@ -88,9 +88,11 @@ export function RegisterForm() {
       {/* Left Column: Navy Blue Panel */}
       <div className="md:w-5/12 bg-[#162E6B] text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden shrink-0">
         <div className="space-y-8 relative z-10">
-          <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
-            <BrandLogo variant="light" size="md" />
-          </Link>
+          <BrandLogo
+            variant="light"
+            size="md"
+            className="hover:opacity-90 transition-opacity"
+          />
 
           <div className="space-y-3 pt-4">
             <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
