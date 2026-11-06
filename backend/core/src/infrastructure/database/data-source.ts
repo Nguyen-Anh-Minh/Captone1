@@ -23,6 +23,8 @@ import { AuthTokens1793232000002 } from '../../migrations/0003-auth-tokens';
 import { SkillRoadmaps1793232000003 } from '../../migrations/0004-skill-roadmaps';
 import { Be2Schema1793232000004 } from '../../migrations/0005-be2-schema';
 import { DemoData1793232000005 } from '../../migrations/0006-demo-data';
+import { CvSkillProvenance1794000000006 } from '../../migrations/0007-cv-skill-provenance';
+import { CvProfileAutoSync1794000000007 } from '../../migrations/0008-cv-profile-auto-sync';
 
 /** Single source of DB options for the Nest app and the TypeORM CLI (ADR-05, ADR-10). */
 /** Every entity lives in the module that owns its table (ARCHITECTURE §4.2). */
@@ -39,7 +41,7 @@ export const dataSourceOptions: DataSourceOptions = {
   timezone: 'Z',
   entities: ENTITIES,
   migrations: [InitialSchema1793232000000, SeedReferenceData1793232000001, AuthTokens1793232000002, SkillRoadmaps1793232000003,
-    Be2Schema1793232000004, DemoData1793232000005],
+    Be2Schema1793232000004, DemoData1793232000005, CvSkillProvenance1794000000006, CvProfileAutoSync1794000000007],
   migrationsTableName: 'migrations',
   synchronize: false,
 };

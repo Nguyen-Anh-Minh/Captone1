@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Download, FileText, Plus, UploadCloud } from 'lucide-react';
+import { Download, FileText, Pencil, Plus, Trash2, UploadCloud, X, Check } from 'lucide-react';
 import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { useToast } from '@/components/feedback/toast';
 import { ScBadge } from '@/components/sc/badge';
@@ -10,7 +10,7 @@ import { ScCard } from '@/components/sc/card';
 import { ScInput } from '@/components/sc/field';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { ApiError } from '@/types/api';
-import { useCreateCv, useCvDownloadUrl, useGiveConsent, useMyCvs, useUploadCvVersion } from '../api/cvs-api';
+import { useCreateCv, useCvDownloadUrl, useDeleteCv, useGiveConsent, useMyCvs, useRenameCv, useUploadCvVersion } from '../api/cvs-api';
 import type { Cv, ParseStatus } from '../types';
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -55,6 +55,9 @@ export function CvManager() {
         onSuccess: () => toast('Đã tải CV lên. AI đang phân tích, trạng thái sẽ tự cập nhật.', 'success'),
         onError: (e) => {
           if (e instanceof ApiError && e.status === 428) setPendingUpload({ cvId, file });
+          else if (e instanceof ApiError && e.status === 415) {
+            toast('Không nhận diện được tệp. Hãy chọn file PDF/DOCX hợp lệ; đổi tên file sang .pdf hoặc .docx là chưa đủ.', 'danger');
+          }
           else toast(e.message, 'danger');
         },
       },
@@ -113,20 +116,22 @@ export function CvManager() {
   return (
     <ScCard className="p-5 sm:p-6">
       <h2 className="text-base font-bold text-sc-ink">CV đã tải lên</h2>
-      <p className="mt-1 text-xs text-sc-muted">PDF hoặc DOCX, tối đa 5 MB. Mỗi lần tải là một phiên bản mới, AI sẽ phân tích kỹ năng.</p>
+      <p className="mt-1 text-xs text-sc-muted">Mỗi tài khoản có một CV. Tải file mới để cập nhật thành phiên bản tiếp theo; PDF/DOCX tối đa 5 MB.</p>
 
-      <form onSubmit={create} className="mt-4 flex flex-col gap-2 sm:flex-row">
-        <ScInput
-          aria-label="Tên CV mới"
-          placeholder="Tên CV mới, ví dụ: CV Frontend Intern"
-          maxLength={MAX_NAME}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <ScButton type="submit" variant="outline" disabled={createCv.isPending} leftIcon={<Plus className="h-4 w-4" />}>
-          Tạo CV
-        </ScButton>
-      </form>
+      {cvs.isSuccess && cvs.data.length === 0 && (
+        <form onSubmit={create} className="mt-4 flex flex-col gap-2 sm:flex-row">
+          <ScInput
+            aria-label="Tên CV mới"
+            placeholder="Tên CV mới, ví dụ: CV Frontend Intern"
+            maxLength={MAX_NAME}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+          <ScButton type="submit" variant="outline" disabled={createCv.isPending} leftIcon={<Plus className="h-4 w-4" />}>
+            Tạo CV
+          </ScButton>
+        </form>
+      )}
 
       <input ref={fileInput} type="file" accept={ACCEPT} className="hidden" onChange={onFile} />
 
@@ -140,8 +145,14 @@ export function CvManager() {
         )}
         {cvs.isSuccess && cvs.data.length > 0 && (
           <ul className="space-y-3">
-            {cvs.data.map((cv) => (
-              <CvRow key={cv.id} cv={cv} uploading={upload.isPending && target === cv.id} onUpload={() => pick(cv.id)} onOpen={open} />
+          {cvs.data.map((cv) => (
+            <CvRow
+              key={cv.id}
+              cv={cv}
+              uploading={upload.isPending && target === cv.id}
+              onUpload={() => pick(cv.id)}
+              onOpen={open}
+            />
             ))}
           </ul>
         )}
@@ -171,17 +182,73 @@ function CvRow({
   onUpload: () => void;
   onOpen: (cvId: string, versionId: string) => void;
 }) {
+  const toast = useToast();
+  const rename = useRenameCv();
+  const remove = useDeleteCv();
+  const [editing, setEditing] = useState(false);
+  const [name, setName] = useState(cv.name);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const versions = [...(cv.versions ?? [])].sort((a, b) => b.versionNo - a.versionNo);
+
+  function saveName(e: FormEvent) {
+    e.preventDefault();
+    const nextName = name.trim();
+    if (!nextName) return toast('Tên CV không được để trống.', 'danger');
+    rename.mutate(
+      { cvId: cv.id, name: nextName },
+      {
+        onSuccess: () => {
+          setName(nextName);
+          setEditing(false);
+          toast('Đã cập nhật tên CV.', 'success');
+        },
+        onError: (error) => toast(error.message, 'danger'),
+      },
+    );
+  }
+
+  function deleteCv() {
+    remove.mutate(cv.id, {
+      onSuccess: () => {
+        setConfirmDelete(false);
+        toast('Đã xóa CV khỏi danh sách đang hoạt động.', 'success');
+      },
+      onError: (error) => toast(error.message, 'danger'),
+    });
+  }
+
   return (
     <li className="rounded-[8px] border border-sc-line p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-2 text-sm font-bold text-sc-ink">
-          <FileText className="h-4 w-4 text-sc-primary" strokeWidth={1.8} />
-          {cv.name}
-        </span>
-        <ScButton variant="outline" onClick={onUpload} disabled={uploading} leftIcon={<UploadCloud className="h-4 w-4" />}>
-          {uploading ? 'Đang tải…' : 'Tải phiên bản'}
-        </ScButton>
+        {editing ? (
+          <form onSubmit={saveName} className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            <ScInput aria-label="Tên CV" maxLength={MAX_NAME} value={name} onChange={(e) => setName(e.target.value)} />
+            <ScButton type="submit" disabled={rename.isPending} leftIcon={<Check className="h-4 w-4" />}>
+              Lưu
+            </ScButton>
+            <ScButton type="button" variant="outline" disabled={rename.isPending} onClick={() => { setName(cv.name); setEditing(false); }} leftIcon={<X className="h-4 w-4" />}>
+              Hủy
+            </ScButton>
+          </form>
+        ) : (
+          <span className="inline-flex min-w-0 items-center gap-2 text-sm font-bold text-sc-ink">
+            <FileText className="h-4 w-4 shrink-0 text-sc-primary" strokeWidth={1.8} />
+            <span className="break-words">{cv.name}</span>
+          </span>
+        )}
+        {!editing && (
+          <div className="flex flex-wrap items-center gap-2">
+            <ScButton variant="outline" onClick={() => { setName(cv.name); setEditing(true); }} disabled={uploading || remove.isPending} leftIcon={<Pencil className="h-4 w-4" />}>
+              Sửa tên
+            </ScButton>
+            <ScButton variant="outline" onClick={() => setConfirmDelete(true)} disabled={uploading || remove.isPending} leftIcon={<Trash2 className="h-4 w-4" />}>
+              Xóa CV
+            </ScButton>
+            <ScButton variant="outline" onClick={onUpload} disabled={uploading || remove.isPending} leftIcon={<UploadCloud className="h-4 w-4" />}>
+              {uploading ? 'Đang tải…' : 'Tải phiên bản'}
+            </ScButton>
+          </div>
+        )}
       </div>
       {versions.length === 0 ? (
         <p className="mt-2 text-xs text-sc-muted">Chưa có tệp nào.</p>
@@ -207,6 +274,16 @@ function CvRow({
           ))}
         </ul>
       )}
+      <ConfirmDialog
+        open={confirmDelete}
+        title="Xóa CV này?"
+        message="CV sẽ bị ẩn khỏi danh sách đang hoạt động. Các phiên bản đã dùng trong đơn ứng tuyển được giữ lại để bảo toàn lịch sử ứng tuyển."
+        confirmLabel="Xóa CV"
+        danger
+        loading={remove.isPending}
+        onConfirm={deleteCv}
+        onCancel={() => setConfirmDelete(false)}
+      />
     </li>
   );
 }

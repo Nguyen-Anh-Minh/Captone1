@@ -3,9 +3,11 @@
 export interface StudentSkill {
   id: number;
   name: string;
-  proficiency: number;
+  proficiency: number | null;
   /** DECIMAL from MySQL, serialised as text (e.g. "1.5"). */
   years: string | null;
+  /** CV version the student confirmed as the source; null means not yet verified from a CV. */
+  sourceCvVersionId: string | null;
 }
 
 export interface StudentProfile {
@@ -24,17 +26,3 @@ export interface ProfileInput {
   location?: string;
   summary?: string;
 }
-
-export interface CatalogSkill {
-  id: number;
-  canonicalName: string;
-  category: string | null;
-}
-
-export interface SkillInput {
-  skillId: number;
-  proficiency: number;
-  years?: number;
-}
-
-export const PROFICIENCY_LEVELS = [1, 2, 3, 4, 5] as const;

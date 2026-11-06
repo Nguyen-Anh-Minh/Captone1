@@ -81,7 +81,7 @@ export function RoadmapPage() {
             <ScCard className="mt-5 p-8 text-center">
               <CheckCircle2 className="mx-auto h-8 w-8 text-sc-success-text" strokeWidth={1.6} />
               <p className="mt-2 text-sm font-bold text-sc-ink">Bạn đã có đủ kỹ năng mà các tin này yêu cầu</p>
-              <p className="mt-1 text-xs text-sc-muted">Chọn vị trí mục tiêu khác, hoặc cập nhật kỹ năng trong Hồ sơ & CV.</p>
+              <p className="mt-1 text-xs text-sc-muted">Chọn vị trí mục tiêu khác, hoặc cập nhật thông tin trong Hồ sơ.</p>
             </ScCard>
           ) : (
             <ol className="mt-5 space-y-3.5">

@@ -10,19 +10,18 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
   STUDENT: {
     title: 'Sinh viên',
     items: [
-      { href: '/student', label: 'Tổng quan' },
-      { href: '/student/cv', label: 'Báo cáo & Tải CV' },
-      { href: '/student/profile', label: 'Hồ sơ năng lực' },
-      { href: '/jobs', label: 'Tìm việc làm' },
-      { href: '/applications', label: 'Đơn ứng tuyển' },
+      { href: '/jobs', label: 'Việc làm' },
+      { href: '/student/cv', label: 'Tải CV' },
+      { href: '/student/profile', label: 'Hồ sơ' },
       { href: '/roadmap', label: 'Lộ trình học' },
+      { href: '/applications', label: 'Đơn ứng tuyển' },
       { href: '/assistant', label: 'Trợ lý AI' },
     ],
   },
   BUSINESS: {
     title: 'Nhà tuyển dụng',
     items: [
-      { href: '/employer', label: 'Đăng tin tuyển dụng' },
+      { href: '/employer', label: 'Tin tuyển dụng' },
       { href: '/employer/applicants', label: 'Ứng viên' },
       { href: '/employer/company', label: 'Công ty' },
     ],
@@ -30,7 +29,6 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
   ADMIN: {
     title: 'Quản trị',
     items: [
-      { href: '/admin', label: 'Tổng quan' },
       { href: '/admin/users', label: 'Tài khoản' },
       { href: '/admin/companies', label: 'Duyệt công ty' },
       { href: '/admin/moderation', label: 'Kiểm duyệt tin' },

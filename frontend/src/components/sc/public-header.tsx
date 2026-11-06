@@ -1,55 +1,60 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
-import { LayoutDashboard, LogOut, MapPin, Search } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/brand-logo';
-import { ScButton } from '@/components/sc/button';
+import { PORTAL_NAV } from '@/config/nav';
 import { getSession, setSession, type Session } from '@/lib/auth/session';
-import { ROLE_HOME } from '@/types/role';
+import { ROLE_HOME, type Role } from '@/types/role';
 import { cn } from '@/utils/cn';
 
-/**
- * FE-1 — Header theo UI Design Document v1.2:
- * - Header 1 (Candidate, mục 2.1.1): nền trắng, chữ đen; menu 15px x5
- *   (Việc làm, Hồ sơ & CV, Lộ trình học, Đơn ứng tuyển, Trợ lý AI);
- *   ô tìm kiếm "Vị trí, kỹ năng hoặc từ khóa"; Đăng nhập (outline) + Đăng ký (primary);
- *   hàng dưới: lọc "Địa điểm" + nút "Tìm kiếm" (primary).
- * - Header 2 (Employer, mục 2.1.2): menu x2 (Đăng tin tuyển dụng, Ứng viên),
- *   ô tìm kiếm "Nhập ...", chỉ-dẫn portal "Nhà tuyển dụng" (14px, xám #6F779C).
- * Đã đăng nhập → hiện "Vào trang quản lý" + "Đăng xuất" thay cho Đăng nhập/Đăng ký.
- */
+export type Portal = 'candidate' | 'employer' | 'admin';
 
-interface NavItem {
-  label: string;
-  href: string;
+const ROLE_PORTAL: Record<Role, Portal> = {
+  STUDENT: 'candidate',
+  BUSINESS: 'employer',
+  ADMIN: 'admin',
+};
+
+const AVATAR_LABEL: Record<Role, string> = {
+  STUDENT: 'SV',
+  BUSINESS: 'HR',
+  ADMIN: 'AD',
+};
+
+function isCurrentPath(pathname: string, href: string) {
+  if (pathname === href) return true;
+  if (href === '/employer') return false;
+  return pathname.startsWith(`${href}/`);
 }
 
-const CANDIDATE_NAV: NavItem[] = [
-  { label: 'Việc làm', href: '/jobs' },
-  { label: 'Hồ sơ & CV', href: '/student/cv' },
-  { label: 'Lộ trình học', href: '/roadmap' },
-  { label: 'Đơn ứng tuyển', href: '/applications' },
-  { label: 'Trợ lý AI', href: '/assistant' },
-];
-
-const EMPLOYER_NAV: NavItem[] = [
-  { label: 'Đăng tin tuyển dụng', href: '/employer' },
-  { label: 'Ứng viên', href: '/employer/applicants' },
-];
-
-/** `actions`: slot rendered for signed-in users (e.g. the notification bell composed in the app layer). */
-export function ScPublicHeader({ portal = 'candidate', actions }: { portal?: 'candidate' | 'employer'; actions?: ReactNode }) {
+/** Shared navigation for candidates, HR, and admins. */
+export function ScPublicHeader({
+  portal = 'candidate',
+  actions,
+  onLogout,
+  loggingOut = false,
+}: {
+  portal?: Portal;
+  actions?: ReactNode;
+  onLogout?: () => void;
+  loggingOut?: boolean;
+}) {
+  const pathname = usePathname();
   const router = useRouter();
+  const accountRef = useRef<HTMLDivElement>(null);
   const [session, setSessionState] = useState<Session | null>(null);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     setSessionState(getSession());
 
     function onAuthChange() {
       setSessionState(getSession());
+      setAccountOpen(false);
     }
 
     window.addEventListener('auth-change', onAuthChange);
@@ -60,126 +65,148 @@ export function ScPublicHeader({ portal = 'candidate', actions }: { portal?: 'ca
     };
   }, []);
 
-  const isEmployer = portal === 'employer';
-  const nav = isEmployer ? EMPLOYER_NAV : CANDIDATE_NAV;
+  useEffect(() => {
+    if (!accountOpen) return;
+    function closeOnOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !accountRef.current?.contains(event.target)) setAccountOpen(false);
+    }
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setAccountOpen(false);
+    }
+    document.addEventListener('pointerdown', closeOnOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [accountOpen]);
+
+  useEffect(() => {
+    setAccountOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  const currentPortal = session ? ROLE_PORTAL[session.role] : portal;
+  const nav = PORTAL_NAV[
+    currentPortal === 'candidate' ? 'STUDENT' : currentPortal === 'employer' ? 'BUSINESS' : 'ADMIN'
+  ].items;
 
   function handleLogout() {
+    if (onLogout) {
+      onLogout();
+      setAccountOpen(false);
+      return;
+    }
     setSession(null);
     setSessionState(null);
+    setAccountOpen(false);
+    setMobileOpen(false);
     router.push('/');
   }
 
-  function submitSearch(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const q = String(form.get('q') ?? '').trim();
-    const location = String(form.get('location') ?? '').trim();
-    const params = new URLSearchParams();
-    if (q) params.set('q', q);
-    if (location) params.set('location', location);
-    router.push(params.toString() ? `/jobs?${params.toString()}` : '/jobs');
-  }
+  const navLinks = nav.map((item) => {
+    const active = isCurrentPath(pathname, item.href);
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        onClick={() => setMobileOpen(false)}
+        aria-current={active ? 'page' : undefined}
+        className={cn(
+          'inline-flex origin-center items-center whitespace-nowrap rounded-full border px-3 py-2 text-[13px] font-semibold transition-all duration-150',
+          active
+            ? 'scale-[1.04] border-sc-primary/35 bg-sc-surface text-sc-primary shadow-sm'
+            : 'scale-100 border-transparent text-sc-ink hover:scale-[1.03] hover:border-sc-line hover:bg-slate-50 hover:text-sc-primary',
+        )}
+      >
+        {item.label}
+      </Link>
+    );
+  });
 
   return (
-    <header className="sticky top-0 z-40 border-b border-sc-line bg-white">
-      {/* Hàng 1: logo + menu + tài khoản */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3 sm:px-6">
-        <div className="flex min-w-0 items-center gap-8">
-          <Link href="/" aria-label="Về trang chủ" className="shrink-0 transition-opacity hover:opacity-90">
-            <BrandLogo variant="dark" size="sm" />
-          </Link>
+    <header className="sticky top-0 z-40 border-b border-sc-line bg-white shadow-sm">
+      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
+        <Link href="/" aria-label="Về trang chủ" className="shrink-0 transition-opacity hover:opacity-90">
+          <BrandLogo variant="dark" size="sm" />
+        </Link>
 
-          <div className="hidden min-w-0 items-center gap-3 md:flex">
-            <nav className="flex items-center gap-6" aria-label="Menu chính">
-              {nav.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="whitespace-nowrap text-[15px] font-medium text-sc-ink transition-colors hover:text-sc-primary"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-            {isEmployer && (
-              <span className="hidden whitespace-nowrap text-sm text-sc-muted lg:inline" title="Bạn đang ở cổng Nhà tuyển dụng">
-                Nhà tuyển dụng
-              </span>
-            )}
-          </div>
-        </div>
+        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex" aria-label="Menu chính">
+          {navLinks}
+        </nav>
 
-        <div className="flex shrink-0 items-center gap-2.5">
-          {/* Ô tìm kiếm gọn ở hàng 1 (mục 2.1.1.3 / 2.1.2.3) */}
-          <form
-            onSubmit={submitSearch}
-            role="search"
-            aria-label="Tìm việc làm"
-            className="hidden w-56 items-center gap-2 rounded-[4px] border-[0.5px] border-sc-input-line px-3 py-2 transition-shadow focus-within:ring-2 focus-within:ring-sc-primary/25 lg:flex xl:w-72"
-          >
-            <Search className="h-4 w-4 shrink-0 text-sc-muted" strokeWidth={1.8} />
-            <input
-              type="text"
-              name="q"
-              placeholder={isEmployer ? 'Nhập ...' : 'Vị trí, kỹ năng hoặc từ khóa'}
-              className="w-full bg-transparent text-sm text-sc-ink outline-none placeholder:text-sc-placeholder"
-            />
-          </form>
-
+        <div className="ml-auto flex shrink-0 items-center gap-2.5">
+          {session && actions}
           {session ? (
-            <>
-              {actions}
-              <Link
-                href={ROLE_HOME[session.role] || '/'}
-                className="inline-flex items-center gap-1.5 rounded-[4px] bg-sc-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sc-primary-hover"
-              >
-                <LayoutDashboard className="h-3.5 w-3.5" />
-                Vào trang quản lý
-              </Link>
+            <div className="relative" ref={accountRef}>
               <button
                 type="button"
-                onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 rounded-[4px] border border-sc-line bg-white px-3 py-2 text-xs font-semibold text-sc-muted transition-colors hover:border-sc-danger-text hover:text-sc-danger-text"
+                onClick={() => setAccountOpen((open) => !open)}
+                aria-label="Mở menu tài khoản"
+                aria-expanded={accountOpen}
+                className={cn(
+                  'flex h-10 w-10 items-center justify-center rounded-full border-2 bg-sc-surface text-[11px] font-extrabold text-sc-primary shadow-sm transition-all',
+                  accountOpen ? 'scale-105 border-sc-primary ring-2 ring-sc-primary/20' : 'border-white ring-1 ring-sc-line hover:scale-105 hover:ring-sc-primary/40',
+                )}
               >
-                <LogOut className="h-3.5 w-3.5" />
-                Đăng xuất
+                {AVATAR_LABEL[session.role]}
               </button>
-            </>
+
+              {accountOpen && (
+                <div className="absolute right-0 top-full z-50 mt-2 w-52 rounded-xl border border-sc-line bg-white p-2 shadow-xl">
+                  <div className="border-b border-sc-line px-3 py-2">
+                    <p className="text-xs font-semibold text-sc-ink">Tài khoản {PORTAL_NAV[session.role].title}</p>
+                  </div>
+                  <Link
+                    href={ROLE_HOME[session.role]}
+                    onClick={() => setAccountOpen(false)}
+                    className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-sc-ink transition-colors hover:bg-sc-surface hover:text-sc-primary"
+                  >
+                    <LayoutDashboard className="h-4 w-4" /> Tổng quan
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    disabled={loggingOut}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-sc-danger-text transition-colors hover:bg-rose-50"
+                  >
+                    <LogOut className="h-4 w-4" /> {loggingOut ? 'Đang đăng xuất…' : 'Đăng xuất'}
+                  </button>
+                </div>
+              )}
+            </div>
           ) : (
             <>
-              <ScButton variant="outline" href="/login" className="px-4 py-2 text-xs sm:text-sm">
+              <Link href="/login" className="rounded-full border border-sc-primary px-4 py-2 text-xs font-semibold text-sc-primary transition-colors hover:bg-sc-surface sm:text-sm">
                 Đăng nhập
-              </ScButton>
-              <ScButton variant="primary" href="/register" className="px-4 py-2 text-xs sm:text-sm">
+              </Link>
+              <Link href="/register" className="rounded-full bg-sc-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sc-primary-hover sm:text-sm">
                 Đăng ký
-              </ScButton>
+              </Link>
             </>
           )}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            className="rounded-lg p-2 text-sc-ink transition-colors hover:bg-sc-surface xl:hidden"
+            aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Hàng 2 (Header 1, mục 6+7): lọc địa điểm + nút Tìm kiếm */}
-      {!isEmployer && (
-        <form
-          onSubmit={submitSearch}
-          aria-label="Tìm kiếm theo địa điểm"
-          className={cn('border-t border-sc-line bg-white')}
-        >
-          <div className="mx-auto flex max-w-7xl items-center gap-2.5 px-4 py-2.5 sm:px-6">
-            <div className="flex w-56 items-center gap-2 rounded-[4px] border-[0.5px] border-sc-input-line px-3 py-2 transition-shadow focus-within:ring-2 focus-within:ring-sc-primary/25">
-              <MapPin className="h-4 w-4 shrink-0 text-sc-muted" strokeWidth={1.8} />
-              <input
-                type="text"
-                name="location"
-                placeholder="Địa điểm"
-                className="w-full bg-transparent text-sm text-sc-ink outline-none placeholder:text-sc-placeholder"
-              />
+      {mobileOpen && (
+        <nav className="border-t border-sc-line bg-white px-4 py-3 shadow-sm xl:hidden" aria-label="Menu di động">
+          <div className="mx-auto flex max-w-7xl flex-wrap gap-2 sm:px-2">{navLinks}</div>
+          {!session && (
+            <div className="mx-auto mt-3 flex max-w-7xl gap-2 border-t border-sc-line pt-3 sm:px-2">
+              <Link href="/login" onClick={() => setMobileOpen(false)} className="flex-1 rounded-full border border-sc-primary px-4 py-2 text-center text-sm font-semibold text-sc-primary">Đăng nhập</Link>
+              <Link href="/register" onClick={() => setMobileOpen(false)} className="flex-1 rounded-full bg-sc-primary px-4 py-2 text-center text-sm font-semibold text-white">Đăng ký</Link>
             </div>
-            <ScButton type="submit" variant="primary" className="px-6 py-2 text-xs sm:text-sm">
-              Tìm kiếm
-            </ScButton>
-          </div>
-        </form>
+          )}
+        </nav>
       )}
     </header>
   );
