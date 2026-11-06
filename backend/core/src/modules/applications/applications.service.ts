@@ -2,14 +2,18 @@ import {
   ConflictException, ForbiddenException, Injectable, NotFoundException, UnprocessableEntityException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, In, Repository } from 'typeorm';
 import { enqueueEvent } from '../../infrastructure/messaging/outbox';
+import { StorageService } from '../../infrastructure/storage/storage.service';
 import { CvsService } from '../cvs/cvs.service';
+import { ACTIVE_INTERVIEW_STATUSES, Interview } from '../interviews/entities/interview.entity';
 import { isJobOpen } from '../jobs/domain/job-rules';
 import { JobsService } from '../jobs/jobs.service';
 import { MatchService } from '../match/match.service';
 import { NotificationsService } from '../notifications/notifications.service';
-import { canHrMove, STUDENT_WITHDRAWABLE } from './domain/status-machine';
+import { ProfileService } from '../profile/profile.service';
+import { UsersService } from '../users/users.service';
+import { allowedHrTransitions, canHrMove, canWithdraw, cancelsInterviews } from './domain/status-machine';
 import { ApplyDto } from './dto/apply.dto';
 import { CandidateQuery } from './dto/candidate-query.dto';
 import { ChangeStatusDto } from './dto/change-status.dto';
@@ -24,6 +28,9 @@ export class ApplicationsService {
     private readonly cvs: CvsService,
     private readonly match: MatchService,
     private readonly notifications: NotificationsService,
+    private readonly users: UsersService,
+    private readonly profiles: ProfileService,
+    private readonly storage: StorageService,
     @InjectRepository(Application) private readonly apps: Repository<Application>,
     @InjectRepository(ApplicationStatusHistory) private readonly history: Repository<ApplicationStatusHistory>,
   ) {}
@@ -50,7 +57,7 @@ export class ApplicationsService {
     });
     await this.notifications.notify({
       userId: job.company.ownerUserId, type: 'NEW_APPLICATION', title: 'New application',
-      body: `A new candidate applied for "${job.title}".`, link: `/company/jobs/${job.id}/candidates`,
+      body: `A new candidate applied for "${job.title}".`, link: `/employer/jobs/${job.id}/applicants`,
     });
     return app;
   }
@@ -61,19 +68,50 @@ export class ApplicationsService {
     const hist = items.length
       ? await this.history.createQueryBuilder('h').where('h.application_id IN (:...ids)', { ids: items.map((i) => i.id) }).orderBy('h.changed_at').getMany()
       : [];
-    return items.map((a) => ({ ...a, history: hist.filter((h) => h.applicationId === a.id) }));
+    return items.map((a) => ({ ...a, canWithdraw: canWithdraw(a.status), history: hist.filter((h) => h.applicationId === a.id) }));
   }
 
   async withdraw(studentId: string, id: string) {
     const a = await this.apps.findOneBy({ id });
     if (!a) throw new NotFoundException();
     if (a.studentId !== studentId) throw new ForbiddenException();
-    if (!STUDENT_WITHDRAWABLE.includes(a.status)) throw new UnprocessableEntityException('Cannot withdraw at this stage');
+    if (!canWithdraw(a.status)) throw new UnprocessableEntityException('Cannot withdraw at this stage');
     await this.move(a, 'WITHDRAWN', studentId, null);
   }
 
   findWithJob(id: string): Promise<Application | null> {
     return this.apps.findOne({ where: { id }, relations: { job: true } });
+  }
+
+  /** An application to one of the employer's own jobs (withdrawn ones are hidden from HR): 404 / 403. */
+  async findForHr(hrUserId: string, id: string): Promise<Application> {
+    const a = await this.apps.findOne({ where: { id }, relations: { job: true } });
+    if (!a || a.status === 'WITHDRAWN') throw new NotFoundException();
+    await this.jobs.findOwned(hrUserId, a.jobId);
+    return a;
+  }
+
+  /** Figma "Chi tiết ứng viên": candidate, profile + skills, CV link (5 min), history and allowed moves. */
+  async candidateDetail(hrUserId: string, id: string) {
+    const a = await this.findForHr(hrUserId, id);
+    const [user, profile, cv, history] = await Promise.all([
+      this.users.findById(a.studentId),
+      this.profiles.get(a.studentId).catch(() => null),
+      this.cvs.findVersionWithOwner(a.cvVersionId),
+      this.history.find({ where: { applicationId: a.id }, order: { changedAt: 'ASC' } }),
+    ]);
+    return {
+      ...a,
+      candidate: { id: a.studentId, fullName: user?.fullName ?? null, email: user?.email ?? null, phone: user?.phone ?? null },
+      profile: profile && { headline: profile.headline, field: profile.field, location: profile.location, summary: profile.summary, skills: profile.skills },
+      cv: cv && {
+        versionId: cv.version.id, name: cv.version.cv.name, versionNo: cv.version.versionNo, parseStatus: cv.version.parseStatus,
+        downloadUrl: await this.storage.signedUrl(cv.version.storageKey),
+      },
+      history,
+      allowedTransitions: allowedHrTransitions(a.status),
+      scoreLabel: 'AI recommendation',
+    };
   }
 
   /** HR-05 / HR-06: only applicants of the company's own jobs; AI score is advisory, never auto-rejects. */
@@ -89,14 +127,14 @@ export class ApplicationsService {
     const sortColumn = q.sort === 'appliedAt' ? 'a.applied_at' : 'a.match_score';
     qb.orderBy(`${sortColumn} IS NULL`, 'ASC').addOrderBy(sortColumn, 'DESC'); // MySQL has no NULLS LAST
     const { entities, raw } = await qb.getRawAndEntities();
-    return entities.map((a, i) => ({ ...a, fullName: raw[i].fullName, email: raw[i].email, scoreLabel: 'AI recommendation' }));
+    return entities.map((a, i) => ({
+      ...a, fullName: raw[i].fullName, email: raw[i].email, scoreLabel: 'AI recommendation', allowedTransitions: allowedHrTransitions(a.status),
+    }));
   }
 
   /** HR-08 */
   async changeStatus(hrUserId: string, id: string, dto: ChangeStatusDto) {
-    const a = await this.apps.findOneBy({ id });
-    if (!a) throw new NotFoundException();
-    await this.jobs.findOwned(hrUserId, a.jobId);
+    const a = await this.findForHr(hrUserId, id);
     if (!canHrMove(a.status, dto.toStatus)) throw new UnprocessableEntityException(`Cannot move ${a.status} -> ${dto.toStatus}`);
     await this.move(a, dto.toStatus, hrUserId, dto.note ?? null);
     return this.apps.findOneBy({ id });
@@ -108,6 +146,13 @@ export class ApplicationsService {
       const r = await em.getRepository(Application).update({ id: a.id, status: a.status }, { status: to });
       if (!r.affected) throw new ConflictException('Application was changed by someone else');
       await em.getRepository(ApplicationStatusHistory).insert({ applicationId: a.id, fromStatus: a.status, toStatus: to, changedBy: actor, note });
+      // A withdrawn / rejected / accepted application has no upcoming interview any more (HR-09.3).
+      if (cancelsInterviews(to)) {
+        await em.getRepository(Interview).update(
+          { applicationId: a.id, status: In([...ACTIVE_INTERVIEW_STATUSES]) },
+          { status: 'CANCELLED', cancelReason: `Application ${to}` },
+        );
+      }
       await enqueueEvent(em, 'application.status_changed', { applicationId: a.id, from: a.status, to });
     });
   }

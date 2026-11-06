@@ -2,6 +2,7 @@ import { NotFoundException, UnprocessableEntityException } from '@nestjs/common'
 import { DataSource, EntityManager } from 'typeorm';
 import * as outbox from '../../infrastructure/messaging/outbox';
 import { AuthService } from '../auth/auth.service';
+import { CompaniesService } from '../companies/companies.service';
 import { Company } from '../companies/entities/company.entity';
 import { JobPosting } from '../jobs/entities/job-posting.entity';
 import { JobsService } from '../jobs/jobs.service';
@@ -17,6 +18,7 @@ describe('ModerationService', () => {
   let users: jest.Mocked<Pick<UsersService, 'findById'>>;
   let jobs: jest.Mocked<Pick<JobsService, 'findWithCompany' | 'listPending'>>;
   let notifications: jest.Mocked<Pick<NotificationsService, 'notify'>>;
+  let companies: jest.Mocked<Pick<CompaniesService, 'findById'>>;
   let enqueue: jest.SpyInstance;
   let service: ModerationService;
 
@@ -30,6 +32,7 @@ describe('ModerationService', () => {
     users = { findById: jest.fn() };
     jobs = { findWithCompany: jest.fn(), listPending: jest.fn() };
     notifications = { notify: jest.fn() };
+    companies = { findById: jest.fn() };
     enqueue = jest.spyOn(outbox, 'enqueueEvent').mockResolvedValue(undefined);
     service = new ModerationService(
       ds,
@@ -37,6 +40,7 @@ describe('ModerationService', () => {
       users as unknown as UsersService,
       jobs as unknown as JobsService,
       notifications as unknown as NotificationsService,
+      companies as unknown as CompaniesService,
     );
   });
 
@@ -61,7 +65,7 @@ describe('ModerationService', () => {
       users.findById.mockResolvedValue({ id: 'u2', roleId: 2 } as User);
       await service.moderateUser('admin', 'u2', { action: 'APPROVE' });
       expect(repo(User).update).toHaveBeenCalledWith('u2', { status: 'ACTIVE' });
-      expect(repo(Company).update).toHaveBeenCalledWith({ ownerUserId: 'u2' }, { verificationStatus: 'VERIFIED' });
+      expect(repo(Company).update).toHaveBeenCalledWith({ ownerUserId: 'u2' }, { verificationStatus: 'VERIFIED', verifiedAt: expect.any(Date) });
       expect(auth.revokeAll).not.toHaveBeenCalled();
     });
   });
@@ -87,6 +91,33 @@ describe('ModerationService', () => {
       await service.moderateJob('admin', 'j1', { action: 'REJECT', reason: 'missing salary' });
       expect(repo(JobPosting).update).toHaveBeenCalledWith('j1', { status: 'REJECTED' });
       expect(enqueue).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('moderateCompany', () => {
+    const pendingCompany = { id: 'c1', name: 'Sao Viet', ownerUserId: 'hr1', verificationStatus: 'PENDING' } as Company;
+
+    it('404 for an unknown company, 422 when it is not pending', async () => {
+      companies.findById.mockResolvedValueOnce(null).mockResolvedValueOnce({ ...pendingCompany, verificationStatus: 'VERIFIED' } as Company);
+      await expect(service.moderateCompany('admin', 'c1', { action: 'APPROVE' })).rejects.toBeInstanceOf(NotFoundException);
+      await expect(service.moderateCompany('admin', 'c1', { action: 'APPROVE' })).rejects.toBeInstanceOf(UnprocessableEntityException);
+    });
+
+    it('APPROVE verifies the company, activates a PENDING owner, records and notifies', async () => {
+      companies.findById.mockResolvedValue(pendingCompany);
+      await service.moderateCompany('admin', 'c1', { action: 'APPROVE' });
+      expect(repo(Company).update).toHaveBeenCalledWith('c1', { verificationStatus: 'VERIFIED', verifiedAt: expect.any(Date) });
+      expect(repo(User).update).toHaveBeenCalledWith({ id: 'hr1', status: 'PENDING' }, { status: 'ACTIVE' });
+      expect(repo(ModerationRecord).insert).toHaveBeenCalledWith(
+        { adminId: 'admin', targetType: 'COMPANY', targetId: 'c1', action: 'APPROVE', reason: null });
+      expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ userId: 'hr1', title: 'Company verified' }));
+    });
+
+    it('REJECT marks REJECTED and leaves the owner account untouched', async () => {
+      companies.findById.mockResolvedValue(pendingCompany);
+      await service.moderateCompany('admin', 'c1', { action: 'REJECT', reason: 'fake tax code' });
+      expect(repo(Company).update).toHaveBeenCalledWith('c1', { verificationStatus: 'REJECTED' });
+      expect(repo(User).update).not.toHaveBeenCalled();
     });
   });
 });

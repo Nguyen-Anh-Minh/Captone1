@@ -15,14 +15,27 @@ const dto = (over: Partial<JobDto> = {}): JobDto => ({
 });
 
 describe('JobsService', () => {
-  let jobs: { findOne: jest.Mock; findOneBy: jest.Mock; save: jest.Mock; create: jest.Mock };
+  let jobs: {
+    findOne: jest.Mock; findOneBy: jest.Mock; save: jest.Mock; create: jest.Mock; find: jest.Mock;
+    createQueryBuilder: jest.Mock; manager: { query: jest.Mock };
+  };
+  let qb: Record<string, jest.Mock>;
   let txRepo: { update: jest.Mock; delete: jest.Mock; insert: jest.Mock };
   let companies: jest.Mocked<Pick<CompaniesService, 'findMine'>>;
   let enqueue: jest.SpyInstance;
   let service: JobsService;
 
   beforeEach(() => {
-    jobs = { findOne: jest.fn(), findOneBy: jest.fn(), save: jest.fn(async (j) => j), create: jest.fn((j) => j) };
+    qb = {};
+    for (const m of ['innerJoinAndSelect', 'innerJoin', 'where', 'andWhere', 'orderBy', 'addOrderBy', 'skip', 'take', 'select', 'addSelect', 'groupBy', 'limit']) {
+      qb[m] = jest.fn().mockReturnValue(qb);
+    }
+    qb.getManyAndCount = jest.fn().mockResolvedValue([[], 0]);
+    qb.getRawMany = jest.fn();
+    jobs = {
+      findOne: jest.fn(), findOneBy: jest.fn(), save: jest.fn(async (j) => j), create: jest.fn((j) => j), find: jest.fn(),
+      createQueryBuilder: jest.fn().mockReturnValue(qb), manager: { query: jest.fn() },
+    };
     txRepo = { update: jest.fn(), delete: jest.fn(), insert: jest.fn() };
     companies = { findMine: jest.fn().mockResolvedValue({ id: 'c1' } as Company) };
     const em = { getRepository: () => txRepo } as unknown as EntityManager;
@@ -76,5 +89,35 @@ describe('JobsService', () => {
     expect(enqueue).toHaveBeenCalledWith(expect.anything(), 'job.closed', { jobId: 'j1' });
     await service.close('u1', 'j1');
     expect(txRepo.update).toHaveBeenCalledTimes(1);
+  });
+
+  it('search applies salary range, company filter and salary sort with paging', async () => {
+    const r = await service.search({ salaryMin: 5000000, salaryMax: 8000000, companyId: 'c1', sort: 'salary', page: 2, size: 10 });
+    expect(qb.andWhere).toHaveBeenCalledWith('j.salary_max >= :smin', { smin: 5000000 });
+    expect(qb.andWhere).toHaveBeenCalledWith('j.salary_min <= :smax', { smax: 8000000 });
+    expect(qb.andWhere).toHaveBeenCalledWith('j.company_id = :cid', { cid: 'c1' });
+    expect(qb.orderBy).toHaveBeenCalledWith('j.salaryMax', 'DESC');
+    expect(qb.skip).toHaveBeenCalledWith(10);
+    expect(r).toEqual({ items: [], total: 0, page: 2, size: 10 });
+  });
+
+  it('homeSummary converts counts to numbers and totals the fields', async () => {
+    qb.getRawMany.mockResolvedValueOnce([{ field: 'IT', jobCount: '12' }, { field: 'Logistics', jobCount: '3' }])
+      .mockResolvedValueOnce([{ id: 'c1', name: 'Sao Viet', logoUrl: null, industry: 'IT', location: 'Da Nang', openJobs: '5' }]);
+    const h = await service.homeSummary();
+    expect(h.totalJobs).toBe(15);
+    expect(h.fields).toEqual([{ field: 'IT', jobCount: 12 }, { field: 'Logistics', jobCount: 3 }]);
+    expect(h.topCompanies[0]).toMatchObject({ id: 'c1', openJobs: 5 });
+  });
+
+  it('myJobs adds applicant counts, 0 for jobs without applications', async () => {
+    jobs.find.mockResolvedValue([{ id: 'j1' }, { id: 'j2' }]);
+    jobs.manager.query.mockResolvedValue([{ jobId: 'j1', total: '4', fresh: '1' }]);
+    const list = await service.myJobs('u1');
+    expect(jobs.manager.query).toHaveBeenCalledWith(expect.stringContaining('FROM applications'), [['j1', 'j2']]);
+    expect(list).toEqual([
+      { id: 'j1', applicationCount: 4, newApplicationCount: 1 },
+      { id: 'j2', applicationCount: 0, newApplicationCount: 0 },
+    ]);
   });
 });
