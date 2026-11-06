@@ -54,11 +54,11 @@ Các tính năng nâng cao (Gợi ý sửa CV - ST-07, Phỏng vấn thử - ST-
 ### Ảnh hưởng kỹ thuật:
 Được đóng gói trong `backend/ai/app/llm_gateway.py` thông qua biến môi trường `LLM_PROVIDER` (`gemini` | `openai` | `ollama` | `mock`).
 
-### Đề xuất của Senior Architect:
-Mặc định phát triển hỗ trợ **Lựa chọn A (Gemini API)** và tự động fallback sang **Lựa chọn D (Mock/Rule-based)** khi không có API key hoặc hết quota mạng.
+### Quyết định hiện tại (2026-11-06):
+Trợ lý nghề nghiệp của sinh viên dùng **Gemini Interactions API** qua `LlmGateway`; `LLM_PROVIDER=gemini`, khóa bí mật chỉ nằm trong `.env`, và không gửi yêu cầu nếu thiếu khóa. Chat được giới hạn theo tài khoản STUDENT, lưu lịch sử trong MySQL; PII được che trước khi gửi, request provider đặt `store=false`. CV parser hiện vẫn dùng rule-based và không gửi toàn bộ CV lên Gemini.
 
-### Quyết định cần phê duyệt:
-- PO/Nhóm xác nhận có cung cấp Google Gemini API Key hoặc OpenAI API Key không, hay sử dụng chế độ Mock.
+### Còn cần xác nhận:
+- Cách vận hành production (key/quota/billing) và chính sách lưu/xóa lịch sử chat trong MySQL.
 
 ---
 
@@ -222,7 +222,7 @@ B (Brevo hoặc Resend) để không thêm dependency; chỉ cần sửa `MailSe
 
 ## 11. BE-2: CÁC ĐIỂM CẦN NHÓM XÁC NHẬN (2026-11-05)
 
-1. **Bảng chat Trợ lý AI** (`assistant_conversations`, `assistant_messages` — migration 0005) do BE-2 thiết kế trước khi nhận thiết kế của BE-3: `conversations(id, user_id, title, created_at, updated_at)`, `messages(id, conversation_id, role USER|ASSISTANT, content, provider_model, tokens_in, tokens_out, created_at)`. **BE-3 xác nhận** hoặc gửi PR sửa cho BE-2. Nội dung lưu là câu người dùng gõ; việc che PII áp dụng khi gửi LLM (`app/core/pii.py`) — cần quyết định có lưu bản đã che hay không (Luật 91/2025/QH15).
+1. **Bảng chat Trợ lý AI** (`assistant_conversations`, `assistant_messages` — migration 0005): đã dùng bởi Core `POST /assistant/chat`; hội thoại được giới hạn theo user ID. Nội dung gốc lưu trong MySQL; bản gửi Gemini được che PII và Interactions API nhận `store=false`. Cần chốt thời hạn lưu/xóa lịch sử cho production (Luật 91/2025/QH15).
 2. **Từ chối công ty**: hiện tài khoản chủ giữ `PENDING` nên không đăng nhập được để thấy thông báo. Lựa chọn: (a) giữ nguyên + gửi email lý do khi có nhà cung cấp mail (§10); (b) cho đăng nhập để sửa hồ sơ và gửi duyệt lại (cần trạng thái mới). Đề xuất (a).
 3. **Logo công ty**: thêm cột `companies.logo_url` (URL công khai). Dữ liệu mẫu dùng ảnh chữ cái sinh từ `ui-avatars.com`. Upload logo lên MinIO (bucket công khai riêng) chưa làm.
 4. **Lương**: lưu VND/tháng (số nguyên). Lọc `salaryMin` loại tin không ghi lương ("Thoả thuận") — FE xác nhận đúng ý Figma.

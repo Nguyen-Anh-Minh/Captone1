@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from .api.routes import cv, health, match
+from .api.routes import assistant, cv, health, match
 from .consumers.runner import run_consumers
 from .core.logging import configure_logging
 
@@ -24,3 +24,4 @@ app = FastAPI(title="SSCIP AI Service", lifespan=lifespan)
 app.include_router(health.router)
 app.include_router(match.router)
 app.include_router(cv.router)
+app.include_router(assistant.router)

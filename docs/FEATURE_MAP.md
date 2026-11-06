@@ -24,7 +24,7 @@
 | `/applications` (header FE-1, cần đăng nhập STUDENT) | applications | applications | `GET /applications/me` (có `canWithdraw`), `POST /applications/:id/withdraw` (có) |
 | `/applications` → mục "Lịch phỏng vấn" | applications | interviews | `GET /students/me/interviews` (có) — không có route riêng `/student/interviews` |
 | `/roadmap` (header FE-1, cần đăng nhập STUDENT) | roadmap | competency | `GET /students/me/roadmap?jobId`, `POST /students/me/roadmap/refresh?jobId`, `PUT /students/me/roadmap/items/:id` (có) — xem hợp đồng bên dưới |
-| `/assistant` (header FE-1, cần đăng nhập STUDENT) | assistant | (AI) | `POST /assistant/chat` TBD (BE-3) — UI báo "chưa được bật" |
+| `/assistant` (header FE-1, cần đăng nhập STUDENT) | assistant | assistant → AI Service | `POST /assistant/chat` (có, chỉ STUDENT; chat lưu theo tài khoản, Gemini qua AI Gateway, PII được che trước khi gửi provider) |
 | `/student/notifications` | notifications | notifications | `GET /notifications?unread`, `GET /notifications/unread-count`, `PATCH /notifications/:id/read`, `POST /notifications/read-all` (có) |
 
 ## Employer Portal (`/employer`, role BUSINESS — xem BUSINESS_RULES §1)
@@ -157,4 +157,4 @@ Route FE thật mà link thông báo trỏ tới: `/applications` (đơn + lịc
 | Tin đã đăng (HR) | `GET /companies/me/jobs` (`applicationCount`, `newApplicationCount`) |
 | Admin → Duyệt công ty | `GET /admin/companies?status`, `PATCH /admin/companies/:id/verification` |
 | Chuông thông báo (header + sidebar) | `GET /notifications/unread-count`, `GET /notifications`, `PATCH /notifications/:id/read`, `POST /notifications/read-all` |
-Chưa gắn được vì BE chưa có: `POST /assistant/chat` (BE-3), đăng nhập Google/Facebook, xu hướng kỹ năng (`/skill-trends` vẫn là dữ liệu mẫu), phân tích CV chi tiết kiểu "báo cáo" (component `cv-report` cũ không còn dùng).
+Chưa gắn được: đăng nhập Google/Facebook, xu hướng kỹ năng (`/skill-trends` vẫn là dữ liệu mẫu), phân tích CV chi tiết kiểu "báo cáo" (component `cv-report` cũ không còn dùng). Trợ lý AI yêu cầu `LLM_PROVIDER=gemini` và `LLM_API_KEY` trong `.env`.

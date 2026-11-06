@@ -1,13 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Bot, Info, Loader2, Send, Sparkles, User } from 'lucide-react';
-import { ScBadge } from '@/components/sc/badge';
+import { Bot, Loader2, Send, Sparkles, User } from 'lucide-react';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
 import { ScChip } from '@/components/sc/chip';
 import { cn } from '@/utils/cn';
-import { ASSISTANT_API_READY, ASSISTANT_DISABLED_REPLY, useAssistantChat } from '../api/assistant-api';
+import { useAssistantChat } from '../api/assistant-api';
 import type { ChatMessage } from '../types';
 
 const QUICK_PROMPTS = [
@@ -31,7 +30,7 @@ const MAX_LENGTH = 1000;
 let nextId = 0;
 const newId = () => `m${Date.now()}-${(nextId += 1)}`;
 
-/** "Trợ lý AI" (UI Design Document v1.2, 2.1.14). POST /assistant/chat is TBD, so replies say it is not enabled. */
+/** "Trợ lý AI" (UI Design Document v1.2, 2.1.14), powered by the server-side Gemini gateway. */
 export function AssistantChat() {
   const chat = useAssistantChat();
   const [messages, setMessages] = useState<ChatMessage[]>([GREETING]);
@@ -55,9 +54,7 @@ export function AssistantChat() {
           if (res) setConversationId(res.conversationId);
           setMessages((prev) => [
             ...prev,
-            res
-              ? { id: newId(), role: 'assistant', content: res.reply }
-              : { id: newId(), role: 'assistant', content: ASSISTANT_DISABLED_REPLY, system: true },
+            { id: newId(), role: 'assistant', content: res.reply },
           ]);
         },
         onError: (e) =>
@@ -95,17 +92,10 @@ export function AssistantChat() {
 
       <ScCard className="flex h-[calc(100vh-260px)] min-h-[520px] flex-col">
         <header className="flex items-center gap-2 border-b border-sc-line px-5 py-4">
-          <span className={cn('h-2.5 w-2.5 rounded-full', ASSISTANT_API_READY ? 'bg-sc-success-text' : 'bg-sc-line')} aria-hidden="true" />
+          <span className="h-2.5 w-2.5 rounded-full bg-sc-success-text" aria-hidden="true" />
           <h2 className="text-sm font-bold text-sc-ink">Trợ lý AI</h2>
-          {!ASSISTANT_API_READY && <ScBadge kind="neutral" icon={null}>Chưa được bật</ScBadge>}
+          <span className="rounded-full bg-sc-surface px-2 py-0.5 text-xs text-sc-primary">Gemini</span>
         </header>
-
-        {!ASSISTANT_API_READY && (
-          <div className="mx-5 mt-4 flex items-start gap-2 rounded-[8px] bg-sc-surface/40 p-3 text-xs leading-relaxed text-sc-ink">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sc-primary" strokeWidth={1.8} />
-            Tính năng Trợ lý AI chưa được bật (nhóm đang chọn nhà cung cấp AI). Bạn vẫn thử được giao diện, nhưng câu hỏi chưa được gửi tới AI.
-          </div>
-        )}
 
         <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-4" aria-live="polite">
           {messages.map((m) => (

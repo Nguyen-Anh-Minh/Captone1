@@ -1,6 +1,8 @@
 import { DataSource, DataSourceOptions } from 'typeorm';
 import { ApplicationStatusHistory } from '../../modules/applications/entities/application-status-history.entity';
 import { Application } from '../../modules/applications/entities/application.entity';
+import { AssistantConversation } from '../../modules/assistant/entities/assistant-conversation.entity';
+import { AssistantMessage } from '../../modules/assistant/entities/assistant-message.entity';
 import { AuthToken } from '../../modules/auth/entities/auth-token.entity';
 import { RefreshToken } from '../../modules/auth/entities/refresh-token.entity';
 import { Company } from '../../modules/companies/entities/company.entity';
@@ -31,7 +33,7 @@ import { CvProfileAutoSync1794000000007 } from '../../migrations/0008-cv-profile
 const ENTITIES = [
   User, RefreshToken, AuthToken, StudentProfile, Skill, StudentSkill, Cv, CvVersion, Company, JobPosting, JobSkill, Bookmark,
   Application, ApplicationStatusHistory, Notification, ModerationRecord, OutboxEvent, MatchResult,
-  SkillRoadmap, SkillRoadmapItem, Interview,
+  SkillRoadmap, SkillRoadmapItem, Interview, AssistantConversation, AssistantMessage,
 ];
 
 export const dataSourceOptions: DataSourceOptions = {

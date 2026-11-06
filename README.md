@@ -30,6 +30,12 @@ docker compose up --build     # add --profile search to also start OpenSearch
 
 Dev admin: `admin@sscip.local` / `Admin@12345` – change it.
 
+### Gemini career assistant
+
+Set `LLM_PROVIDER=gemini` and `LLM_API_KEY` in the local `.env` file to enable the student AI assistant.
+The sample model is `gemini-3.5-flash-lite`; override it with `LLM_MODEL` if needed. Never commit `.env` or expose the API key in frontend code.
+Without an API key the rest of the application still starts, while `/assistant/chat` responds with a configuration error.
+
 The schema is created by `db/schema.sql` the **first** time the Postgres volume is created.
 After changing the schema: `docker compose down -v && docker compose up --build` (this deletes local data).
 
