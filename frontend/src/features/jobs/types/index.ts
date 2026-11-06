@@ -18,3 +18,25 @@ export interface JobQuery {
   q?: string;
   page?: number;
 }
+
+/** Shape của GET /jobs/:id (JobsService.findOne — kèm company và skills.skill). */
+export interface JobDetail extends JobSummary {
+  description: string;
+  requirements: string;
+  benefits: string | null;
+  experienceMonths: number | null;
+  company: {
+    id: string;
+    name: string;
+    industry: string | null;
+    location: string | null;
+    website: string | null;
+    description: string | null;
+  };
+  skills: {
+    skillId: number;
+    requirement: 'REQUIRED' | 'PREFERRED';
+    minProficiency: number | null;
+    skill: { id: number; canonicalName: string };
+  }[];
+}

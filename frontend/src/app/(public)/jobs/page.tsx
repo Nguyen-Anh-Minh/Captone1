@@ -1,21 +1,23 @@
 import { Suspense } from 'react';
 import { LoadingSkeleton } from '@/components/feedback/states';
-import { PageHeader } from '@/components/layout/page-header';
 import { JobSearch } from '@/features/jobs/components/job-search';
 
 export const metadata = {
-  title: 'Cơ hội Thực tập & Việc làm | Smart Career',
-  description: 'Khám phá các vị trí thực tập và fresher công nghệ thông tin được gợi ý chính xác theo mô hình OKF',
+  title: 'Việc làm tốt nhất | Smart Career',
+  description: 'Danh sách việc làm tốt nhất kèm độ phù hợp hồ sơ và kỹ năng còn thiếu.',
 };
 
+/** FE-1 — Job Search theo UI Design Document v1.2, mục 2.1.9. */
 export default function JobsPage() {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
-      <PageHeader
-        title="Khám phá việc làm & kỳ thực tập"
-        description="Danh sách vị trí tuyển dụng thực tế được liên tục đối sánh với hồ sơ năng lực của bạn."
-      />
-      <Suspense fallback={<LoadingSkeleton rows={4} />}>
+    <div className="bg-white">
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+            <LoadingSkeleton rows={4} />
+          </div>
+        }
+      >
         <JobSearch />
       </Suspense>
     </div>
