@@ -70,10 +70,15 @@ def ats_score(sections: dict[str, str], text: str) -> int:
 def parse_cv(text: str, skills: SkillDictionary) -> tuple[dict[str, Any], dict[int, str]]:
     """Rule-based parse. The LLM (if enabled) can enrich parsed_data; skills always go through the dictionary."""
     sections = split_sections(text)
-    skill_text = "\n".join(part for part in (sections.get("skills"), sections.get("languages")) if part)
-    search_text = skill_text or text
+    # Prefer evidence in explicit skills/language sections, then scan the rest of
+    # the CV as before. Many real CVs mention tools in project/work descriptions
+    # or use headings that are not in SECTION_HEADINGS.
+    preferred_lines = "\n".join(
+        part for part in (sections.get("skills"), sections.get("languages")) if part
+    ).splitlines()
+    search_lines = preferred_lines + text.splitlines()
     found: dict[int, str] = {}
-    for line in search_text.splitlines():
+    for line in search_lines:
         for skill_id, _ in skills.find_in_text(line).items():
             found.setdefault(skill_id, line.strip()[:300])
     parsed = {

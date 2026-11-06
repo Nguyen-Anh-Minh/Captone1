@@ -63,7 +63,7 @@ Next.js 14 + Tailwind + React Query · NestJS 10 + TypeORM + MySQL 8.4 · FastAP
 
 ## 6. NEXT TASK
 **CV lifecycle + tự đồng bộ hồ sơ — mã đã sửa, chờ build/runtime:** Khi nhận `cv.parsed`, Core lấy dữ kiện mục CV từ AI, lưu văn bản parse nguyên mục, thay tập skill theo CV mới nhất; proficiency mới không tự đoán. Profile sở thích giữ nguyên. Frontend đọc danh sách đơn để khóa nút “Đã ứng tuyển”.
-**NEXT:** Khởi động lại frontend từ workspace hiện tại rồi mở `/student/profile`, `/login`, `/register` để xác nhận hết hydration error; kiểm tra các luồng trước buổi review. Nếu trình duyệt vẫn cho thấy lỗi cũ, xác nhận đang chạy đúng repo/nhánh mới nhất.
+**NEXT:** Khởi động AI Service/Core mới nhất và tải lại CV đã phân tích thành một version mới để xác nhận đồng bộ skill; UI chỉ hiển thị skill có bằng chứng nguyên văn trong CV. Tiếp tục kiểm tra `/student/profile`, `/login`, `/register` sau sửa hydration.
 *Sau ghép nối:* chạy `docker compose up --build`, đi 6 luồng PHAN_CONG với tài khoản `@sscip.local`; `/skill-trends` còn dữ liệu mẫu.
 *BE-2 còn treo:* chạy `npm run lint && npm test && npm run build` + `npm run test:e2e` (MySQL), mở PR `feat/be2-jobs-applications-admin`; BE-3 xác nhận bảng chat; nhắc lịch 24 h + Google Calendar (HR-09.2); index tìm kiếm < 300 ms cần đo trên MySQL thật.
 *Còn treo: commit + mở PR cho Task 4.2, 4.3, 5.1 (branch `feat/web-shared-ui`). Thử với Core thật khi có Docker.*
@@ -108,6 +108,7 @@ ADR-01 không API gateway riêng · ADR-02 modular monolith + AI service tách �
 Xem `docs/OPEN_DECISIONS.md` (OKF contract, LLM provider, embedding model...).
 
 ## 10. Progress log (mới nhất ở trên, mỗi dòng: ngày · task · file chính · check)
+- 2026-11-06 · khôi phục quét kỹ năng trên toàn CV sau khi ưu tiên mục Skills/Languages; regression từ commit 8186d52 đã bỏ scan ngoài các mục này · backend/ai/app/services/cv_parser.py · chưa chạy test suite
 - 2026-11-06 · sửa hydration do `<Link>` bọc `BrandLogo` (header trước đó, login/register hiện tại); rà soát JSX anchor lồng trực tiếp = 0 · frontend/src/components/sc/public-header.tsx, features/auth/components/{login-form,register-form}.tsx · frontend lint + production build pass
 - 2026-11-06 · tích hợp và chạy thử Gemini Trợ lý AI; sửa chuẩn hóa history dict và tăng giới hạn lượt hội thoại cho khớp câu trả lời AI · modules/assistant, AI assistant route/schema, llm_gateway, FE assistant · người dùng xác nhận chat trả lời; không đưa `.env`/API key vào Git
 - 2026-11-06 · đổi CV→hồ sơ sang tự đồng bộ sau parse; hiển thị văn bản trích nguyên văn, mức độ skill chưa khai báo, khóa nút ứng tuyển theo đơn đã nộp · migration 0008, modules/profile/cvs/notification events, AI route/parser, profile/jobs UI, docs · Docker build Core/Web/AI pass; migration 0008 trong MySQL; Core health OK; chưa chạy test suite/thử CV thật
