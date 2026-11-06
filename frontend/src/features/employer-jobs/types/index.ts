@@ -32,6 +32,9 @@ export interface EmployerJob {
   createdAt: string;
   updatedAt: string;
   skills: EmployerJobSkill[];
+  /** GET /companies/me/jobs only (BE-2): applications excluding WITHDRAWN / still SUBMITTED. */
+  applicationCount?: number;
+  newApplicationCount?: number;
 }
 
 /** Body of POST /companies/me/jobs and PUT /companies/me/jobs/:id (JobDto). */

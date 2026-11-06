@@ -4,7 +4,6 @@ import { useState, type FormEvent } from 'react';
 import { Search } from 'lucide-react';
 import { EmptyState, ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { StatusBadge } from '@/components/feedback/status-badge';
-import { useToast } from '@/components/feedback/toast';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DataTable, type Column } from '@/components/ui/data-table';
@@ -142,63 +141,6 @@ export function UsersTable() {
       )}
 
       <LockUserDialog user={locking} onClose={() => setLocking(null)} />
-    </div>
-  );
-}
-
-/** "Duyệt công ty": employer accounts waiting for approval. Approving also verifies their company on Core. */
-export function PendingCompanies() {
-  const [page, setPage] = useState(1);
-  const toast = useToast();
-  const users = useAdminUsers({ role: 'BUSINESS', status: 'PENDING', page });
-  const { run, isPending } = useUserAction();
-  const [rejecting, setRejecting] = useState<AdminUser | null>(null);
-
-  if (users.isPending) return <LoadingSkeleton rows={3} className="[&>div]:h-16" />;
-  if (users.isError) return <ErrorState message={users.error.message} onRetry={() => users.refetch()} />;
-  if (users.data.items.length === 0) {
-    return <EmptyState title="Không có công ty nào chờ duyệt" description="Tài khoản nhà tuyển dụng mới đăng ký sẽ xuất hiện tại đây." />;
-  }
-
-  const columns: Column<AdminUser>[] = [
-    {
-      key: 'owner',
-      header: 'Người đăng ký',
-      cell: (u) => (
-        <div>
-          <p className="font-semibold text-main">{u.fullName}</p>
-          <p className="text-xs text-muted">{u.email}</p>
-        </div>
-      ),
-    },
-    { key: 'phone', header: 'Điện thoại', cell: (u) => u.phone ?? '—' },
-    { key: 'created', header: 'Ngày đăng ký', cell: (u) => formatDate(u.createdAt) },
-    {
-      key: 'actions',
-      header: <span className="sr-only">Thao tác</span>,
-      align: 'right',
-      cell: (u) => (
-        <div className="flex justify-end gap-1.5">
-          <Button size="sm" disabled={isPending} onClick={() => run(u, 'APPROVE', () => toast(`Đã duyệt công ty của ${u.fullName}.`, 'success'))}>
-            Duyệt
-          </Button>
-          <Button size="sm" variant="ghost" className="text-danger hover:text-danger" onClick={() => setRejecting(u)}>
-            Từ chối & khoá
-          </Button>
-        </div>
-      ),
-    },
-  ];
-
-  return (
-    <div className="space-y-4">
-      <p className="text-sm text-muted">
-        Tên công ty chưa hiển thị vì API danh sách công ty chờ duyệt chưa có (FEATURE_MAP: TBD) — hiện duyệt theo tài khoản
-        nhà tuyển dụng; duyệt tài khoản sẽ xác minh luôn công ty.
-      </p>
-      <DataTable caption="Công ty chờ duyệt" columns={columns} rows={users.data.items} rowKey={(u) => u.id} />
-      <Pagination page={page} size={USERS_PAGE_SIZE} total={users.data.total} onPageChange={setPage} />
-      <LockUserDialog user={rejecting} onClose={() => setRejecting(null)} title="Từ chối công ty và khoá tài khoản?" />
     </div>
   );
 }

@@ -9,7 +9,7 @@ import { ScStepper } from '@/components/sc/stepper';
 import { formatDate, formatSalaryRange } from '@/utils/format';
 import { applicationBadgeKind } from '@/utils/status-kind';
 import type { MyApplication } from '../types';
-import { canWithdraw, companyInitials, latestNote, stepperStep } from '../utils/status';
+import { companyInitials, latestNote, stepperStep } from '../utils/status';
 
 interface Props {
   application: MyApplication;
@@ -63,7 +63,7 @@ export function ApplicationCard({ application: app, onWithdraw }: Props) {
             >
               Xem chi tiết →
             </Link>
-            {canWithdraw(app.status) && (
+            {app.canWithdraw && (
               <button
                 type="button"
                 onClick={() => onWithdraw(app)}

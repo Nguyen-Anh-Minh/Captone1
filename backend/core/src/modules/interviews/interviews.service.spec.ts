@@ -42,7 +42,7 @@ describe('InterviewsService', () => {
       expect(i).toMatchObject({ id: 'i1', applicationId: 'a1', createdBy: 'hr1', status: 'SCHEDULED', durationMin: 30 });
       expect(applications.changeStatus).not.toHaveBeenCalled();
       expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({
-        userId: 's1', type: 'INTERVIEW', link: '/student/interviews', dedupeKey: 'interview:i1:scheduled',
+        userId: 's1', type: 'INTERVIEW', link: '/applications', dedupeKey: 'interview:i1:scheduled',
       }));
     });
 

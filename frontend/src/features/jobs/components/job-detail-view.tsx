@@ -1,7 +1,8 @@
 'use client';
 
-import { use } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   AlertCircle,
   ArrowLeft,
@@ -10,12 +11,16 @@ import {
   CheckCircle2,
   ExternalLink,
   Globe,
+  Heart,
   MapPin,
   RefreshCw,
 } from 'lucide-react';
-import { useJob, useJobs } from '../api/jobs-api';
+import { useBookmarkIds, useCvOptions, useJob, useJobs, useMatch, useToggleBookmark } from '../api/jobs-api';
+import type { MatchResult } from '../types';
 import { JOB_TYPE_LABEL, formatSalary } from '../utils/format';
-import { matchScoreOf } from '@/components/sc/palette';
+import { ApplyDialog } from './apply-dialog';
+import { useSessionRole } from '@/hooks/use-session-role';
+import { useToast } from '@/components/feedback/toast';
 import { ScBadge, ScMatchBadge } from '@/components/sc/badge';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
@@ -30,7 +35,8 @@ import { ScProgress } from '@/components/sc/progress';
  * 6. Nút "Ứng tuyển ngay"  7-9. Mô tả / Yêu cầu / Quyền lợi (bullet list)
  * 10. Thẻ "Độ phù hợp với bạn" (Kỹ năng, Kinh nghiệm)  11. Tag "Kỹ năng yêu cầu"
  * 12. Thẻ "Thông tin công ty"  13. "Việc làm tương tự" x2.
- * Dữ liệu thật qua useJob (GET /jobs/:id) + useJobs cho việc tương tự.
+ * Dữ liệu thật: GET /jobs/:id, việc tương tự cùng ngành (GET /jobs?field), % phù hợp theo CV mới nhất
+ * (GET /match — BE-3), ứng tuyển (POST /applications) và lưu tin (bookmark).
  */
 
 function toLines(text: string | null | undefined): string[] {
@@ -42,8 +48,19 @@ function toLines(text: string | null | undefined): string[] {
 }
 
 export function JobDetailView({ jobId }: { jobId: string }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const toast = useToast();
+  const role = useSessionRole();
+  const isStudent = role === 'STUDENT';
   const job = useJob(jobId);
-  const related = useJobs({});
+  const related = useJobs({ field: job.data?.field, size: 3 });
+  const cvs = useCvOptions(isStudent);
+  const latestCv = (cvs.data?.find((v) => v.parseStatus === 'PARSED') ?? cvs.data?.[0])?.versionId;
+  const match = useMatch(latestCv, jobId);
+  const bookmarks = useBookmarkIds(isStudent);
+  const toggleBookmark = useToggleBookmark();
+  const [applyOpen, setApplyOpen] = useState(false);
 
   if (job.isPending) {
     return (
@@ -78,7 +95,25 @@ export function JobDetailView({ jobId }: { jobId: string }) {
     .map((w) => w[0])
     .join('')
     .toUpperCase();
-  const match = matchScoreOf(data.id);
+  const score = match.data?.status === 'SUCCESS' ? match.data.displayScore : null;
+  const saved = bookmarks.data?.includes(data.id) ?? false;
+  const loginHref = `/login?next=${encodeURIComponent(pathname)}`;
+
+  function startApply() {
+    if (!isStudent) return router.push(loginHref);
+    setApplyOpen(true);
+  }
+
+  function toggleSave() {
+    if (!isStudent) return router.push(loginHref);
+    toggleBookmark.mutate(
+      { jobId: data.id, saved },
+      {
+        onSuccess: () => toast(saved ? 'Đã bỏ lưu việc làm.' : 'Đã lưu việc làm.', 'success'),
+        onError: (e) => toast(e.message, 'danger'),
+      },
+    );
+  }
   const skills = data.skills.map((s) => s.skill.canonicalName);
   const otherJobs = (related.data?.items ?? []).filter((j) => j.id !== data.id).slice(0, 2);
 
@@ -113,7 +148,7 @@ export function JobDetailView({ jobId }: { jobId: string }) {
                   </span>
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <ScMatchBadge score={match} />
+                  {score != null && <ScMatchBadge score={score} />}
                   <ScBadge kind="neutral" icon={null}>
                     {formatSalary(data)}
                   </ScBadge>
@@ -124,9 +159,14 @@ export function JobDetailView({ jobId }: { jobId: string }) {
                   )}
                 </div>
               </div>
-              <ScButton variant="primary" className="shrink-0">
-                Ứng tuyển ngay
-              </ScButton>
+              <div className="flex shrink-0 gap-2">
+                <ScButton variant="outline" onClick={toggleSave} aria-pressed={saved} leftIcon={<Heart className={`h-4 w-4 ${saved ? 'fill-current' : ''}`} />}>
+                  {saved ? 'Đã lưu' : 'Lưu'}
+                </ScButton>
+                <ScButton variant="primary" onClick={startApply}>
+                  Ứng tuyển ngay
+                </ScButton>
+              </div>
             </div>
           </ScCard>
 
@@ -166,25 +206,10 @@ export function JobDetailView({ jobId }: { jobId: string }) {
 
         {/* Cột phải */}
         <aside className="space-y-4 lg:sticky lg:top-36 lg:self-start">
-          {/* 10. Độ phù hợp với bạn */}
+          {/* 10. Độ phù hợp với bạn — GET /match theo CV mới nhất */}
           <ScCard className="p-5">
             <h3 className="text-sm font-bold text-sc-ink">Độ phù hợp với bạn</h3>
-            <div className="mt-4 space-y-4">
-              <div>
-                <div className="mb-1 flex items-center justify-between text-xs">
-                  <span className="font-medium text-sc-ink">Kỹ năng</span>
-                  <span className="font-bold text-sc-primary">90%</span>
-                </div>
-                <ScProgress value={90} />
-              </div>
-              <div>
-                <div className="mb-1 flex items-center justify-between text-xs">
-                  <span className="font-medium text-sc-ink">Kinh nghiệm</span>
-                  <span className="font-bold text-sc-primary">95%</span>
-                </div>
-                <ScProgress value={95} />
-              </div>
-            </div>
+            <MatchPanel isStudent={isStudent} hasCv={Boolean(latestCv)} cvLoading={cvs.isPending && isStudent} match={match.data} matchError={match.error?.message} />
           </ScCard>
 
           {/* 12. Thông tin công ty */}
@@ -256,7 +281,6 @@ export function JobDetailView({ jobId }: { jobId: string }) {
                       <span className="mt-1 block text-xs font-semibold text-sc-primary">{formatSalary(j)}</span>
                     </span>
                   </span>
-                  <ScMatchBadge score={matchScoreOf(j.id)} />
                 </Link>
               );
             })}
@@ -264,7 +288,86 @@ export function JobDetailView({ jobId }: { jobId: string }) {
         </section>
       )}
 
+      <ApplyDialog jobId={data.id} jobTitle={data.title} open={applyOpen} onClose={() => setApplyOpen(false)} />
       <ScFab />
+    </div>
+  );
+}
+
+function MatchPanel({
+  isStudent,
+  hasCv,
+  cvLoading,
+  match,
+  matchError,
+}: {
+  isStudent: boolean;
+  hasCv: boolean;
+  cvLoading: boolean;
+  match: MatchResult | undefined;
+  matchError: string | undefined;
+}) {
+  if (!isStudent) {
+    return <p className="mt-3 text-xs text-sc-muted">Đăng nhập bằng tài khoản ứng viên và tải CV để xem % phù hợp.</p>;
+  }
+  if (cvLoading) return <p className="mt-3 text-xs text-sc-muted">Đang tải CV…</p>;
+  if (!hasCv) {
+    return (
+      <p className="mt-3 text-xs text-sc-muted">
+        Bạn chưa có CV.{' '}
+        <Link href="/student/cv" className="font-semibold text-sc-primary underline">
+          Tải CV lên
+        </Link>{' '}
+        để AI tính độ phù hợp.
+      </p>
+    );
+  }
+  if (matchError) return <p className="mt-3 text-xs text-sc-danger-text">{matchError}</p>;
+  if (!match) return <p className="mt-3 text-xs text-sc-muted">Đang tính độ phù hợp…</p>;
+  if (match.status !== 'SUCCESS') {
+    return (
+      <p className="mt-3 text-xs text-sc-muted">
+        {match.status === 'PROCESSING' ? 'CV đang được phân tích, điểm sẽ hiện khi xong…' : match.message ?? 'Chưa tính được độ phù hợp cho tin này.'}
+      </p>
+    );
+  }
+  return (
+    <div className="mt-4 space-y-4">
+      <div>
+        <div className="mb-1 flex items-center justify-between text-xs">
+          <span className="font-medium text-sc-ink">Điểm phù hợp (AI)</span>
+          <span className="font-bold text-sc-primary">{match.displayScore}%</span>
+        </div>
+        <ScProgress value={match.displayScore} />
+      </div>
+      {match.matchedSkills.length > 0 && (
+        <div>
+          <p className="text-xs font-medium text-sc-ink">Kỹ năng khớp</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {match.matchedSkills.map((s) => (
+              <ScBadge key={s} kind="success" icon={null}>
+                {s}
+              </ScBadge>
+            ))}
+          </div>
+        </div>
+      )}
+      {match.missingSkills.length > 0 && (
+        <div>
+          <p className="text-xs font-medium text-sc-ink">Kỹ năng còn thiếu</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {match.missingSkills.map((s) => (
+              <ScBadge key={s} kind="error" icon={null}>
+                {s}
+              </ScBadge>
+            ))}
+          </div>
+          <Link href="/roadmap" className="mt-2 inline-block text-xs font-semibold text-sc-primary underline">
+            Xem lộ trình học
+          </Link>
+        </div>
+      )}
+      <p className="text-[11px] text-sc-muted">{match.label ?? 'Gợi ý của AI — chỉ để tham khảo.'}</p>
     </div>
   );
 }

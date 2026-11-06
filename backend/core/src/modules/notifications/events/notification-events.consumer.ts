@@ -46,7 +46,7 @@ export class NotificationEventsConsumer implements OnApplicationBootstrap {
     if (!a) return;
     await this.notifications.notify({
       userId: a.studentId, type: 'APPLICATION_STATUS', title: 'Application updated',
-      body: `Your application for "${a.job.title}" is now ${e.to}.`, link: '/student/applications',
+      body: `Your application for "${a.job.title}" is now ${e.to}.`, link: '/applications',
       dedupeKey: `app:${a.id}:${e.to}:${e.eventId}`,
     });
   }

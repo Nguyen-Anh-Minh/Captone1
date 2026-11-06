@@ -1,12 +1,5 @@
 import type { ApplicationFilter, ApplicationStatus, MyApplication } from '../types';
 
-/** Mirrors STUDENT_WITHDRAWABLE in Core (applications/domain/status-machine). Core still decides. */
-const WITHDRAWABLE: ApplicationStatus[] = ['SUBMITTED', 'UNDER_REVIEW'];
-
-export function canWithdraw(status: ApplicationStatus): boolean {
-  return WITHDRAWABLE.includes(status);
-}
-
 const FILTER_STATUSES: Record<Exclude<ApplicationFilter, 'ALL'>, ApplicationStatus[]> = {
   PROCESSING: ['SUBMITTED', 'UNDER_REVIEW'],
   INTERVIEW: ['INTERVIEW'],

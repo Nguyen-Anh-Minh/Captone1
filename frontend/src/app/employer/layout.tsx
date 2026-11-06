@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ScPublicHeader } from '@/components/sc/public-header';
+import { NotificationBell } from '@/features/notifications/components/notification-bell';
 import { ScPublicFooter } from '@/components/sc/public-footer';
 
 /**
@@ -10,7 +11,7 @@ import { ScPublicFooter } from '@/components/sc/public-footer';
 export default function EmployerLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-white">
-      <ScPublicHeader portal="employer" />
+      <ScPublicHeader portal="employer" actions={<NotificationBell />} />
       <main className="w-full flex-1">{children}</main>
       <ScPublicFooter />
     </div>

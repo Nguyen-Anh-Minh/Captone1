@@ -1,4 +1,4 @@
-/** Shapes of GET /jobs (JobsService.search on Core). */
+/** Shapes of GET /jobs, GET /jobs/:id, GET /home/summary (Core jobs) and the student calls made from job pages. */
 export type JobType = 'INTERNSHIP' | 'FRESHER' | 'PART_TIME';
 
 export interface JobSummary {
@@ -11,15 +11,26 @@ export interface JobSummary {
   salaryMin: number | null;
   salaryMax: number | null;
   publishedAt: string | null;
-  company: { id: string; name: string };
+  company: { id: string; name: string; logoUrl?: string | null };
 }
 
+export type JobSort = 'newest' | 'salary';
+
+/** Query of GET /jobs (Core JobQuery). */
 export interface JobQuery {
   q?: string;
+  field?: string;
+  location?: string;
+  jobType?: JobType;
+  salaryMin?: number;
+  salaryMax?: number;
+  companyId?: string;
+  sort?: JobSort;
   page?: number;
+  size?: number;
 }
 
-/** Shape của GET /jobs/:id (JobsService.findOne — kèm company và skills.skill). */
+/** Shape của GET /jobs/:id (JobsService.detail — kèm company và skills.skill). */
 export interface JobDetail extends JobSummary {
   description: string;
   requirements: string;
@@ -32,6 +43,7 @@ export interface JobDetail extends JobSummary {
     location: string | null;
     website: string | null;
     description: string | null;
+    logoUrl?: string | null;
   };
   skills: {
     skillId: number;
@@ -39,4 +51,48 @@ export interface JobDetail extends JobSummary {
     minProficiency: number | null;
     skill: { id: number; canonicalName: string };
   }[];
+}
+
+/** GET /home/summary (BE-2). */
+export interface TopCompany {
+  id: string;
+  name: string;
+  logoUrl: string | null;
+  industry: string | null;
+  location: string | null;
+  openJobs: number;
+}
+
+export interface HomeSummary {
+  totalJobs: number;
+  fields: { field: string; jobCount: number }[];
+  topCompanies: TopCompany[];
+}
+
+/** CV versions the student can apply with (GET /cvs, flattened). */
+export type ParseStatus = 'UPLOADED' | 'PARSING' | 'PARSED' | 'FAILED';
+
+export interface ApplyCvOption {
+  versionId: string;
+  label: string;
+  parseStatus: ParseStatus;
+  createdAt: string | null;
+}
+
+/** GET /match?cvVersionId&jobId (Core match → AI service). */
+export type MatchResult =
+  | { status: 'PROCESSING' | 'NO_RESULT' | 'FAILED'; message?: string }
+  | {
+      status: 'SUCCESS';
+      displayScore: number;
+      matchedSkills: string[];
+      missingSkills: string[];
+      label?: string;
+    };
+
+/** Skill to learn, from the student's roadmap (GET /students/me/roadmap, BE-1). */
+export interface SkillGap {
+  skillName: string;
+  /** Learning progress 0–100 (COMPLETED = 100, IN_PROGRESS = 50). */
+  progress: number;
 }

@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { Briefcase, Heart, MapPin } from 'lucide-react';
 import type { JobSummary } from '../types';
 import { JOB_TYPE_LABEL, formatSalary } from '../utils/format';
-import { matchScoreOf } from '@/components/sc/palette';
 import { ScMatchBadge } from '@/components/sc/badge';
 
 /**
@@ -17,10 +16,13 @@ export function ScJobCard({
   job,
   favored,
   onToggleFavorite,
+  matchScore,
 }: {
   job: JobSummary;
   favored?: boolean;
   onToggleFavorite?: (id: string) => void;
+  /** Real match score (GET /match) when known; no badge otherwise — never a made-up number. */
+  matchScore?: number | null;
 }) {
   const abbr = job.company.name
     .split(' ')
@@ -48,9 +50,14 @@ export function ScJobCard({
       )}
 
       <Link href={`/jobs/${job.id}`} className="flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] bg-sc-surface text-xs font-extrabold text-sc-primary">
-          {abbr || 'SC'}
-        </span>
+        {job.company.logoUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element -- external company logo URL (companies.logo_url)
+          <img src={job.company.logoUrl} alt={job.company.name} className="h-11 w-11 shrink-0 rounded-[8px] object-cover" />
+        ) : (
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] bg-sc-surface text-xs font-extrabold text-sc-primary">
+            {abbr || 'SC'}
+          </span>
+        )}
         <span className="min-w-0 pr-6">
           <span className="block truncate text-sm font-bold text-sc-ink transition-colors group-hover:text-sc-primary">
             {job.title}
@@ -71,7 +78,7 @@ export function ScJobCard({
           </span>
           <span>{JOB_TYPE_LABEL[job.jobType]}</span>
         </div>
-        <ScMatchBadge score={matchScoreOf(job.id)} />
+        {matchScore != null && <ScMatchBadge score={matchScore} />}
       </div>
     </div>
   );

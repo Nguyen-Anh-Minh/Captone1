@@ -64,6 +64,11 @@ export function EmployerJobsPage() {
                     <ScBadge kind={STATUS_KIND[j.status]} icon={null}>
                       {statusLabel('job', j.status)}
                     </ScBadge>
+                    {(j.newApplicationCount ?? 0) > 0 && (
+                      <ScBadge kind="match" icon={null}>
+                        {j.newApplicationCount} đơn mới
+                      </ScBadge>
+                    )}
                   </div>
                   <p className="mt-1 text-xs text-sc-muted">
                     {JOB_TYPE_LABEL[j.jobType]} · {j.location}
@@ -72,7 +77,7 @@ export function EmployerJobsPage() {
                 </div>
                 <div className="flex shrink-0 gap-2">
                   <ScButton variant="primary" className="px-4 py-2 text-xs" href={`/employer/applicants?jobId=${j.id}`}>
-                    Ứng viên
+                    Ứng viên ({j.applicationCount ?? 0})
                   </ScButton>
                   <ScButton variant="outline" className="px-4 py-2 text-xs" href={`/employer/jobs/${j.id}/edit`}>
                     Sửa

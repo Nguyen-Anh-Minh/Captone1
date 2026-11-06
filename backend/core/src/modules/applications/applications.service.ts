@@ -57,7 +57,7 @@ export class ApplicationsService {
     });
     await this.notifications.notify({
       userId: job.company.ownerUserId, type: 'NEW_APPLICATION', title: 'New application',
-      body: `A new candidate applied for "${job.title}".`, link: `/employer/jobs/${job.id}/applicants`,
+      body: `A new candidate applied for "${job.title}".`, link: `/employer/applicants?jobId=${job.id}`,
     });
     return app;
   }
