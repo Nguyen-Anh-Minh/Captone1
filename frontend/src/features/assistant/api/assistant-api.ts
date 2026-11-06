@@ -7,7 +7,7 @@ import type { ChatRequest, ChatResponse } from '../types';
  * Per docs/open-questions #3 the UI must say the feature is not enabled. Flip to true once BE-3
  * ships the endpoint; nothing else in the screen changes.
  */
-export const ASSISTANT_API_READY = false;
+export const ASSISTANT_API_READY = true;
 
 export const ASSISTANT_DISABLED_REPLY =
   'Trợ lý AI chưa được bật trên hệ thống (nhóm đang chọn nhà cung cấp AI). Câu hỏi của bạn chưa được gửi đi. ' +

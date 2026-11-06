@@ -1,3 +1,4 @@
+import { AssistantModule } from './modules/assistant/assistant.module';
 import { Controller, Get, Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ScheduleModule } from '@nestjs/schedule';
@@ -30,6 +31,7 @@ class HealthController {
     TypeOrmModule.forRoot({ ...dataSourceOptions, migrationsRun: true }),
     InfrastructureModule, AuthModule, SkillsModule, ProfileModule, CvsModule, CompaniesModule, JobsModule, ApplicationsModule,
     NotificationsModule, NotificationEventsModule, AdminModule, MatchModule, CompetencyModule, InterviewsModule,
+    AssistantModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
