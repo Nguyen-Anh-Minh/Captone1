@@ -49,9 +49,51 @@ describe('ProfileService', () => {
     await service.upsertSkill('u1', 3, { proficiency: 5, years: 2 });
     await service.upsertSkill('u1', 4, { proficiency: 1 });
     expect(studentSkills.upsert).toHaveBeenNthCalledWith(1,
-      { studentId: 'u1', skillId: 3, proficiency: 5, years: '2', sourceCvVersionId: null }, ['studentId', 'skillId']);
+      { studentId: 'u1', skillId: 3, proficiency: 5, proficiencySource: 'SELF_REPORTED', years: '2', sourceCvVersionId: null },
+      ['studentId', 'skillId']);
     expect(studentSkills.upsert).toHaveBeenNthCalledWith(2,
-      { studentId: 'u1', skillId: 4, proficiency: 1, years: null, sourceCvVersionId: null }, ['studentId', 'skillId']);
+      { studentId: 'u1', skillId: 4, proficiency: 1, proficiencySource: 'SELF_REPORTED', years: null, sourceCvVersionId: null },
+      ['studentId', 'skillId']);
+  });
+
+  it('current CV skills are only those synced from the CV version on the profile, NULL kept as unknown', async () => {
+    profiles.findOneBy.mockResolvedValue({ userId: 'u1', cvSourceVersionId: 'v2' } as StudentProfile);
+    studentSkills.find.mockResolvedValue([
+      { skillId: 1, proficiency: null, proficiencySource: null, sourceCvVersionId: 'v2', skill: { canonicalName: 'Git' } },
+    ] as unknown as StudentSkill[]);
+    const cv = await service.currentCvSkills('u1');
+    expect(studentSkills.find).toHaveBeenCalledWith(expect.objectContaining({ where: { studentId: 'u1', sourceCvVersionId: 'v2' } }));
+    expect([...cv.skills]).toEqual([[1, { skillName: 'Git', proficiency: null, proficiencySource: null, fromCv: true }]]);
+  });
+
+  it('without an analysed CV there are no current skills', async () => {
+    profiles.findOneBy.mockResolvedValue({ userId: 'u1', cvSourceVersionId: null } as StudentProfile);
+    expect(await service.currentCvSkills('u1')).toEqual({ cvVersionId: null, skills: new Map() });
+    expect(studentSkills.find).not.toHaveBeenCalled();
+  });
+
+  it('CV sync keeps NULL for new skills and carries a prior level with its source', async () => {
+    const saved: Partial<StudentSkill>[][] = [];
+    const skillRepo = {
+      findBy: jest.fn().mockResolvedValue([{ skillId: 2, proficiency: 3, proficiencySource: null, years: null }]),
+      delete: jest.fn(), create: jest.fn((v) => v), save: jest.fn(async (rows) => { saved.push(rows); return rows; }),
+    };
+    const profileRepo = { findOneBy: jest.fn().mockResolvedValue({ userId: 'u1' }), save: jest.fn() };
+    const em = { getRepository: (e: unknown) => (e === StudentSkill ? skillRepo : profileRepo) };
+    skills.isActive.mockResolvedValue(true);
+    profiles.findOneBy.mockResolvedValue({ userId: 'u1' } as StudentProfile);
+    studentSkills.find.mockResolvedValue([]);
+    const svc = new ProfileService(
+      profiles as unknown as Repository<StudentProfile>,
+      studentSkills as unknown as Repository<StudentSkill>,
+      skills as unknown as SkillsService,
+      { transaction: (fn: (m: unknown) => unknown) => fn(em) } as unknown as DataSource,
+    );
+    await svc.syncFromParsedCv('u1', 'v2', {}, [1, 2]);
+    expect(saved[0]).toEqual([
+      expect.objectContaining({ skillId: 1, proficiency: null, proficiencySource: null, sourceCvVersionId: 'v2' }),
+      expect.objectContaining({ skillId: 2, proficiency: 3, proficiencySource: 'LEGACY', sourceCvVersionId: 'v2' }),
+    ]);
   });
 
   it('only removes the skill of the current student', async () => {

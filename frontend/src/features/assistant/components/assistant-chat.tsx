@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Bot, Loader2, Send, Sparkles, User } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Loader2, Send } from 'lucide-react';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
 import { ScChip } from '@/components/sc/chip';
@@ -31,7 +31,8 @@ let nextId = 0;
 const newId = () => `m${Date.now()}-${(nextId += 1)}`;
 
 /** "Trợ lý AI" (UI Design Document v1.2, 2.1.14), powered by the server-side Gemini gateway. */
-export function AssistantChat() {
+/** `sidebarTop`: composed by the app layer (e.g. the student's profile card), so this feature stays independent. */
+export function AssistantChat({ sidebarTop }: { sidebarTop?: ReactNode }) {
   const chat = useAssistantChat();
   const [messages, setMessages] = useState<ChatMessage[]>([GREETING]);
   const [draft, setDraft] = useState('');
@@ -72,50 +73,47 @@ export function AssistantChat() {
   }
 
   return (
-    <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[300px_1fr]">
-      <aside className="space-y-4">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+      <aside className="space-y-5">
+        {sidebarTop}
         <ScCard className="p-5">
-          <h2 className="flex items-center gap-2 text-sm font-bold text-sc-ink">
-            <Sparkles className="h-4 w-4 text-sc-primary" strokeWidth={1.8} />
-            Gợi ý nhanh
-          </h2>
+          <h2 className="text-[18px] font-bold text-sc-primary">Gợi ý nhanh</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {QUICK_PROMPTS.map((p) => (
               <ScChip key={p} label={p} onSelect={chat.isPending ? undefined : () => send(p)} />
             ))}
           </div>
         </ScCard>
-        <p className="px-1 text-xs leading-relaxed text-sc-muted">
+        <p className="px-1 text-[12px] leading-relaxed text-sc-muted">
           AI chỉ gợi ý, quyết định phụ thuộc vào bạn. Thông tin cá nhân (tên, SĐT, email…) được che trước khi gửi cho AI.
         </p>
       </aside>
 
-      <ScCard className="flex h-[calc(100vh-260px)] min-h-[520px] flex-col">
-        <header className="flex items-center gap-2 border-b border-sc-line px-5 py-4">
-          <span className="h-2.5 w-2.5 rounded-full bg-sc-success-text" aria-hidden="true" />
-          <h2 className="text-sm font-bold text-sc-ink">Trợ lý AI</h2>
-          <span className="rounded-full bg-sc-surface px-2 py-0.5 text-xs text-sc-primary">Gemini</span>
+      <ScCard className="flex h-[calc(100vh-240px)] min-h-[560px] flex-col">
+        <header className="flex items-center gap-2.5 px-6 pb-2 pt-5">
+          <span className="h-3 w-3 rounded-full bg-sc-success-text" aria-hidden="true" />
+          <h1 className="text-[18px] font-bold text-sc-primary">Trợ lý AI</h1>
         </header>
 
-        <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-4" aria-live="polite">
+        <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-6 py-3" aria-live="polite">
           {messages.map((m) => (
             <MessageBubble key={m.id} message={m} />
           ))}
           {chat.isPending && (
-            <div className="flex items-center gap-2 text-xs text-sc-muted">
+            <div className="flex items-center gap-2 text-[13px] text-sc-muted">
               <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.8} />
               Trợ lý đang trả lời…
             </div>
           )}
         </div>
 
-        <form onSubmit={onSubmit} className="flex items-end gap-2.5 border-t border-sc-line p-4">
+        <form onSubmit={onSubmit} className="flex items-center gap-3 px-6 pb-6 pt-3">
           <label htmlFor="assistant-input" className="sr-only">
             Nhập câu hỏi
           </label>
           <textarea
             id="assistant-input"
-            rows={2}
+            rows={1}
             maxLength={MAX_LENGTH}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
@@ -125,10 +123,10 @@ export function AssistantChat() {
                 send(draft);
               }
             }}
-            placeholder="Nhập câu hỏi của bạn ... (Enter để gửi, Shift+Enter xuống dòng)"
-            className="w-full resize-none rounded-[4px] border-[0.5px] border-sc-input-line bg-white px-3 py-2.5 text-sm text-sc-ink outline-none placeholder:text-sc-placeholder focus:ring-2 focus:ring-sc-primary/25"
+            placeholder="Nhập câu hỏi của bạn ..."
+            className="h-11 w-full resize-none rounded-[10px] border border-sc-line bg-white px-4 py-2.5 text-[14px] text-sc-ink outline-none placeholder:text-sc-placeholder focus:border-sc-primary"
           />
-          <ScButton type="submit" disabled={!draft.trim() || chat.isPending} leftIcon={<Send className="h-4 w-4" />}>
+          <ScButton type="submit" disabled={!draft.trim() || chat.isPending} className="h-11 w-24 shrink-0" leftIcon={<Send className="h-4 w-4" />}>
             Gửi
           </ScButton>
         </form>
@@ -139,23 +137,14 @@ export function AssistantChat() {
 
 function MessageBubble({ message }: { message: ChatMessage }) {
   const mine = message.role === 'user';
-  const Icon = mine ? User : Bot;
   return (
-    <div className={cn('flex items-start gap-2', mine && 'flex-row-reverse')}>
-      <span
-        className={cn(
-          'flex h-7 w-7 shrink-0 items-center justify-center rounded-full',
-          mine ? 'bg-sc-primary text-white' : 'bg-sc-surface text-sc-primary',
-        )}
-      >
-        <Icon className="h-4 w-4" strokeWidth={1.8} />
-      </span>
+    <div className={cn('flex', mine ? 'justify-end' : 'justify-start')}>
       <p
         className={cn(
-          'max-w-[75%] whitespace-pre-line rounded-[12px] px-4 py-2.5 text-sm leading-relaxed',
-          mine && 'bg-sc-primary text-white',
-          !mine && !message.system && 'bg-sc-surface/50 text-sc-ink',
-          message.system && 'border border-sc-line bg-white text-sc-muted',
+          'max-w-[80%] whitespace-pre-line px-4 py-2.5 text-[14px] leading-relaxed',
+          mine && 'rounded-2xl rounded-br-md bg-sc-primary text-white',
+          !mine && !message.system && 'rounded-2xl rounded-bl-md bg-sc-info-bg text-sc-ink',
+          message.system && 'rounded-2xl border border-sc-error-bg bg-white text-sc-danger-text',
         )}
       >
         {message.content}

@@ -4,7 +4,7 @@ import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Eye, EyeOff, AlertCircle, CheckCircle2, User, Building } from 'lucide-react';
-import { BrandLogo } from '@/components/ui/brand-logo';
+import { AuthSidePanel } from './auth-side-panel';
 import { apiClient } from '@/lib/api-client';
 import { setSession, type Session } from '@/lib/auth/session';
 import { ROLE_HOME } from '@/types/role';
@@ -84,86 +84,33 @@ export function RegisterForm() {
   const displayError = customError || (register.error ? authErrorMessage(register.error) : null);
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[#FAF9F6]">
-      {/* Left Column: Navy Blue Panel */}
-      <div className="md:w-5/12 bg-[#162E6B] text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden shrink-0">
-        <div className="space-y-8 relative z-10">
-          <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
-            <BrandLogo variant="light" size="md" />
-          </Link>
+    <div className="flex min-h-screen flex-col bg-white md:flex-row">
+      <AuthSidePanel />
 
-          <div className="space-y-3 pt-4">
-            <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
-              Bắt đầu hành trình<br />sự nghiệp của bạn
-            </h1>
-            <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm">
-              Khám phá cơ hội, phát triển kỹ năng và chinh phục mục tiêu cùng Smart Career.
-            </p>
-          </div>
-        </div>
-
-        {/* Vector Milestone / Roadmap Illustration with 93% Match Badge */}
-        <div className="relative mt-8 flex justify-center items-end">
-          <div className="relative w-64 h-56 flex items-center justify-center">
-            {/* Background circular hill */}
-            <div className="absolute inset-x-4 bottom-0 h-32 rounded-t-full bg-blue-600/30" />
-
-            {/* Document icon */}
-            <div className="absolute left-6 bottom-16 bg-white rounded-lg p-2.5 shadow-md text-navy-900 border border-slate-100">
-              <div className="w-6 h-1.5 bg-blue-500 rounded-full mb-1.5" />
-              <div className="w-8 h-1 bg-slate-300 rounded-full mb-1" />
-              <div className="w-5 h-1 bg-slate-300 rounded-full" />
-            </div>
-
-            {/* Dotted path to milestone */}
-            <svg className="w-48 h-32 absolute bottom-4" viewBox="0 0 200 120">
-              <path
-                d="M 20 100 Q 80 50, 160 30"
-                fill="none"
-                stroke="#FFFFFF"
-                strokeWidth="2.5"
-                strokeDasharray="4 4"
-              />
-              <circle cx="20" cy="100" r="4" fill="#FFFFFF" />
-              <circle cx="100" cy="62" r="5" fill="#3B82F6" stroke="#FFFFFF" strokeWidth="2" />
-              {/* Flag at top */}
-              <line x1="160" y1="15" x2="160" y2="35" stroke="#FFFFFF" strokeWidth="2.5" />
-              <polygon points="160,15 185,22 160,29" fill="#FFFFFF" />
-            </svg>
-
-            {/* Match Badge floating */}
-            <div className="absolute right-8 bottom-6 bg-[#0F204E] text-[#86EFAC] text-xs font-extrabold px-3 py-1 rounded-full border border-white/20 shadow-md">
-              93% Match
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Right Column: White Registration Form */}
-      <div className="md:w-7/12 bg-white flex items-center justify-center p-6 sm:p-12">
+      <div className="flex flex-1 items-center justify-center p-6 sm:p-12">
         <div className="w-full max-w-[440px] space-y-6">
-          <div className="space-y-1">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#162E6B]">Tạo tài khoản</h2>
-            <p className="text-xs sm:text-sm text-slate-500">Đăng ký để trải nghiệm đầy đủ tính năng hệ thống</p>
+          <div className="space-y-1.5">
+            <h1 className="text-[32px] font-bold text-sc-primary">Tạo tài khoản</h1>
+            <p className="text-[15px] text-sc-muted">Đăng ký để trải nghiệm đầy đủ chức năng</p>
           </div>
 
           {/* Role Segmented Switcher */}
           <div className="space-y-2">
-            <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl text-xs font-bold border border-slate-200">
+            <div className="grid grid-cols-2 gap-4 text-[15px] font-semibold">
               <button
                 type="button"
                 onClick={() => {
                   setRole('STUDENT');
                   setCustomError(null);
                 }}
-                className={`py-2.5 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer select-none ${
+                className={`h-11 px-3 rounded-[10px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer select-none ${
                   role === 'STUDENT'
-                    ? 'bg-[#162E6B] text-white shadow-sm ring-1 ring-[#162E6B]'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                    ? 'border border-sc-title bg-sc-title text-white'
+                    : 'border border-sc-input-line/60 bg-white text-sc-title hover:border-sc-title'
                 }`}
               >
                 <User className="h-4 w-4" />
-                <span>Người tìm việc</span>
+                <span>Tìm việc</span>
               </button>
 
               <button
@@ -172,18 +119,18 @@ export function RegisterForm() {
                   setRole('BUSINESS');
                   setCustomError(null);
                 }}
-                className={`py-2.5 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer select-none ${
+                className={`h-11 px-3 rounded-[10px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer select-none ${
                   role === 'BUSINESS'
-                    ? 'bg-[#162E6B] text-white shadow-sm ring-1 ring-[#162E6B]'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                    ? 'border border-sc-title bg-sc-title text-white'
+                    : 'border border-sc-input-line/60 bg-white text-sc-title hover:border-sc-title'
                 }`}
               >
                 <Building className="h-4 w-4" />
-                <span>Nhà tuyển dụng</span>
+                <span>Tuyển dụng</span>
               </button>
             </div>
 
-            <p className="text-[11px] text-slate-500 italic">
+            <p className="text-[12px] text-sc-muted">
               {role === 'STUDENT'
                 ? 'Đăng ký tài khoản dành cho sinh viên / ứng viên tìm kiếm việc làm & phân tích CV.'
                 : 'Đăng ký tài khoản dành cho nhà tuyển dụng đăng tin và tìm kiếm nhân tài.'}
@@ -203,15 +150,15 @@ export function RegisterForm() {
                 href={role === 'BUSINESS' ? '/employer' : '/student'}
                 className="inline-block mt-2"
               >
-                <button className="rounded-lg bg-[#162E6B] text-white px-6 py-2.5 text-xs font-bold shadow hover:bg-[#0F204E] transition-colors cursor-pointer">
+                <button className="h-11 cursor-pointer rounded-[10px] bg-sc-primary px-6 text-[14px] font-semibold text-white transition-colors hover:bg-sc-primary-hover">
                   Đi đến trang quản lý ngay
                 </button>
               </Link>
             </div>
           ) : (
-            <form onSubmit={submit} className="space-y-3.5">
-              <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">
+            <form onSubmit={submit} className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="text-[14px] font-medium text-sc-primary">
                   {role === 'BUSINESS' ? 'Họ tên người đại diện / Tên công ty' : 'Họ và tên'}
                 </label>
                 <input
@@ -224,12 +171,12 @@ export function RegisterForm() {
                   }}
                   placeholder={role === 'BUSINESS' ? 'Nhập tên công ty hoặc người đại diện' : 'Nhập họ và tên'}
                   required
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
+                  className="h-12 w-full rounded-[10px] border border-sc-input-line/60 px-4 text-[14px] text-sc-ink outline-none transition-colors placeholder:text-sc-placeholder focus:border-sc-primary focus:ring-2 focus:ring-sc-primary/15"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">
+              <div className="space-y-1.5">
+                <label className="text-[14px] font-medium text-sc-primary">
                   {role === 'BUSINESS' ? 'Email doanh nghiệp' : 'Email'}
                 </label>
                 <input
@@ -242,24 +189,24 @@ export function RegisterForm() {
                   }}
                   placeholder={role === 'BUSINESS' ? 'hr@congty.com' : 'Nhập email của bạn'}
                   required
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
+                  className="h-12 w-full rounded-[10px] border border-sc-input-line/60 px-4 text-[14px] text-sc-ink outline-none transition-colors placeholder:text-sc-placeholder focus:border-sc-primary focus:ring-2 focus:ring-sc-primary/15"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">Số điện thoại</label>
+              <div className="space-y-1.5">
+                <label className="text-[14px] font-medium text-sc-primary">Số điện thoại</label>
                 <input
                   name="phone"
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Nhập số điện thoại"
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
+                  className="h-12 w-full rounded-[10px] border border-sc-input-line/60 px-4 text-[14px] text-sc-ink outline-none transition-colors placeholder:text-sc-placeholder focus:border-sc-primary focus:ring-2 focus:ring-sc-primary/15"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">Mật khẩu</label>
+              <div className="space-y-1.5">
+                <label className="text-[14px] font-medium text-sc-primary">Mật khẩu</label>
                 <div className="relative">
                   <input
                     name="password"
@@ -272,20 +219,20 @@ export function RegisterForm() {
                     placeholder="Nhập mật khẩu (tối thiểu 8 ký tự)"
                     required
                     minLength={8}
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 pr-10 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
+                    className="h-12 w-full rounded-[10px] border border-sc-input-line/60 px-4 pr-11 text-[14px] text-sc-ink outline-none transition-colors placeholder:text-sc-placeholder focus:border-sc-primary focus:ring-2 focus:ring-sc-primary/15"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer p-1 text-sc-ink/70 hover:text-sc-primary"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">Xác nhận mật khẩu</label>
+              <div className="space-y-1.5">
+                <label className="text-[14px] font-medium text-sc-primary">Xác nhận mật khẩu</label>
                 <div className="relative">
                   <input
                     name="confirm"
@@ -298,12 +245,12 @@ export function RegisterForm() {
                     placeholder="Nhập lại mật khẩu"
                     required
                     minLength={8}
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 pr-10 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
+                    className="h-12 w-full rounded-[10px] border border-sc-input-line/60 px-4 pr-11 text-[14px] text-sc-ink outline-none transition-colors placeholder:text-sc-placeholder focus:border-sc-primary focus:ring-2 focus:ring-sc-primary/15"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirm(!showConfirm)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer p-1 text-sc-ink/70 hover:text-sc-primary"
                   >
                     {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -317,11 +264,11 @@ export function RegisterForm() {
                   checked={agreeTerms}
                   onChange={(e) => setAgreeTerms(e.target.checked)}
                   required
-                  className="mt-0.5 rounded border-slate-300 text-[#162E6B] accent-[#162E6B] cursor-pointer"
+                  className="mt-0.5 h-4 w-4 cursor-pointer accent-sc-primary"
                 />
-                <label htmlFor="agree" className="text-[11px] text-slate-600 leading-tight cursor-pointer select-none">
-                  Tôi đồng ý với <span className="font-semibold text-slate-800">Điều khoản sử dụng</span> và{' '}
-                  <span className="font-semibold text-slate-800">Chính sách bảo mật</span>
+                <label htmlFor="agree" className="cursor-pointer select-none text-[14px] leading-snug text-sc-chip-text">
+                  Tôi đồng ý với <span className="text-sc-primary">Điều khoản sử dụng</span> và{' '}
+                  <span className="text-sc-primary">Chính sách bảo mật</span>
                 </label>
               </div>
 
@@ -343,14 +290,14 @@ export function RegisterForm() {
               <button
                 type="submit"
                 disabled={register.isPending}
-                className="w-full rounded-lg bg-[#162E6B] hover:bg-[#0F204E] text-white py-2.5 text-sm font-bold transition-all shadow-md cursor-pointer mt-2 disabled:opacity-60"
+                className="h-12 w-full cursor-pointer rounded-[10px] bg-sc-primary text-[16px] font-semibold text-white transition-colors hover:bg-sc-primary-hover disabled:opacity-60"
               >
                 {register.isPending ? 'Đang tạo tài khoản…' : 'Đăng ký'}
               </button>
 
-              <div className="text-center text-xs text-slate-500 pt-2">
+              <div className="text-center text-[14px] text-sc-chip-text">
                 Đã có tài khoản?{' '}
-                <Link href="/login" className="font-bold text-blue-600 hover:underline">
+                <Link href="/login" className="font-semibold text-sc-primary underline">
                   Đăng nhập
                 </Link>
               </div>

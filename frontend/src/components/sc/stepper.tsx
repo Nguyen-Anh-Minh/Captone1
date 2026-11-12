@@ -1,54 +1,41 @@
-import { Check } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
 /**
- * FE-1 — Stepper/Timeline theo UI Design Document v1.2, mục 2.1.20d.5:
- * dot hoàn thành #153178, dot pending #E0E0E0, có đường nối.
- * Mặc định 4 bước: "Đã nộp" → "Xem" → "Phỏng vấn" → "Kết quả" (2.1.13.7).
+ * Application timeline as in Figma "8. Đơn ứng tuyển": small dots on a thin line, labels under the dots.
+ * Done and current steps are navy; a rejected application paints its last step red.
  */
-export const APPLICATION_STEPS = ['Đã nộp', 'Xem', 'Phỏng vấn', 'Kết quả'] as const;
+export const APPLICATION_STEPS = ['Đã nộp', 'Nhà tuyển dụng xem', 'Phỏng vấn', 'Kết quả'] as const;
 
 export function ScStepper({
   steps = APPLICATION_STEPS,
-  /** Số bước đã hoàn thành (1-based). VD currentStep=2 → bước 1 xong, bước 2 đang làm. */
+  /** Steps reached (1-based). currentStep=2 → steps 1 and 2 are reached. */
   currentStep,
+  failed = false,
   className,
 }: {
   steps?: readonly string[];
   currentStep: number;
+  /** Paint the final step red and label it "Từ chối". */
+  failed?: boolean;
   className?: string;
 }) {
   return (
-    <ol className={cn('flex items-center', className)} aria-label='Tiến trình đơn ứng tuyển'>
+    <ol className={cn('grid', className)} style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} aria-label="Tiến trình đơn ứng tuyển">
       {steps.map((label, i) => {
-        const stepNo = i + 1;
-        const done = stepNo < currentStep;
-        const active = stepNo === currentStep;
+        const reached = i + 1 <= currentStep;
+        const red = failed && reached && i === steps.length - 1;
         return (
-          <li key={label} className={cn('flex items-center', i < steps.length - 1 && 'flex-1')}>
-            <div className="flex flex-col items-center gap-1">
+          <li key={label} className="relative flex flex-col items-center" aria-current={i + 1 === Math.min(currentStep, steps.length) ? 'step' : undefined}>
+            {i > 0 && (
               <span
-                className={cn(
-                  'flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold',
-                  done && 'bg-sc-primary text-white',
-                  active && 'border-2 border-sc-primary bg-white text-sc-primary',
-                  !done && !active && 'border-2 border-sc-line bg-white text-sc-muted',
-                )}
-              >
-                {done ? <Check className="h-3 w-3" strokeWidth={3} /> : stepNo}
-              </span>
-              <span
-                className={cn(
-                  'whitespace-nowrap text-[10px] font-medium',
-                  done || active ? 'text-sc-primary' : 'text-sc-muted',
-                )}
-              >
-                {label}
-              </span>
-            </div>
-            {i < steps.length - 1 && (
-              <span className={cn('mx-1.5 mb-4 h-[2px] flex-1 rounded', done ? 'bg-sc-primary' : 'bg-sc-line')} />
+                className={cn('absolute right-1/2 top-[4px] h-px w-full', reached ? (red ? 'bg-sc-danger-text' : 'bg-sc-primary') : 'bg-sc-line')}
+                aria-hidden="true"
+              />
             )}
+            <span className={cn('relative z-10 h-[9px] w-[9px] rounded-full', red ? 'bg-sc-danger-text' : reached ? 'bg-sc-primary' : 'bg-sc-line')} />
+            <span className={cn('mt-1.5 text-center text-[11px] font-medium leading-tight', red ? 'text-sc-danger-text' : reached ? 'text-sc-primary' : 'text-sc-chip-text')}>
+              {red && label === 'Kết quả' ? 'Từ chối' : label}
+            </span>
           </li>
         );
       })}

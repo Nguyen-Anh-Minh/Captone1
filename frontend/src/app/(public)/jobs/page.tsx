@@ -10,10 +10,10 @@ export const metadata = {
 /** FE-1 — Job Search theo UI Design Document v1.2, mục 2.1.9. */
 export default function JobsPage() {
   return (
-    <div className="bg-white">
+    <div className="min-h-full bg-sc-page">
       <Suspense
         fallback={
-          <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+          <div className="mx-auto max-w-[1200px] px-4 pb-24 pt-8 sm:px-6">
             <LoadingSkeleton rows={4} />
           </div>
         }

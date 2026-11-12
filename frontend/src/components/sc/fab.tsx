@@ -1,22 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { Bot } from 'lucide-react';
+import { FIGMA } from '@/config/figma-assets';
 
-/**
- * FE-1 — Floating Button (AI) theo UI Design Document v1.2, mục 2.1.20b.5:
- * nền #153178, icon robot/trò chuyện, cố định góc dưới-phải, radius 50%.
- * Mở Trợ lý AI trên mọi màn hình → /assistant.
- */
+/** "Trợ lý AI" floating button as in Figma: navy pill, robot icon, label; fixed bottom-right on every page. */
 export function ScFab({ href = '/assistant' }: { href?: string }) {
   return (
     <Link
       href={href}
       aria-label="Mở Trợ lý AI"
-      title="Trợ lý AI"
-      className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-sc-primary text-white shadow-[0_8px_20px_rgba(21,49,120,0.35)] transition-transform hover:scale-105 hover:bg-sc-primary-hover"
+      className="fixed bottom-6 right-6 z-50 inline-flex h-12 items-center gap-2 rounded-full bg-sc-primary pl-3 pr-5 text-[14px] font-semibold text-white shadow-[0_10px_24px_rgba(21,49,120,0.35)] transition-transform hover:-translate-y-0.5 hover:bg-sc-primary-hover"
     >
-      <Bot className="h-6 w-6" strokeWidth={1.8} />
+      {/* eslint-disable-next-line @next/next/no-img-element -- static asset exported from the Figma file */}
+      <img src={FIGMA.robot} alt="" className="h-7 w-[26px] object-contain object-bottom" />
+      Trợ lý AI
     </Link>
   );
 }

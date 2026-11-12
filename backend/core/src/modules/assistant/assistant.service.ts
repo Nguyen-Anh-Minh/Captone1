@@ -1,8 +1,13 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { randomUUID } from 'crypto';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
+import { AssessmentService } from '../competency/assessment.service';
+import { CvHighlights, CvsService } from '../cvs/cvs.service';
+import { JobsService } from '../jobs/jobs.service';
+import { User } from '../users/entities/user.entity';
+import { contextText, rankJobs } from './domain/student-context';
 import { AssistantConversation } from './entities/assistant-conversation.entity';
 import { AssistantMessage } from './entities/assistant-message.entity';
 import { ChatDto } from './dto/chat.dto';
@@ -11,8 +16,14 @@ interface AiChatResponse { reply: string; }
 
 @Injectable()
 export class AssistantService {
+  private readonly logger = new Logger(AssistantService.name);
+
   constructor(
     private readonly ai: AiClient,
+    private readonly ds: DataSource,
+    private readonly cvs: CvsService,
+    private readonly jobs: JobsService,
+    private readonly levels: AssessmentService,
     @InjectRepository(AssistantConversation) private readonly conversations: Repository<AssistantConversation>,
     @InjectRepository(AssistantMessage) private readonly messages: Repository<AssistantMessage>,
   ) {}
@@ -31,12 +42,18 @@ export class AssistantService {
       role: item.role === 'USER' ? 'user' : 'assistant',
       content: item.content,
     }));
+    const [context, owner] = await Promise.all([
+      this.studentContext(userId),
+      this.ds.getRepository(User).findOne({ where: { id: userId }, select: ['id', 'fullName'] }),
+    ]);
     const reply = await this.ai.post<AiChatResponse>('/internal/ai/chat', {
       conversationId,
       userId,
       message: dto.message.trim(),
       history,
-    }, 45_000);
+      context,
+      fullName: owner?.fullName ?? null,
+    }, 90_000);
 
     if (!conversation) {
       conversation = await this.conversations.save(this.conversations.create({
@@ -52,5 +69,32 @@ export class AssistantService {
       this.messages.create({ conversationId, role: 'ASSISTANT', content: reply.reply }),
     ]);
     return { conversationId: conversation.id, reply: reply.reply };
+  }
+
+  /**
+   * Current CV (highlights + skills with their levels) and the open jobs that fit it, rebuilt on every
+   * message so a new CV is used at once and a deleted one never is. Each part degrades on its own.
+   */
+  private async studentContext(userId: string): Promise<string> {
+    const [levels, requirements, highlights] = await Promise.all([
+      this.levels.skillLevels(userId),
+      this.jobs.openJobSkillRequirements(),
+      this.cvs.currentHighlights(userId).then((r) => r.highlights).catch((): CvHighlights | null => {
+        this.logger.warn('CV highlights unavailable for the assistant context');
+        return null;
+      }),
+    ]);
+    const skills = levels.skills.map((s) => ({
+      skillId: s.skillId,
+      skillName: s.skillName,
+      levelText: s.level.status === 'ASSESSED' ? `đã đánh giá ${s.level.value}/5`
+        : s.level.status === 'SELF_REPORTED' ? `tự khai ${s.level.value}/5` : 'chưa đánh giá',
+    }));
+    return contextText({
+      hasCv: levels.cvVersionId !== null,
+      highlights,
+      skills,
+      jobs: rankJobs(requirements, new Set(skills.map((s) => s.skillId))),
+    });
   }
 }

@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#F4F6FB',
+        background: '#F6F9FF',
         surface: '#FFFFFF',
         main: '#0F172A',
         muted: '#64748B',
@@ -22,8 +22,8 @@ export default {
           600: '#234494',
         },
         primary: {
-          DEFAULT: '#162E6B',
-          hover: '#0F204E',
+          DEFAULT: '#153178', // = sc.primary (Figma); trước là #162E6B
+          hover: '#0C2973',
           blue: '#2563EB',
           'blue-hover': '#1D4ED8',
           light: '#EFF6FF',
@@ -60,14 +60,25 @@ export default {
           'chip-text': '#908C8C', // Chip unselected text/border
           'input-line': '#31318A', // Input border 0.5px
           placeholder: '#A2A0A0',
+          // Figma CareerIgnite (bản nhóm): viền nút/ô nhập, lớp phủ ảnh hero
+          outline: '#381E72',
+          hero: '#03194A',
+          page: '#F6F9FF', // nền các trang trong (Figma 5. Việc làm)
+          'match-bg': '#FAF4C8', // nhãn "50% phù hợp" (Figma Đơn ứng tuyển)
+          'match-text': '#7A6A0E',
+          'info-bg': '#E3EBFF', // nhãn "Đang xử lý"
+          title: '#31318A', // tên việc trong thẻ việc làm
+          bar: '#234088', // thanh tiến độ
         },
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'sans-serif'],
+        // Tiêu đề lớn của Figma (hero trang chủ)
+        display: ['"Dela Gothic One"', 'var(--font-sans)', 'sans-serif'],
       },
       borderRadius: {
-        card: '14px',
-        control: '8px',
+        card: '16px',
+        control: '10px',
       },
       boxShadow: {
         subtle: '0 1px 3px 0 rgb(15 23 42 / 0.05), 0 1px 2px -1px rgb(15 23 42 / 0.05)',

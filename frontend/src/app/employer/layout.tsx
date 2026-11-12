@@ -9,7 +9,7 @@ import { PortalHeader } from '@/app/portal-header';
  */
 export default function EmployerLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-sc-page">
       <PortalHeader portal="employer" />
       <main className="w-full flex-1">{children}</main>
       <ScPublicFooter />

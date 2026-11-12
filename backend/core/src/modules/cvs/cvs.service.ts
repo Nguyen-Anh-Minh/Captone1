@@ -1,5 +1,5 @@
 import {
-  BadRequestException, ConflictException, ForbiddenException, HttpException, Injectable, NotFoundException,
+  BadRequestException, ConflictException, ForbiddenException, HttpException, Injectable, Logger, NotFoundException,
   PayloadTooLargeException, UnsupportedMediaTypeException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -27,6 +27,20 @@ interface CvSkillExtraction {
   skills: ExtractedSkill[];
 }
 
+/** Projects, achievements, GPA, certificates, experience extracted from one CV version (AI Service). */
+export interface CvHighlights {
+  source: 'AI' | 'RULES';
+  summary: string | null;
+  gpa: string | null;
+  education: { school: string; degree: string | null; period: string | null; gpa: string | null }[];
+  experience: { role: string; organization: string | null; period: string | null; highlights: string[] }[];
+  projects: { name: string; role: string | null; period: string | null; technologies: string[]; description: string | null }[];
+  achievements: string[];
+  certifications: { name: string; issuer: string | null; year: string | null }[];
+  activities: string[];
+  languages: string[];
+}
+
 interface CvProfileData {
   versionId: string;
   status: string;
@@ -40,6 +54,8 @@ function withoutStorageKey({ storageKey: _key, ...version }: CvVersion): Omit<Cv
 
 @Injectable()
 export class CvsService {
+  private readonly logger = new Logger(CvsService.name);
+
   constructor(
     private readonly ds: DataSource,
     private readonly storage: StorageService,
@@ -53,6 +69,26 @@ export class CvsService {
     const cvs = await this.cvs.find({
       where: { studentId, deletedAt: IsNull() }, relations: { versions: true }, order: { createdAt: 'DESC' },
     });
+
+    // The CV parser can finish while Core's RabbitMQ consumer is reconnecting. In that case
+    // the CV is PARSED but the profile-sync event may have gone to the DLQ. Reconcile on the
+    // next CV list request so a parsed CV is not permanently left out of the student's profile.
+    const latestParsed = cvs
+      .flatMap((cv) => cv.versions)
+      .filter((version) => version.parseStatus === 'PARSED')
+      .sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime())[0];
+    if (latestParsed) {
+      try {
+        const profile = await this.profiles.get(studentId);
+        if (profile.cvSourceVersionId !== latestParsed.id) {
+          await this.syncParsedProfile(latestParsed.id);
+        }
+      } catch {
+        // Keep CV history available if AI is temporarily unreachable; retry at the next read.
+        this.logger.warn('CV-to-profile sync is pending; it will retry on the next CV list request.');
+      }
+    }
+
     return cvs.map((cv) => ({ ...cv, versions: cv.versions.map(withoutStorageKey) }));
   }
 
@@ -159,6 +195,21 @@ export class CvsService {
     const extraction = await this.ai.get<CvSkillExtraction>(`/internal/ai/cv-versions/${encodeURIComponent(versionId)}/extracted-skills`);
     if (data.status !== 'PARSED' || extraction.status !== 'PARSED') return;
     await this.profiles.syncFromParsedCv(found.studentId, versionId, data.sections, extraction.skills.map((skill) => skill.id));
+  }
+
+  /**
+   * Highlights of the CV currently synced into the profile; none once that CV is deleted. A new CV is a new
+   * version, so its highlights replace the old ones. The owner's name is sent only to mask it.
+   */
+  async currentHighlights(studentId: string): Promise<{ cvVersionId: string | null; highlights: CvHighlights | null }> {
+    const profile = await this.profiles.get(studentId);
+    const versionId = profile.cvSourceVersionId;
+    if (!versionId) return { cvVersionId: null, highlights: null };
+    const owner = await this.ds.getRepository(User).findOne({ where: { id: studentId }, select: ['id', 'fullName'] });
+    const res = await this.ai.post<{ highlights: CvHighlights | null }>(
+      `/internal/ai/cv-versions/${encodeURIComponent(versionId)}/highlights`, { fullName: owner?.fullName ?? null }, 120_000,
+    );
+    return { cvVersionId: versionId, highlights: res.highlights };
   }
 
   async applyExtractedSkills(

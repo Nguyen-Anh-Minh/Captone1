@@ -4,7 +4,7 @@ import logging
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from ...adapters.llm_gateway import ASSISTANT_CHAT, LlmDisabled, build_gateway
+from ...adapters.llm_gateway import ASSISTANT_CHAT, LlmDisabled, build_gateway, describe_failure
 from ...schemas.assistant import AssistantChatAnswer, AssistantChatRequest
 from ..deps import internal_only
 
@@ -30,14 +30,15 @@ async def chat(req: AssistantChatRequest) -> AssistantChatAnswer:
     try:
         return await gateway.complete(
             ASSISTANT_CHAT,
-            {"conversation": conversation},
+            {"conversation": conversation, "context": req.context or "Không có dữ liệu hồ sơ."},
             AssistantChatAnswer,
             request_type="ASSISTANT_CHAT",
+            full_name=req.fullName,
             user_id=req.userId,
             ref_id=req.conversationId,
         )
     except LlmDisabled:
         raise HTTPException(status_code=503, detail="Trợ lý Gemini chưa được cấu hình API key.") from None
     except Exception as exc:
-        log.warning("Gemini assistant request failed for conversation %s", req.conversationId)
-        raise HTTPException(status_code=503, detail="Gemini tạm thời không phản hồi. Vui lòng thử lại.") from exc
+        log.warning("Gemini assistant request failed for conversation %s: %s", req.conversationId, str(exc)[:300])
+        raise HTTPException(status_code=503, detail=describe_failure(exc)) from exc

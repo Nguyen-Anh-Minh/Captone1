@@ -5,7 +5,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/utils/cn';
 
 /**
- * FE-1 — Button theo UI Design Document v1.2, mục 2.1.20b:
+ * Button theo Figma (bản nhóm), cỡ doanh nghiệp: cao 40 px, bo 10 px, chữ 14 px. Trước đó UI Design Document v1.2, mục 2.1.20b:
  * - primary : nền #153178, chữ trắng, không viền, radius 4px
  * - outline : nền trắng, chữ #153178, viền 1px #153178, radius 4px
  * - danger  : nền trắng, chữ #D04848, viền 1px #D04848, radius 4px
@@ -25,12 +25,12 @@ export interface ScButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold transition-colors duration-150 rounded-[4px] cursor-pointer select-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sc-primary/40 focus-visible:ring-offset-1';
+  'inline-flex h-10 items-center justify-center gap-2 px-5 text-[14px] font-semibold transition-colors duration-150 rounded-[10px] cursor-pointer select-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sc-primary/40 focus-visible:ring-offset-1';
 
 const VARIANTS: Record<ScButtonVariant, string> = {
   primary: 'bg-sc-primary text-white hover:bg-sc-primary-hover disabled:bg-sc-surface disabled:text-sc-primary disabled:opacity-60',
   outline:
-    'bg-white text-sc-primary border border-sc-primary hover:bg-sc-surface/40 disabled:bg-sc-surface disabled:text-sc-primary disabled:opacity-60 disabled:border-transparent',
+    'bg-white text-sc-primary border border-sc-primary/70 hover:border-sc-primary hover:bg-sc-surface/40 disabled:bg-sc-surface disabled:text-sc-primary disabled:opacity-60 disabled:border-transparent',
   danger:
     'bg-white text-sc-danger-text border border-sc-danger-text hover:bg-sc-danger-border disabled:bg-sc-surface disabled:text-sc-primary disabled:opacity-60 disabled:border-transparent',
 };

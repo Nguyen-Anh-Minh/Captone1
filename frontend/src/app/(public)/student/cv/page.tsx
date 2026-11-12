@@ -14,9 +14,9 @@ export const metadata = { title: 'CV của tôi | Smart Career' };
  */
 export default function StudentCvPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-[1200px] px-4 pb-24 pt-8 sm:px-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-sc-ink">CV của tôi</h1>
+        <h1 className="text-[26px] font-bold text-sc-primary">CV của tôi</h1>
         <p className="mt-1 text-sm text-sc-muted">
           Kỹ năng có trong CV sẽ tự cập nhật vào hồ sơ sau khi phân tích hoàn tất.
         </p>
@@ -28,7 +28,7 @@ export default function StudentCvPage() {
         <aside className="space-y-4 lg:sticky lg:top-36 lg:self-start">
           <ScCard className="p-5">
             <UserRound className="h-6 w-6 text-sc-primary" strokeWidth={1.7} />
-            <h2 className="mt-2 text-sm font-bold text-sc-ink">Hồ sơ</h2>
+            <h2 className="mt-2 text-[15px] font-bold text-sc-ink">Hồ sơ</h2>
             <p className="mt-1 text-xs leading-relaxed text-sc-muted">
               Kỹ năng trong CV được cập nhật tự động; vị trí mong muốn, ngành và địa điểm do bạn xác nhận.
             </p>
@@ -38,7 +38,7 @@ export default function StudentCvPage() {
           </ScCard>
           <ScCard className="p-5">
             <Sparkles className="h-6 w-6 text-sc-primary" strokeWidth={1.7} />
-            <h2 className="mt-2 text-sm font-bold text-sc-ink">Sau khi CV được phân tích</h2>
+            <h2 className="mt-2 text-[15px] font-bold text-sc-ink">Sau khi CV được phân tích</h2>
             <p className="mt-1 text-xs leading-relaxed text-sc-muted">
               Mở một việc làm để xem % phù hợp và kỹ năng còn thiếu, hoặc xem lộ trình học được gợi ý.
             </p>

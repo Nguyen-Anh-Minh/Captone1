@@ -46,7 +46,7 @@ export function AdminDashboard() {
     <div className="space-y-6">
       <div className="grid grid-cols-6 gap-4">
         {TILES.map(({ key, label, icon: Icon }) => (
-          <div key={key} className="rounded-card border border-border bg-surface p-4 shadow-subtle">
+          <div key={key} className="rounded-2xl border border-sc-input-line/25 bg-white shadow-[0_1px_3px_rgba(21,49,120,0.05)] p-4 shadow-subtle">
             <div className="flex items-center gap-2 text-xs text-muted">
               <Icon className="h-4 w-4" strokeWidth={1.5} />
               {label}
@@ -98,7 +98,7 @@ export function AdminDashboard() {
 
 function ChartCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-card border border-border bg-surface p-5 shadow-subtle">
+    <section className="rounded-2xl border border-sc-input-line/25 bg-white shadow-[0_1px_3px_rgba(21,49,120,0.05)] p-5 shadow-subtle">
       <h2 className="mb-3 text-base font-semibold text-navy-800">{title}</h2>
       {children}
     </section>

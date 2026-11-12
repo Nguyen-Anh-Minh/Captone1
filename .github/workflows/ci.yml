@@ -66,8 +66,9 @@ jobs:
       - run: npm run build
       - name: Migrate up
         run: npm run migration:run
-      - name: Migrate down (all)
-        run: npm run migration:revert && npm run migration:revert
+      # Reverts the newest migrations (0014 learning progress/plans, 0013 rubric origin, 0012 seed, 0011 assessment tables, 0010 provenance).
+      - name: Migrate down (latest)
+        run: for i in 1 2 3 4 5; do npm run migration:revert || exit 1; done
       - name: Migrate up again
         run: npm run migration:run
       - run: npm run migration:show

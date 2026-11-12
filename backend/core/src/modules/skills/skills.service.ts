@@ -12,6 +12,11 @@ export class SkillsService {
     return this.skills.find({ where: { isActive: true }, order: { canonicalName: 'ASC' } });
   }
 
+  /** An active skill with its name and category, or null. */
+  findActive(id: number): Promise<Skill | null> {
+    return this.skills.findOneBy({ id, isActive: true });
+  }
+
   isActive(id: number): Promise<boolean> {
     return this.skills.exist({ where: { id, isActive: true } });
   }

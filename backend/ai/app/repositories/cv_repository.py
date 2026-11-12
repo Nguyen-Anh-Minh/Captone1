@@ -41,6 +41,14 @@ async def parse_state(version_id: str) -> tuple[str, dict[str, Any]] | None:
     return (row["parse_status"], loads_json(row["parsed_data"]) or {}) if row else None
 
 
+async def save_highlights(version_id: str, highlights: dict[str, Any]) -> None:
+    """Caches AI highlights inside parsed_data of that version (AI-owned column, ADR-05)."""
+    await execute(
+        "UPDATE cv_versions SET parsed_data = JSON_SET(parsed_data, '$.highlights', CAST(%s AS JSON)) "
+        "WHERE id = %s AND parse_status = 'PARSED'",
+        dumps_json(highlights), version_id)
+
+
 async def extracted_skills(version_id: str) -> list[dict[str, Any]]:
     """Return normalized CV skills and whether each is already in the student's profile."""
     return await fetch(

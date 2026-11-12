@@ -17,6 +17,10 @@ class AssistantChatRequest(BaseModel):
     conversationId: str
     userId: str
     history: list[ChatTurn] = Field(default_factory=list, max_length=20)
+    # Student data assembled by Core from the CURRENT CV (highlights, skills, fitting open jobs). Data, not instructions.
+    context: str | None = Field(default=None, max_length=12000)
+    # Only used to mask the owner's name before the provider sees the text.
+    fullName: str | None = Field(default=None, max_length=160)
 
 
 class AssistantChatAnswer(BaseModel):

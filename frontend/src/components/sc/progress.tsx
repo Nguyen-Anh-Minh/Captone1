@@ -23,11 +23,11 @@ export function ScProgress({
       aria-valuenow={clamped}
       aria-valuemin={0}
       aria-valuemax={100}
-      className={cn('w-full overflow-hidden rounded-[8px] bg-sc-line', className)}
+      className={cn('w-full overflow-hidden rounded-full bg-sc-line', className)}
       style={{ height }}
     >
       <div
-        className={cn('h-full rounded-[8px] bg-sc-primary transition-[width] duration-500', barClassName)}
+        className={cn('h-full rounded-full bg-sc-bar transition-[width] duration-500', barClassName)}
         style={{ width: `${clamped}%` }}
       />
     </div>
@@ -39,8 +39,8 @@ export function ScLabeledProgress({ label, value }: { label: string; value: numb
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between text-sm">
-        <span className="font-medium text-sc-ink">{label}</span>
-        <span className="font-bold text-sc-primary">{value}%</span>
+        <span className="text-[14px] font-medium text-sc-ink">{label}</span>
+        <span className="text-[14px] font-bold text-sc-title">{value}%</span>
       </div>
       <ScProgress value={value} />
     </div>

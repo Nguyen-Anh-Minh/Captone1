@@ -1,113 +1,118 @@
 import { NotFoundException } from '@nestjs/common';
-import { DataSource, EntityManager, Repository } from 'typeorm';
+import { Repository } from 'typeorm';
+import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
 import { JobPosting } from '../jobs/entities/job-posting.entity';
 import { JobSkillRequirement, JobsService } from '../jobs/jobs.service';
-import { ProfileService } from '../profile/profile.service';
+import { SkillsService } from '../skills/skills.service';
+import { AssessmentService } from './assessment.service';
 import { CompetencyService } from './competency.service';
-import { SkillRoadmap, SkillRoadmapItem } from './entities/skill-roadmap.entity';
+import { CvScope, CvScopeService } from './cv-scope.service';
+import { AssessedFact } from './domain/skill-level';
+import { LearningProgress, SkillLearningPlan } from './entities/learning.entity';
 
 const requirement = (skillId: number, skillName: string, over: Partial<JobSkillRequirement> = {}): JobSkillRequirement => ({
   jobId: 'j1', jobTitle: 'IT Support', skillId, skillName, requirement: 'REQUIRED', minProficiency: null, ...over,
 });
+const since = new Date('2026-11-12T00:00:00Z');
+const cvSkill = (skillName: string, proficiency: number | null = null) =>
+  ({ skillName, proficiency, proficiencySource: proficiency === null ? null : 'LEGACY' as const, fromCv: true });
 
-describe('CompetencyService', () => {
+describe('CompetencyService (roadmap v2)', () => {
   let jobs: jest.Mocked<Pick<JobsService, 'detail' | 'openJobSkillRequirements'>>;
-  let profiles: jest.Mocked<Pick<ProfileService, 'skillLevels'>>;
-  let roadmaps: { findOne: jest.Mock; findOneOrFail: jest.Mock };
-  let items: { findOne: jest.Mock; update: jest.Mock };
-  let txRoadmaps: { save: jest.Mock; create: jest.Mock };
-  let txItems: { delete: jest.Mock; insert: jest.Mock };
+  let scope: CvScope;
+  let assessments: jest.Mocked<Pick<AssessmentService, 'currentAssessed' | 'availability'>>;
+  let progress: { findBy: jest.Mock; findOneBy: jest.Mock; create: jest.Mock; save: jest.Mock };
+  let plans: { findOneBy: jest.Mock; create: jest.Mock; save: jest.Mock };
+  let skills: { isActive: jest.Mock; findActive: jest.Mock };
+  let ai: { post: jest.Mock };
   let service: CompetencyService;
-
-  /** What findOneOrFail returns after a build: the rows the transaction inserted, with skill names. */
-  const stored = () => {
-    const rows = (txItems.insert.mock.calls.at(-1)?.[0] ?? []) as SkillRoadmapItem[];
-    return {
-      id: 'r1', studentId: 's1', jobId: null, title: 'T', createdAt: new Date(), updatedAt: new Date(),
-      items: rows.map((r, i) => ({ ...r, id: String(i + 1), skill: { canonicalName: `skill-${r.skillId}` } })),
-    } as unknown as SkillRoadmap;
-  };
 
   beforeEach(() => {
     jobs = { detail: jest.fn(), openJobSkillRequirements: jest.fn().mockResolvedValue([]) };
-    profiles = { skillLevels: jest.fn().mockResolvedValue(new Map()) };
-    roadmaps = { findOne: jest.fn().mockResolvedValue(null), findOneOrFail: jest.fn(async () => stored()) };
-    items = { findOne: jest.fn(), update: jest.fn() };
-    txRoadmaps = { create: jest.fn((v) => v), save: jest.fn(async (v) => ({ id: 'r1', ...v })) };
-    txItems = { delete: jest.fn(), insert: jest.fn() };
-    const em = {
-      getRepository: (e: unknown) => (e === SkillRoadmap ? txRoadmaps : txItems),
-    } as unknown as EntityManager;
-    const ds = { transaction: (fn: (m: EntityManager) => unknown) => fn(em) } as unknown as DataSource;
+    scope = { cvVersionId: 'v2', since, skills: new Map() };
+    assessments = { currentAssessed: jest.fn().mockResolvedValue(new Map()), availability: jest.fn().mockResolvedValue(() => true) };
+    progress = { findBy: jest.fn().mockResolvedValue([]), findOneBy: jest.fn(), create: jest.fn((v) => v), save: jest.fn() };
+    plans = { findOneBy: jest.fn().mockResolvedValue(null), create: jest.fn((v) => v), save: jest.fn(async (v) => v) };
+    skills = { isActive: jest.fn().mockResolvedValue(true), findActive: jest.fn().mockResolvedValue({ id: 5, canonicalName: 'Docker', category: 'Tool' }) };
+    ai = { post: jest.fn() };
     service = new CompetencyService(
-      ds,
       jobs as unknown as JobsService,
-      profiles as unknown as ProfileService,
-      roadmaps as unknown as Repository<SkillRoadmap>,
-      items as unknown as Repository<SkillRoadmapItem>,
+      { current: jest.fn(async () => scope) } as unknown as CvScopeService,
+      assessments as unknown as AssessmentService,
+      skills as unknown as SkillsService,
+      ai as unknown as AiClient,
+      progress as unknown as Repository<LearningProgress>,
+      plans as unknown as Repository<SkillLearningPlan>,
     );
   });
 
-  it('builds the all-jobs roadmap on first request from job skills minus the student skills', async () => {
+  it('classifies every required skill: CV skill to assess, missing skill to learn, assessed skill at target achieved', async () => {
     jobs.openJobSkillRequirements.mockResolvedValue([
-      requirement(1, 'Docker'), requirement(2, 'Linux', { minProficiency: 2 }), requirement(3, 'Git'),
+      requirement(1, 'Docker'), requirement(2, 'Git', { minProficiency: 2 }), requirement(3, 'SQL', { minProficiency: 3 }),
     ]);
-    profiles.skillLevels.mockResolvedValue(new Map([[2, 4]]));
-    const out = await service.mine('s1');
-    expect(jobs.detail).not.toHaveBeenCalled();
-    expect(txRoadmaps.create).toHaveBeenCalledWith(expect.objectContaining({ studentId: 's1', jobId: null, targetKey: 'ALL' }));
-    expect(out.items.map((i) => i.skillId).sort()).toEqual([1, 3]);
-    expect(out.items[0]).toMatchObject({ status: 'NOT_STARTED', weekFrom: 1, weekTo: 3, estimatedHours: 30 });
-    expect(out.progress).toEqual({ completed: 0, total: 2, percent: 0 });
-    expect(out.source).toBe('CORE_SKILL_GAP');
+    scope.skills = new Map([[2, cvSkill('Git')], [3, cvSkill('SQL', 5)]]);
+    const assessedGit: AssessedFact = { level: 2, confidence: 0.6, gradedAt: since, attemptId: 'a1' };
+    assessments.currentAssessed.mockResolvedValue(new Map([[2, assessedGit]]));
+    const out = await service.roadmap('s1');
+    expect(out.items.map((i) => [i.skillName, i.state, i.nextAction])).toEqual([
+      ['SQL', 'NEEDS_ASSESSMENT', 'ASSESS'], // declared 5/5 is not verified
+      ['Docker', 'TO_LEARN', 'START'],
+      ['Git', 'ACHIEVED', 'NONE'],
+    ]);
+    expect(out.summary).toEqual({ needsAssessment: 1, toLearn: 1, achieved: 1, inProgress: 0, ready: 0 });
+    expect(assessments.currentAssessed).toHaveBeenCalledWith('s1', since);
   });
 
-  it('returns the stored roadmap without rebuilding it', async () => {
-    roadmaps.findOne.mockResolvedValue({ id: 'r1', items: [] } as unknown as SkillRoadmap);
-    await service.mine('s1', 'job-1');
-    expect(roadmaps.findOne).toHaveBeenCalledWith(expect.objectContaining({ where: { studentId: 's1', targetKey: 'job-1' } }));
-    expect(jobs.openJobSkillRequirements).not.toHaveBeenCalled();
+  it('a skill not in the current CV is never shown as learned from an older CV', async () => {
+    jobs.openJobSkillRequirements.mockResolvedValue([requirement(1, 'Docker')]);
+    progress.findBy.mockResolvedValue([{ skillId: 1, status: 'READY', updatedAt: new Date('2026-11-01T00:00:00Z') }]);
+    const out = await service.roadmap('s1');
+    expect(out.items[0]).toMatchObject({ state: 'TO_LEARN', progress: 'NOT_STARTED', inCv: false, level: { status: 'NOT_ASSESSED', source: 'NONE' } });
   });
 
-  it('checks that a target job is open (404 comes from JobsService.detail)', async () => {
-    jobs.detail.mockRejectedValue(new NotFoundException());
-    await expect(service.mine('s1', 'closed-job')).rejects.toBeInstanceOf(NotFoundException);
+  it('progress saved on the current CV leads to a re-assessment, and never changes the level', async () => {
+    jobs.openJobSkillRequirements.mockResolvedValue([requirement(1, 'Docker')]);
+    progress.findBy.mockResolvedValue([{ skillId: 1, status: 'READY', updatedAt: new Date('2026-11-13T00:00:00Z') }]);
+    const out = await service.roadmap('s1');
+    expect(out.items[0]).toMatchObject({ state: 'TO_LEARN', progress: 'READY', nextAction: 'REASSESS', level: { value: null } });
+    expect(out.summary.ready).toBe(1);
   });
 
-  it('refresh keeps progress of skills still missing and keeps finished skills', async () => {
-    roadmaps.findOne.mockResolvedValue({
-      id: 'r1', studentId: 's1', items: [
-        { skillId: 1, status: 'IN_PROGRESS', completedAt: null },
-        { skillId: 9, status: 'COMPLETED', completedAt: new Date(), priority: 2, targetLevel: 3, demandCount: 1, estimatedHours: '30.00' },
-        { skillId: 8, status: 'NOT_STARTED', completedAt: null },
-      ],
-    } as unknown as SkillRoadmap);
-    jobs.openJobSkillRequirements.mockResolvedValue([requirement(1, 'Docker'), requirement(2, 'Linux')]);
-    await service.refresh('s1');
-    expect(txItems.delete).toHaveBeenCalledWith({ roadmapId: 'r1' });
-    const rows = txItems.insert.mock.calls[0][0] as SkillRoadmapItem[];
-    expect(rows.map((r) => [r.skillId, r.status])).toEqual([[1, 'IN_PROGRESS'], [2, 'NOT_STARTED'], [9, 'COMPLETED']]);
+  it('without an analysed CV nothing earlier is counted', async () => {
+    scope = { cvVersionId: null, since: null, skills: new Map() };
+    jobs.openJobSkillRequirements.mockResolvedValue([requirement(1, 'Docker')]);
+    const out = await service.roadmap('s1');
+    expect(out.hasCv).toBe(false);
+    expect(progress.findBy).not.toHaveBeenCalled();
   });
 
-  describe('updateItem', () => {
-    it('reports another student\'s item as not found', async () => {
-      items.findOne.mockResolvedValue({ id: '5', roadmap: { studentId: 'other' } });
-      await expect(service.updateItem('s1', '5', 'COMPLETED')).rejects.toBeInstanceOf(NotFoundException);
-      expect(items.update).not.toHaveBeenCalled();
-    });
-
-    it('stamps completedAt when done and clears it when reopened', async () => {
-      items.findOne.mockResolvedValue({ id: '5', roadmapId: 'r1', completedAt: null, roadmap: { studentId: 's1' } });
-      await service.updateItem('s1', '5', 'COMPLETED');
-      expect(items.update).toHaveBeenLastCalledWith('5', { status: 'COMPLETED', completedAt: expect.any(Date) });
-      await service.updateItem('s1', '5', 'IN_PROGRESS');
-      expect(items.update).toHaveBeenLastCalledWith('5', { status: 'IN_PROGRESS', completedAt: null });
-    });
-  });
-
-  it('title names the target job', async () => {
+  it('checks that a target job is open and names it', async () => {
     jobs.detail.mockResolvedValue({ title: 'IT Support' } as JobPosting);
-    await service.mine('s1', 'job-1');
-    expect(txRoadmaps.create).toHaveBeenCalledWith(expect.objectContaining({ title: 'Lộ trình cho IT Support', targetKey: 'job-1' }));
+    const out = await service.roadmap('s1', 'job-1');
+    expect(out).toMatchObject({ title: 'Lộ trình cho IT Support', jobId: 'job-1' });
+    expect(jobs.openJobSkillRequirements).toHaveBeenCalledWith('job-1');
+  });
+
+  it('refuses progress on an unknown skill', async () => {
+    skills.isActive.mockResolvedValue(false);
+    await expect(service.setProgress('s1', 99, 'IN_PROGRESS')).rejects.toBeInstanceOf(NotFoundException);
+  });
+
+  it('a start time from an earlier CV is not carried over', async () => {
+    progress.findOneBy.mockResolvedValue({ startedAt: new Date('2026-10-01T00:00:00Z') });
+    await service.setProgress('s1', 1, 'IN_PROGRESS');
+    const saved = progress.save.mock.calls[0][0] as LearningProgress;
+    expect(saved.startedAt!.getTime()).toBeGreaterThan(since.getTime());
+  });
+
+  it('generates a learning plan once per skill and level, then serves the cached one', async () => {
+    const plan = { summary: 's', objectives: [], steps: [], practiceProject: { title: 't', description: 'd', acceptanceCriteria: [] }, resources: [], selfCheck: [] };
+    ai.post.mockResolvedValue({ plan, model: 'learning-plan@1' });
+    const first = await service.learningPlan(5, 3);
+    expect(ai.post).toHaveBeenCalledWith('/internal/ai/learning-plan', { skillName: 'Docker', category: 'Tool', targetLevel: 3 }, expect.any(Number));
+    expect(first).toMatchObject({ skillId: 5, targetLevel: 3, summary: 's', aiGenerated: true });
+    plans.findOneBy.mockResolvedValue({ skillId: 5, targetLevel: 3, content: plan, generatedBy: 'learning-plan@1' });
+    await service.learningPlan(5, 3);
+    expect(ai.post).toHaveBeenCalledTimes(1);
   });
 });

@@ -4,7 +4,7 @@ import { useState, type FormEvent, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Eye, EyeOff, AlertCircle, User, Building, ShieldCheck } from 'lucide-react';
-import { BrandLogo } from '@/components/ui/brand-logo';
+import { AuthSidePanel } from './auth-side-panel';
 import { getSession } from '@/lib/auth/session';
 import { ROLE_HOME } from '@/types/role';
 import { useLogin } from '../api/auth-api';
@@ -63,76 +63,20 @@ export function LoginForm() {
   const activeError = validationError || (login.error ? authErrorMessage(login.error) : null);
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[#FAF9F6]">
-      {/* Left Column: Dark Navy Blue Brand Panel */}
-      <div className="md:w-5/12 bg-[#162E6B] text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden shrink-0">
-        <div className="space-y-8 relative z-10">
-          <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
-            <BrandLogo variant="light" size="md" />
-          </Link>
-
-          <div className="space-y-3 pt-4">
-            <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
-              Kết nối đúng người<br />Kiến tạo tương lai
-            </h1>
-            <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm">
-              Tìm việc dễ dàng hơn với sự hỗ trợ từ AI cùng Smart Career.
-            </p>
-          </div>
-        </div>
-
-        {/* Vector Developer Illustration */}
-        <div className="relative mt-8 flex justify-center items-end">
-          <div className="relative w-64 h-56 flex items-center justify-center">
-            {/* Background glowing circle */}
-            <div className="absolute inset-0 rounded-full bg-blue-600/30 scale-95" />
-            
-            {/* Code tag badges */}
-            <div className="absolute left-2 top-8 bg-[#0F204E] text-white font-mono text-xs px-2.5 py-1 rounded-md border border-white/10 shadow-sm">
-              &lt;/&gt;
-            </div>
-            <div className="absolute right-4 top-8 bg-[#0F204E] text-white font-mono text-xs px-2.5 py-1 rounded-md border border-white/10 shadow-sm">
-              HTML
-            </div>
-            <div className="absolute left-6 bottom-10 bg-white/90 text-navy-800 text-[10px] font-bold px-2 py-1 rounded shadow">
-              <div className="w-6 h-1.5 bg-blue-500 rounded-full" />
-            </div>
-            <div className="absolute right-6 bottom-14 bg-white/90 text-navy-800 text-[10px] font-bold px-2 py-1 rounded shadow">
-              <div className="w-8 h-1.5 bg-blue-500 rounded-full" />
-            </div>
-
-            {/* Developer avatar with laptop */}
-            <svg viewBox="0 0 160 160" className="w-40 h-40 relative z-10">
-              {/* Head */}
-              <circle cx="80" cy="55" r="22" fill="#FBD5B5" />
-              {/* Hair */}
-              <path d="M58,52 C58,32 102,32 102,52 Z" fill="#1E293B" />
-              {/* Glasses */}
-              <rect x="68" y="50" width="10" height="7" rx="2" fill="none" stroke="#0F172A" strokeWidth="2" />
-              <rect x="82" y="50" width="10" height="7" rx="2" fill="none" stroke="#0F172A" strokeWidth="2" />
-              <line x1="78" y1="53" x2="82" y2="53" stroke="#0F172A" strokeWidth="2" />
-              {/* Body */}
-              <path d="M50,130 C50,90 110,90 110,130 Z" fill="#0F204E" />
-              {/* Laptop */}
-              <rect x="55" y="115" width="50" height="30" rx="3" fill="#3B82F6" />
-              <polygon points="52,145 108,145 114,152 46,152" fill="#1D4ED8" />
-              <circle cx="80" cy="130" r="4" fill="#FFFFFF" />
-            </svg>
-          </div>
-        </div>
-      </div>
+    <div className="flex min-h-screen flex-col bg-white md:flex-row">
+      <AuthSidePanel />
 
       {/* Right Column: White Login Form */}
-      <div className="md:w-7/12 bg-white flex items-center justify-center p-6 sm:p-12">
-        <div className="w-full max-w-[420px] space-y-6">
+      <div className="flex flex-1 items-center justify-center p-6 sm:p-12">
+        <div className="w-full max-w-[440px] space-y-6">
           <div className="space-y-1">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#162E6B]">Đăng nhập</h2>
-            <p className="text-xs sm:text-sm text-slate-500">Chào mừng bạn quay trở lại hệ thống</p>
+            <h1 className="text-[32px] font-bold text-sc-primary">Đăng nhập</h1>
+            <p className="text-[15px] text-sc-muted">Chào mừng bạn quay trở lại!</p>
           </div>
 
           <form onSubmit={submit} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-700">Email đăng nhập</label>
+              <label htmlFor="email" className="text-[14px] font-medium text-sc-primary">Email</label>
               <input
                 id="email"
                 name="email"
@@ -143,14 +87,14 @@ export function LoginForm() {
                   if (validationError) setValidationError(null);
                   if (login.error) login.reset();
                 }}
-                placeholder="Nhập email đăng nhập"
+                placeholder="Nhập email"
                 required
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
+                className="h-12 w-full rounded-[10px] border border-sc-input-line/60 px-4 text-[14px] text-sc-ink outline-none transition-colors placeholder:text-sc-placeholder focus:border-sc-primary focus:ring-2 focus:ring-sc-primary/15"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-700">Mật khẩu</label>
+              <label htmlFor="password" className="text-[14px] font-medium text-sc-primary">Mật khẩu</label>
               <div className="relative">
                 <input
                   id="password"
@@ -164,30 +108,31 @@ export function LoginForm() {
                   }}
                   placeholder="Nhập mật khẩu"
                   required
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 pr-10 focus:border-[#162E6B] focus:ring-1 focus:ring-[#162E6B] focus:outline-none transition-all"
+                  className="h-12 w-full rounded-[10px] border border-sc-input-line/60 px-4 pr-11 text-[14px] text-sc-ink outline-none transition-colors placeholder:text-sc-placeholder focus:border-sc-primary focus:ring-2 focus:ring-sc-primary/15"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                  aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer p-1 text-sc-ink/70 hover:text-sc-primary"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-xs pt-1">
-              <label className="flex items-center gap-2 text-slate-600 cursor-pointer select-none">
+            <div className="flex items-center justify-between text-[14px]">
+              <label className="flex cursor-pointer select-none items-center gap-2 text-sc-primary">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded border-slate-300 text-[#162E6B] accent-[#162E6B] cursor-pointer"
+                  className="h-4 w-4 cursor-pointer accent-sc-primary"
                 />
                 <span>Ghi nhớ đăng nhập</span>
               </label>
 
-              <Link href="/forgot-password" className="text-blue-600 hover:underline font-semibold">
+              <Link href="/forgot-password" className="text-sc-chip-text hover:text-sc-primary hover:underline">
                 Quên mật khẩu?
               </Link>
             </div>
@@ -205,7 +150,7 @@ export function LoginForm() {
             <button
               type="submit"
               disabled={login.isPending}
-              className="w-full rounded-lg bg-[#162E6B] hover:bg-[#0F204E] text-white py-2.5 text-sm font-bold transition-all shadow-md cursor-pointer mt-2 disabled:opacity-60"
+              className="h-12 w-full cursor-pointer rounded-[10px] bg-sc-primary text-[16px] font-semibold text-white transition-colors hover:bg-sc-primary-hover disabled:opacity-60"
             >
               {login.isPending ? 'Đang kiểm tra đăng nhập…' : 'Đăng nhập'}
             </button>
@@ -251,8 +196,8 @@ export function LoginForm() {
 
           {/* Divider */}
           <div className="relative flex items-center justify-center">
-            <div className="border-t border-slate-200 w-full" />
-            <span className="bg-white px-3 text-xs text-slate-400 shrink-0">Hoặc đăng nhập với</span>
+            <div className="w-full border-t border-sc-line" />
+            <span className="shrink-0 bg-white px-3 text-[14px] text-sc-chip-text">Hoặc đăng nhập với</span>
           </div>
 
           {/* Social Logins */}
@@ -261,7 +206,7 @@ export function LoginForm() {
               type="button"
               disabled
               title="Chưa hỗ trợ — Core chưa có đăng nhập Google/Facebook (OAuth)"
-              className="flex cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 opacity-60 shadow-xs"
+              className="flex h-12 cursor-not-allowed items-center justify-center gap-2 rounded-[10px] border border-sc-input-line/60 text-[15px] font-semibold text-sc-primary opacity-60"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24">
                 <path
@@ -288,7 +233,7 @@ export function LoginForm() {
               type="button"
               disabled
               title="Chưa hỗ trợ — Core chưa có đăng nhập Google/Facebook (OAuth)"
-              className="flex cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 opacity-60 shadow-xs"
+              className="flex h-12 cursor-not-allowed items-center justify-center gap-2 rounded-[10px] border border-sc-input-line/60 text-[15px] font-semibold text-sc-primary opacity-60"
             >
               <svg className="h-4 w-4 fill-[#1877F2]" viewBox="0 0 24 24">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
@@ -297,9 +242,9 @@ export function LoginForm() {
             </button>
           </div>
 
-          <div className="text-center text-xs text-slate-500 pt-2">
+          <div className="text-center text-[14px] text-sc-chip-text">
             Chưa có tài khoản?{' '}
-            <Link href="/register" className="font-bold text-blue-600 hover:underline">
+            <Link href="/register" className="font-semibold text-sc-primary underline">
               Đăng ký ngay
             </Link>
           </div>

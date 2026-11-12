@@ -21,6 +21,8 @@ class Settings:
     llm_provider: str = os.getenv("LLM_PROVIDER", "")
     llm_api_key: str = os.getenv("LLM_API_KEY", "")
     llm_model: str = os.getenv("LLM_MODEL", "gemini-3.8-flash")
+    # Tried in order when the main model is overloaded (503) or out of quota (429); each model has its own quota.
+    llm_fallback_models: str = os.getenv("LLM_FALLBACK_MODELS", "gemini-3.5-flash-lite,gemini-3.6-flash,gemini-2.5-flash")
 
 
 settings = Settings()

@@ -64,7 +64,7 @@ function CompanyEditor({ company }: { company: Company }) {
     <ScCard className="max-w-3xl p-5 sm:p-6">
       <form onSubmit={onSubmit} noValidate className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-sc-ink">Hồ sơ công ty</h2>
+          <h2 className="text-[18px] font-bold text-sc-primary">Hồ sơ công ty</h2>
           <ScBadge kind={VERIFICATION_KIND[company.verificationStatus]} icon={null}>
             {statusLabel('company', company.verificationStatus)}
           </ScBadge>

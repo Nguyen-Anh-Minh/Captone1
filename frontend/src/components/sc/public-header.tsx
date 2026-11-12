@@ -86,6 +86,8 @@ export function ScPublicHeader({
     setMobileOpen(false);
   }, [pathname]);
 
+  // Figma "1. Trang chủ": on the home page the header sits on the hero photo, transparent with white text.
+  const overlay = pathname === '/';
   const currentPortal = session ? ROLE_PORTAL[session.role] : portal;
   const nav = PORTAL_NAV[
     currentPortal === 'candidate' ? 'STUDENT' : currentPortal === 'employer' ? 'BUSINESS' : 'ADMIN'
@@ -113,10 +115,14 @@ export function ScPublicHeader({
         onClick={() => setMobileOpen(false)}
         aria-current={active ? 'page' : undefined}
         className={cn(
-          'inline-flex origin-center items-center whitespace-nowrap rounded-full border px-3 py-2 text-[13px] font-semibold transition-all duration-150',
-          active
-            ? 'scale-[1.04] border-sc-primary/35 bg-sc-surface text-sc-primary shadow-sm'
-            : 'scale-100 border-transparent text-sc-ink hover:scale-[1.03] hover:border-sc-line hover:bg-slate-50 hover:text-sc-primary',
+          'relative inline-flex h-full items-center whitespace-nowrap text-[15px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-sc-primary/30 focus-visible:ring-offset-2',
+          // Active item: a 2px bar under the label, as on most large corporate sites.
+          "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:content-['']",
+          overlay
+            ? cn('text-white/85 hover:text-white', active ? 'text-white after:bg-white' : 'after:bg-transparent')
+            : active
+              ? 'font-semibold text-sc-primary after:bg-sc-primary'
+              : 'text-sc-primary/75 after:bg-transparent hover:text-sc-primary',
         )}
       >
         {item.label}
@@ -125,20 +131,31 @@ export function ScPublicHeader({
   });
 
   return (
-    <header className="sticky top-0 z-40 border-b border-sc-line bg-white shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
+    <header
+      className={cn(
+        'z-40',
+        overlay ? 'absolute inset-x-0 top-0 bg-transparent' : 'sticky top-0 border-b border-sc-line bg-white',
+      )}
+    >
+      <div
+        className={cn(
+          'mx-auto flex h-[72px] max-w-[1200px] items-center gap-8 px-4 sm:px-6',
+          overlay && 'border-b border-white/15',
+        )}
+      >
         <BrandLogo
-          variant="dark"
-          size="sm"
+          variant={overlay ? 'light' : 'dark'}
+          size="md"
+          labelClassName="hidden sm:inline"
           className="shrink-0 transition-opacity hover:opacity-90"
         />
 
-        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex" aria-label="Menu chính">
+        <nav className="hidden h-full min-w-0 flex-1 items-center justify-center gap-7 xl:flex" aria-label="Menu chính">
           {navLinks}
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-2.5">
-          {session && actions}
+          {session && <span className={cn('contents', overlay && '[&_button]:text-white [&_button:hover]:bg-white/10')}>{actions}</span>}
           {session ? (
             <div className="relative" ref={accountRef}>
               <button
@@ -179,10 +196,10 @@ export function ScPublicHeader({
             </div>
           ) : (
             <>
-              <Link href="/login" className="rounded-full border border-sc-primary px-4 py-2 text-xs font-semibold text-sc-primary transition-colors hover:bg-sc-surface sm:text-sm">
+              <Link href="/login" className="hidden h-10 items-center rounded-lg border border-sc-outline/60 bg-white px-4 text-[14px] font-semibold text-sc-primary transition-colors hover:bg-sc-surface sm:inline-flex">
                 Đăng nhập
               </Link>
-              <Link href="/register" className="rounded-full bg-sc-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sc-primary-hover sm:text-sm">
+              <Link href="/register" className="inline-flex h-10 items-center rounded-lg bg-sc-primary px-4 text-[14px] font-semibold text-white transition-colors hover:bg-sc-primary-hover">
                 Đăng ký
               </Link>
             </>
@@ -190,7 +207,7 @@ export function ScPublicHeader({
           <button
             type="button"
             onClick={() => setMobileOpen((open) => !open)}
-            className="rounded-lg p-2 text-sc-ink transition-colors hover:bg-sc-surface xl:hidden"
+            className={cn('rounded-lg p-2 transition-colors xl:hidden', overlay ? 'text-white hover:bg-white/10' : 'text-sc-ink hover:bg-sc-surface')}
             aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
             aria-expanded={mobileOpen}
           >
@@ -201,11 +218,11 @@ export function ScPublicHeader({
 
       {mobileOpen && (
         <nav className="border-t border-sc-line bg-white px-4 py-3 shadow-sm xl:hidden" aria-label="Menu di động">
-          <div className="mx-auto flex max-w-7xl flex-wrap gap-2 sm:px-2">{navLinks}</div>
+          <div className="mx-auto flex max-w-7xl flex-wrap gap-x-5 gap-y-2 sm:px-2 [&_a]:h-9 [&_a]:text-sc-ink">{navLinks}</div>
           {!session && (
             <div className="mx-auto mt-3 flex max-w-7xl gap-2 border-t border-sc-line pt-3 sm:px-2">
-              <Link href="/login" onClick={() => setMobileOpen(false)} className="flex-1 rounded-full border border-sc-primary px-4 py-2 text-center text-sm font-semibold text-sc-primary">Đăng nhập</Link>
-              <Link href="/register" onClick={() => setMobileOpen(false)} className="flex-1 rounded-full bg-sc-primary px-4 py-2 text-center text-sm font-semibold text-white">Đăng ký</Link>
+              <Link href="/login" onClick={() => setMobileOpen(false)} className="flex-1 rounded-[10px] border border-sc-outline px-4 py-2.5 text-center text-sm font-semibold text-sc-primary">Đăng nhập</Link>
+              <Link href="/register" onClick={() => setMobileOpen(false)} className="flex-1 rounded-[10px] border border-sc-outline bg-sc-primary px-4 py-2.5 text-center text-sm font-semibold text-white">Đăng ký</Link>
             </div>
           )}
         </nav>

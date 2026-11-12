@@ -12,7 +12,7 @@ import { cn } from '@/utils/cn';
  * Gồm ScField (label + control), ScInput, ScSelect, ScTextarea.
  */
 const CONTROL =
-  'w-full rounded-[4px] border-[0.5px] border-sc-input-line bg-white px-3 py-2.5 text-sm text-sc-ink outline-none transition-shadow placeholder:text-sc-placeholder focus:ring-2 focus:ring-sc-primary/25';
+  'w-full min-h-11 rounded-[10px] border border-sc-input-line/50 bg-white px-4 py-2.5 text-[14px] text-sc-ink outline-none transition-colors placeholder:text-sc-placeholder focus:border-sc-primary focus:ring-2 focus:ring-sc-primary/15';
 
 export function ScField({
   label,
@@ -29,7 +29,7 @@ export function ScField({
 }) {
   return (
     <div className={cn('space-y-1.5', className)}>
-      <label htmlFor={htmlFor} className="block text-[13px] font-semibold text-sc-ink">
+      <label htmlFor={htmlFor} className="block text-[14px] font-medium text-sc-primary">
         {label}
       </label>
       {children}
@@ -44,7 +44,7 @@ export function ScInput({ className, ...rest }: InputHTMLAttributes<HTMLInputEle
 
 export function ScSelect({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cn(CONTROL, 'cursor-pointer appearance-none bg-[url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236F779C%22%20stroke-width%3D%222.5%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E")] bg-[length:12px] bg-[right_0.75rem_center] bg-no-repeat pr-9', className)} {...rest}>
+    <select className={cn(CONTROL, 'cursor-pointer appearance-none bg-[url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236F779C%22%20stroke-width%3D%222.5%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E")] bg-[length:12px] bg-[right_1rem_center] bg-no-repeat pr-9', className)} {...rest}>
       {children}
     </select>
   );

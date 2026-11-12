@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ScPublicFooter } from '@/components/sc/public-footer';
+import { ScSearchBand } from '@/components/sc/search-band';
 import { PortalHeader } from '@/app/portal-header';
 
 /**
@@ -8,8 +9,9 @@ import { PortalHeader } from '@/app/portal-header';
  */
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-sc-page">
       <PortalHeader portal="candidate" />
+      <ScSearchBand />
       <main className="w-full flex-1">{children}</main>
       <ScPublicFooter />
     </div>

@@ -84,10 +84,12 @@
 29. `interviews`: Quản lý lịch phỏng vấn (thời gian, hình thức, địa điểm/link, kết quả) (HR-09).
 
 ### Nhóm 5: Skill Gap Roadmaps & Career Development (5 bảng)
-30. `competency_assessments`: Đánh giá năng lực của ứng viên theo mục tiêu nghề nghiệp.
-31. `competency_skill_scores`: Điểm số chi tiết từng năng lực kỹ thuật/mềm.
+30. ~~`competency_assessments`~~ / 31. ~~`competency_skill_scores`~~: chỉ có trong thiết kế cũ, **chưa migration nào tạo**. Đã thay bằng các bảng đánh giá theo từng skill ở migration `0011` (bên dưới).
 32. `skill_roadmaps`: Lộ trình cải thiện kỹ năng tổng quan (ST-12).
-33. `skill_roadmap_items`: Các bước/milestones trong lộ trình kèm tài liệu gợi ý học tập.
+33. `skill_roadmap_items`: Các bước/milestones trong lộ trình kèm tài liệu gợi ý học tập (+ `target_level_source`, migration 0010).
+- Đánh giá kỹ năng (migration 0011, module `competency`): `skill_rubrics` (rubric có version, ngưỡng chấm), `skill_competencies` (nhóm năng lực gắn level 1–5), `assessment_questions` (câu chọn đáp án, `answer_key` chỉ ở server), `skill_assessment_attempts` (lịch sử bất biến; `assessed_level` 0–5 chỉ khi `result = ASSESSED`), `skill_assessment_answers`. Seed rubric `csharp-r1` ở 0012. `skill_rubrics.origin` (`CURATED` | `AI_GENERATED`), `generated_by`, `reviewed_at` ở 0013.
+- Lộ trình v2 (0014): `learning_progress` (PK student_id + skill_id, status NOT_STARTED/IN_PROGRESS/READY), `skill_learning_plans` (UNIQUE skill_id + target_level, JSON nội dung). `skill_roadmaps`/`skill_roadmap_items` (0004) không còn được đọc/ghi; giữ lại, không xoá.
+- `student_skills.proficiency_source` (0010): `SELF_REPORTED` | `LEGACY`; dữ liệu cũ được backfill `LEGACY`, không bao giờ coi là đã xác minh.
 34. `career_recommendations`: Khuyến nghị vị trí việc làm hoặc định hướng phát triển từ AI (ST-28).
 
 ### Nhóm 6: Market Trends & Forecasting (4 bảng)

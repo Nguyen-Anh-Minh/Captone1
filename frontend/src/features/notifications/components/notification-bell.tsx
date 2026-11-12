@@ -63,7 +63,7 @@ export function NotificationBell({ className, placement = 'left' }: { className?
           )}
         >
           <div className="flex items-center justify-between border-b border-sc-line px-4 py-2.5">
-            <span className="text-sm font-bold text-sc-ink">Thông báo</span>
+            <span className="text-[15px] font-bold text-sc-ink">Thông báo</span>
             {count > 0 && (
               <button type="button" onClick={() => markAll.mutate()} className="text-xs font-semibold text-sc-primary hover:underline">
                 Đánh dấu đã đọc hết

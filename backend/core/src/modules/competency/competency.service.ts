@@ -1,133 +1,119 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { DataSource, QueryFailedError, Repository } from 'typeorm';
+import { QueryFailedError, Repository } from 'typeorm';
+import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
 import { JobsService } from '../jobs/jobs.service';
-import { ProfileService } from '../profile/profile.service';
-import { findGaps, guidanceFor, orderGaps, weekPlan } from './domain/skill-gap';
-import { ALL_JOBS_KEY, RoadmapItemStatus, SkillRoadmap, SkillRoadmapItem } from './entities/skill-roadmap.entity';
-
-const ITEMS_WITH_SKILL = { items: { skill: true } } as const;
+import { SkillsService } from '../skills/skills.service';
+import { AssessmentService } from './assessment.service';
+import { CvScopeService } from './cv-scope.service';
+import { LearningStatus, planRoadmap, RoadmapItem } from './domain/roadmap-plan';
+import { guidanceFor } from './domain/skill-gap';
+import { resolveSkillLevel } from './domain/skill-level';
+import { LearningPlanContent, LearningProgress, SkillLearningPlan } from './entities/learning.entity';
 
 const isDuplicateKey = (e: unknown) =>
   e instanceof QueryFailedError && (e.driverError as { code?: string } | undefined)?.code === 'ER_DUP_ENTRY';
 
+/** One AI plan per skill and level; two model calls at most, so give it time. */
+const PLAN_TIMEOUT_MS = 150_000;
+
 /**
- * ST-12 learning roadmap. Gaps come from Core data (job skills vs the student's declared skills)
- * until BE-3's AI skill-gap service exists; the stored roadmap keeps each item's progress.
+ * ST-12 learning roadmap, computed on every read from the current CV, assessed levels and what open jobs
+ * ask for (nothing about the roadmap itself is stored, so a new CV or assessment shows at once).
+ * Only the student's learning progress and the shared AI learning plans are persisted.
  */
 @Injectable()
 export class CompetencyService {
   constructor(
-    private readonly ds: DataSource,
     private readonly jobs: JobsService,
-    private readonly profiles: ProfileService,
-    @InjectRepository(SkillRoadmap) private readonly roadmaps: Repository<SkillRoadmap>,
-    @InjectRepository(SkillRoadmapItem) private readonly items: Repository<SkillRoadmapItem>,
+    private readonly scope: CvScopeService,
+    private readonly assessments: AssessmentService,
+    private readonly skills: SkillsService,
+    private readonly ai: AiClient,
+    @InjectRepository(LearningProgress) private readonly progress: Repository<LearningProgress>,
+    @InjectRepository(SkillLearningPlan) private readonly plans: Repository<SkillLearningPlan>,
   ) {}
 
-  /** The roadmap for a target job (or all open jobs), built on first request. */
-  async mine(studentId: string, jobId?: string) {
-    const existing = await this.find(studentId, jobId);
-    if (existing) return this.view(existing);
+  async roadmap(studentId: string, jobId?: string) {
+    const job = jobId ? await this.jobs.detail(jobId) : null; // 404 unless the job is open
+    const scope = await this.scope.current(studentId);
+    const [requirements, assessed, canAssess, progress] = await Promise.all([
+      this.jobs.openJobSkillRequirements(jobId),
+      this.assessments.currentAssessed(studentId, scope.since),
+      this.assessments.availability(),
+      this.currentProgress(studentId, scope.since),
+    ]);
+    const items = planRoadmap(requirements, (skillId) => {
+      const fact = scope.skills.get(skillId);
+      return {
+        level: resolveSkillLevel(fact, assessed.get(skillId)),
+        inCv: fact !== undefined,
+        progress: progress.get(skillId) ?? 'NOT_STARTED',
+        assessable: canAssess(skillId),
+      };
+    });
+    const count = (pick: (i: RoadmapItem) => boolean) => items.filter(pick).length;
+    const learning = items.filter((i) => i.weekTo !== null);
+    return {
+      title: job ? `Lộ trình cho ${job.title}` : 'Lộ trình theo các việc làm đang mở',
+      jobId: job ? jobId : null,
+      hasCv: scope.cvVersionId !== null,
+      cvVersionId: scope.cvVersionId,
+      /** How many open jobs the targets are drawn from. */
+      jobCount: new Set(requirements.map((r) => r.jobId)).size,
+      summary: {
+        needsAssessment: count((i) => i.state === 'NEEDS_ASSESSMENT'),
+        toLearn: count((i) => i.state === 'TO_LEARN'),
+        achieved: count((i) => i.state === 'ACHIEVED'),
+        inProgress: count((i) => i.state !== 'ACHIEVED' && i.progress === 'IN_PROGRESS'),
+        ready: count((i) => i.state !== 'ACHIEVED' && i.progress === 'READY'),
+      },
+      totalWeeks: learning.length ? Math.max(...learning.map((i) => i.weekTo ?? 0)) : 0,
+      items: items.map((i) => ({ ...i, reason: guidanceFor(i) })),
+    };
+  }
+
+  /** The student's own progress; it never changes a level. */
+  async setProgress(studentId: string, skillId: number, status: LearningStatus) {
+    if (!(await this.skills.isActive(skillId))) throw new NotFoundException('Unknown skill');
+    const existing = await this.progress.findOneBy({ studentId, skillId });
+    const scope = await this.scope.current(studentId);
+    // A start time from an earlier CV does not carry over.
+    const carried = existing?.startedAt && scope.since && existing.startedAt >= scope.since ? existing.startedAt : null;
+    await this.progress.save(this.progress.create({
+      studentId, skillId, status, startedAt: status === 'NOT_STARTED' ? null : carried ?? new Date(),
+    }));
+    return { skillId, status };
+  }
+
+  /** Shared AI plan for a skill and target level, generated once and reused. */
+  async learningPlan(skillId: number, targetLevel: number) {
+    const cached = await this.plans.findOneBy({ skillId, targetLevel });
+    if (cached) return this.planView(cached);
+    const skill = await this.skills.findActive(skillId);
+    if (!skill) throw new NotFoundException('Unknown skill');
+    const generated = await this.ai.post<{ plan: LearningPlanContent; model: string }>(
+      '/internal/ai/learning-plan', { skillName: skill.canonicalName, category: skill.category, targetLevel }, PLAN_TIMEOUT_MS,
+    );
     try {
-      return this.view(await this.build(studentId, jobId, null));
+      return this.planView(await this.plans.save(this.plans.create({
+        skillId, targetLevel, content: generated.plan, generatedBy: generated.model.slice(0, 80),
+      })));
     } catch (e) {
-      // Two first requests at once: the other one created it.
-      const created = isDuplicateKey(e) ? await this.find(studentId, jobId) : null;
-      if (!created) throw e;
-      return this.view(created);
+      const winner = isDuplicateKey(e) ? await this.plans.findOneBy({ skillId, targetLevel }) : null;
+      if (!winner) throw e;
+      return this.planView(winner);
     }
   }
 
-  /** Recomputes the gaps (e.g. after the student adds skills). Progress of kept skills is preserved. */
-  async refresh(studentId: string, jobId?: string) {
-    return this.view(await this.build(studentId, jobId, await this.find(studentId, jobId)));
+  private planView(p: SkillLearningPlan) {
+    return { skillId: p.skillId, targetLevel: p.targetLevel, ...p.content, generatedBy: p.generatedBy, aiGenerated: true };
   }
 
-  async updateItem(studentId: string, itemId: string, status: RoadmapItemStatus) {
-    const item = await this.items.findOne({ where: { id: itemId }, relations: { roadmap: true } });
-    // Another student's item is reported as missing, not forbidden, so ids cannot be probed.
-    if (!item || item.roadmap.studentId !== studentId) throw new NotFoundException('Roadmap item not found');
-    await this.items.update(item.id, { status, completedAt: status === 'COMPLETED' ? item.completedAt ?? new Date() : null });
-    return this.view(await this.roadmaps.findOneOrFail({ where: { id: item.roadmapId }, relations: ITEMS_WITH_SKILL }));
-  }
-
-  private find(studentId: string, jobId?: string) {
-    return this.roadmaps.findOne({ where: { studentId, targetKey: jobId ?? ALL_JOBS_KEY }, relations: ITEMS_WITH_SKILL });
-  }
-
-  private async build(studentId: string, jobId: string | undefined, existing: SkillRoadmap | null) {
-    const job = jobId ? await this.jobs.detail(jobId) : null; // 404 unless the job is open
-    const [requirements, levels] = await Promise.all([
-      this.jobs.openJobSkillRequirements(jobId),
-      this.profiles.skillLevels(studentId),
-    ]);
-    const planned = orderGaps(findGaps(requirements, levels));
-    const previous = new Map((existing?.items ?? []).map((i) => [i.skillId, i]));
-    const plannedIds = new Set(planned.map((p) => p.skillId));
-    // Finished skills stay visible as progress even when they are no longer a gap.
-    const finished = (existing?.items ?? []).filter((i) => i.status === 'COMPLETED' && !plannedIds.has(i.skillId));
-
-    const roadmapId = await this.ds.transaction(async (em) => {
-      const roadmaps = em.getRepository(SkillRoadmap);
-      const title = job ? `Lộ trình cho ${job.title}` : 'Lộ trình theo các việc làm đang mở';
-      const roadmap = existing
-        ? await roadmaps.save({ ...existing, items: undefined, title })
-        : await roadmaps.save(roadmaps.create({ studentId, jobId: jobId ?? null, targetKey: jobId ?? ALL_JOBS_KEY, title }));
-      const itemRepo = em.getRepository(SkillRoadmapItem);
-      await itemRepo.delete({ roadmapId: roadmap.id });
-      const rows = [
-        ...planned.map((p) => {
-          const prev = previous.get(p.skillId);
-          return {
-            roadmapId: roadmap.id, skillId: p.skillId, priority: p.priority, displayOrder: p.displayOrder,
-            currentLevel: p.currentLevel, targetLevel: p.targetLevel, demandCount: p.demandCount,
-            estimatedHours: p.estimatedHours.toFixed(2), learningGuidance: guidanceFor(p),
-            status: prev?.status ?? 'NOT_STARTED', completedAt: prev?.completedAt ?? null,
-          };
-        }),
-        ...finished.map((f, i) => ({
-          roadmapId: roadmap.id, skillId: f.skillId, priority: f.priority, displayOrder: planned.length + i + 1,
-          currentLevel: levels.get(f.skillId) ?? f.currentLevel, targetLevel: f.targetLevel, demandCount: f.demandCount,
-          estimatedHours: f.estimatedHours, learningGuidance: f.learningGuidance, status: f.status, completedAt: f.completedAt,
-        })),
-      ];
-      if (rows.length) await itemRepo.insert(rows);
-      return roadmap.id;
-    });
-    return this.roadmaps.findOneOrFail({ where: { id: roadmapId }, relations: ITEMS_WITH_SKILL });
-  }
-
-  private view(roadmap: SkillRoadmap) {
-    const items = [...roadmap.items].sort((a, b) => a.displayOrder - b.displayOrder);
-    const weeks = weekPlan(items.map((i) => Number(i.estimatedHours ?? 0)));
-    const completed = items.filter((i) => i.status === 'COMPLETED').length;
-    return {
-      id: roadmap.id,
-      title: roadmap.title,
-      jobId: roadmap.jobId,
-      createdAt: roadmap.createdAt,
-      updatedAt: roadmap.updatedAt,
-      /** Where the gaps come from; becomes the AI model version once BE-3 provides them. */
-      source: 'CORE_SKILL_GAP',
-      progress: { completed, total: items.length, percent: items.length ? Math.round((completed / items.length) * 100) : 0 },
-      totalWeeks: weeks.length ? weeks[weeks.length - 1].weekTo : 0,
-      items: items.map((i, k) => ({
-        id: i.id,
-        skillId: i.skillId,
-        skillName: i.skill.canonicalName,
-        priority: i.priority,
-        displayOrder: i.displayOrder,
-        currentLevel: i.currentLevel,
-        targetLevel: i.targetLevel,
-        demandCount: i.demandCount,
-        estimatedHours: i.estimatedHours == null ? null : Number(i.estimatedHours),
-        weekFrom: weeks[k].weekFrom,
-        weekTo: weeks[k].weekTo,
-        learningGuidance: i.learningGuidance,
-        status: i.status,
-        completedAt: i.completedAt,
-      })),
-    };
+  /** Progress saved since the current CV; older rows belong to an earlier CV and read as NOT_STARTED. */
+  private async currentProgress(studentId: string, since: Date | null): Promise<Map<number, LearningStatus>> {
+    if (!since) return new Map();
+    const rows = await this.progress.findBy({ studentId });
+    return new Map(rows.filter((r) => r.updatedAt >= since).map((r) => [r.skillId, r.status]));
   }
 }

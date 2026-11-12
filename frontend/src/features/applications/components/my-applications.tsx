@@ -5,6 +5,7 @@ import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { useToast } from '@/components/feedback/toast';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
+import { ScStat } from '@/components/sc/page';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { cn } from '@/utils/cn';
 import { useMyApplications, useMyInterviews, useWithdrawApplication } from '../api/applications-api';
@@ -35,8 +36,8 @@ export function MyApplications() {
   const [filter, setFilter] = useState<ApplicationFilter>('ALL');
   const [pending, setPending] = useState<MyApplication | null>(null);
 
-  if (query.isPending) return <LoadingSkeleton rows={4} className="mt-6 [&>div]:h-32" />;
-  if (query.isError) return <ErrorState className="mt-6" message={query.error.message} onRetry={() => query.refetch()} />;
+  if (query.isPending) return <LoadingSkeleton rows={4} className="[&>div]:h-32" />;
+  if (query.isError) return <ErrorState message={query.error.message} onRetry={() => query.refetch()} />;
 
   const apps = query.data;
   const counts = countByFilter(apps);
@@ -55,18 +56,14 @@ export function MyApplications() {
 
   return (
     <>
-      <div className="mt-6 grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-        {STATS.map((s) => (
-          <ScCard key={s.key} className="p-4">
-            <span className="block text-xs font-medium text-sc-muted">{s.label}</span>
-            <span className="mt-1 block text-3xl font-extrabold text-sc-primary">{counts[s.key]}</span>
-          </ScCard>
-        ))}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        {STATS.map((s) => <ScStat key={s.key} label={s.label} value={counts[s.key]} />)}
       </div>
 
       <MyInterviews />
 
-      <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Lọc đơn ứng tuyển">
+      <ScCard className="mt-6 p-5 sm:p-6">
+      <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Lọc đơn ứng tuyển">
         {TABS.map((t) => (
           <button
             key={t.key}
@@ -75,10 +72,10 @@ export function MyApplications() {
             aria-selected={filter === t.key}
             onClick={() => setFilter(t.key)}
             className={cn(
-              'cursor-pointer rounded-[16px] border-[0.5px] px-4 py-1.5 text-xs font-medium transition-colors',
+              'h-9 cursor-pointer rounded-full border px-4 text-[13px] font-medium transition-colors',
               filter === t.key
-                ? 'border-sc-primary bg-sc-primary text-white'
-                : 'border-sc-chip-text bg-white text-sc-chip-text hover:border-sc-primary hover:text-sc-primary',
+                ? 'border-sc-input-line font-semibold text-sc-primary'
+                : 'border-sc-line bg-white text-sc-chip-text hover:border-sc-primary hover:text-sc-primary',
             )}
           >
             {t.label} ({counts[t.key]})
@@ -86,14 +83,14 @@ export function MyApplications() {
         ))}
       </div>
 
-      <div className="mt-5 space-y-3.5">
+      <div className="mt-5 space-y-4">
         {visible.map((app) => (
           <ApplicationCard key={app.id} application={app} onWithdraw={setPending} />
         ))}
 
         {visible.length === 0 && (
           <ScCard className="p-8 text-center">
-            <p className="text-sm font-bold text-sc-ink">
+            <p className="text-[15px] font-bold text-sc-ink">
               {apps.length === 0 ? 'Bạn chưa nộp đơn ứng tuyển nào' : 'Chưa có đơn nào ở trạng thái này'}
             </p>
             <p className="mt-1 text-xs text-sc-muted">Khám phá việc làm và nộp đơn ngay hôm nay.</p>
@@ -103,6 +100,7 @@ export function MyApplications() {
           </ScCard>
         )}
       </div>
+      </ScCard>
 
       <ConfirmDialog
         open={pending !== null}
@@ -140,19 +138,19 @@ function MyInterviews() {
   if (items.length === 0) return null;
 
   return (
-    <ScCard className="mt-6 p-5">
-      <h2 className="text-base font-bold text-sc-ink">Lịch phỏng vấn</h2>
+    <ScCard className="mt-6 p-6">
+      <h2 className="text-[18px] font-bold text-sc-primary">Lịch phỏng vấn</h2>
       <ul className="mt-3 space-y-2.5">
         {items.map((i) => (
-          <li key={i.id} className="rounded-[8px] border border-sc-line px-4 py-3 text-[13px]">
+          <li key={i.id} className="rounded-[10px] bg-sc-info-bg/60 px-4 py-3 text-[13px]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold text-sc-ink">
                 {i.job.title} · {i.company.name}
               </span>
               <span
                 className={cn(
-                  'rounded-[12px] px-2.5 py-0.5 text-xs font-semibold',
-                  i.status === 'CANCELLED' ? 'bg-sc-error-bg text-sc-danger-text' : 'bg-sc-surface text-sc-primary',
+                  'rounded-full px-3 py-0.5 text-[12px] font-semibold',
+                  i.status === 'CANCELLED' ? 'bg-sc-error-bg text-sc-danger-text' : 'bg-sc-success-bg text-sc-success-text',
                 )}
               >
                 {INTERVIEW_LABEL[i.status]}

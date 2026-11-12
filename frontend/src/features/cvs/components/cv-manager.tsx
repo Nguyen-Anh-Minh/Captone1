@@ -44,11 +44,16 @@ export function CvManager() {
   const consent = useGiveConsent();
   const download = useCvDownloadUrl();
   const fileInput = useRef<HTMLInputElement>(null);
+  const uploadInFlight = useRef(false);
   const [target, setTarget] = useState<string | null>(null);
   const [pendingUpload, setPendingUpload] = useState<{ cvId: string; file: File } | null>(null);
   const [name, setName] = useState('');
 
   function send(cvId: string, file: File) {
+    // A ref locks synchronously, so a rapid double-click/change event cannot POST twice
+    // before React Query has rendered the pending state and disabled the button.
+    if (uploadInFlight.current) return;
+    uploadInFlight.current = true;
     upload.mutate(
       { cvId, file },
       {
@@ -60,6 +65,7 @@ export function CvManager() {
           }
           else toast(e.message, 'danger');
         },
+        onSettled: () => { uploadInFlight.current = false; },
       },
     );
   }
@@ -115,8 +121,8 @@ export function CvManager() {
 
   return (
     <ScCard className="p-5 sm:p-6">
-      <h2 className="text-base font-bold text-sc-ink">CV đã tải lên</h2>
-      <p className="mt-1 text-xs text-sc-muted">Mỗi tài khoản có một CV. Tải file mới để cập nhật thành phiên bản tiếp theo; PDF/DOCX tối đa 5 MB.</p>
+      <h2 className="text-[18px] font-bold text-sc-primary">CV đã tải lên</h2>
+      <p className="mt-1 text-xs text-sc-muted">Mỗi tài khoản chỉ có một CV. Bản 1, Bản 2… là lịch sử các lần cập nhật của cùng CV; PDF/DOCX tối đa 5 MB.</p>
 
       {cvs.isSuccess && cvs.data.length === 0 && (
         <form onSubmit={create} className="mt-4 flex flex-col gap-2 sm:flex-row">
@@ -231,7 +237,7 @@ function CvRow({
             </ScButton>
           </form>
         ) : (
-          <span className="inline-flex min-w-0 items-center gap-2 text-sm font-bold text-sc-ink">
+          <span className="inline-flex min-w-0 items-center gap-2 text-[15px] font-bold text-sc-ink">
             <FileText className="h-4 w-4 shrink-0 text-sc-primary" strokeWidth={1.8} />
             <span className="break-words">{cv.name}</span>
           </span>

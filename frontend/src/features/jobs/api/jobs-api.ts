@@ -11,7 +11,8 @@ export const jobKeys = {
   bookmarks: ['jobs', 'bookmarks'] as const,
   cvOptions: ['jobs', 'cv-options'] as const,
   match: (cvVersionId: string, jobId: string) => ['jobs', 'match', cvVersionId, jobId] as const,
-  gaps: ['jobs', 'skill-gaps'] as const,
+  /** Same cache entry as the roadmap page (features/roadmap roadmapKeys.mine(null)), so both refresh together. */
+  gaps: ['roadmap', 'me', 'ALL'] as const,
   applications: ['applications', 'me'] as const,
 };
 
@@ -122,10 +123,11 @@ export function useApply() {
 }
 
 interface RoadmapLite {
-  items: { skillName: string; status: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED' }[];
+  items: { skillName: string; state: 'NEEDS_ASSESSMENT' | 'TO_LEARN' | 'ACHIEVED'; progress: 'NOT_STARTED' | 'IN_PROGRESS' | 'READY' }[];
 }
 
-const GAP_PROGRESS = { NOT_STARTED: 0, IN_PROGRESS: 50, COMPLETED: 100 } as const;
+/** Learning progress only (not a level): READY = learned, waiting for a re-assessment. */
+const GAP_PROGRESS = { NOT_STARTED: 0, IN_PROGRESS: 50, READY: 90 } as const;
 
 /** Kỹ năng còn thiếu của sinh viên, lấy từ lộ trình học (BE-1: GET /students/me/roadmap). */
 export function useSkillGaps(enabled: boolean, limit = 4) {
@@ -133,12 +135,10 @@ export function useSkillGaps(enabled: boolean, limit = 4) {
     queryKey: jobKeys.gaps,
     enabled,
     retry: false,
-    queryFn: async (): Promise<SkillGap[]> => {
-      const roadmap = await apiClient<RoadmapLite>('/students/me/roadmap');
-      return roadmap.items
-        .filter((i) => i.status !== 'COMPLETED')
-        .slice(0, limit)
-        .map((i) => ({ skillName: i.skillName, progress: GAP_PROGRESS[i.status] }));
-    },
+    queryFn: () => apiClient<RoadmapLite>('/students/me/roadmap'),
+    select: (roadmap): SkillGap[] => roadmap.items
+      .filter((i) => i.state === 'TO_LEARN')
+      .slice(0, limit)
+      .map((i) => ({ skillName: i.skillName, progress: GAP_PROGRESS[i.progress] })),
   });
 }
