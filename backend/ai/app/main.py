@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from .api.routes import assistant, cv, health, match
+from .api.routes import assessment, assistant, cv, health, learning_plan, match
 from .consumers.runner import run_consumers
 from .core.logging import configure_logging
 
@@ -25,3 +25,5 @@ app.include_router(health.router)
 app.include_router(match.router)
 app.include_router(cv.router)
 app.include_router(assistant.router)
+app.include_router(assessment.router)
+app.include_router(learning_plan.router)

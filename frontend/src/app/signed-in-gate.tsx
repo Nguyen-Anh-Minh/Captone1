@@ -28,7 +28,7 @@ export function SignedInGate({ role, children }: { role: Role; children: ReactNo
     <div className="py-10">
       <ScCard className="mx-auto max-w-md p-8 text-center">
         <LogIn className="mx-auto h-8 w-8 text-sc-primary" strokeWidth={1.6} />
-        <h1 className="mt-3 text-lg font-bold text-sc-ink">
+        <h1 className="mt-3 text-[20px] font-bold text-sc-primary">
           {state === 'signed-out' ? 'Đăng nhập để tiếp tục' : 'Trang này dành cho ứng viên'}
         </h1>
         <p className="mt-1 text-sm text-sc-muted">

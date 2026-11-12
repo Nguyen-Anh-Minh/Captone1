@@ -9,7 +9,7 @@ import { cn } from '@/utils/cn';
  * - match  : nền #D0E7FF, chữ #153178 (VD: "93% Match", "50% phù hợp")
  * - neutral: nền trắng viền #E0E0E0, chữ #6F779C (VD: "Đang xử lý")
  */
-export type ScBadgeKind = 'success' | 'error' | 'match' | 'neutral';
+export type ScBadgeKind = 'success' | 'error' | 'match' | 'neutral' | 'info' | 'score';
 
 export function ScBadge({
   kind = 'neutral',
@@ -25,8 +25,11 @@ export function ScBadge({
   const styles: Record<ScBadgeKind, string> = {
     success: 'bg-sc-success-bg text-sc-success-text',
     error: 'bg-sc-error-bg text-sc-danger-text',
-    match: 'bg-sc-surface text-sc-primary',
+    match: 'bg-sc-info-bg text-sc-primary',
+    // % phù hợp (Figma: nhãn vàng "50% phù hợp")
+    score: 'bg-sc-match-bg text-sc-match-text',
     neutral: 'bg-white text-sc-muted border border-sc-line',
+    info: 'bg-sc-info-bg text-sc-primary',
   };
 
   const defaultIcon = icon ?? (kind === 'success' ? <Check className="h-3 w-3" strokeWidth={2.5} /> : kind === 'error' ? <X className="h-3 w-3" strokeWidth={2.5} /> : null);
@@ -34,7 +37,7 @@ export function ScBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-[12px] px-2.5 py-1 text-xs font-semibold whitespace-nowrap',
+        'inline-flex items-center gap-1 rounded-full px-3 py-1 text-[12px] font-semibold whitespace-nowrap',
         styles[kind],
         className,
       )}
@@ -48,7 +51,7 @@ export function ScBadge({
 /** Badge % phù hợp (match) — dùng chung cho job card, candidate card… */
 export function ScMatchBadge({ score, suffix = 'Match', className }: { score: number; suffix?: string; className?: string }) {
   return (
-    <ScBadge kind="match" className={className}>
+    <ScBadge kind="score" icon={null} className={className}>
       {score}% {suffix}
     </ScBadge>
   );
@@ -67,7 +70,7 @@ export const APPLICATION_STATUS_LABEL: Record<ApplicationStatus, string> = {
 
 export function ScStatusBadge({ status }: { status: ApplicationStatus }) {
   const kind: ScBadgeKind =
-    status === 'ACCEPTED' ? 'success' : status === 'REJECTED' ? 'error' : status === 'INTERVIEW' ? 'match' : 'neutral';
+    status === 'ACCEPTED' || status === 'INTERVIEW' ? 'success' : status === 'REJECTED' ? 'error' : 'info';
   return (
     <ScBadge kind={kind} icon={null}>
       {APPLICATION_STATUS_LABEL[status]}

@@ -54,7 +54,7 @@ export function CvReport({ report, onReupload }: CvReportProps) {
       <div className="border-b border-border pb-6 bg-surface p-6 rounded-card shadow-subtle">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-primary border border-blue-200">
+            <span className="rounded-full bg-sc-info-bg px-3 py-1 text-xs font-bold text-primary border border-sc-input-line/30">
               Báo cáo Thẩm định Năng lực OKF
             </span>
             <span className="text-xs text-muted font-mono">Mã hồ sơ: #CV-{report.analyzedAt.replace(/\//g, '')}</span>
@@ -63,7 +63,7 @@ export function CvReport({ report, onReupload }: CvReportProps) {
             <span className="text-xs text-muted">Thời điểm phân tích: {report.analyzedAt}</span>
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 rounded-control border border-border bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-control border border-border bg-white px-2.5 py-1 text-xs font-semibold text-sc-ink hover:bg-sc-page transition-colors shadow-xs cursor-pointer"
               title="Xuất file hoặc in báo cáo"
             >
               <Printer className="h-3.5 w-3.5" />
@@ -86,19 +86,19 @@ export function CvReport({ report, onReupload }: CvReportProps) {
         {/* Left Column (8 cols) */}
         <div className="lg:col-span-8 space-y-8">
           {/* Section 1: Executive Summary & Overall Score */}
-          <section className="rounded-card border border-border bg-surface p-6 sm:p-7 space-y-6 shadow-subtle">
+          <section className="rounded-2xl border border-sc-input-line/25 bg-white shadow-[0_1px_3px_rgba(21,49,120,0.05)] p-6 sm:p-7 space-y-6 shadow-subtle">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary mb-1">
                 <Sparkles className="h-4 w-4" />
                 <span>1. Đánh giá tổng quan theo mô hình OKF</span>
               </div>
-              <p className="mt-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <p className="mt-2 text-sm sm:text-base text-sc-ink leading-relaxed">
                 {report.summary}
               </p>
             </div>
 
             {/* Score block: Big number + horizontal progress bar */}
-            <div className="rounded-card border border-border bg-slate-50/70 p-5 space-y-3">
+            <div className="rounded-card border border-border bg-sc-page/70 p-5 space-y-3">
               <div className="flex items-end justify-between">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted block mb-1">
@@ -132,7 +132,7 @@ export function CvReport({ report, onReupload }: CvReportProps) {
           </section>
 
           {/* Section 2: Skills Breakdown (Horizontal bars ranked by market demand) */}
-          <section className="rounded-card border border-border bg-surface p-6 sm:p-7 space-y-6 shadow-subtle">
+          <section className="rounded-2xl border border-sc-input-line/25 bg-white shadow-[0_1px_3px_rgba(21,49,120,0.05)] p-6 sm:p-7 space-y-6 shadow-subtle">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-primary block">
@@ -144,7 +144,7 @@ export function CvReport({ report, onReupload }: CvReportProps) {
               </div>
 
               {/* Filter Tabs */}
-              <div className="flex items-center gap-1 rounded-control bg-slate-100 p-1 text-xs self-start sm:self-auto">
+              <div className="flex items-center gap-1 rounded-control bg-sc-line p-1 text-xs self-start sm:self-auto">
                 <button
                   type="button"
                   onClick={() => setSkillFilter('all')}
@@ -193,19 +193,19 @@ export function CvReport({ report, onReupload }: CvReportProps) {
                   {report.skillsPossessed.map((skill) => (
                     <div
                       key={skill.name}
-                      className="rounded-card border border-border bg-slate-50/50 p-4 space-y-2 hover:bg-slate-50 transition-colors"
+                      className="rounded-card border border-border bg-sc-page p-4 space-y-2 hover:bg-sc-page transition-colors"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-main text-sm">{skill.name}</span>
                           {skill.userLevel && (
-                            <span className="rounded-full bg-blue-50 border border-blue-200 px-2 py-0.5 text-[11px] text-primary font-semibold">
+                            <span className="rounded-full bg-sc-info-bg border border-sc-input-line/30 px-2 py-0.5 text-[11px] text-primary font-semibold">
                               {skill.userLevel}
                             </span>
                           )}
                         </div>
                         <span className="font-mono text-muted text-xs">
-                          Tần suất thị trường: <strong className="text-slate-800">{skill.marketDemand}%</strong>
+                          Tần suất thị trường: <strong className="text-sc-ink">{skill.marketDemand}%</strong>
                         </span>
                       </div>
 
@@ -255,7 +255,7 @@ export function CvReport({ report, onReupload }: CvReportProps) {
                               className={`inline-flex items-center gap-1 rounded-control px-2 py-1 text-[11px] font-semibold border transition-colors cursor-pointer ${
                                 isSaved
                                   ? 'bg-blue-600 text-white border-blue-600'
-                                  : 'bg-white text-primary border-blue-200 hover:bg-blue-50'
+                                  : 'bg-white text-primary border-sc-input-line/30 hover:bg-sc-info-bg'
                               }`}
                             >
                               <BookmarkPlus className="h-3 w-3" />
@@ -279,7 +279,7 @@ export function CvReport({ report, onReupload }: CvReportProps) {
           </section>
 
           {/* Section 3: Recommendations */}
-          <section className="rounded-card border border-border bg-surface p-6 sm:p-7 space-y-6 shadow-subtle">
+          <section className="rounded-2xl border border-sc-input-line/25 bg-white shadow-[0_1px_3px_rgba(21,49,120,0.05)] p-6 sm:p-7 space-y-6 shadow-subtle">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-primary block">
                 3. Đề xuất cải thiện hồ sơ trọng tâm
@@ -296,7 +296,7 @@ export function CvReport({ report, onReupload }: CvReportProps) {
               {report.recommendations.map((rec, index) => (
                 <li
                   key={rec.id}
-                  className="rounded-card border border-border bg-slate-50/60 p-4 sm:p-5 space-y-3"
+                  className="rounded-card border border-border bg-sc-page/60 p-4 sm:p-5 space-y-3"
                 >
                   <div className="flex items-center gap-3">
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-white text-xs font-bold shrink-0 shadow-xs">
@@ -308,11 +308,11 @@ export function CvReport({ report, onReupload }: CvReportProps) {
                   {/* Vì sao & Làm gì */}
                   <div className="pl-10 space-y-2 text-xs sm:text-sm leading-relaxed">
                     <div className="flex items-start gap-2 text-muted">
-                      <strong className="text-slate-700 shrink-0 font-semibold">Vì sao quan trọng:</strong>
+                      <strong className="text-sc-ink shrink-0 font-semibold">Vì sao quan trọng:</strong>
                       <span>{rec.why}</span>
                     </div>
 
-                    <div className="flex items-start gap-2 text-primary font-medium bg-blue-50/80 p-3 rounded-control border border-blue-100">
+                    <div className="flex items-start gap-2 text-primary font-medium bg-sc-info-bg/80 p-3 rounded-control border border-blue-100">
                       <strong className="text-primary shrink-0 font-bold">Hướng xử lý đề xuất:</strong>
                       <span>{rec.action}</span>
                     </div>
@@ -326,7 +326,7 @@ export function CvReport({ report, onReupload }: CvReportProps) {
         {/* Right Sticky Action Rail (4 cols) */}
         <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
           {/* Box 1: Xem việc làm phù hợp */}
-          <Card className="space-y-4 border-blue-200 bg-white shadow-card">
+          <Card className="space-y-4 border-sc-input-line/30 bg-white shadow-card">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
                 Cơ hội nghề nghiệp
@@ -373,8 +373,8 @@ export function CvReport({ report, onReupload }: CvReportProps) {
           )}
 
           {/* Box 3: Chứng thực chuẩn hóa OKF */}
-          <div className="rounded-card border border-border bg-slate-50/80 p-4 text-xs text-muted space-y-2">
-            <div className="flex items-center gap-2 text-slate-700 font-semibold">
+          <div className="rounded-card border border-border bg-sc-page p-4 text-xs text-muted space-y-2">
+            <div className="flex items-center gap-2 text-sc-ink font-semibold">
               <ShieldCheck className="h-4 w-4 text-primary" />
               <span>Tiêu chuẩn Hướng nghiệp OKF</span>
             </div>

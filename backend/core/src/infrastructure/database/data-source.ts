@@ -6,7 +6,10 @@ import { AssistantMessage } from '../../modules/assistant/entities/assistant-mes
 import { AuthToken } from '../../modules/auth/entities/auth-token.entity';
 import { RefreshToken } from '../../modules/auth/entities/refresh-token.entity';
 import { Company } from '../../modules/companies/entities/company.entity';
-import { SkillRoadmap, SkillRoadmapItem } from '../../modules/competency/entities/skill-roadmap.entity';
+import {
+  AssessmentQuestion, SkillAssessmentAnswer, SkillAssessmentAttempt, SkillCompetency, SkillRubric,
+} from '../../modules/competency/entities/assessment.entity';
+import { LearningProgress, SkillLearningPlan } from '../../modules/competency/entities/learning.entity';
 import { Interview } from '../../modules/interviews/entities/interview.entity';
 import { Cv, CvVersion } from '../../modules/cvs/entities/cv.entity';
 import { Bookmark } from '../../modules/jobs/entities/bookmark.entity';
@@ -27,13 +30,20 @@ import { Be2Schema1793232000004 } from '../../migrations/0005-be2-schema';
 import { DemoData1793232000005 } from '../../migrations/0006-demo-data';
 import { CvSkillProvenance1794000000006 } from '../../migrations/0007-cv-skill-provenance';
 import { CvProfileAutoSync1794000000007 } from '../../migrations/0008-cv-profile-auto-sync';
+import { SkillDictionaryExpansion1794000000009 } from '../../migrations/0009-skill-dictionary-expansion';
+import { SkillLevelProvenance1794000000010 } from '../../migrations/0010-skill-level-provenance';
+import { SkillAssessments1794000000011 } from '../../migrations/0011-skill-assessments';
+import { CsharpAssessmentSeed1794000000012 } from '../../migrations/0012-csharp-assessment-seed';
+import { AiGeneratedRubrics1794000000013 } from '../../migrations/0013-ai-generated-rubrics';
+import { LearningProgressAndPlans1794000000014 } from '../../migrations/0014-learning-progress-and-plans';
 
 /** Single source of DB options for the Nest app and the TypeORM CLI (ADR-05, ADR-10). */
 /** Every entity lives in the module that owns its table (ARCHITECTURE §4.2). */
 const ENTITIES = [
   User, RefreshToken, AuthToken, StudentProfile, Skill, StudentSkill, Cv, CvVersion, Company, JobPosting, JobSkill, Bookmark,
   Application, ApplicationStatusHistory, Notification, ModerationRecord, OutboxEvent, MatchResult,
-  SkillRoadmap, SkillRoadmapItem, Interview, AssistantConversation, AssistantMessage,
+  LearningProgress, SkillLearningPlan, SkillRubric, SkillCompetency, AssessmentQuestion, SkillAssessmentAttempt, SkillAssessmentAnswer,
+  Interview, AssistantConversation, AssistantMessage,
 ];
 
 export const dataSourceOptions: DataSourceOptions = {
@@ -43,7 +53,10 @@ export const dataSourceOptions: DataSourceOptions = {
   timezone: 'Z',
   entities: ENTITIES,
   migrations: [InitialSchema1793232000000, SeedReferenceData1793232000001, AuthTokens1793232000002, SkillRoadmaps1793232000003,
-    Be2Schema1793232000004, DemoData1793232000005, CvSkillProvenance1794000000006, CvProfileAutoSync1794000000007],
+    Be2Schema1793232000004, DemoData1793232000005, CvSkillProvenance1794000000006, CvProfileAutoSync1794000000007,
+    SkillDictionaryExpansion1794000000009, SkillLevelProvenance1794000000010, SkillAssessments1794000000011,
+    CsharpAssessmentSeed1794000000012, AiGeneratedRubrics1794000000013,
+    LearningProgressAndPlans1794000000014],
   migrationsTableName: 'migrations',
   synchronize: false,
 };

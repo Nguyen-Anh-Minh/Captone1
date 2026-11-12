@@ -1,42 +1,38 @@
 import Link from 'next/link';
+import { LOGO_MARK } from '@/config/figma-assets';
 import { cn } from '@/utils/cn';
+import { FigmaImage } from './figma-image';
 
 interface BrandLogoProps {
+  /** `light` = on a dark background (white text), `dark` = on a white background. */
   variant?: 'light' | 'dark';
   className?: string;
   size?: 'sm' | 'md' | 'lg';
+  /** Figma: header writes "SMART CAREER", footer writes "Smart Career". */
+  label?: string;
+  labelClassName?: string;
 }
 
-export function BrandLogo({ variant = 'dark', className, size = 'md' }: BrandLogoProps) {
-  const isLight = variant === 'light';
+const MARK: Record<NonNullable<BrandLogoProps['size']>, string> = {
+  sm: 'h-8 w-8', md: 'h-10 w-10', lg: 'h-[50px] w-[50px]',
+};
+const TEXT: Record<NonNullable<BrandLogoProps['size']>, string> = { sm: 'text-base', md: 'text-lg', lg: 'text-2xl' };
+const MARK_SCALE: Record<NonNullable<BrandLogoProps['size']>, number> = { sm: 0.64, md: 0.8, lg: 1 };
 
+/** Logo as in the Figma file: the people mark in a white circle, then the name in bold. */
+export function BrandLogo({ variant = 'dark', className, size = 'md', label = 'SMART CAREER', labelClassName }: BrandLogoProps) {
   return (
-    <Link href="/" className={cn('inline-flex items-center gap-2.5 select-none group', className)}>
-      <div
-        className={cn(
-          'flex items-center justify-center rounded-full shrink-0 shadow-sm transition-transform group-hover:scale-105',
-          size === 'sm' ? 'h-7 w-7' : size === 'lg' ? 'h-10 w-10' : 'h-8 w-8',
-          isLight ? 'bg-white text-navy-800' : 'bg-navy-800 text-white',
-        )}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          className={size === 'sm' ? 'h-4 w-4' : size === 'lg' ? 'h-6 w-6' : 'h-5 w-5'}
-        >
-          <path d="M12 2l2.4 6.9 7.3.3-5.7 4.6 2 7.1-6-4.2-6 4.2 2-7.1-5.7-4.6 7.3-.3z" />
-        </svg>
-      </div>
+    <Link href="/" className={cn('group inline-flex select-none items-center gap-2.5', className)}>
       <span
         className={cn(
-          'font-extrabold tracking-wide uppercase',
-          size === 'sm' ? 'text-sm' : size === 'lg' ? 'text-xl' : 'text-base',
-          isLight ? 'text-white' : 'text-navy-900',
+          'flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white transition-transform group-hover:scale-105',
+          variant === 'dark' && 'ring-1 ring-sc-line',
+          MARK[size],
         )}
       >
-        SMART CAREER
+        <FigmaImage image={LOGO_MARK} scale={MARK_SCALE[size]} imgClassName="mix-blend-darken" />
       </span>
+      <span className={cn('whitespace-nowrap font-bold tracking-tight', TEXT[size], labelClassName, variant === 'light' ? 'text-white' : 'text-sc-primary')}>{label}</span>
     </Link>
   );
 }
-

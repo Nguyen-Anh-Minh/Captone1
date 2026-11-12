@@ -4,6 +4,8 @@ export interface StudentSkill {
   id: number;
   name: string;
   proficiency: number | null;
+  /** Who declared `proficiency`; null when there is none. Never an assessed level. */
+  proficiencySource: 'LEGACY' | 'SELF_REPORTED' | null;
   /** DECIMAL from MySQL, serialised as text (e.g. "1.5"). */
   years: string | null;
   /** CV version the student confirmed as the source; null means not yet verified from a CV. */
@@ -25,4 +27,18 @@ export interface ProfileInput {
   field?: string;
   location?: string;
   summary?: string;
+}
+
+/** GET /students/me/cv-highlights — extracted from the CURRENT CV only; replaced when a new CV is analysed. */
+export interface CvHighlights {
+  source: 'AI' | 'RULES';
+  summary: string | null;
+  gpa: string | null;
+  education: { school: string; degree: string | null; period: string | null; gpa: string | null }[];
+  experience: { role: string; organization: string | null; period: string | null; highlights: string[] }[];
+  projects: { name: string; role: string | null; period: string | null; technologies: string[]; description: string | null }[];
+  achievements: string[];
+  certifications: { name: string; issuer: string | null; year: string | null }[];
+  activities: string[];
+  languages: string[];
 }

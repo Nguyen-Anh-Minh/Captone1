@@ -3,18 +3,36 @@ from __future__ import annotations
 
 import io
 import re
+import unicodedata
 from typing import Any
 
-from .skill_normalizer import SkillDictionary
+from .skill_normalizer import SkillDictionary, fold
 
+# Headings in folded form (lower-case, no diacritics): "Kỹ năng" and "Kĩ năng" both become "ky nang"/"ki nang".
 SECTION_HEADINGS = {
-    "education": ["education", "học vấn", "trình độ học vấn"],
-    "experience": ["experience", "work experience", "kinh nghiệm", "kinh nghiệm làm việc"],
-    "projects": ["projects", "dự án"],
-    "skills": ["skills", "technical skills", "kỹ năng"],
-    "languages": ["languages", "language", "ngoại ngữ", "ngôn ngữ"],
-    "certifications": ["certifications", "certificates", "chứng chỉ"],
+    "summary": ["summary", "objective", "career objective", "about me", "profile",
+                "muc tieu", "muc tieu nghe nghiep", "gioi thieu", "gioi thieu ban than", "tom tat"],
+    "education": ["education", "hoc van", "trinh do hoc van", "qua trinh hoc tap"],
+    "experience": ["experience", "work experience", "employment", "kinh nghiem", "kinh nghiem lam viec"],
+    "projects": ["projects", "project", "personal projects", "du an", "du an ca nhan", "du an da tham gia",
+                 "du an thuc te", "du an tieu bieu"],
+    "skills": ["skills", "skill", "technical skills", "skills and tools", "tech stack", "technologies",
+               "ky nang", "ki nang", "ky nang chuyen mon", "ki nang chuyen mon", "ky nang mem", "ki nang mem",
+               "cong nghe", "cong nghe su dung", "cong cu"],
+    "languages": ["languages", "language", "ngoai ngu", "ngon ngu"],
+    "certifications": ["certifications", "certificates", "certification", "chung chi", "chung chi chuyen mon"],
+    "achievements": ["achievements", "awards", "honors", "honors and awards", "awards and achievements",
+                     "thanh tich", "thanh tuu", "giai thuong", "thanh tich dat duoc", "thanh tich va giai thuong"],
+    "activities": ["activities", "hoat dong", "hoat dong ngoai khoa"],
 }
+_HEADING_NOISE = re.compile(r"[^a-z0-9 ]")
+_BULLET = re.compile(r"^\s*[-•*+▪●◦–]")
+_MAX_HEADING_WORDS = 6
+# Where skills are searched. The header (name, contact) is never scanned; very short dictionary keys
+# ("js", "ts", "ml"...) only count inside the skills/languages sections, where a list of skills is expected.
+_SKILL_LIST_SECTIONS = ("skills", "languages")
+_SKILL_PROSE_SECTIONS = ("summary", "experience", "projects", "certifications", "achievements", "activities")
+_MIN_PROSE_KEY_LEN = 3
 _YEAR_RANGE = re.compile(r"(20\d{2}|19\d{2})\s*[-–]\s*(20\d{2}|19\d{2}|present|nay|hiện tại)", re.I)
 
 
@@ -35,12 +53,29 @@ def extract_text(data: bytes, mime_type: str) -> str:
     return text
 
 
+def heading_of(line: str) -> str | None:
+    """Section name if the line is a heading: "KĨ NĂNG", "Kỹ năng chuyên môn:", "1. SKILLS & TOOLS"..."""
+    if _BULLET.match(line) or re.search(r":\s*\S", line):
+        return None  # a list item or "Công cụ: Git, Figma" is content, not a heading
+    key = " ".join(_HEADING_NOISE.sub(" ", fold(line)).split())
+    key = re.sub(r"^\d+ ", "", key)  # numbered headings "1. Học vấn"
+    if not key or len(key.split()) > _MAX_HEADING_WORDS:
+        return None
+    for name, heads in SECTION_HEADINGS.items():
+        if key in heads:
+            return name
+    # "Kỹ năng chuyên môn & công cụ" -> skills: a known heading followed by at most 3 words, on a short line.
+    for name, heads in SECTION_HEADINGS.items():
+        if any(key.startswith(h + " ") and len(key.split()) - len(h.split()) <= 3 for h in heads if len(h) > 4):
+            return name
+    return None
+
+
 def split_sections(text: str) -> dict[str, str]:
     sections: dict[str, list[str]] = {"header": []}
     current = "header"
-    for line in text.splitlines():
-        key = line.strip().lower().rstrip(":")
-        hit = next((name for name, heads in SECTION_HEADINGS.items() if key in heads), None)
+    for line in unicodedata.normalize("NFC", text).splitlines():
+        hit = heading_of(line)
         if hit:
             current = hit
             sections.setdefault(current, [])
@@ -70,17 +105,21 @@ def ats_score(sections: dict[str, str], text: str) -> int:
 def parse_cv(text: str, skills: SkillDictionary) -> tuple[dict[str, Any], dict[int, str]]:
     """Rule-based parse. The LLM (if enabled) can enrich parsed_data; skills always go through the dictionary."""
     sections = split_sections(text)
-    # Prefer evidence in explicit skills/language sections, then scan the rest of
-    # the CV as before. Many real CVs mention tools in project/work descriptions
-    # or use headings that are not in SECTION_HEADINGS.
-    preferred_lines = "\n".join(
-        part for part in (sections.get("skills"), sections.get("languages")) if part
-    ).splitlines()
-    search_lines = preferred_lines + text.splitlines()
     found: dict[int, str] = {}
-    for line in search_lines:
-        for skill_id, _ in skills.find_in_text(line).items():
-            found.setdefault(skill_id, line.strip()[:300])
+
+    def scan(part: str | None, min_key_len: int) -> None:
+        for line in (part or "").splitlines():
+            for skill_id in skills.find_in_text(line, min_key_len):
+                found.setdefault(skill_id, line.strip()[:300])
+
+    if len(sections) == 1:
+        # No heading recognised: the whole CV is one block, scan it but ignore the ambiguous short keys.
+        scan(sections.get("header"), _MIN_PROSE_KEY_LEN)
+    else:
+        for name in _SKILL_LIST_SECTIONS:
+            scan(sections.get(name), 1)
+        for name in _SKILL_PROSE_SECTIONS:
+            scan(sections.get(name), _MIN_PROSE_KEY_LEN)
     parsed = {
         # Preserve the text under detected headings verbatim. Core displays these
         # extracted facts to the CV owner; it does not infer profile preferences.

@@ -14,6 +14,7 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
       { href: '/student/cv', label: 'Tải CV' },
       { href: '/student/profile', label: 'Hồ sơ' },
       { href: '/roadmap', label: 'Lộ trình học' },
+      { href: '/assessments', label: 'Đánh giá kỹ năng' },
       { href: '/applications', label: 'Đơn ứng tuyển' },
       { href: '/assistant', label: 'Trợ lý AI' },
     ],

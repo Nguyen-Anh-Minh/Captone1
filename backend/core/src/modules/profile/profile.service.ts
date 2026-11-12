@@ -7,6 +7,19 @@ import { UpsertSkillDto } from './dto/upsert-skill.dto';
 import { StudentProfile } from './entities/student-profile.entity';
 import { StudentSkill } from './entities/student-skill.entity';
 
+/** A profile skill reduced to its level facts; `fromCv` = it came from a parsed CV version. */
+export interface ProfileSkillFact {
+  proficiency: number | null;
+  proficiencySource: 'LEGACY' | 'SELF_REPORTED' | null;
+  fromCv: boolean;
+}
+
+export interface CurrentCvSkills {
+  /** Parsed CV version the profile skills were synced from; null = no analysed CV. */
+  cvVersionId: string | null;
+  skills: Map<number, ProfileSkillFact & { skillName: string }>;
+}
+
 @Injectable()
 export class ProfileService {
   constructor(
@@ -25,8 +38,8 @@ export class ProfileService {
       order: { skill: { canonicalName: 'ASC' } },
     });
     const skills = rows.map((r) => ({
-      id: r.skillId, name: r.skill.canonicalName, proficiency: r.proficiency, years: r.years,
-      sourceCvVersionId: r.sourceCvVersionId,
+      id: r.skillId, name: r.skill.canonicalName, proficiency: r.proficiency, proficiencySource: r.proficiencySource,
+      years: r.years, sourceCvVersionId: r.sourceCvVersionId,
     }));
     return { ...profile, skills };
   }
@@ -39,7 +52,10 @@ export class ProfileService {
   async upsertSkill(userId: string, skillId: number, dto: UpsertSkillDto) {
     if (!(await this.skills.isActive(skillId))) throw new NotFoundException('Unknown skill');
     await this.studentSkills.upsert(
-      { studentId: userId, skillId, proficiency: dto.proficiency, years: dto.years?.toString() ?? null, sourceCvVersionId: null },
+      {
+        studentId: userId, skillId, proficiency: dto.proficiency, proficiencySource: 'SELF_REPORTED',
+        years: dto.years?.toString() ?? null, sourceCvVersionId: null,
+      },
       ['studentId', 'skillId'],
     );
   }
@@ -63,6 +79,7 @@ export class ProfileService {
           studentId: userId,
           skillId: skill.skillId,
           proficiency: skill.proficiency,
+          proficiencySource: 'SELF_REPORTED',
           years: skill.years?.toString() ?? null,
           sourceCvVersionId: versionId,
         })));
@@ -92,6 +109,7 @@ export class ProfileService {
             studentId: userId,
             skillId,
             proficiency: prior?.proficiency ?? null,
+            proficiencySource: prior?.proficiency == null ? null : prior.proficiencySource ?? 'LEGACY',
             years: prior?.years ?? null,
             sourceCvVersionId: versionId,
           });
@@ -126,10 +144,26 @@ export class ProfileService {
     return profile?.aiConsentAt != null;
   }
 
-  /** skillId -> proficiency (1–5) of the student's declared skills, for the skill gap (ST-12). */
-  async skillLevels(userId: string): Promise<Map<number, number>> {
-    const rows = await this.studentSkills.find({ where: { studentId: userId }, select: ['skillId', 'proficiency'] });
-    return new Map(rows.filter((r): r is typeof r & { proficiency: number } => r.proficiency !== null)
-      .map((r) => [r.skillId, r.proficiency]));
+  /**
+   * Skills of the student's current CV (the parsed version last synced into the profile), reduced to their
+   * level facts. Skills of a deleted or older CV, or seed rows without a CV source, are not included:
+   * levels, assessments and the roadmap only consider what the current CV says.
+   */
+  async currentCvSkills(userId: string): Promise<CurrentCvSkills> {
+    const profile = await this.profiles.findOneBy({ userId });
+    const cvVersionId = profile?.cvSourceVersionId ?? null;
+    if (!cvVersionId) return { cvVersionId: null, skills: new Map() };
+    const rows = await this.studentSkills.find({
+      where: { studentId: userId, sourceCvVersionId: cvVersionId },
+      relations: { skill: true },
+      order: { skill: { canonicalName: 'ASC' } },
+    });
+    return {
+      cvVersionId,
+      skills: new Map(rows.map((r) => [r.skillId, {
+        skillName: r.skill.canonicalName, proficiency: r.proficiency, proficiencySource: r.proficiencySource, fromCv: true,
+      }])),
+    };
   }
+
 }

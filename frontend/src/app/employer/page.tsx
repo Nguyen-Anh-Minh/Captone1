@@ -12,10 +12,10 @@ export const metadata = { title: 'Đăng tin tuyển dụng | Smart Career' };
  */
 export default function Page() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-[1200px] px-4 pb-24 pt-8 sm:px-6">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-sc-ink">Xin chào,</h1>
+          <h1 className="text-[26px] font-bold text-sc-primary">Xin chào,</h1>
           <p className="mt-1 text-sm text-sc-muted">
             Cho hệ thống biết nhu cầu tuyển dụng của bạn để nhận gợi ý ứng viên phù hợp nhất.
           </p>

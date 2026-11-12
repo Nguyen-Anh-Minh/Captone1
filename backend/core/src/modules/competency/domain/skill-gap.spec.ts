@@ -23,6 +23,23 @@ describe('findGaps', () => {
     expect(gaps[1]).toMatchObject({ currentLevel: null, targetLevel: DEFAULT_TARGET_LEVEL });
   });
 
+  it('keeps a profile skill whose level is unknown as a gap, without turning null into 0', () => {
+    const [gap] = findGaps([req({ minProficiency: 2 })], new Map([[1, null]]));
+    expect(gap).toMatchObject({ currentLevel: null, targetLevel: 2 });
+  });
+
+  it('keeps an assessed level 0 as a gap with currentLevel 0', () => {
+    const [gap] = findGaps([req({})], new Map([[1, 0]]));
+    expect(gap.currentLevel).toBe(0);
+  });
+
+  it('labels the target: job requirement when a job sets the highest level, estimate otherwise', () => {
+    const fromJob = findGaps([req({ minProficiency: 4 }), req({ jobId: 'j2' })], new Map());
+    expect(fromJob[0]).toMatchObject({ targetLevel: 4, targetLevelSource: 'JOB_REQUIREMENT' });
+    const estimated = findGaps([req({ minProficiency: 2 }), req({ jobId: 'j2' })], new Map());
+    expect(estimated[0]).toMatchObject({ targetLevel: DEFAULT_TARGET_LEVEL, targetLevelSource: 'ESTIMATED_DEFAULT' });
+  });
+
   it('counts a job once even if it lists the skill twice', () => {
     const [gap] = findGaps([req({}), req({}), req({ requirement: 'PREFERRED' })], new Map());
     expect(gap.demandCount).toBe(1);
@@ -32,7 +49,7 @@ describe('findGaps', () => {
 
 describe('priority and order', () => {
   const gap = (requiredCount: number, demandCount: number) =>
-    ({ skillId: 1, skillName: 'X', currentLevel: null, targetLevel: 3, requiredCount, demandCount, jobTitles: [] });
+    ({ skillId: 1, skillName: 'X', currentLevel: null, targetLevel: 3, targetLevelSource: 'ESTIMATED_DEFAULT' as const, requiredCount, demandCount, jobTitles: [] });
 
   it('ranks required and widely wanted skills first', () => {
     expect(priorityOf(gap(2, 5))).toBe(1);
@@ -66,7 +83,10 @@ describe('weekPlan', () => {
 
 describe('guidanceFor', () => {
   it('lists up to three jobs', () => {
-    const g = { skillId: 1, skillName: 'X', currentLevel: null, targetLevel: 3, requiredCount: 1, demandCount: 4, jobTitles: ['A', 'B', 'C', 'D'] };
+    const g = {
+      skillId: 1, skillName: 'X', currentLevel: null, targetLevel: 3, targetLevelSource: 'ESTIMATED_DEFAULT' as const,
+      requiredCount: 1, demandCount: 4, jobTitles: ['A', 'B', 'C', 'D'],
+    };
     expect(guidanceFor(g)).toBe('Cần cho: A, B, C và 1 việc khác');
   });
 });

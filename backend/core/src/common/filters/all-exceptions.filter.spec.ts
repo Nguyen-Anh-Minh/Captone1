@@ -1,4 +1,4 @@
-import { BadRequestException, HttpException, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
+import { BadRequestException, HttpException, NotFoundException, ServiceUnavailableException, UnprocessableEntityException } from '@nestjs/common';
 import { toBody } from './all-exceptions.filter';
 
 describe('toBody', () => {
@@ -21,5 +21,11 @@ describe('toBody', () => {
     expect(toBody(new Error('db password leaked'), 500))
       .toEqual({ code: 'INTERNAL_ERROR', message: 'Something went wrong, please try again later' });
     expect(toBody(new NotFoundException(), 404).code).toBe('NOT_FOUND');
+  });
+
+  it('shows the message of an intended 503 (AI Service busy) but hides other 5xx', () => {
+    expect(toBody(new ServiceUnavailableException('AI đang bận, thử lại sau'), 503))
+      .toEqual({ code: 'SERVICE_UNAVAILABLE', message: 'AI đang bận, thử lại sau' });
+    expect(toBody(new HttpException('boom', 502), 502).code).toBe('INTERNAL_ERROR');
   });
 });

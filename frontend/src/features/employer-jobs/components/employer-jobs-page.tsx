@@ -41,7 +41,7 @@ export function EmployerJobsPage() {
 
   return (
     <section className="mt-10">
-      <h2 className="text-lg font-extrabold text-sc-ink">Tin đã đăng</h2>
+      <h2 className="text-[20px] font-bold text-sc-primary">Tin đã đăng</h2>
 
       {query.isPending ? (
         <LoadingSkeleton rows={3} className="mt-4" />
@@ -50,17 +50,17 @@ export function EmployerJobsPage() {
       ) : query.data.length === 0 ? (
         <ScCard className="mt-4 p-8 text-center">
           <Briefcase className="mx-auto h-7 w-7 text-sc-muted" strokeWidth={1.6} />
-          <p className="mt-2 text-sm font-bold text-sc-ink">Chưa có tin tuyển dụng</p>
+          <p className="mt-2 text-[15px] font-bold text-sc-ink">Chưa có tin tuyển dụng</p>
           <p className="mt-1 text-xs text-sc-muted">Điền “Nhu cầu tuyển dụng” ở trên để đăng tin đầu tiên.</p>
         </ScCard>
       ) : (
         <ul className="mt-4 space-y-3">
           {query.data.map((j) => (
             <li key={j.id}>
-              <ScCard className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <ScCard className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-sm font-bold text-sc-ink">{j.title}</h3>
+                    <h3 className="text-[16px] font-bold text-sc-title">{j.title}</h3>
                     <ScBadge kind={STATUS_KIND[j.status]} icon={null}>
                       {statusLabel('job', j.status)}
                     </ScBadge>
@@ -76,14 +76,14 @@ export function EmployerJobsPage() {
                   </p>
                 </div>
                 <div className="flex shrink-0 gap-2">
-                  <ScButton variant="primary" className="px-4 py-2 text-xs" href={`/employer/applicants?jobId=${j.id}`}>
+                  <ScButton variant="primary" className="h-9 px-4 text-[13px]" href={`/employer/applicants?jobId=${j.id}`}>
                     Ứng viên ({j.applicationCount ?? 0})
                   </ScButton>
-                  <ScButton variant="outline" className="px-4 py-2 text-xs" href={`/employer/jobs/${j.id}/edit`}>
+                  <ScButton variant="outline" className="h-9 px-4 text-[13px]" href={`/employer/jobs/${j.id}/edit`}>
                     Sửa
                   </ScButton>
                   {j.status !== 'CLOSED' && (
-                    <ScButton variant="danger" className="px-4 py-2 text-xs" onClick={() => setClosing(j)}>
+                    <ScButton variant="danger" className="h-9 px-4 text-[13px]" onClick={() => setClosing(j)}>
                       Đóng tin
                     </ScButton>
                   )}

@@ -23,7 +23,8 @@
 | `/student/jobs/[id]` | jobs + match + applications (ghép ở page) | match, applications | `GET /match?...` (có), `POST /applications` (có) |
 | `/applications` (header FE-1, cần đăng nhập STUDENT) | applications | applications | `GET /applications/me` (có `canWithdraw`), `POST /applications/:id/withdraw` (có) |
 | `/applications` → mục "Lịch phỏng vấn" | applications | interviews | `GET /students/me/interviews` (có) — không có route riêng `/student/interviews` |
-| `/roadmap` (header FE-1, cần đăng nhập STUDENT) | roadmap | competency | `GET /students/me/roadmap?jobId`, `POST /students/me/roadmap/refresh?jobId`, `PUT /students/me/roadmap/items/:id` (có) — xem hợp đồng bên dưới |
+| `/roadmap` (header FE-1, cần đăng nhập STUDENT) | roadmap | competency → AI (kế hoạch học) | `GET /students/me/roadmap?jobId`, `PUT /students/me/roadmap/skills/:id/progress`, `GET /students/me/roadmap/skills/:id/plan` (có) — xem hợp đồng bên dưới |
+| `/assessments`, `/assessments/[attemptId]` (cần đăng nhập STUDENT) | assessments (badge level dùng chung `components/sc/skill-level-badge`) | competency | `GET /students/me/skill-levels`, `POST/GET /students/me/assessments`, `GET /students/me/assessments/:id`, `POST /students/me/assessments/:id/submit` (có) — xem hợp đồng bên dưới |
 | `/assistant` (header FE-1, cần đăng nhập STUDENT) | assistant | assistant → AI Service | `POST /assistant/chat` (có, chỉ STUDENT; chat lưu theo tài khoản, Gemini qua AI Gateway, PII được che trước khi gửi provider) |
 | `/student/notifications` | notifications | notifications | `GET /notifications?unread`, `GET /notifications/unread-count`, `PATCH /notifications/:id/read`, `POST /notifications/read-all` (có) |
 
@@ -56,29 +57,48 @@ CV version, job skill, application status history, match breakdown, outbox event
 - `POST /auth/resend-verification` `{ "email": "..." }` → luôn `204` (không lộ email nào đã đăng ký); link cũ bị vô hiệu.
 - `POST /auth/login`: khi `REQUIRE_EMAIL_VERIFICATION=true` và chưa xác thực → `403 "Email is not verified"` (xét trước `PENDING`).
 
-### Lộ trình học (ST-12, module `competency`)
-`GET /students/me/roadmap?jobId=<uuid tuỳ chọn>` — không có `jobId` = so với mọi tin đang mở. Lần đầu gọi sẽ tạo lộ trình; tin không mở → 404.
+### Lộ trình học (ST-12, module `competency`, v2 — 2026-11-12)
+Lộ trình **tính lại mỗi lần đọc** từ CV hiện tại (version đã đồng bộ vào hồ sơ), level đã đánh giá và kỹ năng tin đang mở yêu cầu; không lưu item. Chỉ lưu tiến độ học (`learning_progress`) và kế hoạch học AI (`skill_learning_plans`).
+`GET /students/me/roadmap?jobId=<uuid tuỳ chọn>` (tin không mở → 404):
 ```json
 {
-  "id": "uuid", "title": "Lộ trình cho IT Support", "jobId": "uuid" | null,
-  "createdAt": "...", "updatedAt": "...",
-  "source": "CORE_SKILL_GAP",
-  "progress": { "completed": 1, "total": 5, "percent": 20 },
+  "title": "Lộ trình theo các việc làm đang mở", "jobId": null, "hasCv": true, "cvVersionId": "uuid", "jobCount": 20,
+  "summary": { "needsAssessment": 2, "toLearn": 5, "achieved": 1, "inProgress": 1, "ready": 0 },
   "totalWeeks": 12,
   "items": [{
-    "id": "17", "skillId": 13, "skillName": "Docker",
-    "priority": 1, "displayOrder": 1,
-    "currentLevel": null, "targetLevel": 3, "demandCount": 4,
-    "estimatedHours": 30, "weekFrom": 1, "weekTo": 3,
-    "learningGuidance": "Cần cho: IT Support, DevOps và 2 việc khác",
-    "status": "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED", "completedAt": null
+    "skillId": 5, "skillName": "Docker", "state": "NEEDS_ASSESSMENT" | "TO_LEARN" | "ACHIEVED", "inCv": true,
+    "level": { "status": "NOT_ASSESSED", "source": "CV_DETECTED", "value": null, "confidence": null, "assessedAt": null, "attemptId": null },
+    "targetLevel": 3, "targetLevelSource": "JOB_REQUIREMENT" | "ESTIMATED_DEFAULT",
+    "required": true, "demandCount": 4, "jobTitles": ["IT Support"], "reason": "Cần cho: IT Support, DevOps",
+    "priority": 1, "progress": "NOT_STARTED" | "IN_PROGRESS" | "READY",
+    "nextAction": "ASSESS" | "START" | "CONTINUE" | "REASSESS" | "NONE", "assessmentAvailable": true,
+    "estimatedHours": 30, "weekFrom": 1, "weekTo": 3
   }]
 }
 ```
-- `priority`: 1 (học trước) … 4 — kỹ năng bắt buộc trước kỹ năng ưu tiên, kỹ năng nhiều tin cần trước. Tuần học ước tính 10 giờ/mức × 10 giờ/tuần **[TO BE CONFIRMED]**.
-- `POST /students/me/roadmap/refresh?jobId` → `200` cùng dạng; tính lại sau khi sinh viên thêm kỹ năng, giữ trạng thái kỹ năng còn thiếu và giữ kỹ năng đã `COMPLETED`.
-- `PUT /students/me/roadmap/items/:id` `{ "status": "COMPLETED" }` → `200` cùng dạng; item của người khác → 404.
-- Gợi ý tài liệu / bài thực hành (Figma) chưa có nguồn dữ liệu → chờ BE-3. Khoảng cách kỹ năng hiện tính trong Core (job_skills so với student_skills); khi BE-3 có skill-gap AI thì `source` đổi theo.
+- `state`: `NEEDS_ASSESSMENT` = có trong CV hiện tại nhưng chưa có kết quả đánh giá (kể cả mức tự khai/cũ); `TO_LEARN` = không có trong CV hoặc đánh giá dưới mục tiêu; `ACHIEVED` = bài đánh giá đạt mục tiêu. Thứ tự: cần đánh giá → cần học (theo `priority`, `demandCount`) → đã đạt. Tuần học chỉ tính cho `TO_LEARN`.
+- Chỉ tính bài đánh giá và tiến độ **từ lúc tạo CV hiện tại**; CV đã xoá/CV trước không ảnh hưởng.
+- `PUT /students/me/roadmap/skills/:skillId/progress` `{ "status": "NOT_STARTED" | "IN_PROGRESS" | "READY" }` → `{ skillId, status }`. Không đổi level; `READY` → `nextAction = REASSESS`.
+- `GET /students/me/roadmap/skills/:skillId/plan?targetLevel=1..5` → `{ skillId, targetLevel, summary, objectives[], steps[{title, detail, hours}], practiceProject{title, description, acceptanceCriteria[]}, resources[{type, name}], selfCheck[], generatedBy, aiGenerated }`. Tạo một lần qua `POST /internal/ai/learning-plan` (nội bộ) rồi dùng chung; AI lỗi → `503`. Không có đường link trong tài nguyên (chỉ loại + tên).
+- Đã bỏ: `POST /students/me/roadmap/refresh`, `PUT /students/me/roadmap/items/:id` (bảng `skill_roadmaps`, `skill_roadmap_items` giữ nguyên, không còn dùng).
+
+### Thông tin từ CV trên hồ sơ (module `cvs` → AI)
+`GET /students/me/cv-highlights` → `{ "cvVersionId": "uuid" | null, "highlights": { "source": "AI" | "RULES", "summary", "gpa", "education": [{school, degree, period, gpa}], "experience": [{role, organization, period, highlights[]}], "projects": [{name, role, period, technologies[], description}], "achievements": [], "certifications": [{name, issuer, year}], "activities": [], "languages": [] } | null }`.
+- Luôn là CV đang đồng bộ trong hồ sơ; xoá CV → `cvVersionId: null`. CV mới = version mới = thông tin mới.
+- Core gọi `POST /internal/ai/cv-versions/:id/highlights` `{ fullName }` (chỉ để che tên). AI không gửi mục đầu CV (tên, liên hệ), che PII, cache kết quả AI trong `cv_versions.parsed_data.highlights`; AI lỗi/tắt → trích theo dòng (`source: RULES`, không cache).
+
+### Trợ lý AI đọc CV hiện tại
+`POST /assistant/chat` không đổi hợp đồng. Mỗi tin nhắn Core dựng ngữ cảnh từ CV hiện tại (thông tin CV, kỹ năng + mức đã đánh giá) và 5 tin đang mở khớp nhất (`assistant/domain/student-context.ts`: kỹ năng bắt buộc tính gấp đôi), gửi kèm `context`, `fullName` tới `/internal/ai/chat` (prompt `assistant-chat@2`). Trợ lý chỉ gợi ý việc làm trong danh sách đó; không có CV thì đề nghị tải CV.
+
+### Đánh giá kỹ năng (module `competency`, migration 0010–0012)
+Role STUDENT; mọi dữ liệu lọc theo người đăng nhập, attempt của người khác → `404`.
+- `assessmentAvailable` = `true` cho mọi skill khi bật tạo đề bằng AI (mặc định).
+- `GET /students/me/skill-levels` → `{ "cvVersionId", "skills": [{ "skillId", "skillName", "level": {…như trên}, "assessmentAvailable" }] }` — **chỉ kỹ năng của CV hiện tại**; level đánh giá chỉ tính bài làm từ lúc tạo CV hiện tại.
+- `POST /students/me/assessments` `{ "skillId": 5 }` → `201` attempt `IN_PROGRESS` kèm câu hỏi (không có đáp án) và `bankOrigin` (`CURATED` | `AI_GENERATED`), `bankReviewed`. Đang có attempt chưa hết giờ → trả attempt đó. Skill chưa có rubric → Core gọi `POST /internal/ai/assessment-bank` `{ skillName, category }` (nội bộ, tới 2 phút) và lưu rubric `AI_GENERATED`; AI tắt/lỗi → `503`; khi `ASSESSMENT_AI_GENERATION=false` → `422`. Quá `max_attempts_per_day` trong 24 giờ → `429`.
+- `GET /students/me/assessments/:attemptId` → attempt. Khi `GRADED`: `result` (`ASSESSED` | `INSUFFICIENT_DATA`), `score` 0–1, `assessedLevel` 0–5 hoặc null, `confidence` 0–1, `breakdown { answeredRatio, competencies[], levels[], levelRule }`, mỗi câu có `yourAnswer`, `correct` — **không trả đáp án đúng**.
+- `POST /students/me/assessments/:attemptId/submit` `{ "answers": [{ "questionId": 101, "answer": "B" | null }] }` → `200` attempt đã chấm. Gửi lại khi đã `GRADED` → trả kết quả cũ (idempotent). Quá hạn (+2 phút) → `409`, attempt chuyển `EXPIRED`. Câu không thuộc attempt / trùng → `400`.
+- `GET /students/me/assessments?skillId=` → lịch sử (mới nhất trước, tối đa 50).
+- Route web: `/assessments` (danh sách kỹ năng + lịch sử, `?skill=<id>` đưa kỹ năng đó lên đầu), `/assessments/[attemptId]` (làm bài / kết quả).
 
 ### CV
 `GET /cvs` và `GET /cvs/:cvId/versions/:versionId` **không còn trả `storageKey`** (đường dẫn thật trong bucket); chỉ `downloadUrl` ký 5 phút.

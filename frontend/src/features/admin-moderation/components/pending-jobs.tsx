@@ -62,11 +62,11 @@ function PendingJobCard({ job, onReject }: { job: PendingJob; onReject: () => vo
   }
 
   return (
-    <li className="rounded-card border border-border bg-surface p-5 shadow-subtle">
+    <li className="rounded-2xl border border-sc-input-line/25 bg-white shadow-[0_1px_3px_rgba(21,49,120,0.05)] p-5 shadow-subtle">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h3 className="text-base font-semibold text-main">{job.title}</h3>
+            <h3 className="text-[18px] font-bold text-sc-primary">{job.title}</h3>
             <Badge tone="neutral">{JOB_TYPE_LABEL[job.jobType]}</Badge>
           </div>
           <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
@@ -107,7 +107,7 @@ function PendingJobCard({ job, onReject }: { job: PendingJob; onReject: () => vo
         <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', open && 'rotate-180')} />
       </button>
       {open && (
-        <div className="mt-3 grid grid-cols-2 gap-4 rounded-control bg-slate-50 p-4 text-sm">
+        <div className="mt-3 grid grid-cols-2 gap-4 rounded-control bg-sc-page p-4 text-sm">
           <Section title="Mô tả công việc" text={job.description} />
           <Section title="Yêu cầu" text={job.requirements} />
           {job.benefits && <Section title="Quyền lợi" text={job.benefits} />}
@@ -133,7 +133,7 @@ function Section({ title, text }: { title: string; text: string }) {
   return (
     <div>
       <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">{title}</h4>
-      <p className="whitespace-pre-line text-slate-700">{text}</p>
+      <p className="whitespace-pre-line text-sc-ink">{text}</p>
     </div>
   );
 }

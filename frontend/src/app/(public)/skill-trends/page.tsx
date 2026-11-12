@@ -129,7 +129,7 @@ export default function SkillTrendsPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-8">
       {/* Header */}
-      <div className="rounded-card border border-border bg-surface p-6 sm:p-8 shadow-subtle space-y-3">
+      <div className="rounded-2xl border border-sc-input-line/25 bg-white shadow-[0_1px_3px_rgba(21,49,120,0.05)] p-6 sm:p-8 shadow-subtle space-y-3">
         <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-primary">
           <Sparkles className="h-3.5 w-3.5" />
           <span>Thị trường Tuyển dụng CNTT Việt Nam · Chuẩn OKF</span>

@@ -67,7 +67,7 @@ export function ApplicantsList({ jobId }: { jobId: string | null }) {
         <ErrorState className="mt-4" message={query.error.message} onRetry={() => query.refetch()} />
       ) : query.data.length === 0 ? (
         <ScCard className="mt-4 p-8 text-center">
-          <p className="text-sm font-bold text-sc-ink">{status ? 'Không có ứng viên ở trạng thái này' : 'Chưa có ứng viên nào'}</p>
+          <p className="text-[15px] font-bold text-sc-ink">{status ? 'Không có ứng viên ở trạng thái này' : 'Chưa có ứng viên nào'}</p>
           <p className="mt-1 text-xs text-sc-muted">
             {status ? 'Chọn trạng thái khác để xem.' : 'Ứng viên nộp hồ sơ vào tin này sẽ xuất hiện tại đây.'}
           </p>
@@ -111,17 +111,17 @@ function ApplicantRow({ applicant: a }: { applicant: Applicant }) {
 
   return (
     <li>
-      <ScCard hoverable className="p-4 sm:p-5">
+      <div className="rounded-xl border border-sc-input-line/30 bg-white p-4 transition-colors hover:border-sc-input-line/70 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
           <Link href={href} className="flex min-w-0 flex-1 items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sc-surface text-sm font-extrabold text-sc-primary">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sc-primary text-[15px] font-bold text-white">
               {initialOf(a.fullName)}
             </span>
             <span className="min-w-0">
               <span className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-bold text-sc-ink hover:text-sc-primary">{a.fullName}</span>
+                <span className="text-[16px] font-bold text-sc-title hover:underline">{a.fullName}</span>
                 {a.matchScore != null ? (
-                  <ScMatchBadge score={a.matchScore} />
+                  <ScMatchBadge score={a.matchScore} suffix="phù hợp" />
                 ) : (
                   <ScBadge kind="neutral" icon={null}>Chưa có điểm</ScBadge>
                 )}
@@ -137,31 +137,31 @@ function ApplicantRow({ applicant: a }: { applicant: Applicant }) {
 
           <span className="flex shrink-0 items-center gap-2.5">
             {a.allowedTransitions.includes('UNDER_REVIEW') && (
-              <ScButton variant="outline" className="px-4 py-2 text-xs" disabled={change.isPending} onClick={review}>
+              <ScButton variant="outline" className="h-8 rounded-full px-4 text-[13px]" disabled={change.isPending} onClick={review}>
                 {ACTION_LABEL.UNDER_REVIEW}
               </ScButton>
             )}
             {/* Interviews need a date and place: they are scheduled on the detail page. */}
             {a.allowedTransitions.includes('INTERVIEW') && (
-              <ScButton variant="outline" className="px-4 py-2 text-xs" href={href}>
+              <ScButton variant="outline" className="h-8 rounded-full px-4 text-[13px]" href={href}>
                 {ACTION_LABEL.INTERVIEW}
               </ScButton>
             )}
             {a.allowedTransitions.includes('REJECTED') && (
-              <ScButton variant="danger" className="px-4 py-2 text-xs" disabled={change.isPending} onClick={() => setConfirmReject(true)}>
+              <ScButton variant="danger" className="h-8 rounded-full px-4 text-[13px]" disabled={change.isPending} onClick={() => setConfirmReject(true)}>
                 {ACTION_LABEL.REJECTED}
               </ScButton>
             )}
             <Link
               href={href}
               aria-label={`Xem chi tiết ${a.fullName}`}
-              className="rounded-[4px] border border-sc-line p-2 text-sc-muted transition-colors hover:border-sc-primary hover:text-sc-primary"
+              className="rounded-full border border-sc-line p-1.5 text-sc-muted transition-colors hover:border-sc-primary hover:text-sc-primary"
             >
               <ChevronRight className="h-4 w-4" />
             </Link>
           </span>
         </div>
-      </ScCard>
+      </div>
       <ConfirmDialog
         open={confirmReject}
         title="Từ chối ứng viên này?"

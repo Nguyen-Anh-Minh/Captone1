@@ -34,7 +34,7 @@ export function CvSkillSuggestions() {
       <div className="flex items-start gap-3">
         <FileSearch className="mt-0.5 h-5 w-5 shrink-0 text-sc-primary" />
         <div>
-          <h2 className="text-base font-bold text-sc-ink">Kỹ năng nhận diện từ CV</h2>
+          <h2 className="text-[18px] font-bold text-sc-primary">Kỹ năng nhận diện từ CV</h2>
           <p className="mt-1 text-xs leading-5 text-sc-muted">
             Xem dòng bằng chứng trong CV, chọn kỹ năng đúng và tự khai mức độ. Khi xác nhận, hồ sơ sẽ chỉ giữ các kỹ năng bạn chọn từ CV này.
           </p>

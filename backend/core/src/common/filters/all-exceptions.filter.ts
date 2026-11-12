@@ -17,7 +17,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
 }
 
 export function toBody(exception: unknown, status: number): ApiErrorBody {
-  if (!(exception instanceof HttpException) || status >= 500) {
+  // 503 is raised on purpose (AI Service down/busy) and its message is safe to show; other 5xx stay generic.
+  const intended503 = exception instanceof HttpException && status === HttpStatus.SERVICE_UNAVAILABLE;
+  if (!(exception instanceof HttpException) || (status >= 500 && !intended503)) {
     return { code: 'INTERNAL_ERROR', message: 'Something went wrong, please try again later' };
   }
   const response = exception.getResponse();

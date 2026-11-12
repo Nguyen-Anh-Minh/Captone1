@@ -28,10 +28,32 @@ stateDiagram-v2
 - Mỗi sinh viên có tối đa một CV đang hoạt động. Upload file mới tạo version mới trong CV đó; không tạo CV container thứ hai. Backend tuần tự hóa thao tác tạo theo account và trả `409` nếu đã tồn tại CV hoạt động.
 - Chủ CV được đổi tên bằng `PATCH /cvs/:cvId` và xóa bằng `DELETE /cvs/:cvId`. Xóa là soft-delete (`deleted_at`): CV biến mất khỏi danh sách hoạt động, còn các version được giữ để không phá tham chiếu từ application/match history. Version của CV đã xóa không được dùng cho match/ứng tuyển mới; lịch sử cũ vẫn đọc được.
 - Khi AI parse CV thành công, Core đồng bộ nội dung các mục trích nguyên văn trong CV vào `student_profiles.cv_facts` và kỹ năng có trong CV vào `student_skills`; chỉ giữ kỹ năng tìm thấy trong version mới nhất và lưu nguồn version. Cấp độ/số năm đã do sinh viên khai báo được giữ lại với kỹ năng còn xuất hiện; nếu CV có kỹ năng mới mà chưa khai báo mức độ thì proficiency để `NULL`, không tự gán cấp độ. Các trường định hướng `headline`, `field`, `location`, `summary` vẫn do sinh viên xác nhận, không suy ra từ CV.
+- Kỹ năng trích từ CV chỉ là kỹ năng có trong từ điển `skills`/`skill_aliases` (Core sở hữu, AI cache 10 phút). Quét mục Kỹ năng/Ngoại ngữ với mọi key; mục Tóm tắt/Kinh nghiệm/Dự án/Chứng chỉ/Hoạt động chỉ với key ≥ 3 ký tự; không quét phần đầu CV (tên, liên hệ, địa chỉ). Kỹ năng ngoài từ điển bị bỏ qua — muốn nhận thêm thì bổ sung bằng migration hoặc alias ADMIN. CV đã parse trước khi bổ sung từ điển phải tải version mới để được parse lại.
 - Nếu sinh viên không có CV version đã phân tích thuộc CV đang hoạt động, `/student/profile` hiển thị danh sách kỹ năng rỗng; FE chỉ hiển thị kỹ năng có `source_cv_version_id` khớp version parse mới nhất. Trang không hiển thị văn bản trích từ CV hay cấp độ kỹ năng. Dữ liệu seed cũ không được hiển thị như dữ liệu thực của sinh viên.
 - Ứng tuyển chỉ được xác nhận sau khi Core tạo application thành công. FE đọc `GET /applications/me` để hiện “Đã ứng tuyển” và khóa nút; Core vẫn chặn đơn trùng và trả `409` làm nguồn chuẩn.
 - Headline, chuyên ngành định hướng và địa điểm mong muốn là lựa chọn của sinh viên, không tự điền từ CV. Học vấn/kinh nghiệm/dự án/chứng chỉ cần hợp đồng trích xuất riêng có bằng chứng trước khi cập nhật vào hồ sơ.
 - PII được che trước khi gửi LLM.
+
+## 2b. Trình độ kỹ năng & đánh giá (module competency)
+Bốn loại dữ liệu tách riêng, không suy ra lẫn nhau:
+| Dữ liệu | Lưu ở | Ý nghĩa |
+|---|---|---|
+| Skill phát hiện từ CV + `cv_skills.confidence` | `cv_skills`, `student_skills.source_cv_version_id` | Kỹ năng xuất hiện trong CV. Confidence là độ tin cậy trích xuất, **không phải** trình độ |
+| Level khai báo | `student_skills.proficiency` + `proficiency_source` (`SELF_REPORTED` / `LEGACY`) | Sinh viên tự khai hoặc dữ liệu cũ/seed. Hiển thị "Tự khai báo" / "Chưa xác minh", không bao giờ là "đã xác minh" |
+| Level đã đánh giá | `skill_assessment_attempts` (`GRADED` + `ASSESSED`) | 0–5 theo rubric có version; attempt hợp lệ mới nhất là level hiện tại |
+| Tiến độ học | `learning_progress` (`NOT_STARTED` / `IN_PROGRESS` / `READY`) | Không bao giờ làm đổi level |
+
+- `NOT_ASSESSED` ≠ level 0: chưa có dữ liệu thì hiển thị "Chưa đánh giá", không hiển thị 0/5. Level 0 chỉ có khi đã làm bài và chưa đạt nhóm Level 1.
+- Attempt: `IN_PROGRESS → GRADED | EXPIRED`. Chấm một lần trong transaction có khoá dòng; nộp lại khi đã `GRADED` trả kết quả cũ. Quá hạn + 2 phút → `EXPIRED`, không chấm. Attempt cũ không bị sửa hay xoá; xoá CV không xoá attempt.
+- Chấm điểm (`domain/assessment-scoring.ts`): câu chọn đáp án chấm theo đáp án lưu ở Core; Level = mức L cao nhất mà mọi nhóm Level 1..L đạt `pass_ratio`; nhóm có ít hơn `min_questions_per_level` câu không đạt được. Trả lời dưới `min_answered_ratio` hoặc nhóm Level 1 quá ít câu → `INSUFFICIENT_DATA`, level null. Confidence = độ phủ × độ nhất quán, chặn `max_confidence` **[TO BE CALIBRATED]**. LLM không tham gia chấm.
+- Không trả đáp án đúng cho client (kể cả sau khi chấm) để đánh giá lại còn ý nghĩa. Tối đa `max_attempts_per_day` lần/skill/24 giờ.
+- CV sync giữ `proficiency` NULL cho kỹ năng mới và chép `proficiency_source` cùng level cũ. Match/OKF vẫn đọc `student_skills.proficiency` như trước; level đánh giá **chưa** đưa vào Match (quyết định sau MVP).
+- Rubric mới = version mới (`csharp-r2`), không sửa câu của version đã có attempt.
+- **Phạm vi = CV hiện tại.** Trang đánh giá, hồ sơ và lộ trình chỉ dùng kỹ năng của version CV đang đồng bộ trong hồ sơ (`student_profiles.cv_source_version_id`). Bài đánh giá và tiến độ học trước thời điểm tạo CV hiện tại (CV đã xoá, CV của người khác trên cùng tài khoản demo) vẫn nằm trong lịch sử nhưng không được tính.
+- **Lộ trình v2:** tính lại mỗi lần mở. Kỹ năng tin yêu cầu → `NEEDS_ASSESSMENT` (có trong CV, chưa đánh giá: đánh giá trước), `TO_LEARN` (không có trong CV hoặc đánh giá dưới mục tiêu), `ACHIEVED` (chỉ khi bài đánh giá đạt mục tiêu). Sinh viên tự đánh dấu tiến độ; "Đã học xong" (`READY`) dẫn tới đánh giá lại, không tự thành "đã đạt".
+- Kế hoạch học AI: một bản cho mỗi (kỹ năng, level mục tiêu), dùng chung; chỉ gửi tên/nhóm kỹ năng và level; không chấp nhận đường link (tránh link bịa).
+- Thông tin từ CV trên hồ sơ và ngữ cảnh của Trợ lý AI chỉ lấy từ CV hiện tại. Gửi nội dung CV (đã bỏ mục đầu, che PII) cho LLM để sắp xếp thông tin và trả lời trợ lý nằm trong phạm vi thông báo xử lý AI mà sinh viên đã đồng ý trước khi tải CV (ST-20).
+- **Mọi kỹ năng trong CV đều đánh giá được.** Kỹ năng chưa có rubric do người soạn (`origin = CURATED`) được AI Service tạo bộ câu hỏi ở lần đánh giá đầu tiên (`origin = AI_GENERATED`, dùng chung cho mọi sinh viên): Gemini soạn 4 câu/level, một lượt Gemini độc lập giải lại không kèm đáp án, chỉ giữ câu có đáp án trùng khớp, tối đa 3 câu/level; Level 1 thiếu câu → không tạo bài (503, thử lại). Core vẫn chấm theo đáp án lưu ở server. Bộ AI chưa duyệt: `max_confidence = 0.6` và UI ghi rõ "do AI tạo, chưa được giảng viên duyệt"; người duyệt đặt `reviewed_at`. Tắt bằng `ASSESSMENT_AI_GENERATION=false` (khi đó chỉ skill có rubric mới đánh giá được). Prompt chỉ chứa tên + nhóm kỹ năng, không có dữ liệu cá nhân.
 
 ## 3. Job posting
 ```mermaid

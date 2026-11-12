@@ -14,8 +14,8 @@ export function ScCard({ hoverable = false, className, children, ...rest }: ScCa
   return (
     <div
       className={cn(
-        'rounded-[8px] border border-sc-line bg-white',
-        hoverable && 'transition-shadow hover:shadow-[0_4px_16px_rgba(21,49,120,0.10)]',
+        'rounded-2xl border border-sc-input-line/25 bg-white shadow-[0_1px_3px_rgba(21,49,120,0.05)]',
+        hoverable && 'transition-all hover:border-sc-input-line/60 hover:shadow-[0_8px_24px_rgba(21,49,120,0.10)]',
         className,
       )}
       {...rest}

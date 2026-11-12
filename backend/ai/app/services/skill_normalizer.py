@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import time
+import unicodedata
 from dataclasses import dataclass, field
 
 from ..repositories import skill_repository
@@ -13,12 +14,27 @@ except ImportError:  # pragma: no cover
     fuzz = process = None
 
 _KEEP = re.compile(r"[^a-z0-9+#. ]")
+# A dot that ends a sentence or a list item ("... Docker. Then", "SQL.") is punctuation, not part of
+# a token like "Node.js" / ".NET" / "Vue.js".
+_SENTENCE_DOT = re.compile(r"\.(?=\s|$)")
+
+
+def fold(raw: str) -> str:
+    """Lower-case and strip Vietnamese/Latin diacritics: "Kĩ năng" / "Kỹ năng" -> "ki nang" / "ky nang".
+
+    PDF text may come NFC or NFD (letter + combining marks); folding makes both compare equal.
+    """
+    decomposed = unicodedata.normalize("NFKD", raw.lower().replace("đ", "d").replace("Đ", "d"))
+    return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
 
 
 def clean(raw: str) -> str:
-    """Lower-case, keep + # . (C++, C#, Node.js), collapse spaces."""
-    s = _KEEP.sub(" ", raw.lower())
-    return re.sub(r"\s+", " ", s).strip(" .")
+    """Fold diacritics, lower-case, keep + # . (C++, C#, Node.js, .NET), collapse spaces.
+
+    Only trailing dots are dropped: a leading dot belongs to ".NET".
+    """
+    s = _KEEP.sub(" ", fold(raw))
+    return re.sub(r"\s+", " ", s).strip().rstrip(" .")
 
 
 @dataclass
@@ -51,13 +67,23 @@ class SkillDictionary:
         ids = {self.by_key[h[0]] for h in hits}
         return ids.pop() if len(ids) == 1 else None
 
-    def find_in_text(self, text: str) -> dict[int, str]:
-        """Exact dictionary scan of free text (used for JD/CV skill extraction without an LLM)."""
-        padded = f" {clean(text)} "
+    def find_in_text(self, text: str, min_key_len: int = 1) -> dict[int, str]:
+        """Exact dictionary scan of free text (used for JD/CV skill extraction without an LLM).
+
+        min_key_len skips very short keys ("js", "ts", "ml", "c", "r", "go"), which give false
+        positives in prose; callers allow them only where a skill list is expected.
+        Longest key wins: "SQL Server" / "React Native" do not also count as "SQL" / "React".
+        """
+        padded = f" {_SENTENCE_DOT.sub(' ', clean(text))} "
         found: dict[int, str] = {}
-        for key, sid in self.by_key.items():
-            if f" {key} " in padded and sid not in found:
-                found[sid] = key
+        for key in sorted(self.by_key, key=len, reverse=True):
+            if len(key) < min_key_len:
+                continue
+            pattern = re.compile(rf"(?<= ){re.escape(key)}(?= )")
+            if not pattern.search(padded):
+                continue
+            found.setdefault(self.by_key[key], key)
+            padded = pattern.sub("\0", padded)  # the matched words are consumed by the longer skill
         return found
 
 

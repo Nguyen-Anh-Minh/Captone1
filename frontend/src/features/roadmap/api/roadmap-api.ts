@@ -1,17 +1,18 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
 import type { Page } from '@/types/api';
-import type { Roadmap, RoadmapItemStatus, TargetJob } from '../types';
+import type { LearningPlan, LearningStatus, Roadmap, TargetJob } from '../types';
 
 export const roadmapKeys = {
   all: ['roadmap'] as const,
   mine: (jobId: string | null) => ['roadmap', 'me', jobId ?? 'ALL'] as const,
+  plan: (skillId: number, targetLevel: number) => ['roadmap', 'plan', skillId, targetLevel] as const,
   targets: ['roadmap', 'target-jobs'] as const,
 };
 
 const query = (jobId: string | null) => (jobId ? `?jobId=${encodeURIComponent(jobId)}` : '');
 
-/** GET /students/me/roadmap — Core builds it on the first call. jobId null = all open jobs. */
+/** GET /students/me/roadmap — computed by Core on every call from the current CV. jobId null = all open jobs. */
 export function useMyRoadmap(jobId: string | null) {
   return useQuery({
     queryKey: roadmapKeys.mine(jobId),
@@ -20,21 +21,26 @@ export function useMyRoadmap(jobId: string | null) {
   });
 }
 
-/** Recompute after the student adds skills; progress of skills still missing is kept. */
-export function useRefreshRoadmap(jobId: string | null) {
+/** PUT /students/me/roadmap/skills/:id/progress — every roadmap view (any target job) shows the change. */
+export function useSetProgress() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: () => apiClient<Roadmap>(`/students/me/roadmap/refresh${query(jobId)}`, { method: 'POST' }),
-    onSuccess: (roadmap) => queryClient.setQueryData(roadmapKeys.mine(jobId), roadmap),
+    mutationFn: ({ skillId, status }: { skillId: number; status: LearningStatus }) =>
+      apiClient<{ skillId: number; status: LearningStatus }>(`/students/me/roadmap/skills/${skillId}/progress`, {
+        method: 'PUT', body: JSON.stringify({ status }),
+      }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['roadmap', 'me'] }),
   });
 }
 
-export function useUpdateRoadmapItem(jobId: string | null) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: ({ id, status }: { id: string; status: RoadmapItemStatus }) =>
-      apiClient<Roadmap>(`/students/me/roadmap/items/${id}`, { method: 'PUT', body: JSON.stringify({ status }) }),
-    onSuccess: (roadmap) => queryClient.setQueryData(roadmapKeys.mine(jobId), roadmap),
+/** AI learning plan, generated once per skill and level by the server; loaded only when the student opens it. */
+export function useLearningPlan(skillId: number, targetLevel: number, enabled: boolean) {
+  return useQuery({
+    queryKey: roadmapKeys.plan(skillId, targetLevel),
+    queryFn: () => apiClient<LearningPlan>(`/students/me/roadmap/skills/${skillId}/plan?targetLevel=${targetLevel}`),
+    enabled,
+    retry: false,
+    staleTime: Infinity,
   });
 }
 

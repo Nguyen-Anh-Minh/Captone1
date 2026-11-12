@@ -123,7 +123,7 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
     <Card className={cn('space-y-6 shadow-card', className)}>
       <div>
         <div className="flex items-center gap-2 mb-1">
-          <span className="rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-primary border border-blue-200">
+          <span className="rounded bg-sc-info-bg px-2 py-0.5 text-xs font-semibold text-primary border border-sc-input-line/30">
             Mô hình OKF Thẩm định
           </span>
           <span className="text-xs text-muted">Chuẩn hóa dữ liệu tuyển dụng 2026</span>
@@ -149,7 +149,7 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
               'flex flex-col items-center justify-center rounded-card border-2 border-dashed p-8 text-center transition-all cursor-pointer select-none',
               dragOver
                 ? 'border-primary bg-primary-light/60 scale-[0.99]'
-                : 'border-slate-300 bg-slate-50/60 hover:bg-slate-100/60 hover:border-primary/50',
+                : 'border-sc-input-line/50 bg-sc-page/60 hover:bg-sc-line/60 hover:border-primary/50',
             )}
           >
             <input
@@ -159,20 +159,20 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
               onChange={onChange}
               className="hidden"
             />
-            <div className="flex h-13 w-13 items-center justify-center rounded-full bg-blue-50 border border-blue-100 text-primary mb-3 shadow-xs">
+            <div className="flex h-13 w-13 items-center justify-center rounded-full bg-sc-info-bg border border-blue-100 text-primary mb-3 shadow-xs">
               <FileUp className="h-6 w-6 text-primary" strokeWidth={1.75} />
             </div>
             <p className="text-sm font-semibold text-main">
               Kéo và thả tệp CV của bạn vào đây, hoặc <span className="text-primary underline">chọn từ máy tính</span>
             </p>
             <p className="mt-1.5 text-xs text-muted">
-              Định dạng hỗ trợ: <strong className="text-slate-700">PDF, DOCX</strong> · Dung lượng tối đa: <strong className="text-slate-700">5 MB</strong>
+              Định dạng hỗ trợ: <strong className="text-sc-ink">PDF, DOCX</strong> · Dung lượng tối đa: <strong className="text-sc-ink">5 MB</strong>
             </p>
           </div>
 
           {/* Quick Sample CV Chips */}
-          <div className="rounded-card border border-border bg-slate-50/70 p-3.5 space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+          <div className="rounded-card border border-border bg-sc-page/70 p-3.5 space-y-2">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-sc-ink">
               <Wand2 className="h-3.5 w-3.5 text-primary" />
               <span>Chưa có sẵn file CV? Nhấn chọn CV mẫu để thẩm định ngay:</span>
             </div>
@@ -182,7 +182,7 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
                   key={p.name}
                   type="button"
                   onClick={() => selectPreset(p)}
-                  className="rounded-control border border-border bg-white p-2.5 text-left hover:border-primary/50 hover:bg-blue-50/40 transition-all cursor-pointer shadow-subtle group"
+                  className="rounded-control border border-border bg-white p-2.5 text-left hover:border-primary/50 hover:bg-sc-info-bg/40 transition-all cursor-pointer shadow-subtle group"
                 >
                   <div className="font-semibold text-xs text-main group-hover:text-primary truncate">
                     {p.name.replace('.pdf', '')}
@@ -208,7 +208,7 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
           {selectedFile && (
             <div className="flex items-center justify-between rounded-control border border-border bg-white p-4 shadow-subtle">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="h-10 w-10 rounded-control bg-blue-50 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                <div className="h-10 w-10 rounded-control bg-sc-info-bg text-primary flex items-center justify-center font-bold text-xs shrink-0">
                   CV
                 </div>
                 <div className="min-w-0">
@@ -273,7 +273,7 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
                 <span
                   className={cn(
                     'text-sm block',
-                    processStep === 'reading' ? 'font-semibold text-main' : 'text-slate-600',
+                    processStep === 'reading' ? 'font-semibold text-main' : 'text-sc-muted',
                   )}
                 >
                   Đọc cấu trúc file & kiểm tra tính nguyên vẹn văn bản
@@ -293,7 +293,7 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
                     ? 'border-2 border-primary bg-primary text-white shadow-xs'
                     : processStep === 'matching'
                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                    : 'border border-border bg-slate-100 text-slate-400',
+                    : 'border border-border bg-sc-line text-sc-chip-text',
                 )}
               >
                 {processStep === 'matching' ? (
@@ -306,7 +306,7 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
                 <span
                   className={cn(
                     'text-sm block',
-                    processStep === 'extracting' ? 'font-semibold text-main' : 'text-slate-600',
+                    processStep === 'extracting' ? 'font-semibold text-main' : 'text-sc-muted',
                   )}
                 >
                   Trích xuất danh mục kỹ năng và kinh nghiệm thực tế
@@ -324,7 +324,7 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
                   'flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors',
                   processStep === 'matching'
                     ? 'border-2 border-primary bg-primary text-white shadow-xs'
-                    : 'border border-border bg-slate-100 text-slate-400',
+                    : 'border border-border bg-sc-line text-sc-chip-text',
                 )}
               >
                 3
@@ -333,7 +333,7 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
                 <span
                   className={cn(
                     'text-sm block',
-                    processStep === 'matching' ? 'font-semibold text-main' : 'text-slate-600',
+                    processStep === 'matching' ? 'font-semibold text-main' : 'text-sc-muted',
                   )}
                 >
                   Đối chiếu tiêu chuẩn thị trường & tính toán độ tương thích OKF

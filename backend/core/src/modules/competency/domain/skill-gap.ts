@@ -16,11 +16,16 @@ export interface SkillRequirement {
   minProficiency: number | null;
 }
 
+/** Where the target level comes from: a job's own min_proficiency, or the default estimate. */
+export type TargetLevelSource = 'JOB_REQUIREMENT' | 'ESTIMATED_DEFAULT';
+
 export interface SkillGap {
   skillId: number;
   skillName: string;
+  /** Best known level (assessed, else declared); null = unknown, never "level 0". */
   currentLevel: number | null;
   targetLevel: number;
+  targetLevelSource: TargetLevelSource;
   /** Jobs asking for the skill, and how many of them require it. */
   demandCount: number;
   requiredCount: number;
@@ -39,19 +44,27 @@ export const DEFAULT_TARGET_LEVEL = 3;
 export const HOURS_PER_LEVEL = 10;
 export const STUDY_HOURS_PER_WEEK = 10;
 
-/** Skills the student lacks, or holds below the highest level any job asks for. */
-export function findGaps(requirements: SkillRequirement[], studentLevels: ReadonlyMap<number, number>): SkillGap[] {
-  const bySkill = new Map<number, { gap: SkillGap; jobs: Set<string>; requiredBy: Set<string> }>();
+/**
+ * Skills the student lacks, holds at an unknown level, or holds below the highest level any job asks for.
+ * A skill whose level is unknown (null) stays a gap until it is assessed: it is not treated as level 0
+ * in the output, only kept because nothing shows the target is met.
+ */
+export function findGaps(requirements: SkillRequirement[], studentLevels: ReadonlyMap<number, number | null>): SkillGap[] {
+  const bySkill = new Map<number, { gap: SkillGap; jobs: Set<string>; requiredBy: Set<string>; explicitMax: number | null }>();
   for (const r of requirements) {
     const entry = bySkill.get(r.skillId) ?? {
       gap: {
         skillId: r.skillId, skillName: r.skillName, currentLevel: studentLevels.get(r.skillId) ?? null,
-        targetLevel: 0, demandCount: 0, requiredCount: 0, jobTitles: [],
+        targetLevel: 0, targetLevelSource: 'ESTIMATED_DEFAULT', demandCount: 0, requiredCount: 0, jobTitles: [],
       },
       jobs: new Set<string>(),
       requiredBy: new Set<string>(),
+      explicitMax: null,
     };
     entry.gap.targetLevel = Math.max(entry.gap.targetLevel, r.minProficiency ?? DEFAULT_TARGET_LEVEL);
+    if (r.minProficiency != null) entry.explicitMax = Math.max(entry.explicitMax ?? 0, r.minProficiency);
+    entry.gap.targetLevelSource = entry.explicitMax !== null && entry.explicitMax >= entry.gap.targetLevel
+      ? 'JOB_REQUIREMENT' : 'ESTIMATED_DEFAULT';
     if (!entry.jobs.has(r.jobId)) {
       entry.jobs.add(r.jobId);
       if (!entry.gap.jobTitles.includes(r.jobTitle)) entry.gap.jobTitles.push(r.jobTitle);
@@ -61,7 +74,7 @@ export function findGaps(requirements: SkillRequirement[], studentLevels: Readon
     entry.gap.requiredCount = entry.requiredBy.size;
     bySkill.set(r.skillId, entry);
   }
-  return [...bySkill.values()].map((e) => e.gap).filter((g) => (g.currentLevel ?? 0) < g.targetLevel);
+  return [...bySkill.values()].map((e) => e.gap).filter((g) => g.currentLevel === null || g.currentLevel < g.targetLevel);
 }
 
 /**
@@ -73,8 +86,10 @@ export function priorityOf(gap: SkillGap): number {
   return gap.demandCount > 1 ? base : base + 1;
 }
 
+/** Effort estimate only: an unknown level is planned from the start, it is not reported as level 0. */
 export function estimatedHours(gap: Pick<SkillGap, 'currentLevel' | 'targetLevel'>): number {
-  return (gap.targetLevel - (gap.currentLevel ?? 0)) * HOURS_PER_LEVEL;
+  const from = gap.currentLevel ?? 0;
+  return Math.max(0, gap.targetLevel - from) * HOURS_PER_LEVEL;
 }
 
 /** For a single target job every gap is wanted once, so required vs preferred alone decides. */
@@ -101,7 +116,7 @@ export function weekPlan(hours: number[]): { weekFrom: number; weekTo: number }[
 }
 
 /** Short text shown under the skill ("Cần cho việc …"). */
-export function guidanceFor(gap: SkillGap, maxTitles = 3): string {
+export function guidanceFor(gap: Pick<SkillGap, 'jobTitles'>, maxTitles = 3): string {
   const titles = gap.jobTitles.slice(0, maxTitles).join(', ');
   const more = gap.jobTitles.length > maxTitles ? ` và ${gap.jobTitles.length - maxTitles} việc khác` : '';
   return `Cần cho: ${titles}${more}`;

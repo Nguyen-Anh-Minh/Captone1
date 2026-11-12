@@ -44,3 +44,12 @@ Loading → skeleton đúng hình khối · Empty → icon + mô tả + CTA · E
 
 ## 7. Form & nội dung
 Label trên input, lỗi dưới input màu danger, nút chính bên phải. Ngày `dd/MM/yyyy`, lương `VNĐ` có phân cách nghìn. Văn bản giao diện tiếng Việt.
+
+
+## Thang kích thước theo Figma (2026-11-13, áp cho mọi trang)
+Giữ màu, bố cục, ảnh của Figma CareerIgnite (bản nhóm) nhưng thu về cỡ của web doanh nghiệp (Figma vẽ ở 1440 px với chữ 20–35 px, quá to khi dùng thật):
+- Khung nội dung `max-w-[1200px]`, lề `px-4 sm:px-6`; header cao 72 px, menu 15 px, nút 40 px (`h-10`, chữ 14 px).
+- Chữ: thân 14–15 px; phụ 12–13 px; tiêu đề trang 26 px; tiêu đề khối 20 px; tiêu đề khu 28 px; hero 52 px (Dela Gothic One).
+- Ô nhập/nút chính 44–48 px, bo 10 px; thẻ bo 16 px (`rounded-2xl`), viền `sc-input-line/40`, hover viền đậm + bóng nhẹ.
+- Màu: nền trang trong `sc-page` #F6F9FF, chính `sc-primary` #153178, tên việc `sc-title` #31318A, thanh tiến độ `sc-bar` #234088, match `sc-success-bg`/`sc-success-text`.
+- Ảnh/logo từ Figma ở `public/figma/` qua `config/figma-assets.ts` + `components/ui/figma-image.tsx` (giữ đúng crop của Figma, `scale` để thu nhỏ).

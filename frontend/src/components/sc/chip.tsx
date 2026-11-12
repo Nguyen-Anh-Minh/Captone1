@@ -28,10 +28,10 @@ export function ScChip({ label, selected = false, onSelect, showCheck = false, c
   );
 
   const classes = cn(
-    'inline-flex items-center gap-1 rounded-[16px] border-[0.5px] bg-white px-3.5 py-1.5 text-xs font-medium transition-colors',
+    'inline-flex items-center gap-1 rounded-full border bg-white px-3 py-1 text-[13px] font-medium transition-colors',
     selected
-      ? 'border-sc-primary text-sc-primary'
-      : 'border-sc-chip-text text-sc-chip-text',
+      ? 'border-sc-input-line text-sc-primary'
+      : 'border-sc-chip-text/50 text-sc-chip-text',
     interactive && 'cursor-pointer hover:border-sc-primary hover:text-sc-primary select-none',
     className,
   );

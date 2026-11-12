@@ -1,23 +1,25 @@
-import { Body, Controller, Get, HttpCode, Param, ParseIntPipe, Post, Put, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Put, Query } from '@nestjs/common';
 import { AuthUser, CurrentUser, Roles } from '../../common/auth';
 import { RoleCode } from '../users/entities/user.entity';
 import { CompetencyService } from './competency.service';
-import { RoadmapQuery, UpdateRoadmapItemDto } from './dto/roadmap.dto';
+import { LearningPlanQuery, RoadmapQuery, UpdateProgressDto } from './dto/roadmap.dto';
 
-/** ST-12 learning roadmap of the signed-in student. */
+/** ST-12 learning roadmap of the signed-in student, always computed from the current CV. */
 @Roles(RoleCode.STUDENT)
 @Controller('students/me/roadmap')
 export class CompetencyController {
   constructor(private readonly svc: CompetencyService) {}
 
   @Get()
-  mine(@CurrentUser() u: AuthUser, @Query() q: RoadmapQuery) { return this.svc.mine(u.id, q.jobId); }
+  mine(@CurrentUser() u: AuthUser, @Query() q: RoadmapQuery) { return this.svc.roadmap(u.id, q.jobId); }
 
-  @Post('refresh') @HttpCode(200)
-  refresh(@CurrentUser() u: AuthUser, @Query() q: RoadmapQuery) { return this.svc.refresh(u.id, q.jobId); }
+  @Put('skills/:skillId/progress')
+  progress(@CurrentUser() u: AuthUser, @Param('skillId', ParseIntPipe) skillId: number, @Body() dto: UpdateProgressDto) {
+    return this.svc.setProgress(u.id, skillId, dto.status);
+  }
 
-  @Put('items/:id')
-  updateItem(@CurrentUser() u: AuthUser, @Param('id', ParseIntPipe) id: number, @Body() dto: UpdateRoadmapItemDto) {
-    return this.svc.updateItem(u.id, String(id), dto.status);
+  @Get('skills/:skillId/plan')
+  plan(@Param('skillId', ParseIntPipe) skillId: number, @Query() q: LearningPlanQuery) {
+    return this.svc.learningPlan(skillId, q.targetLevel);
   }
 }

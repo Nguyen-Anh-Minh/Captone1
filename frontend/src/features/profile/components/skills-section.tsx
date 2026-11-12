@@ -1,15 +1,21 @@
 'use client';
 
-import { useState } from 'react';
-import { Award, FileCheck2, Trash2 } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Award, X } from 'lucide-react';
 import { EmptyState } from '@/components/feedback/states';
 import { useToast } from '@/components/feedback/toast';
 import { ConfirmDialog } from '@/components/ui/dialog';
+import { ScCard } from '@/components/sc/card';
 import { useRemoveSkill } from '../api/profile-api';
 import type { StudentSkill } from '../types';
 import { formatYears } from '../utils/skills';
 
-export function SkillsSection({ skills, hasParsedCv }: { skills: StudentSkill[]; hasParsedCv: boolean }) {
+export function SkillsSection({ skills, hasParsedCv, skillExtra, summary }: {
+  skills: StudentSkill[];
+  hasParsedCv: boolean;
+  skillExtra?: (skillId: number) => ReactNode;
+  summary?: ReactNode;
+}) {
   const remove = useRemoveSkill();
   const toast = useToast();
   const [pending, setPending] = useState<StudentSkill | null>(null);
@@ -24,43 +30,39 @@ export function SkillsSection({ skills, hasParsedCv }: { skills: StudentSkill[];
   }
 
   return (
-    <section className="space-y-4 rounded-card border border-border bg-surface p-6">
-      <div className="border-b border-border pb-3">
-        <h2 className="text-base font-semibold text-main">Kỹ năng trong hồ sơ</h2>
-        <p className="mt-0.5 text-xs text-muted">
-          Kỹ năng được đồng bộ tự động từ CV đã phân tích.
-        </p>
+    <ScCard className="p-5">
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 className="text-[16px] font-bold text-sc-primary">Kỹ năng ({skills.length})</h2>
+        {summary && <span className="text-[12px] text-sc-muted">{summary}</span>}
       </div>
+      <p className="mt-0.5 text-[12px] text-sc-muted">Lấy từ CV. Có trong CV chưa có nghĩa là đã được đánh giá trình độ.</p>
 
       {skills.length === 0 ? (
         <EmptyState
-          icon={<Award className="h-6 w-6" strokeWidth={1.5} />}
+          className="mt-3 p-5"
+          icon={<Award className="h-5 w-5" strokeWidth={1.5} />}
           title={hasParsedCv ? 'CV chưa có kỹ năng nhận diện được' : 'Chưa có CV đã phân tích'}
-          description={hasParsedCv
-            ? 'Không tìm thấy kỹ năng trong các mục kỹ năng/ngoại ngữ của CV.'
-            : 'Danh sách kỹ năng sẽ trống cho đến khi bạn tải CV lên và AI phân tích thành công.'}
+          description={hasParsedCv ? 'Không tìm thấy kỹ năng trong CV.' : 'Tải CV lên để hiện kỹ năng.'}
         />
       ) : (
-        <ul className="divide-y divide-border/70">
+        <ul className="mt-3 max-h-[420px] divide-y divide-sc-line overflow-y-auto pr-1">
           {skills.map((s) => (
-            <li key={s.id} className="flex items-center justify-between gap-4 py-3">
-              <div className="space-y-0.5 min-w-0">
-                <span className="font-semibold text-main text-sm block truncate">{s.name}</span>
-                {formatYears(s.years) && <span className="text-xs text-muted block">{formatYears(s.years)}</span>}
-                <span className="text-xs text-muted inline-flex items-center gap-1">
-                  {s.sourceCvVersionId ? <><FileCheck2 className="h-3 w-3" /> Có trong CV</> : 'Nguồn chưa được xác minh'}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3 shrink-0">
+            <li key={s.id} className="group flex items-center justify-between gap-2 py-2">
+              <span className="min-w-0 truncate text-[14px] font-medium text-sc-ink">
+                {s.name}
+                {formatYears(s.years) && <span className="ml-1.5 text-[12px] font-normal text-sc-muted">{formatYears(s.years)}</span>}
+              </span>
+              <span className="flex shrink-0 items-center gap-1.5">
+                {skillExtra?.(s.id)}
                 <button
+                  type="button"
                   onClick={() => setPending(s)}
-                  className="rounded-control p-1 text-muted hover:bg-slate-100 hover:text-danger transition-colors cursor-pointer"
+                  className="rounded-full p-1 text-sc-chip-text opacity-0 transition hover:bg-sc-error-bg hover:text-sc-danger-text focus-visible:opacity-100 group-hover:opacity-100"
                   aria-label={`Xoá ${s.name}`}
                 >
-                  <Trash2 className="h-4 w-4" strokeWidth={1.5} />
+                  <X className="h-3.5 w-3.5" strokeWidth={2} />
                 </button>
-              </div>
+              </span>
             </li>
           ))}
         </ul>
@@ -82,6 +84,6 @@ export function SkillsSection({ skills, hasParsedCv }: { skills: StudentSkill[];
         onConfirm={confirmRemove}
         onCancel={() => setPending(null)}
       />
-    </section>
+    </ScCard>
   );
 }

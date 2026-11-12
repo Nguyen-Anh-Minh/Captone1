@@ -39,12 +39,12 @@ export function ApplicantDetail({ jobId, applicationId }: { jobId: string | null
   } else {
     const a = query.data;
     body = (
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div className="space-y-5">
           <ProfileHeader applicant={a} />
           <CandidateProfile applicant={a} />
           <ScCard className="p-5 sm:p-6">
-            <h2 className="text-base font-bold text-sc-ink">Thư giới thiệu</h2>
+            <h2 className="text-[18px] font-bold text-sc-primary">Thư giới thiệu</h2>
             {a.coverLetter ? (
               <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-sc-ink">{a.coverLetter}</p>
             ) : (
@@ -60,7 +60,7 @@ export function ApplicantDetail({ jobId, applicationId }: { jobId: string | null
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-[1200px] px-4 pb-24 pt-8 sm:px-6">
       <Link href={back} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-sc-primary hover:underline">
         <ArrowLeft className="h-4 w-4" />
         Quay lại danh sách ứng viên
@@ -80,7 +80,7 @@ function ProfileHeader({ applicant: a }: { applicant: Detail }) {
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-extrabold text-sc-ink">{name}</h1>
+            <h1 className="text-[22px] font-bold text-sc-primary">{name}</h1>
             <ScBadge kind={applicationBadgeKind(a.status)} icon={null}>
               {statusLabel('application', a.status)}
             </ScBadge>
@@ -118,7 +118,7 @@ function CandidateProfile({ applicant: a }: { applicant: Detail }) {
   return (
     <ScCard className="p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-base font-bold text-sc-ink">Hồ sơ & CV</h2>
+        <h2 className="text-[18px] font-bold text-sc-primary">Hồ sơ & CV</h2>
         {a.cv && (
           <a
             href={a.cv.downloadUrl}
@@ -168,7 +168,7 @@ function Interviews({ applicant: a }: { applicant: Detail }) {
     <>
       {list.length > 0 && (
         <ScCard className="p-5 sm:p-6">
-          <h2 className="text-base font-bold text-sc-ink">Lịch phỏng vấn</h2>
+          <h2 className="text-[18px] font-bold text-sc-primary">Lịch phỏng vấn</h2>
           <ul className="mt-3 space-y-2.5">
             {list.map((i) => (
               <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-sc-line px-3.5 py-3 text-[13px]">
@@ -249,7 +249,7 @@ function StatusActions({ applicant: a }: { applicant: Detail }) {
   return (
     <>
       <ScCard className="p-5 sm:p-6">
-        <h2 className="text-base font-bold text-sc-ink">Cập nhật trạng thái</h2>
+        <h2 className="text-[18px] font-bold text-sc-primary">Cập nhật trạng thái</h2>
         {a.allowedTransitions.length === 0 ? (
           <p className="mt-2 text-sm text-sc-muted">Hồ sơ đã ở trạng thái cuối, không thể thay đổi thêm.</p>
         ) : (
@@ -332,7 +332,7 @@ function InterviewForm({ applicationId }: { applicationId: string }) {
   return (
     <ScCard className="p-5 sm:p-6">
       <form onSubmit={submit} noValidate>
-        <h2 className="text-base font-bold text-sc-ink">Đặt lịch phỏng vấn</h2>
+        <h2 className="text-[18px] font-bold text-sc-primary">Đặt lịch phỏng vấn</h2>
 
         <ScField label="Ngày phỏng vấn" htmlFor="interview-date" className="mt-4 max-w-xs">
           <ScInput id="interview-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} />
@@ -415,7 +415,7 @@ function OtherApplicants({ jobId, currentId }: { jobId: string; currentId: strin
   return (
     <aside className="lg:sticky lg:top-24 lg:self-start">
       <ScCard className="p-5">
-        <h2 className="text-sm font-bold text-sc-ink">Ứng viên khác cho vị trí này</h2>
+        <h2 className="text-[15px] font-bold text-sc-ink">Ứng viên khác cho vị trí này</h2>
         {others.length === 0 ? (
           <p className="mt-3 text-xs text-sc-muted">Chưa có ứng viên khác.</p>
         ) : (

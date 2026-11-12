@@ -6,6 +6,7 @@ import { Info, Plus, X } from 'lucide-react';
 import { useToast } from '@/components/feedback/toast';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
+import { FIGMA } from '@/config/figma-assets';
 import { ScField, ScInput, ScSelect, ScTextarea } from '@/components/sc/field';
 import { cn } from '@/utils/cn';
 import { useSaveJob, useSkillCatalog } from '../api/employer-jobs-api';
@@ -54,10 +55,10 @@ export function JobForm({ jobId, initial = EMPTY_JOB_FORM }: Props) {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <ScCard className="p-5 sm:p-6">
         <form onSubmit={onSubmit} noValidate>
-          <h2 className="text-base font-bold text-sc-ink">Nhu cầu tuyển dụng</h2>
+          <h2 className="text-[18px] font-bold text-sc-primary">Nhu cầu tuyển dụng</h2>
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Labeled label="Vị trí chuyên môn" id="title" error={errors.title}>
@@ -133,22 +134,16 @@ export function JobForm({ jobId, initial = EMPTY_JOB_FORM }: Props) {
       </ScCard>
 
       <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-        <ScCard className="flex flex-col items-center gap-4 p-6 text-center">
-          <svg viewBox="0 0 200 120" className="w-full max-w-[220px]" aria-hidden="true">
-            <rect x="0" y="96" width="200" height="24" fill="#153178" opacity="0.9" />
-            <rect x="18" y="52" width="26" height="44" fill="#D0E7FF" />
-            <rect x="52" y="36" width="30" height="60" fill="#FFFFFF" stroke="#E0E0E0" />
-            <rect x="90" y="58" width="24" height="38" fill="#D0E7FF" />
-            <rect x="122" y="28" width="34" height="68" fill="#FFFFFF" stroke="#E0E0E0" />
-            <rect x="164" y="62" width="22" height="34" fill="#D0E7FF" />
-            <circle cx="100" cy="70" r="7" fill="#F2C9A9" />
-            <path d="M88 96 C88 82 94 78 100 78 C106 78 112 82 112 96 Z" fill="#153178" />
-          </svg>
-          <h3 className="text-sm font-bold text-sc-ink">Tuyển đúng người, nhanh hơn</h3>
+        <ScCard className="overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static illustration exported from the Figma file */}
+          <img src={FIGMA.illustration} alt="" className="h-[360px] w-full object-cover" />
+          <div className="space-y-2 p-5">
+          <h3 className="text-[15px] font-bold text-sc-ink">Tuyển đúng người, nhanh hơn</h3>
           <p className="text-xs leading-relaxed text-sc-muted">
             Chọn đủ kỹ năng bắt buộc để hệ thống chấm độ phù hợp và xếp hạng ứng viên chính xác hơn. Tin mới được Admin
             duyệt trước khi hiển thị.
           </p>
+          </div>
         </ScCard>
         <div className="flex items-start gap-2 rounded-[8px] bg-sc-surface/40 p-3 text-xs leading-relaxed text-sc-ink">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sc-primary" strokeWidth={1.8} />
