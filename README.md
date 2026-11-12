@@ -1,10 +1,8 @@
-# SSCIP – Smart Student Career & Internship Platform
+# Smart Career & Internship Platform
 
-Capstone **C1SE.100** – Đại học Duy Tân. Nền tảng giúp sinh viên tìm thực tập/fresher:
+Nền tảng giúp sinh viên tìm thực tập/fresher:
 tải CV → AI đọc CV và chuẩn hoá kỹ năng → đánh giá kỹ năng → lộ trình học → tìm việc theo Match Score → ứng tuyển → phỏng vấn.
 Nhà tuyển dụng đăng tin và sàng lọc ứng viên; Admin duyệt công ty, kiểm duyệt tin và xem thống kê.
-
-Giao diện dựng theo file Figma của nhóm (CareerIgnite).
 
 ## Kiến trúc
 
@@ -130,15 +128,6 @@ Mọi truy cập OKF đi qua `backend/ai/app/adapters/okf/adapter.py`; hợp đ�
 | `http` | POST dữ liệu vào `OKF_URL` |
 | `python` | Import OKF như package: `OKF_PYTHON_ENTRY=package.module:function` |
 
-## Chưa làm / còn mở
-
-- Kết nối OKF thật (đang dùng stub).
-- Admin duyệt bộ câu đánh giá do AI soạn (`reviewed_at`); bộ câu C# cần nhóm/giảng viên duyệt nội dung.
-- Gửi e-mail thật (xác thực e-mail đang ghi link vào log Core), Google OAuth, nhắc lịch phỏng vấn + Google Calendar.
-- OpenSearch / tìm kiếm ngữ nghĩa, xu hướng kỹ năng (`/skill-trends` còn dữ liệu mẫu), luyện phỏng vấn (Mock Interview).
-
-Thư mục `db/` là schema PostgreSQL cũ, **không còn dùng**; schema hiện tại do TypeORM migrations quản lý.
-
 ## Tài liệu
 
 | File | Nội dung |
@@ -149,10 +138,10 @@ Thư mục `db/` là schema PostgreSQL cũ, **không còn dùng**; schema hiện
 | `docs/FEATURE_MAP.md` | Route ↔ API ↔ module |
 | `docs/BUSINESS_RULES.md` | Trạng thái CV / Job / Application / Company, phân quyền |
 | `docs/DATABASE_CONVENTIONS.md` | Quy ước DB và migration |
-| `docs/DESIGN_SYSTEM.md` | Màu, font, kích thước theo Figma |
+| `docs/DESIGN_SYSTEM.md` | Màu, font, kích thước giao diện |
 | `docs/CODE_CONVENTIONS.md`, `docs/TESTING_AND_QUALITY.md` | Quy ước code, kiểm thử |
 | `docs/OPEN_DECISIONS.md` | Câu hỏi còn mở |
-| `PHAN_CONG.md` | Phân công theo màn hình Figma |
+| `PHAN_CONG.md` | Phân công công việc trong nhóm |
 
 ## Phân công (Team Plan)
 
