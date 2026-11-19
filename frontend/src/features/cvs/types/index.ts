@@ -67,3 +67,12 @@ export interface CvAnalysisReport {
   matchingJobsCount: number;
 }
 
+
+/** One time an employer opened the student's CV file through an application (GET /cvs/access-log). */
+export interface CvAccessEntry {
+  at: string;
+  versionNo: number;
+  cvName: string;
+  jobTitle: string | null;
+  companyName: string | null;
+}

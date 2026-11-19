@@ -4,6 +4,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import * as amqp from 'amqplib';
 import { Repository } from 'typeorm';
 import { OutboxEvent } from './outbox-event.entity';
+import { nextRetry, RETRY_DELAYS_MS, RETRY_HEADER, retryQueueName } from './retry-policy';
 
 export const EXCHANGE = 'sscip.events';
 type Handler = (payload: Record<string, any>) => Promise<void>;
@@ -53,11 +54,19 @@ export class MessagingService implements OnModuleDestroy {
     }
   }
 
-  /** Subscribe a durable queue (with dead-letter queue) to a routing key. */
+  /**
+   * Subscribe a durable queue (with dead-letter queue) to a routing key. A failed message is retried after
+   * 30 s, 2 min and 10 min through TTL queues (retry-policy.ts), then dead-lettered.
+   */
   async subscribe(queue: string, routingKey: string, handler: Handler) {
     try {
       const ch = await this.channel();
       await ch.assertQueue(`${queue}.dlq`, { durable: true });
+      for (let attempt = 1; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+        await ch.assertQueue(retryQueueName(queue, attempt), {
+          durable: true, messageTtl: RETRY_DELAYS_MS[attempt - 1], deadLetterExchange: '', deadLetterRoutingKey: queue,
+        });
+      }
       await ch.assertQueue(queue, { durable: true, deadLetterExchange: '', deadLetterRoutingKey: `${queue}.dlq` });
       await ch.bindQueue(queue, EXCHANGE, routingKey);
       await ch.consume(queue, async (msg) => {
@@ -66,8 +75,15 @@ export class MessagingService implements OnModuleDestroy {
           await handler(JSON.parse(msg.content.toString()));
           ch.ack(msg);
         } catch (e) {
-          this.log.error(`${queue} handler failed: ${(e as Error).message}`);
-          ch.nack(msg, false, false); // -> DLQ
+          const attempt = nextRetry(msg.properties.headers?.[RETRY_HEADER]);
+          if (attempt === null) {
+            this.log.error(`${queue} handler gave up: ${(e as Error).message}`);
+            ch.nack(msg, false, false); // -> DLQ
+            return;
+          }
+          this.log.warn(`${queue} handler failed (${(e as Error).message}); retry ${attempt}`);
+          ch.sendToQueue(retryQueueName(queue, attempt), msg.content, { persistent: true, headers: { [RETRY_HEADER]: attempt } });
+          ch.ack(msg);
         }
       });
     } catch (e) {
@@ -84,7 +100,8 @@ export class MessagingService implements OnModuleDestroy {
       if (!pending.length) return;
       const ch = await this.channel();
       for (const ev of pending) {
-        ch.publish(EXCHANGE, ev.eventType, Buffer.from(JSON.stringify({ eventId: ev.eventId, ...ev.payload })), {
+        // occurredAt: when the business change happened, so consumers can log the queue wait (P6).
+        ch.publish(EXCHANGE, ev.eventType, Buffer.from(JSON.stringify({ eventId: ev.eventId, occurredAt: ev.createdAt, ...ev.payload })), {
           persistent: true, messageId: ev.eventId, type: ev.eventType,
         });
         await this.outbox.update(ev.id, { status: 'SENT', sentAt: new Date(), attempts: ev.attempts + 1 });

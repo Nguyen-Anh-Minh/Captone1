@@ -8,6 +8,7 @@ import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
 import { ProfileService } from '../profile/profile.service';
 import { CvsService } from './cvs.service';
 import { MAX_CV_BYTES } from './domain/cv-file-policy';
+import { CvAccessLog } from './entities/cv-access-log.entity';
 import { Cv, CvVersion } from './entities/cv.entity';
 
 const pdf = (size = 1000) =>
@@ -40,6 +41,7 @@ describe('CvsService.upload', () => {
       profiles as unknown as ProfileService,
       cvs as unknown as Repository<Cv>,
       {} as Repository<CvVersion>,
+      { insert: jest.fn() } as unknown as Repository<CvAccessLog>,
       {} as AiClient,
     );
   });
@@ -80,10 +82,12 @@ describe('CvsService.upload', () => {
 describe('CvsService reads never expose the storage key', () => {
   const version = { id: 'v1', cvId: 'cv1', versionNo: 1, storageKey: 'cv/s1/secret', parseStatus: 'PARSED' } as CvVersion;
   let signedUrl: jest.Mock;
+  let accessLogs: { insert: jest.Mock };
   let service: CvsService;
 
   beforeEach(() => {
     signedUrl = jest.fn().mockResolvedValue('https://signed.example/5min');
+    accessLogs = { insert: jest.fn() };
     const cvs = {
       find: jest.fn().mockResolvedValue([{ id: 'cv1', studentId: 's1', versions: [version] }]),
       findOneBy: jest.fn().mockResolvedValue({ id: 'cv1', studentId: 's1' }),
@@ -94,6 +98,7 @@ describe('CvsService reads never expose the storage key', () => {
       {} as ProfileService,
       cvs as unknown as Repository<Cv>,
       { findOneBy: jest.fn().mockResolvedValue(version) } as unknown as Repository<CvVersion>,
+      accessLogs as unknown as Repository<CvAccessLog>,
       {} as AiClient,
     );
   });
@@ -108,6 +113,9 @@ describe('CvsService reads never expose the storage key', () => {
     const out = await service.version('s1', 'cv1', 'v1');
     expect(out).not.toHaveProperty('storageKey');
     expect(out.downloadUrl).toBe('https://signed.example/5min');
+    expect(accessLogs.insert).toHaveBeenCalledWith(expect.objectContaining({
+      cvVersionId: 'v1', actorUserId: 's1', actorRole: 'STUDENT', purpose: 'OWNER_DOWNLOAD',
+    }));
     expect(signedUrl).toHaveBeenCalledWith('cv/s1/secret');
   });
 });

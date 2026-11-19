@@ -1,9 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { QueryFailedError, Repository } from 'typeorm';
-import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
 import { JobsService } from '../jobs/jobs.service';
 import { SkillsService } from '../skills/skills.service';
+import { AiJobsService } from './ai-jobs.service';
 import { AssessmentService } from './assessment.service';
 import { CvScopeService } from './cv-scope.service';
 import { LearningStatus, planRoadmap, RoadmapItem } from './domain/roadmap-plan';
@@ -13,9 +13,6 @@ import { LearningPlanContent, LearningProgress, SkillLearningPlan } from './enti
 
 const isDuplicateKey = (e: unknown) =>
   e instanceof QueryFailedError && (e.driverError as { code?: string } | undefined)?.code === 'ER_DUP_ENTRY';
-
-/** One AI plan per skill and level; two model calls at most, so give it time. */
-const PLAN_TIMEOUT_MS = 150_000;
 
 /**
  * ST-12 learning roadmap, computed on every read from the current CV, assessed levels and what open jobs
@@ -29,7 +26,7 @@ export class CompetencyService {
     private readonly scope: CvScopeService,
     private readonly assessments: AssessmentService,
     private readonly skills: SkillsService,
-    private readonly ai: AiClient,
+    private readonly aiJobs: AiJobsService,
     @InjectRepository(LearningProgress) private readonly progress: Repository<LearningProgress>,
     @InjectRepository(SkillLearningPlan) private readonly plans: Repository<SkillLearningPlan>,
   ) {}
@@ -86,24 +83,33 @@ export class CompetencyService {
     return { skillId, status };
   }
 
-  /** Shared AI plan for a skill and target level, generated once and reused. */
+  /**
+   * Shared AI plan for a skill and target level, generated once and reused. Generation runs in the background
+   * (CV_PIPELINE_PLAN P3): until it is stored the answer is `PREPARING` and the client asks again.
+   */
   async learningPlan(skillId: number, targetLevel: number) {
     const cached = await this.plans.findOneBy({ skillId, targetLevel });
     if (cached) return this.planView(cached);
     const skill = await this.skills.findActive(skillId);
     if (!skill) throw new NotFoundException('Unknown skill');
-    const generated = await this.ai.post<{ plan: LearningPlanContent; model: string }>(
-      '/internal/ai/learning-plan', { skillName: skill.canonicalName, category: skill.category, targetLevel }, PLAN_TIMEOUT_MS,
-    );
-    try {
-      return this.planView(await this.plans.save(this.plans.create({
-        skillId, targetLevel, content: generated.plan, generatedBy: generated.model.slice(0, 80),
-      })));
-    } catch (e) {
-      const winner = isDuplicateKey(e) ? await this.plans.findOneBy({ skillId, targetLevel }) : null;
-      if (!winner) throw e;
-      return this.planView(winner);
+    const state = await this.aiJobs.request('LEARNING_PLAN', `${skillId}:${targetLevel}`, 'learning.plan.requested',
+      { skillId, targetLevel, skillName: skill.canonicalName, category: skill.category });
+    if (state.status === 'FAILED') throw new ServiceUnavailableException(state.error);
+    return state;
+  }
+
+  /** Event `learning.plan.generated`. A plan stored meanwhile (duplicate key) wins. */
+  async onPlanGenerated(e: { jobId: string; skillId: number; targetLevel: number; plan: LearningPlanContent; model: string }) {
+    if (!(await this.plans.findOneBy({ skillId: e.skillId, targetLevel: e.targetLevel }))) {
+      try {
+        await this.plans.save(this.plans.create({
+          skillId: e.skillId, targetLevel: e.targetLevel, content: e.plan, generatedBy: e.model.slice(0, 80),
+        }));
+      } catch (err) {
+        if (!isDuplicateKey(err)) throw err;
+      }
     }
+    await this.aiJobs.complete(e.jobId);
   }
 
   private planView(p: SkillLearningPlan) {

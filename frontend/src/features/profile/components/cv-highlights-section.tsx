@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { Award, BadgeCheck, Briefcase, FileUp, FolderGit2, GraduationCap, Languages, Sparkles, UserRound, Users } from 'lucide-react';
+import { Award, BadgeCheck, Briefcase, FileUp, FolderGit2, GraduationCap, Languages, Loader2, Sparkles, UserRound, Users } from 'lucide-react';
 import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { ScCard } from '@/components/sc/card';
 import { useCvHighlights } from '../api/profile-api';
@@ -33,14 +33,23 @@ export function CvHighlightsColumn({ cvVersionId, ownSummary }: { cvVersionId: s
   if (query.isPending) {
     return (
       <ScCard className="p-6">
-        <p className="mb-3 text-[13px] text-sc-muted">Đang đọc CV (lần đầu có thể mất khoảng 30 giây)…</p>
         <LoadingSkeleton rows={3} />
       </ScCard>
     );
   }
   if (query.isError) return <ErrorState title="Chưa đọc được thông tin từ CV" message={query.error.message} onRetry={() => query.refetch()} />;
   if (!query.data.highlights) return <ScCard className="p-6 text-[14px] text-sc-muted">CV đang được phân tích, vui lòng quay lại sau.</ScCard>;
-  return <HighlightsCards h={query.data.highlights} ownSummary={ownSummary} />;
+  return (
+    <>
+      {query.data.status === 'PENDING' && (
+        <p className="mb-4 flex items-center gap-2 rounded-xl bg-sc-info-bg px-4 py-2.5 text-[13px] text-sc-primary" role="status">
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          AI đang sắp xếp lại nội dung CV ở nền; bản tóm tắt bên dưới sẽ tự cập nhật khi xong.
+        </p>
+      )}
+      <HighlightsCards h={query.data.highlights} ownSummary={ownSummary} />
+    </>
+  );
 }
 
 function HighlightsCards({ h, ownSummary }: { h: CvHighlights; ownSummary: string | null }) {
@@ -149,7 +158,7 @@ function HighlightsCards({ h, ownSummary }: { h: CvHighlights; ownSummary: strin
         <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
         {h.source === 'AI'
           ? 'Thông tin quét tự động từ CV hiện tại: AI sắp xếp lại nội dung CV, không thêm thông tin mới. Hãy kiểm tra lại với CV gốc.'
-          : 'Thông tin trích theo từng dòng của CV hiện tại.'}
+          : 'Thông tin trích theo từng dòng của CV hiện tại (thông tin liên hệ và người tham chiếu được ẩn).'}
       </p>
     </div>
   );

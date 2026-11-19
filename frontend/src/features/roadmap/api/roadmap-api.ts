@@ -33,14 +33,29 @@ export function useSetProgress() {
   });
 }
 
-/** AI learning plan, generated once per skill and level by the server; loaded only when the student opens it. */
+/** While the server generates the plan in the background (HTTP 202). */
+export interface PlanPreparing { status: 'PREPARING'; jobId: string }
+
+export const isPreparing = (v: unknown): v is PlanPreparing =>
+  typeof v === 'object' && v !== null && (v as { status?: unknown }).status === 'PREPARING';
+
+/** Polling while preparing: every 5 s, for at most 6 minutes (the server retries Gemini for ~13 min at worst). */
+const PREPARING_POLL_MS = 5000;
+const PREPARING_MAX_POLLS = 72;
+
+/**
+ * AI learning plan, generated once per skill and level by the server in the background; loaded only when the
+ * student opens it. Until it exists the server answers PREPARING and the query polls.
+ */
 export function useLearningPlan(skillId: number, targetLevel: number, enabled: boolean) {
   return useQuery({
     queryKey: roadmapKeys.plan(skillId, targetLevel),
-    queryFn: () => apiClient<LearningPlan>(`/students/me/roadmap/skills/${skillId}/plan?targetLevel=${targetLevel}`),
+    queryFn: () => apiClient<LearningPlan | PlanPreparing>(`/students/me/roadmap/skills/${skillId}/plan?targetLevel=${targetLevel}`),
     enabled,
     retry: false,
     staleTime: Infinity,
+    refetchInterval: (query) =>
+      isPreparing(query.state.data) && query.state.dataUpdateCount < PREPARING_MAX_POLLS ? PREPARING_POLL_MS : false,
   });
 }
 

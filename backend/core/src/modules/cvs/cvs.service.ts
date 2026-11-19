@@ -4,13 +4,15 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { createHash, randomUUID } from 'crypto';
-import { DataSource, IsNull, Repository } from 'typeorm';
+import { DataSource, IsNull, LessThan, Repository } from 'typeorm';
 import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
 import { enqueueEvent } from '../../infrastructure/messaging/outbox';
 import { StorageService } from '../../infrastructure/storage/storage.service';
 import { ProfileService } from '../profile/profile.service';
 import { User } from '../users/entities/user.entity';
 import { cvFileProblem, detectCvMimeType } from './domain/cv-file-policy';
+import { docxProblem } from './domain/docx-inspection';
+import { CvAccessLog, CvAccessPurpose } from './entities/cv-access-log.entity';
 import { Cv, CvVersion } from './entities/cv.entity';
 
 interface ExtractedSkill {
@@ -41,6 +43,15 @@ export interface CvHighlights {
   languages: string[];
 }
 
+/** READY: AI result; PENDING: being built in the background; FAILED / SKIPPED: rule-based view only. */
+export type HighlightsStatus = 'READY' | 'PENDING' | 'FAILED' | 'SKIPPED';
+
+const DOCX_MESSAGES: Record<string, string> = {
+  NOT_A_DOCX: 'Tệp không phải tài liệu Word (.docx) hợp lệ. Vui lòng xuất lại CV từ Word hoặc Google Docs.',
+  TOO_MANY_ENTRIES: 'Tệp DOCX có cấu trúc bất thường (quá nhiều thành phần). Vui lòng xuất lại CV hoặc dùng PDF.',
+  EXPANDS_TOO_MUCH: 'Tệp DOCX khi giải nén quá lớn (trên 50 MB). Vui lòng nén ảnh trong CV hoặc dùng PDF.',
+};
+
 interface CvProfileData {
   versionId: string;
   status: string;
@@ -62,6 +73,7 @@ export class CvsService {
     private readonly profiles: ProfileService,
     @InjectRepository(Cv) private readonly cvs: Repository<Cv>,
     @InjectRepository(CvVersion) private readonly versions: Repository<CvVersion>,
+    @InjectRepository(CvAccessLog) private readonly accessLogs: Repository<CvAccessLog>,
     private readonly ai: AiClient,
   ) {}
 
@@ -150,6 +162,8 @@ export class CvsService {
       throw new UnsupportedMediaTypeException('Không nhận diện được tệp. Vui lòng chọn PDF hoặc DOCX hợp lệ, không chỉ đổi tên phần mở rộng.');
     }
     const mimeType = detectCvMimeType(file)!;
+    const docx = mimeType === 'application/pdf' ? null : docxProblem(file.buffer);
+    if (docx) throw new UnsupportedMediaTypeException(DOCX_MESSAGES[docx]);
 
     const storageKey = `cv/${studentId}/${randomUUID()}`; // never derived from the user's file name
     await this.storage.put(storageKey, file.buffer, mimeType);
@@ -177,7 +191,52 @@ export class CvsService {
     await this.owned(studentId, cvId);
     const v = await this.versions.findOneBy({ id: versionId, cvId });
     if (!v) throw new NotFoundException();
-    return { ...withoutStorageKey(v), downloadUrl: await this.storage.signedUrl(v.storageKey) };
+    return { ...withoutStorageKey(v), downloadUrl: await this.downloadUrlFor(v, { userId: studentId, role: 'STUDENT' }, 'OWNER_DOWNLOAD') };
+  }
+
+  /**
+   * Signed 5-minute link (ADR-08) after the caller's ownership check, recorded in cv_access_logs (S6).
+   * null once the file was deleted by the retention job.
+   */
+  async downloadUrlFor(version: CvVersion, actor: { userId: string; role: 'STUDENT' | 'BUSINESS' | 'ADMIN' },
+    purpose: CvAccessPurpose, applicationId: string | null = null): Promise<string | null> {
+    if (version.purgedAt) return null;
+    await this.accessLogs.insert({ cvVersionId: version.id, actorUserId: actor.userId, actorRole: actor.role, purpose, applicationId });
+    return this.storage.signedUrl(version.storageKey);
+  }
+
+  /**
+   * "Ai đã xem CV của tôi" (S6, CV_PIPELINE_PLAN D5): who opened the student's CV files through an application.
+   * Read-only report joining application/job/company names; the student's own downloads are not listed.
+   */
+  async accessLog(studentId: string) {
+    const rows: { at: Date; versionNo: number; cvName: string; jobTitle: string | null; companyName: string | null }[] = await this.ds.query(
+      `SELECT l.created_at AS at, v.version_no AS versionNo, c.name AS cvName, j.title AS jobTitle, co.name AS companyName
+         FROM cv_access_logs l
+         JOIN cv_versions v ON v.id = l.cv_version_id
+         JOIN cvs c ON c.id = v.cv_id
+         LEFT JOIN applications a ON a.id = l.application_id
+         LEFT JOIN job_postings j ON j.id = a.job_id
+         LEFT JOIN companies co ON co.id = j.company_id
+        WHERE c.student_id = ? AND l.purpose = 'APPLICATION_REVIEW'
+        ORDER BY l.created_at DESC LIMIT 50`, [studentId]);
+    return rows.map((r) => ({ ...r, versionNo: Number(r.versionNo) }));
+  }
+
+  /** Versions of CVs deleted before `before` whose file still exists (retention candidates, S6). */
+  expiredVersions(before: Date, limit = 100) {
+    return this.versions.find({
+      where: { purgedAt: IsNull(), cv: { deletedAt: LessThan(before) } }, relations: { cv: true }, take: limit,
+    });
+  }
+
+  /** Deletes the file; the AI Service drops the text extracted from it on `cv.purged`. Metadata stays. */
+  async purgeVersion(version: CvVersion) {
+    await this.storage.delete(version.storageKey);
+    await this.ds.transaction(async (em) => {
+      await em.getRepository(CvVersion).update(version.id, { purgedAt: new Date() });
+      await enqueueEvent(em, 'cv.purged', { cvVersionId: version.id });
+    });
   }
 
   async extractedSkills(studentId: string, cvId: string, versionId: string) {
@@ -185,6 +244,12 @@ export class CvsService {
     const version = await this.versions.findOneBy({ id: versionId, cvId });
     if (!version) throw new NotFoundException();
     return this.ai.get<CvSkillExtraction>(`/internal/ai/cv-versions/${encodeURIComponent(versionId)}/extracted-skills`);
+  }
+
+  /** Skill ids the parser found in a version (pre-warm of question banks). Empty unless PARSED. */
+  async parsedSkillIds(versionId: string): Promise<number[]> {
+    const extraction = await this.ai.get<CvSkillExtraction>(`/internal/ai/cv-versions/${encodeURIComponent(versionId)}/extracted-skills`);
+    return extraction.status === 'PARSED' ? extraction.skills.map((skill) => skill.id) : [];
   }
 
   /** Auto-imports the factual sections and skill presence from a successfully parsed CV version. */
@@ -199,17 +264,19 @@ export class CvsService {
 
   /**
    * Highlights of the CV currently synced into the profile; none once that CV is deleted. A new CV is a new
-   * version, so its highlights replace the old ones. The owner's name is sent only to mask it.
+   * version, so its highlights replace the old ones. Built in the background (P1): this only reads them, and
+   * `status: PENDING` means the AI version is still coming (the rule-based one is returned meanwhile).
+   * The owner's name is sent only to mask it.
    */
-  async currentHighlights(studentId: string): Promise<{ cvVersionId: string | null; highlights: CvHighlights | null }> {
+  async currentHighlights(studentId: string): Promise<{ cvVersionId: string | null; status: HighlightsStatus | null; highlights: CvHighlights | null }> {
     const profile = await this.profiles.get(studentId);
     const versionId = profile.cvSourceVersionId;
-    if (!versionId) return { cvVersionId: null, highlights: null };
+    if (!versionId) return { cvVersionId: null, status: null, highlights: null };
     const owner = await this.ds.getRepository(User).findOne({ where: { id: studentId }, select: ['id', 'fullName'] });
-    const res = await this.ai.post<{ highlights: CvHighlights | null }>(
-      `/internal/ai/cv-versions/${encodeURIComponent(versionId)}/highlights`, { fullName: owner?.fullName ?? null }, 120_000,
+    const res = await this.ai.post<{ highlights: CvHighlights | null; highlightsStatus: HighlightsStatus | null }>(
+      `/internal/ai/cv-versions/${encodeURIComponent(versionId)}/highlights`, { fullName: owner?.fullName ?? null }, 15_000,
     );
-    return { cvVersionId: versionId, highlights: res.highlights };
+    return { cvVersionId: versionId, status: res.highlightsStatus ?? null, highlights: res.highlights };
   }
 
   async applyExtractedSkills(

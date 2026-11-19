@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Sparkles, UserRound } from 'lucide-react';
 import { ScCard } from '@/components/sc/card';
 import { ScFab } from '@/components/sc/fab';
+import { CvAccessLog } from '@/features/cvs/components/cv-access-log';
 import { CvManager } from '@/features/cvs/components/cv-manager';
 
 export const metadata = { title: 'CV của tôi | Smart Career' };
@@ -51,6 +52,7 @@ export default function StudentCvPage() {
               </Link>
             </div>
           </ScCard>
+          <CvAccessLog />
         </aside>
       </div>
 

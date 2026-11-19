@@ -11,13 +11,17 @@ export interface AdminStats {
   cvUploads: number;
 }
 
-/** GET /admin/ai-logs: AI calls of the last 7 days grouped by request type. */
+/** GET /admin/ai-logs: AI calls of the last 7 days grouped by request type (latency percentiles, queue wait). */
 export interface AiLogRow {
   type: string;
   total: number;
   cacheHits: number;
   failed: number;
   avgLatencyMs: number | null;
+  p50LatencyMs: number | null;
+  p95LatencyMs: number | null;
+  /** Average time the triggering event waited in the queue (background work only). */
+  avgQueueMs: number | null;
 }
 
 type Raw<T> = { [K in keyof T]: number | string | null };
@@ -57,6 +61,9 @@ export function useAiLogs() {
         cacheHits: num(r.cacheHits),
         failed: num(r.failed),
         avgLatencyMs: r.avgLatencyMs == null ? null : Number(r.avgLatencyMs),
+        p50LatencyMs: r.p50LatencyMs == null ? null : Number(r.p50LatencyMs),
+        p95LatencyMs: r.p95LatencyMs == null ? null : Number(r.p95LatencyMs),
+        avgQueueMs: r.avgQueueMs == null ? null : Number(r.avgQueueMs),
       }));
     },
   });

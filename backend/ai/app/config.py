@@ -23,6 +23,12 @@ class Settings:
     llm_model: str = os.getenv("LLM_MODEL", "gemini-3.8-flash")
     # Tried in order when the main model is overloaded (503) or out of quota (429); each model has its own quota.
     llm_fallback_models: str = os.getenv("LLM_FALLBACK_MODELS", "gemini-3.5-flash-lite,gemini-3.6-flash,gemini-2.5-flash")
+    # false: no CV content (even masked) is sent to the LLM; CV highlights stay rule-based (CV_PIPELINE_PLAN S3).
+    llm_allow_cv_content: bool = os.getenv("LLM_ALLOW_CV_CONTENT", "true").strip().lower() != "false"
+    # Background LLM jobs (CV highlights, question banks, learning plans) handled at the same time.
+    llm_background_concurrency: int = max(1, int(os.getenv("LLM_BACKGROUND_CONCURRENCY", "2")))
+    # Only the first pages of a PDF are read: a CV is 1-3 pages, anything longer is not worth parsing whole.
+    max_pdf_pages: int = int(os.getenv("CV_MAX_PDF_PAGES", "10"))
 
 
 settings = Settings()

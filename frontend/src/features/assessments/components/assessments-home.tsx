@@ -164,7 +164,7 @@ function SkillRow({ row, index, focused }: { row: Row; index: number; focused: b
           <p className="mt-0.5 text-[12px] text-sc-muted">
             Có trong CV hiện tại
             {row.assessmentAvailable ? '' : ' · chưa có bài đánh giá cho kỹ năng này'}
-            {start.isPending && ' · AI đang soạn và tự kiểm tra câu hỏi (có thể mất 1–3 phút, đừng đóng trang)'}
+            {start.isPending && ' · Lần đầu với kỹ năng này: AI đang soạn và tự kiểm tra câu hỏi ở nền (khoảng 1–3 phút; nếu rời trang, lần sau bấm lại là vào bài ngay)'}
           </p>
         </div>
       </div>

@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Put, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Put, Query, Res } from '@nestjs/common';
 import { AuthUser, CurrentUser, Roles } from '../../common/auth';
 import { RoleCode } from '../users/entities/user.entity';
+import { StatusSetter } from './assessment.controller';
 import { CompetencyService } from './competency.service';
 import { LearningPlanQuery, RoadmapQuery, UpdateProgressDto } from './dto/roadmap.dto';
 
@@ -18,8 +19,11 @@ export class CompetencyController {
     return this.svc.setProgress(u.id, skillId, dto.status);
   }
 
+  /** 200 with the plan, or 202 `{ status: 'PREPARING', jobId }` while it is generated in the background. */
   @Get('skills/:skillId/plan')
-  plan(@Param('skillId', ParseIntPipe) skillId: number, @Query() q: LearningPlanQuery) {
-    return this.svc.learningPlan(skillId, q.targetLevel);
+  async plan(@Param('skillId', ParseIntPipe) skillId: number, @Query() q: LearningPlanQuery, @Res({ passthrough: true }) res: StatusSetter) {
+    const out = await this.svc.learningPlan(skillId, q.targetLevel);
+    if ('jobId' in out) res.status(202);
+    return out;
   }
 }

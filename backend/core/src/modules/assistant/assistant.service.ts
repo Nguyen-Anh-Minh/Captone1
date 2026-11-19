@@ -14,6 +14,9 @@ import { ChatDto } from './dto/chat.dto';
 
 interface AiChatResponse { reply: string; }
 
+/** Same switch as the AI Service (shared .env): whether CV content may be sent to the LLM. */
+const cvContentAllowed = () => (process.env.LLM_ALLOW_CV_CONTENT ?? 'true').trim().toLowerCase() !== 'false';
+
 @Injectable()
 export class AssistantService {
   private readonly logger = new Logger(AssistantService.name);
@@ -79,7 +82,8 @@ export class AssistantService {
     const [levels, requirements, highlights] = await Promise.all([
       this.levels.skillLevels(userId),
       this.jobs.openJobSkillRequirements(),
-      this.cvs.currentHighlights(userId).then((r) => r.highlights).catch((): CvHighlights | null => {
+      // LLM_ALLOW_CV_CONTENT=false (CV_PIPELINE_PLAN S3): CV text stays out of the prompt; skills and jobs remain.
+      !cvContentAllowed() ? Promise.resolve(null) : this.cvs.currentHighlights(userId).then((r) => r.highlights).catch((): CvHighlights | null => {
         this.logger.warn('CV highlights unavailable for the assistant context');
         return null;
       }),

@@ -2,17 +2,19 @@
 
 import { CheckSquare, Hammer, ListChecks, Sparkles } from 'lucide-react';
 import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
-import { useLearningPlan } from '../api/roadmap-api';
+import { isPreparing, useLearningPlan } from '../api/roadmap-api';
 import { RESOURCE_TYPE_LABEL } from '../types';
 
 /** AI learning plan for one skill and target level, generated once on the server and shared. */
 export function LearningPlanPanel({ skillId, skillName, targetLevel }: { skillId: number; skillName: string; targetLevel: number }) {
   const plan = useLearningPlan(skillId, targetLevel, true);
 
-  if (plan.isPending) {
+  if (plan.isPending || (plan.isSuccess && isPreparing(plan.data))) {
     return (
       <div className="mt-4">
-        <p className="mb-2 text-xs text-sc-muted">Đang chuẩn bị kế hoạch học {skillName} (lần đầu có thể mất tới 1–2 phút)…</p>
+        <p className="mb-2 text-xs text-sc-muted">
+          AI đang soạn kế hoạch học {skillName} ở nền (lần đầu khoảng 1–2 phút). Bạn có thể rời trang, lần sau mở lại sẽ có ngay.
+        </p>
         <LoadingSkeleton rows={3} />
       </div>
     );
@@ -26,6 +28,7 @@ export function LearningPlanPanel({ skillId, skillName, targetLevel }: { skillId
   }
 
   const p = plan.data;
+  if (isPreparing(p)) return null; // narrowed above; keeps the type checker happy
   return (
     <div className="mt-4 space-y-4 border-t border-sc-line pt-4 text-sm">
       <p className="flex items-start gap-2 text-sc-ink">

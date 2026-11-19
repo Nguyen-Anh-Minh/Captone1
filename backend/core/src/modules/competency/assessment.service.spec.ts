@@ -1,8 +1,10 @@
-import { BadRequestException, ConflictException, HttpException, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
+import {
+  BadRequestException, ConflictException, HttpException, NotFoundException, ServiceUnavailableException, UnprocessableEntityException,
+} from '@nestjs/common';
 import { DataSource, EntityManager, Repository } from 'typeorm';
-import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
 import { SkillsService } from '../skills/skills.service';
 import { User } from '../users/entities/user.entity';
+import { AiJobsService } from './ai-jobs.service';
 import { AssessmentService } from './assessment.service';
 import { CvScopeService } from './cv-scope.service';
 import {
@@ -33,7 +35,7 @@ describe('AssessmentService', () => {
   let answers: { findBy: jest.Mock };
   let tx: { attempts: Record<string, jest.Mock>; answers: { insert: jest.Mock }; questions: { find: jest.Mock }; rubrics: { findOneByOrFail: jest.Mock } };
   let locked: SkillAssessmentAttempt | null;
-  let ai: { post: jest.Mock };
+  let aiJobs: { request: jest.Mock; isPending: jest.Mock; complete: jest.Mock };
   let skills: { findActive: jest.Mock };
   let txRubrics: { findOne: jest.Mock; create: jest.Mock; save: jest.Mock };
   let txCompetencies: { create: jest.Mock; save: jest.Mock };
@@ -58,7 +60,10 @@ describe('AssessmentService', () => {
       questions: { find: jest.fn().mockResolvedValue([]) },
       rubrics: { findOneByOrFail: jest.fn().mockResolvedValue(rubric) },
     };
-    ai = { post: jest.fn() };
+    aiJobs = {
+      request: jest.fn().mockResolvedValue({ status: 'PREPARING', jobId: 'job-1' }),
+      isPending: jest.fn().mockResolvedValue(false), complete: jest.fn(),
+    };
     skills = { findActive: jest.fn().mockResolvedValue({ id: 9, canonicalName: 'Docker', category: 'Tool' }) };
     txRubrics = { findOne: jest.fn().mockResolvedValue(null), create: jest.fn((v) => v), save: jest.fn(async (v) => ({ ...v, id: 70 })) };
     let nextCompetency = 0;
@@ -80,7 +85,7 @@ describe('AssessmentService', () => {
       ds,
       { current: jest.fn() } as unknown as CvScopeService,
       skills as unknown as SkillsService,
-      ai as unknown as AiClient,
+      aiJobs as unknown as AiJobsService,
       rubrics as unknown as Repository<SkillRubric>,
       {} as Repository<AssessmentQuestion>,
       attempts as unknown as Repository<SkillAssessmentAttempt>,
@@ -95,25 +100,33 @@ describe('AssessmentService', () => {
       process.env.ASSESSMENT_AI_GENERATION = 'false';
       rubrics.findOne.mockResolvedValue(null);
       await expect(service.start('s1', 99)).rejects.toBeInstanceOf(UnprocessableEntityException);
-      expect(ai.post).not.toHaveBeenCalled();
+      expect(aiJobs.request).not.toHaveBeenCalled();
     });
 
-    it('builds an AI_GENERATED rubric for a skill without one, with a lower confidence cap, and keeps keys server-side', async () => {
+    it('asks for an AI bank in the background for a skill without a rubric and answers PREPARING', async () => {
       rubrics.findOne.mockResolvedValue(null);
-      ai.post.mockResolvedValue({
-        model: 'assessment-bank@1+assessment-solve@1',
+      const out = await service.start('s1', 9);
+      expect(out).toEqual({ status: 'PREPARING', jobId: 'job-1' });
+      expect(aiJobs.request).toHaveBeenCalledWith('ASSESSMENT_BANK', '9', 'assessment.bank.requested',
+        { skillId: 9, skillName: 'Docker', category: 'Tool' }, 's1');
+      expect(tx.attempts.save).not.toHaveBeenCalled();
+    });
+
+    it('reports a recent generation failure instead of asking the model again', async () => {
+      rubrics.findOne.mockResolvedValue(null);
+      aiJobs.request.mockResolvedValue({ status: 'FAILED', error: 'Gemini đang quá tải' });
+      await expect(service.start('s1', 9)).rejects.toBeInstanceOf(ServiceUnavailableException);
+    });
+
+    it('stores a generated bank as an AI_GENERATED rubric with a lower confidence cap, keys server-side', async () => {
+      rubrics.findOne.mockResolvedValue(null);
+      await service.onBankGenerated({
+        jobId: 'job-1', skillId: 9, model: 'assessment-bank@1+assessment-solve@1',
         questions: [1, 1, 1, 2].map((level, i) => ({
-          level, competencyCode: `L${level}`, competencyName: `Nhóm ${level}`, type: 'MCQ', prompt: `q${i}`,
+          level, competencyCode: `L${level}`, competencyName: `Nhóm ${level}`, type: 'MCQ' as const, prompt: `q${i}`,
           codeSnippet: null, options: ['a', 'b', 'c', 'd'], answer: 'C',
         })),
       });
-      tx.questions.find.mockImplementation(async () => (txQuestionsSave.mock.calls[0][0] as AssessmentQuestion[])
-        .map((q, i) => ({ ...q, id: 100 + i, competency: { code: 'L1', name: 'Nhóm 1', level: 1 } })));
-      locked = attempt({ id: 'att-new', rubric: { origin: 'AI_GENERATED', reviewedAt: null } as SkillRubric });
-      const out = await service.start('s1', 9);
-      expect(out).toMatchObject({ bankOrigin: 'AI_GENERATED', bankReviewed: false });
-      expect((tx.attempts.save.mock.calls[0][0] as SkillAssessmentAttempt).scoringVersion).toBe('ai-skill9-r1');
-      expect(ai.post).toHaveBeenCalledWith('/internal/ai/assessment-bank', { skillName: 'Docker', category: 'Tool' }, expect.any(Number));
       expect(txRubrics.save).toHaveBeenCalledWith(expect.objectContaining({
         skillId: 9, version: 1, code: 'ai-skill9-r1', origin: 'AI_GENERATED', status: 'ACTIVE', maxConfidence: 0.6,
       }));
@@ -121,13 +134,27 @@ describe('AssessmentService', () => {
       const saved = txQuestionsSave.mock.calls[0][0] as AssessmentQuestion[];
       expect(saved).toHaveLength(4);
       expect(saved[0]).toMatchObject({ answerKey: 'C', options: [{ key: 'A', text: 'a' }, { key: 'B', text: 'b' }, { key: 'C', text: 'c' }, { key: 'D', text: 'd' }] });
+      expect(aiJobs.complete).toHaveBeenCalledWith('job-1');
+    });
+
+    it('ignores a late bank when the skill already has a rubric', async () => {
+      await service.onBankGenerated({ jobId: 'job-2', skillId: 5, model: 'm', questions: [] });
+      expect(txRubrics.save).not.toHaveBeenCalled();
+      expect(aiJobs.complete).toHaveBeenCalledWith('job-2');
+    });
+
+    it('pre-warms at most `limit` banks, skipping skills with a rubric or a pending job', async () => {
+      rubrics.findOne.mockImplementation(async ({ where }: { where: { skillId: number } }) => (where.skillId === 1 ? rubric : null));
+      aiJobs.isPending.mockImplementation(async (_t: string, ref: string) => ref === '2');
+      expect(await service.prewarmBanks([1, 2, 3, 4, 5], 2)).toBe(2);
+      expect(aiJobs.request.mock.calls.map((c) => c[1])).toEqual(['3', '4']);
     });
 
     it('returns the attempt still running instead of opening a second one', async () => {
       tx.attempts.findOne.mockResolvedValue(attempt());
       const out = await service.start('s1', 5);
       expect(tx.attempts.save).not.toHaveBeenCalled();
-      expect(out.id).toBe('att-1');
+      expect(out).toMatchObject({ id: 'att-1' });
     });
 
     it('limits attempts per skill per day', async () => {

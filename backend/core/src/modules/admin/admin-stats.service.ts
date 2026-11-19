@@ -39,14 +39,31 @@ export class AdminStatsService {
   }
 
   /** AD-06: AI calls, cache hits and failures (no CV content is logged). */
-  aiLogs() {
-    return this.ds.query(`
+  /**
+   * AI calls of the last 7 days per request type (CV_PIPELINE_PLAN P6): volume, failures, cache hits, latency
+   * (average, median, 95th percentile) and the average queue wait before a worker picked the event up.
+   */
+  async aiLogs() {
+    const rows: Record<string, unknown>[] = await this.ds.query(`
+      WITH recent AS (
+        SELECT request_type, status, cache_hit, latency_ms, queue_ms,
+               ROW_NUMBER() OVER (PARTITION BY request_type ORDER BY latency_ms) AS rn,
+               COUNT(*) OVER (PARTITION BY request_type) AS n
+          FROM ai_activity_logs WHERE created_at > UTC_TIMESTAMP(3) - INTERVAL 7 DAY)
       SELECT request_type AS type, COUNT(*) AS total,
              CAST(SUM(cache_hit) AS UNSIGNED) AS cacheHits,
              CAST(SUM(status = 'FAILED') AS UNSIGNED) AS failed,
-             CAST(ROUND(AVG(latency_ms)) AS UNSIGNED) AS avgLatencyMs
-        FROM ai_activity_logs WHERE created_at > UTC_TIMESTAMP(3) - INTERVAL 7 DAY
-       GROUP BY request_type ORDER BY total DESC`);
+             CAST(ROUND(AVG(latency_ms)) AS UNSIGNED) AS avgLatencyMs,
+             MIN(CASE WHEN rn >= CEIL(n * 0.5) THEN latency_ms END) AS p50LatencyMs,
+             MIN(CASE WHEN rn >= CEIL(n * 0.95) THEN latency_ms END) AS p95LatencyMs,
+             CAST(ROUND(AVG(queue_ms)) AS UNSIGNED) AS avgQueueMs
+        FROM recent GROUP BY request_type ORDER BY total DESC`);
+    return rows.map((r) => ({
+      ...numbers({ total: r.total, cacheHits: r.cacheHits, failed: r.failed, avgLatencyMs: r.avgLatencyMs,
+        p50LatencyMs: r.p50LatencyMs, p95LatencyMs: r.p95LatencyMs }),
+      type: String(r.type),
+      avgQueueMs: r.avgQueueMs === null || r.avgQueueMs === undefined ? null : Number(r.avgQueueMs),
+    }));
   }
 }
 
