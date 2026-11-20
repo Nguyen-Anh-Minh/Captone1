@@ -25,12 +25,32 @@ export function useAssessment(id: string) {
   });
 }
 
-/** POST /students/me/assessments — returns the running attempt if one exists for the skill. */
+/** HTTP 202 while the AI question bank of a skill is generated in the background (first attempt on that skill). */
+interface BankPreparing { status: 'PREPARING'; jobId: string }
+
+const BANK_POLL_MS = 5000;
+const BANK_MAX_POLLS = 72; // 6 minutes
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * POST /students/me/assessments — returns the running attempt if one exists for the skill. For a skill without
+ * a question bank yet, the server answers PREPARING and builds it in the background; the call is repeated every
+ * 5 s until the attempt exists (the mutation stays pending meanwhile).
+ */
 export function useStartAssessment() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (skillId: number) =>
-      apiClient<AssessmentAttempt>('/students/me/assessments', { method: 'POST', body: JSON.stringify({ skillId }) }),
+    mutationFn: async (skillId: number) => {
+      for (let poll = 0; poll <= BANK_MAX_POLLS; poll++) {
+        const out = await apiClient<AssessmentAttempt | BankPreparing>('/students/me/assessments', {
+          method: 'POST', body: JSON.stringify({ skillId }),
+        });
+        if (!('jobId' in out)) return out;
+        await sleep(BANK_POLL_MS);
+      }
+      throw new Error('AI vẫn đang soạn bộ câu hỏi cho kỹ năng này. Vui lòng quay lại sau ít phút.');
+    },
     onSuccess: (attempt) => queryClient.setQueryData(assessmentKeys.attempt(attempt.id), attempt),
   });
 }

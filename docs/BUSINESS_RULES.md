@@ -34,6 +34,14 @@ stateDiagram-v2
 - Headline, chuyên ngành định hướng và địa điểm mong muốn là lựa chọn của sinh viên, không tự điền từ CV. Học vấn/kinh nghiệm/dự án/chứng chỉ cần hợp đồng trích xuất riêng có bằng chứng trước khi cập nhật vào hồ sơ.
 - PII được che trước khi gửi LLM.
 
+### 2a. Bảo vệ dữ liệu CV (2026-11-20, CV_PIPELINE_PLAN S1–S6)
+- Văn bản CV gửi cho LLM **chỉ** là bản đã che (`parsed_data.masked`): bỏ hẳn phần đầu CV, mục Thông tin cá nhân và Người tham chiếu; che email, SĐT, CCCD/CMND, link mạng xã hội/GitHub, ngày sinh, địa chỉ, tên người sau nhãn (người hướng dẫn, người tham chiếu…) và họ tên chủ CV (cả dạng không dấu, đảo thứ tự). LLM Gateway che thêm một lần.
+- `LLM_ALLOW_CV_CONTENT=false`: không gửi nội dung CV nào cho LLM (tóm tắt CV chỉ theo luật, trợ lý không nhận nội dung CV). Chỉ để `true` với dự án Gemini trả phí.
+- Tải lại đúng file cũ (cùng SHA-256, cùng sinh viên) → dùng lại kết quả đọc, không đọc lại / không gọi AI. Không bao giờ dùng chéo giữa sinh viên.
+- Mỗi link tải CV được ghi `cv_access_logs` (ai, vai trò, đơn nào); sinh viên xem được nhà tuyển dụng nào đã mở CV.
+- Thời hạn lưu: CV đã xoá quá `CV_RETENTION_DAYS` (mặc định 90) ngày → xoá file và văn bản trích (giữ dòng phiên bản cho lịch sử đơn), **trừ khi** còn đơn ứng tuyển dùng phiên bản đó chưa kết thúc hoặc thay đổi trong 90 ngày.
+- File: PDF đọc tối đa `CV_MAX_PDF_PAGES` (10) trang; PDF khoá mật khẩu/hỏng → `FAILED` với lý do rõ; DOCX phải đúng cấu trúc Word (xem FEATURE_MAP).
+
 ## 2b. Trình độ kỹ năng & đánh giá (module competency)
 Bốn loại dữ liệu tách riêng, không suy ra lẫn nhau:
 | Dữ liệu | Lưu ở | Ý nghĩa |

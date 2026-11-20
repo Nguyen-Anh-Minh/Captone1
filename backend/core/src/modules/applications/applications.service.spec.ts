@@ -12,7 +12,6 @@ import { NotificationsService } from '../notifications/notifications.service';
 import { ProfileService } from '../profile/profile.service';
 import { User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
-import { StorageService } from '../../infrastructure/storage/storage.service';
 import { ApplicationsService } from './applications.service';
 import { ApplicationStatusHistory } from './entities/application-status-history.entity';
 import { Application } from './entities/application.entity';
@@ -22,28 +21,29 @@ const applyDto = { jobId: 'j1', cvVersionId: 'v1' };
 
 describe('ApplicationsService', () => {
   let jobs: jest.Mocked<Pick<JobsService, 'findWithCompany' | 'findOwned'>>;
-  let cvs: jest.Mocked<Pick<CvsService, 'findVersionWithOwner'>>;
+  let cvs: jest.Mocked<Pick<CvsService, 'findVersionWithOwner' | 'downloadUrlFor'>>;
   let match: jest.Mocked<Pick<MatchService, 'latestScore'>>;
   let notifications: jest.Mocked<Pick<NotificationsService, 'notify'>>;
   let apps: { exist: jest.Mock; findOneBy: jest.Mock; findOne: jest.Mock };
   let history: { find: jest.Mock };
   let users: jest.Mocked<Pick<UsersService, 'findById'>>;
   let profiles: jest.Mocked<Pick<ProfileService, 'get'>>;
-  let storage: jest.Mocked<Pick<StorageService, 'signedUrl'>>;
   let txRepo: { save: jest.Mock; create: jest.Mock; insert: jest.Mock; update: jest.Mock };
   let enqueue: jest.SpyInstance;
   let service: ApplicationsService;
 
   beforeEach(() => {
     jobs = { findWithCompany: jest.fn().mockResolvedValue(openJob), findOwned: jest.fn().mockResolvedValue(openJob) };
-    cvs = { findVersionWithOwner: jest.fn().mockResolvedValue({ version: {} as CvVersion, studentId: 's1' }) };
+    cvs = {
+      findVersionWithOwner: jest.fn().mockResolvedValue({ version: {} as CvVersion, studentId: 's1' }),
+      downloadUrlFor: jest.fn().mockResolvedValue('https://signed'),
+    };
     match = { latestScore: jest.fn().mockResolvedValue(82) };
     notifications = { notify: jest.fn() };
     apps = { exist: jest.fn().mockResolvedValue(false), findOneBy: jest.fn(), findOne: jest.fn() };
     history = { find: jest.fn().mockResolvedValue([]) };
     users = { findById: jest.fn().mockResolvedValue({ id: 's1', fullName: 'Mai', email: 'mai@x.vn', phone: null } as User) };
     profiles = { get: jest.fn().mockRejectedValue(new NotFoundException()) };
-    storage = { signedUrl: jest.fn().mockResolvedValue('https://signed') };
     txRepo = {
       save: jest.fn(async (a) => ({ ...a, id: 'a1' })), create: jest.fn((a) => a),
       insert: jest.fn(), update: jest.fn().mockResolvedValue({ affected: 1 }),
@@ -59,7 +59,6 @@ describe('ApplicationsService', () => {
       notifications as unknown as NotificationsService,
       users as unknown as UsersService,
       profiles as unknown as ProfileService,
-      storage as unknown as StorageService,
       apps as unknown as Repository<Application>,
       history as unknown as Repository<ApplicationStatusHistory>,
     );
@@ -152,6 +151,7 @@ describe('ApplicationsService', () => {
       expect(d.profile).toBeNull();
       expect(d.cv).toMatchObject({ versionId: 'v1', name: 'CV IT', downloadUrl: 'https://signed' });
       expect(d.allowedTransitions).toEqual(['INTERVIEW', 'ACCEPTED', 'REJECTED']);
+      expect(cvs.downloadUrlFor).toHaveBeenCalledWith(expect.objectContaining({ id: 'v1' }), { userId: 'hr1', role: 'BUSINESS' }, 'APPLICATION_REVIEW', 'a1');
     });
   });
 });

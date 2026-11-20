@@ -1,9 +1,9 @@
 import { NotFoundException } from '@nestjs/common';
 import { Repository } from 'typeorm';
-import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
 import { JobPosting } from '../jobs/entities/job-posting.entity';
 import { JobSkillRequirement, JobsService } from '../jobs/jobs.service';
 import { SkillsService } from '../skills/skills.service';
+import { AiJobsService } from './ai-jobs.service';
 import { AssessmentService } from './assessment.service';
 import { CompetencyService } from './competency.service';
 import { CvScope, CvScopeService } from './cv-scope.service';
@@ -24,7 +24,7 @@ describe('CompetencyService (roadmap v2)', () => {
   let progress: { findBy: jest.Mock; findOneBy: jest.Mock; create: jest.Mock; save: jest.Mock };
   let plans: { findOneBy: jest.Mock; create: jest.Mock; save: jest.Mock };
   let skills: { isActive: jest.Mock; findActive: jest.Mock };
-  let ai: { post: jest.Mock };
+  let aiJobs: { request: jest.Mock; complete: jest.Mock };
   let service: CompetencyService;
 
   beforeEach(() => {
@@ -34,13 +34,13 @@ describe('CompetencyService (roadmap v2)', () => {
     progress = { findBy: jest.fn().mockResolvedValue([]), findOneBy: jest.fn(), create: jest.fn((v) => v), save: jest.fn() };
     plans = { findOneBy: jest.fn().mockResolvedValue(null), create: jest.fn((v) => v), save: jest.fn(async (v) => v) };
     skills = { isActive: jest.fn().mockResolvedValue(true), findActive: jest.fn().mockResolvedValue({ id: 5, canonicalName: 'Docker', category: 'Tool' }) };
-    ai = { post: jest.fn() };
+    aiJobs = { request: jest.fn().mockResolvedValue({ status: 'PREPARING', jobId: 'job-9' }), complete: jest.fn() };
     service = new CompetencyService(
       jobs as unknown as JobsService,
       { current: jest.fn(async () => scope) } as unknown as CvScopeService,
       assessments as unknown as AssessmentService,
       skills as unknown as SkillsService,
-      ai as unknown as AiClient,
+      aiJobs as unknown as AiJobsService,
       progress as unknown as Repository<LearningProgress>,
       plans as unknown as Repository<SkillLearningPlan>,
     );
@@ -105,14 +105,16 @@ describe('CompetencyService (roadmap v2)', () => {
     expect(saved.startedAt!.getTime()).toBeGreaterThan(since.getTime());
   });
 
-  it('generates a learning plan once per skill and level, then serves the cached one', async () => {
+  it('asks for a learning plan in the background once, stores the result, then serves the cached one', async () => {
     const plan = { summary: 's', objectives: [], steps: [], practiceProject: { title: 't', description: 'd', acceptanceCriteria: [] }, resources: [], selfCheck: [] };
-    ai.post.mockResolvedValue({ plan, model: 'learning-plan@1' });
-    const first = await service.learningPlan(5, 3);
-    expect(ai.post).toHaveBeenCalledWith('/internal/ai/learning-plan', { skillName: 'Docker', category: 'Tool', targetLevel: 3 }, expect.any(Number));
-    expect(first).toMatchObject({ skillId: 5, targetLevel: 3, summary: 's', aiGenerated: true });
+    expect(await service.learningPlan(5, 3)).toEqual({ status: 'PREPARING', jobId: 'job-9' });
+    expect(aiJobs.request).toHaveBeenCalledWith('LEARNING_PLAN', '5:3', 'learning.plan.requested',
+      { skillId: 5, targetLevel: 3, skillName: 'Docker', category: 'Tool' });
+    await service.onPlanGenerated({ jobId: 'job-9', skillId: 5, targetLevel: 3, plan, model: 'learning-plan@1' });
+    expect(plans.save).toHaveBeenCalledWith(expect.objectContaining({ skillId: 5, targetLevel: 3, content: plan }));
+    expect(aiJobs.complete).toHaveBeenCalledWith('job-9');
     plans.findOneBy.mockResolvedValue({ skillId: 5, targetLevel: 3, content: plan, generatedBy: 'learning-plan@1' });
-    await service.learningPlan(5, 3);
-    expect(ai.post).toHaveBeenCalledTimes(1);
+    expect(await service.learningPlan(5, 3)).toMatchObject({ skillId: 5, targetLevel: 3, summary: 's', aiGenerated: true });
+    expect(aiJobs.request).toHaveBeenCalledTimes(1);
   });
 });

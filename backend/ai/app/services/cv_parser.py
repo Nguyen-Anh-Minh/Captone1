@@ -6,6 +6,7 @@ import re
 import unicodedata
 from typing import Any
 
+from ..config import settings
 from .skill_normalizer import SkillDictionary, fold
 
 # Headings in folded form (lower-case, no diacritics): "Kỹ năng" and "Kĩ năng" both become "ky nang"/"ki nang".
@@ -24,6 +25,11 @@ SECTION_HEADINGS = {
     "achievements": ["achievements", "awards", "honors", "honors and awards", "awards and achievements",
                      "thanh tich", "thanh tuu", "giai thuong", "thanh tich dat duoc", "thanh tich va giai thuong"],
     "activities": ["activities", "hoat dong", "hoat dong ngoai khoa"],
+    # Never scanned for skills and never sent to an LLM (core/pii.PRIVATE_SECTIONS).
+    "personal": ["personal information", "personal details", "personal info", "contact", "contact information",
+                 "thong tin ca nhan", "thong tin lien he", "lien he"],
+    "references": ["references", "reference", "referees", "nguoi tham chieu", "tham chieu", "nguoi gioi thieu",
+                   "nguoi xac nhan"],
 }
 _HEADING_NOISE = re.compile(r"[^a-z0-9 ]")
 _BULLET = re.compile(r"^\s*[-•*+▪●◦–]")
@@ -40,14 +46,21 @@ class CvParseError(Exception):
     pass
 
 
-def extract_text(data: bytes, mime_type: str) -> str:
-    if mime_type == "application/pdf":
-        import pdfplumber
-        with pdfplumber.open(io.BytesIO(data)) as pdf:
-            text = "\n".join(page.extract_text() or "" for page in pdf.pages)
-    else:
-        import docx
-        text = "\n".join(p.text for p in docx.Document(io.BytesIO(data)).paragraphs)
+def extract_text(data: bytes, mime_type: str, max_pages: int | None = None) -> str:
+    """Text of a PDF (first `max_pages` pages) or DOCX. A locked or damaged file is a CvParseError (no retry)."""
+    max_pages = max_pages or settings.max_pdf_pages
+    try:
+        if mime_type == "application/pdf":
+            import pdfplumber
+            with pdfplumber.open(io.BytesIO(data)) as pdf:
+                text = "\n".join(page.extract_text() or "" for page in pdf.pages[:max_pages])
+        else:
+            import docx
+            text = "\n".join(p.text for p in docx.Document(io.BytesIO(data)).paragraphs)
+    except Exception as exc:  # pdfminer / python-docx raise many types for locked or broken files
+        kind = "PDF" if mime_type == "application/pdf" else "DOCX"
+        raise CvParseError(f"Tệp {kind} bị khoá mật khẩu hoặc bị hỏng, không đọc được nội dung "
+                           f"({type(exc).__name__}).") from exc
     if len(text.strip()) < 200:
         raise CvParseError("The file has too little text (scanned or empty CV?)")
     return text

@@ -30,8 +30,16 @@ async def save_parsed(version_id: str, parsed: dict[str, Any], skills: dict[int,
             (dumps_json(parsed), ats, version_id))
 
 
+async def release(version_id: str) -> None:
+    """Puts a version claimed for parsing back to UPLOADED, so the retry of a transient failure can claim it."""
+    await execute("UPDATE cv_versions SET parse_status = 'UPLOADED' WHERE id = %s AND parse_status = 'PARSING'",
+                  version_id)
+
+
 async def mark_failed(version_id: str, error: str) -> None:
-    await execute("UPDATE cv_versions SET parse_status = 'FAILED', parse_error = %s WHERE id = %s",
+    """Never overwrites a version already PARSED (a later step failing must not undo a finished parse)."""
+    await execute("UPDATE cv_versions SET parse_status = 'FAILED', parse_error = %s "
+                  "WHERE id = %s AND parse_status <> 'PARSED'",
                   error[:500], version_id)
 
 
@@ -44,9 +52,62 @@ async def parse_state(version_id: str) -> tuple[str, dict[str, Any]] | None:
 async def save_highlights(version_id: str, highlights: dict[str, Any]) -> None:
     """Caches AI highlights inside parsed_data of that version (AI-owned column, ADR-05)."""
     await execute(
-        "UPDATE cv_versions SET parsed_data = JSON_SET(parsed_data, '$.highlights', CAST(%s AS JSON)) "
-        "WHERE id = %s AND parse_status = 'PARSED'",
+        "UPDATE cv_versions SET parsed_data = JSON_SET(parsed_data, '$.highlights', CAST(%s AS JSON), "
+        "'$.highlightsStatus', 'READY') WHERE id = %s AND parse_status = 'PARSED'",
         dumps_json(highlights), version_id)
+
+
+async def set_highlights_status(version_id: str, status: str) -> None:
+    """PENDING (queued), FAILED (gave up) or SKIPPED (no LLM / CV content not allowed)."""
+    await execute(
+        "UPDATE cv_versions SET parsed_data = JSON_SET(parsed_data, '$.highlightsStatus', %s) "
+        "WHERE id = %s AND parse_status = 'PARSED'",
+        status, version_id)
+
+
+async def owner_name(version_id: str) -> str | None:
+    """The CV owner's name, read only to mask it (CV_PIPELINE_PLAN D6); it is never sent or stored elsewhere."""
+    row = await fetchrow(
+        """SELECT u.full_name FROM cv_versions v JOIN cvs c ON c.id = v.cv_id JOIN users u ON u.id = c.student_id
+            WHERE v.id = %s""", version_id)
+    return row["full_name"] if row else None
+
+
+async def reusable_parse(version_id: str) -> str | None:
+    """Another parsed version of the SAME student with the same file checksum (re-upload of an identical file).
+    Never matched across students."""
+    row = await fetchrow(
+        """SELECT o.id FROM cv_versions v
+             JOIN cvs c ON c.id = v.cv_id
+             JOIN cvs oc ON oc.student_id = c.student_id
+             JOIN cv_versions o ON o.cv_id = oc.id
+            WHERE v.id = %s AND o.id <> v.id AND o.checksum = v.checksum
+              AND o.parse_status = 'PARSED' AND o.purged_at IS NULL AND o.parsed_data IS NOT NULL
+            ORDER BY o.parsed_at DESC LIMIT 1""", version_id)
+    return row["id"] if row else None
+
+
+async def copy_parsed(target_id: str, source_id: str) -> None:
+    """Re-uses the parse result (sections, masked copy, highlights, skills) of an identical earlier upload."""
+    async with transaction() as cur:
+        await cur.execute("DELETE FROM cv_skills WHERE cv_version_id = %s", (target_id,))
+        await cur.execute(
+            """INSERT INTO cv_skills (cv_version_id, skill_id, evidence, confidence)
+               SELECT %s, skill_id, evidence, confidence FROM cv_skills WHERE cv_version_id = %s""",
+            (target_id, source_id))
+        await cur.execute(
+            """UPDATE cv_versions t JOIN cv_versions s ON s.id = %s
+                  SET t.parse_status = 'PARSED', t.parse_error = NULL, t.parsed_data = s.parsed_data,
+                      t.ats_score = s.ats_score, t.parsed_at = UTC_TIMESTAMP(3)
+                WHERE t.id = %s""",
+            (source_id, target_id))
+
+
+async def clear_parsed(version_id: str) -> None:
+    """Retention (S6): Core deleted the file of an expired CV; drop the text extracted from it too."""
+    async with transaction() as cur:
+        await cur.execute("DELETE FROM cv_skills WHERE cv_version_id = %s", (version_id,))
+        await cur.execute("UPDATE cv_versions SET parsed_data = NULL WHERE id = %s", (version_id,))
 
 
 async def extracted_skills(version_id: str) -> list[dict[str, Any]]:

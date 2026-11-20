@@ -1,7 +1,13 @@
-"""Redis cache of match results (ADR-06)."""
+"""Redis cache of match results (ADR-06).
+
+The cache is an optimisation only: when Redis is unreachable every call degrades (miss / no-op) and logs a
+warning, so CV parsing and matching never fail because of it. Keys contain the CV version, so a new version
+can never read a stale result even when invalidation was skipped.
+"""
 from __future__ import annotations
 
 import json
+import logging
 from typing import Any
 
 import redis.asyncio as aioredis
@@ -9,6 +15,11 @@ import redis.asyncio as aioredis
 from ..config import settings
 
 _redis = aioredis.from_url(settings.redis_url, decode_responses=True)
+log = logging.getLogger("cache")
+
+
+def _skip(op: str, exc: Exception) -> None:
+    log.warning("Redis unavailable, cache %s skipped: %s", op, type(exc).__name__)
 
 
 def match_key(cv_version_id: str, job_id: str, content_hash: str, model_version: str = "unknown") -> str:
@@ -20,19 +31,32 @@ def match_key(cv_version_id: str, job_id: str, content_hash: str, model_version:
 
 
 async def get_match(key: str) -> dict[str, Any] | None:
-    cached = await _redis.get(key)
+    try:
+        cached = await _redis.get(key)
+    except Exception as exc:
+        _skip("read", exc)
+        return None
     return json.loads(cached) if cached else None
 
 
 async def set_match(key: str, result: dict[str, Any]) -> None:
-    await _redis.set(key, json.dumps(result), ex=settings.match_cache_ttl)
+    try:
+        await _redis.set(key, json.dumps(result), ex=settings.match_cache_ttl)
+    except Exception as exc:
+        _skip("write", exc)
 
 
 async def invalidate_cv(cv_version_id: str) -> None:
-    async for k in _redis.scan_iter(f"match:{cv_version_id}:*"):
-        await _redis.delete(k)
+    try:
+        async for k in _redis.scan_iter(f"match:{cv_version_id}:*"):
+            await _redis.delete(k)
+    except Exception as exc:
+        _skip("invalidation", exc)
 
 
 async def invalidate_job(job_id: str) -> None:
-    async for k in _redis.scan_iter(f"match:*:{job_id}:*"):
-     await _redis.delete(k)
+    try:
+        async for k in _redis.scan_iter(f"match:*:{job_id}:*"):
+            await _redis.delete(k)
+    except Exception as exc:
+        _skip("invalidation", exc)

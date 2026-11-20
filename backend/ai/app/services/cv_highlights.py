@@ -1,6 +1,7 @@
 """CV highlights for the profile: AI structuring of the parsed sections, with a rule-based fallback.
 
-The header section (name, contacts, address) is never sent; the rest is PII-masked by the LLM Gateway.
+Built in the background after parsing (CV_PIPELINE_PLAN P1) from `parsed_data.masked`: the masked copy without
+the header, personal-details and references sections (S1); the LLM Gateway masks the prompt once more.
 An AI result is cached on the CV version, so a new CV gets new highlights and an old one keeps its own.
 """
 from __future__ import annotations
@@ -8,6 +9,7 @@ from __future__ import annotations
 import re
 
 from ..adapters.llm_gateway import CV_HIGHLIGHTS, LlmGateway
+from ..core.pii import PRIVATE_SECTIONS
 from ..schemas.cv_highlights import Certification, CvHighlights, CvHighlightsData, Education, Experience, Project
 
 MAX_INPUT_CHARS = 9000
@@ -17,8 +19,9 @@ _AWARD = re.compile(r"giải|giai|award|prize|học bổng|hoc bong|scholarship|
 
 
 def cv_text(sections: dict[str, str]) -> str:
-    """Section text for the model, header excluded (contacts never leave the service)."""
-    parts = [f"## {name}\n{text.strip()}" for name, text in sections.items() if name != "header" and text.strip()]
+    """Section text for the model; private sections (contacts, personal details, referees) never leave the service."""
+    parts = [f"## {name}\n{text.strip()}" for name, text in sections.items()
+             if name not in PRIVATE_SECTIONS and text.strip()]
     return "\n\n".join(parts)[:MAX_INPUT_CHARS]
 
 

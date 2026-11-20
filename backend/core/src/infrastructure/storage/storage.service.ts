@@ -1,4 +1,6 @@
-import { CreateBucketCommand, GetObjectCommand, HeadBucketCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import {
+  CreateBucketCommand, DeleteObjectCommand, GetObjectCommand, HeadBucketCommand, PutObjectCommand, S3Client,
+} from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 
@@ -33,8 +35,21 @@ export class StorageService implements OnModuleInit {
     }
   }
 
+  /**
+   * Server-side encryption at rest (CV_PIPELINE_PLAN S4) when S3_SERVER_SIDE_ENCRYPTION=AES256. On MinIO this
+   * needs a KMS key (MINIO_KMS_SECRET_KEY); on AWS S3 it works as is. Off by default so an existing setup keeps working.
+   */
+  private readonly encryption = process.env.S3_SERVER_SIDE_ENCRYPTION === 'AES256' ? ('AES256' as const) : undefined;
+
   async put(key: string, body: Buffer, contentType: string) {
-    await this.s3.send(new PutObjectCommand({ Bucket: this.bucket, Key: key, Body: body, ContentType: contentType }));
+    await this.s3.send(new PutObjectCommand({
+      Bucket: this.bucket, Key: key, Body: body, ContentType: contentType, ServerSideEncryption: this.encryption,
+    }));
+  }
+
+  /** Retention (S6): removes a file for good. A missing object is not an error. */
+  async delete(key: string) {
+    await this.s3.send(new DeleteObjectCommand({ Bucket: this.bucket, Key: key }));
   }
 
   /** Short-lived signed URL, only returned after an ownership check. */

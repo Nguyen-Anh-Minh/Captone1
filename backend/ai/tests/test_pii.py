@@ -28,3 +28,40 @@ def test_keeps_ordinary_cv_numbers(text):
 def test_masks_owner_name_case_insensitively():
     assert mask_pii("NGUYEN VAN A - Developer", full_name=" Nguyen Van A ") == "[NAME] - Developer"
     assert mask_pii("Developer", full_name="  ") == "Developer"
+
+
+from app.core.pii import mask_sections, name_variants  # noqa: E402
+
+
+@pytest.mark.parametrize("raw, expected", [
+    ("Địa chỉ: 12 Lê Lợi, Hải Châu", "Địa chỉ: [PERSONAL]"),
+    ("- Ngày sinh: 05/08/2003", "- Ngày sinh: [PERSONAL]"),
+    ("Sinh ngày 05/08/2003 tại Huế", "Sinh ngày [DATE] tại Huế"),
+    ("Người hướng dẫn: ThS. Trần Thị B, ĐH Duy Tân", "Người hướng dẫn: [PERSON], ĐH Duy Tân"),
+    ("code: github.com/an-nguyen/cv", "code: [SOCIAL]"),
+    ("ở số 12 đường Lê Duẩn, Đà Nẵng", "ở [ADDRESS]"),
+    ("phường Hòa Khánh, quận Liên Chiểu, Đà Nẵng", "[ADDRESS]"),
+])
+def test_masks_personal_details(raw, expected):
+    assert mask_pii(raw) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "Thực tập 01/2023 - 06/2024 tại FPT Software",
+    "Dự án quản lý kho, Đà Nẵng, 2024",
+    "Công nghệ: NestJS, MySQL, Docker",
+])
+def test_keeps_periods_places_and_skills(text):
+    assert mask_pii(text, "Nguyễn Văn An") == text
+
+
+def test_masks_name_written_without_diacritics_or_reversed():
+    assert "An Nguyen" in name_variants("Nguyễn Văn An") or "an nguyen" in name_variants("Nguyễn Văn An")
+    out = mask_pii("NGUYEN VAN AN; An Nguyễn; nguyen an", "Nguyễn Văn An")
+    assert out == "[NAME]; [NAME]; [NAME]"
+
+
+def test_mask_sections_drops_private_sections():
+    out = mask_sections({"header": "x@y.com", "personal": "Nam", "references": "TS. A", "skills": "Python",
+                         "summary": " "}, None)
+    assert out == {"skills": "Python"}

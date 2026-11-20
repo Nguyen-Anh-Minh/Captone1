@@ -4,7 +4,6 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, In, Repository } from 'typeorm';
 import { enqueueEvent } from '../../infrastructure/messaging/outbox';
-import { StorageService } from '../../infrastructure/storage/storage.service';
 import { CvsService } from '../cvs/cvs.service';
 import { ACTIVE_INTERVIEW_STATUSES, Interview } from '../interviews/entities/interview.entity';
 import { isJobOpen } from '../jobs/domain/job-rules';
@@ -13,7 +12,7 @@ import { MatchService } from '../match/match.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { ProfileService } from '../profile/profile.service';
 import { UsersService } from '../users/users.service';
-import { allowedHrTransitions, canHrMove, canWithdraw, cancelsInterviews } from './domain/status-machine';
+import { allowedHrTransitions, canHrMove, canWithdraw, cancelsInterviews, FINAL_APPLICATION_STATUSES } from './domain/status-machine';
 import { ApplyDto } from './dto/apply.dto';
 import { CandidateQuery } from './dto/candidate-query.dto';
 import { ChangeStatusDto } from './dto/change-status.dto';
@@ -30,10 +29,23 @@ export class ApplicationsService {
     private readonly notifications: NotificationsService,
     private readonly users: UsersService,
     private readonly profiles: ProfileService,
-    private readonly storage: StorageService,
     @InjectRepository(Application) private readonly apps: Repository<Application>,
     @InjectRepository(ApplicationStatusHistory) private readonly history: Repository<ApplicationStatusHistory>,
   ) {}
+
+  /**
+   * Retention (S6): CV versions an employer may still need — used by an application that is not final yet, or
+   * whose last change is more recent than `since`. Those files are kept even if the student deleted the CV.
+   */
+  async cvVersionsStillNeeded(versionIds: string[], since: Date): Promise<Set<string>> {
+    if (!versionIds.length) return new Set();
+    const rows = await this.apps.createQueryBuilder('a')
+      .select('a.cvVersionId', 'cvVersionId')
+      .where('a.cvVersionId IN (:...ids)', { ids: versionIds })
+      .andWhere('(a.status NOT IN (:...final) OR a.updatedAt >= :since)', { final: FINAL_APPLICATION_STATUSES, since })
+      .getRawMany<{ cvVersionId: string }>();
+    return new Set(rows.map((r) => r.cvVersionId));
+  }
 
   /** ST-15: one application per job, with an owned CV version. */
   async apply(studentId: string, dto: ApplyDto) {
@@ -106,7 +118,7 @@ export class ApplicationsService {
       profile: profile && { headline: profile.headline, field: profile.field, location: profile.location, summary: profile.summary, skills: profile.skills },
       cv: cv && {
         versionId: cv.version.id, name: cv.version.cv.name, versionNo: cv.version.versionNo, parseStatus: cv.version.parseStatus,
-        downloadUrl: await this.storage.signedUrl(cv.version.storageKey),
+        downloadUrl: await this.cvs.downloadUrlFor(cv.version, { userId: hrUserId, role: 'BUSINESS' }, 'APPLICATION_REVIEW', a.id),
       },
       history,
       allowedTransitions: allowedHrTransitions(a.status),

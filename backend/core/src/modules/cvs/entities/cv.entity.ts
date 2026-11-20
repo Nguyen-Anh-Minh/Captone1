@@ -30,4 +30,6 @@ export class CvVersion {
   @Column({ name: 'ats_score', type: 'smallint', nullable: true }) atsScore: number | null;
   @CreateDateColumn({ name: 'uploaded_at', type: 'datetime', precision: 3 }) uploadedAt: Date;
   @Column({ name: 'parsed_at', type: 'datetime', precision: 3, nullable: true }) parsedAt: Date | null;
+  /** File and extracted text deleted after the retention period (S6); the row stays for application history. */
+  @Column({ name: 'purged_at', type: 'datetime', precision: 3, nullable: true }) purgedAt: Date | null;
 }

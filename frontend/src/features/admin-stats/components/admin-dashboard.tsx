@@ -120,14 +120,24 @@ const AI_COLUMNS: Column<AiLogRow>[] = [
     align: 'right',
     cell: (r) => <span className={r.failed > 0 ? 'font-semibold' : undefined} style={r.failed > 0 ? { color: RED } : undefined}>{formatNumber(r.failed)}</span>,
   },
-  { key: 'latency', header: 'Độ trễ TB', align: 'right', cell: (r) => (r.avgLatencyMs == null ? '—' : `${formatNumber(r.avgLatencyMs)} ms`) },
+  { key: 'latency', header: 'Độ trễ TB', align: 'right', cell: (r) => ms(r.avgLatencyMs) },
+  { key: 'p50', header: 'Trung vị', align: 'right', cell: (r) => ms(r.p50LatencyMs) },
+  { key: 'p95', header: 'p95', align: 'right', cell: (r) => ms(r.p95LatencyMs) },
+  { key: 'queue', header: 'Chờ hàng đợi TB', align: 'right', cell: (r) => ms(r.avgQueueMs) },
 ];
+
+/** Latency for people: "850 ms", "12,4 s". */
+function ms(value: number | null) {
+  if (value == null) return '—';
+  return value < 1000 ? `${formatNumber(value)} ms` : `${(value / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} s`;
+}
 
 function AiActivity() {
   const logs = useAiLogs();
   return (
     <section className="space-y-3">
       <h2 className="text-base font-semibold text-navy-800">Hoạt động AI (7 ngày qua)</h2>
+      <p className="text-xs text-sc-muted">Thời gian xử lý từng loại việc AI: trung vị là mức thường gặp, p95 là mức chậm nhất của 5% lượt chậm nhất. &quot;Chờ hàng đợi&quot; là thời gian việc nền nằm chờ trước khi được xử lý.</p>
       {logs.isPending ? (
         <LoadingSkeleton rows={2} />
       ) : logs.isError ? (

@@ -1,10 +1,11 @@
 import {
-  BadRequestException, ConflictException, HttpException, HttpStatus, Injectable, NotFoundException, UnprocessableEntityException,
+  BadRequestException, ConflictException, HttpException, HttpStatus, Injectable, NotFoundException, ServiceUnavailableException,
+  UnprocessableEntityException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, EntityManager, MoreThanOrEqual, QueryFailedError, Repository } from 'typeorm';
-import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
 import { SkillsService } from '../skills/skills.service';
+import { AiJobsService } from './ai-jobs.service';
 import { CvScopeService } from './cv-scope.service';
 import { User } from '../users/entities/user.entity';
 import { gradeAttempt, levelRuleText, RubricRules } from './domain/assessment-scoring';
@@ -19,15 +20,13 @@ const DAY_MS = 24 * 60 * 60_000;
 
 /** Skills without a curated rubric get an AI-generated bank unless ASSESSMENT_AI_GENERATION=false. */
 const aiGenerationEnabled = () => process.env.ASSESSMENT_AI_GENERATION !== 'false';
-/** Generation makes two LLM calls (write + independent solve). */
-const GENERATION_TIMEOUT_MS = 300_000;
 /** Rules of an AI-generated bank: same pass rule, lower confidence cap until a person reviews it. */
 const AI_RUBRIC = {
   passRatio: 0.6, minAnsweredRatio: 0.8, minQuestionsPerLevel: 3, maxConfidence: 0.6, timeLimitMinutes: 30, maxAttemptsPerDay: 3,
 };
 
-/** Question as returned by the AI Service (POST /internal/ai/assessment-bank). */
-interface GeneratedQuestion {
+/** Question as returned by the AI Service (event `assessment.bank.generated`). */
+export interface GeneratedQuestion {
   level: number;
   competencyCode: string;
   competencyName: string;
@@ -57,7 +56,7 @@ export class AssessmentService {
     private readonly ds: DataSource,
     private readonly scope: CvScopeService,
     private readonly skills: SkillsService,
-    private readonly ai: AiClient,
+    private readonly aiJobs: AiJobsService,
     @InjectRepository(SkillRubric) private readonly rubrics: Repository<SkillRubric>,
     @InjectRepository(AssessmentQuestion) private readonly questions: Repository<AssessmentQuestion>,
     @InjectRepository(SkillAssessmentAttempt) private readonly attempts: Repository<SkillAssessmentAttempt>,
@@ -114,9 +113,14 @@ export class AssessmentService {
     };
   }
 
-  /** Starts an attempt, or returns the one still running for this skill. */
+  /**
+   * Starts an attempt, or returns the one still running for this skill. A skill without a rubric gets an
+   * AI-generated bank in the background first (CV_PIPELINE_PLAN P3): the answer is then `PREPARING` and the
+   * client calls again a few seconds later.
+   */
   async start(studentId: string, skillId: number) {
-    const rubric = (await this.activeRubric(skillId)) ?? (await this.generateRubric(skillId));
+    const rubric = await this.activeRubric(skillId);
+    if (!rubric) return this.requestBank(skillId, studentId);
 
     const attemptId = await this.ds.transaction(async (em) => {
       await this.lockStudent(em, studentId); // serialises concurrent starts of one student
@@ -215,18 +219,47 @@ export class AssessmentService {
     return this.rubrics.findOne({ where: { skillId, status: 'ACTIVE' }, order: { version: 'DESC' } });
   }
 
-  /**
-   * First attempt on a skill without a rubric: ask the AI Service for a bank (keys cross-checked there),
-   * store it as an AI_GENERATED rubric shared by every student. A concurrent generation for the same
-   * skill loses on the unique (skill_id, version) key and uses the winner's rubric.
-   */
-  private async generateRubric(skillId: number): Promise<SkillRubric> {
+  /** Asks the AI Service for a bank (keys cross-checked there); a recent failure is reported, not retried at once. */
+  private async requestBank(skillId: number, studentId: string | null): Promise<{ status: 'PREPARING'; jobId: string }> {
     if (!aiGenerationEnabled()) throw new UnprocessableEntityException('No assessment is available for this skill yet');
     const skill = await this.skills.findActive(skillId);
     if (!skill) throw new NotFoundException('Unknown skill');
-    const bank = await this.ai.post<{ questions: GeneratedQuestion[]; model: string }>(
-      '/internal/ai/assessment-bank', { skillName: skill.canonicalName, category: skill.category }, GENERATION_TIMEOUT_MS,
-    );
+    const state = await this.aiJobs.request('ASSESSMENT_BANK', String(skillId), 'assessment.bank.requested',
+      { skillId, skillName: skill.canonicalName, category: skill.category }, studentId);
+    if (state.status === 'FAILED') throw new ServiceUnavailableException(state.error);
+    return state;
+  }
+
+  /**
+   * Pre-warm (P3): banks for skills of a newly parsed CV, so the first attempt does not wait. At most `limit`
+   * new requests per CV to spare the LLM quota; skills with a rubric or a pending job are skipped.
+   */
+  async prewarmBanks(skillIds: number[], limit: number): Promise<number> {
+    if (!aiGenerationEnabled() || limit <= 0) return 0;
+    let requested = 0;
+    for (const skillId of skillIds) {
+      if (requested >= limit) break;
+      if (await this.activeRubric(skillId)) continue;
+      if (await this.aiJobs.isPending('ASSESSMENT_BANK', String(skillId))) continue;
+      try {
+        if ((await this.requestBank(skillId, null)).status === 'PREPARING') requested++;
+      } catch {
+        // unknown skill or a recent failure: nothing to pre-warm
+      }
+    }
+    return requested;
+  }
+
+  /** Event `assessment.bank.generated`: store the bank as an AI_GENERATED rubric shared by every student. */
+  async onBankGenerated(e: { jobId: string; skillId: number; model: string; questions: GeneratedQuestion[] }) {
+    if (!(await this.activeRubric(e.skillId))) await this.storeGeneratedBank(e.skillId, e.questions, e.model);
+    await this.aiJobs.complete(e.jobId);
+  }
+
+  /**
+   * A concurrent store for the same skill loses on the unique (skill_id, version) key and keeps the winner's rubric.
+   */
+  private async storeGeneratedBank(skillId: number, generated: GeneratedQuestion[], model: string): Promise<SkillRubric> {
     try {
       return await this.ds.transaction(async (em) => {
         const rubrics = em.getRepository(SkillRubric);
@@ -234,18 +267,18 @@ export class AssessmentService {
         const version = (last?.version ?? 0) + 1;
         const rubric = await rubrics.save(rubrics.create({
           skillId, code: `ai-skill${skillId}-r${version}`, version, status: 'ACTIVE', origin: 'AI_GENERATED',
-          generatedBy: bank.model.slice(0, 80), reviewedAt: null, ...AI_RUBRIC,
+          generatedBy: model.slice(0, 80), reviewedAt: null, ...AI_RUBRIC,
         }));
         const competencies = em.getRepository(SkillCompetency);
         const byCode = new Map<string, SkillCompetency>();
-        for (const q of bank.questions) {
+        for (const q of generated) {
           if (byCode.has(q.competencyCode)) continue;
           byCode.set(q.competencyCode, await competencies.save(competencies.create({
             rubricId: rubric.id, code: q.competencyCode, name: q.competencyName, level: q.level,
           })));
         }
         const questions = em.getRepository(AssessmentQuestion);
-        await questions.save(bank.questions.map((q, i) => questions.create({
+        await questions.save(generated.map((q, i) => questions.create({
           rubricId: rubric.id, competencyId: byCode.get(q.competencyCode)!.id, type: q.type, prompt: q.prompt,
           codeSnippet: q.codeSnippet, options: q.options.map((text, k) => ({ key: 'ABCD'[k], text })),
           answerKey: q.answer, maxPoints: 1, displayOrder: i + 1, status: 'ACTIVE',

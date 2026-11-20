@@ -61,7 +61,8 @@ export function CvManager() {
         onError: (e) => {
           if (e instanceof ApiError && e.status === 428) setPendingUpload({ cvId, file });
           else if (e instanceof ApiError && e.status === 415) {
-            toast('Không nhận diện được tệp. Hãy chọn file PDF/DOCX hợp lệ; đổi tên file sang .pdf hoặc .docx là chưa đủ.', 'danger');
+            // Core explains which check failed (wrong type, not a real Word file, too large once unpacked).
+            toast(e.message || 'Không nhận diện được tệp. Hãy chọn file PDF/DOCX hợp lệ; đổi tên file sang .pdf hoặc .docx là chưa đủ.', 'danger');
           }
           else toast(e.message, 'danger');
         },
@@ -269,6 +270,9 @@ function CvRow({
                   {STATUS[v.parseStatus].label}
                 </ScBadge>
               </span>
+              {v.parseStatus === 'FAILED' && v.parseError && (
+                <span className="order-last w-full text-sc-danger-text">Lý do: {v.parseError}</span>
+              )}
               <button
                 type="button"
                 onClick={() => onOpen(cv.id, v.id)}

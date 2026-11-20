@@ -338,6 +338,11 @@ def build_gateway() -> LlmGateway:
     return LlmGateway(provider=None)
 
 
+def may_send_cv_content() -> bool:
+    """Whether CV content (always the masked copy) may go to the LLM at all (CV_PIPELINE_PLAN S3)."""
+    return settings.llm_allow_cv_content and build_gateway().enabled
+
+
 def _ms(started: float) -> int:
     return int((time.perf_counter() - started) * 1000)
 
