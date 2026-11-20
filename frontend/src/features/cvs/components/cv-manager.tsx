@@ -270,6 +270,9 @@ function CvRow({
                   {STATUS[v.parseStatus].label}
                 </ScBadge>
               </span>
+              {v.parseStatus === 'FAILED' && v.parseError && (
+                <span className="order-last w-full text-sc-danger-text">Lý do: {v.parseError}</span>
+              )}
               <button
                 type="button"
                 onClick={() => onOpen(cv.id, v.id)}

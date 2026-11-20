@@ -37,7 +37,9 @@ async def release(version_id: str) -> None:
 
 
 async def mark_failed(version_id: str, error: str) -> None:
-    await execute("UPDATE cv_versions SET parse_status = 'FAILED', parse_error = %s WHERE id = %s",
+    """Never overwrites a version already PARSED (a later step failing must not undo a finished parse)."""
+    await execute("UPDATE cv_versions SET parse_status = 'FAILED', parse_error = %s "
+                  "WHERE id = %s AND parse_status <> 'PARSED'",
                   error[:500], version_id)
 
 

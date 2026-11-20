@@ -10,6 +10,8 @@ export interface CvVersion {
   fileSize: number;
   checksum: string;
   parseStatus: ParseStatus;
+  /** Why parsing failed (FAILED only), e.g. a locked PDF or too little text. */
+  parseError?: string | null;
   createdAt?: string;
   downloadUrl?: string;
 }

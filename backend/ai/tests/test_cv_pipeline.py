@@ -169,3 +169,27 @@ def test_retry_schedule_then_give_up():
 def test_queue_wait_from_outbox_time():
     assert handlers.queue_ms({}) is None
     assert handlers.queue_ms({"occurredAt": "2020-01-01T00:00:00.000Z"}) > 0
+
+
+class RedisConnectionError(Exception):
+    """Stands in for redis.exceptions.ConnectionError (not an OSError subclass)."""
+
+
+class EndpointConnectionError(Exception):
+    """Stands in for botocore's error when MinIO is unreachable."""
+
+
+@pytest.mark.parametrize("exc", [
+    RedisConnectionError("Error -2 connecting to redis:6379. Name or service not known."),
+    EndpointConnectionError('Could not connect to the endpoint URL: "http://minio:9000/cvs/x"'),
+])
+def test_unreachable_services_are_transient(exc):
+    assert is_transient(exc)
+
+
+def test_give_up_never_undoes_a_finished_parse(monkeypatch, wired):
+    publish, published = wired
+    repo = Repo(parsed={"sections": {}})
+    monkeypatch.setattr(handlers, "cv_repository", repo)
+    asyncio.run(handlers.give_up_cv_uploaded({"cvVersionId": "v1"}, RuntimeError("x"), publish))
+    assert repo.calls == [] and published == []

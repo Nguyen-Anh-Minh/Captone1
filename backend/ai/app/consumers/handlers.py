@@ -107,6 +107,9 @@ async def handle_cv_uploaded(event: dict[str, Any], publish: Publish) -> None:
 
 async def give_up_cv_uploaded(event: dict[str, Any], exc: BaseException, publish: Publish) -> None:
     vid = event["cvVersionId"]
+    state = await cv_repository.parse_state(vid)
+    if state and state[0] == "PARSED":
+        return  # the parse itself finished; only a later step failed
     await cv_repository.mark_failed(vid, "Hệ thống tạm thời không đọc được tệp, vui lòng tải lại sau ít phút.")
     await publish("cv.parsed", {"cvVersionId": vid, "status": "FAILED"})
 

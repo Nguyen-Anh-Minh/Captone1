@@ -26,11 +26,16 @@ def is_transient(exc: BaseException) -> bool:
         return False
     if isinstance(exc, (TransientError, asyncio.TimeoutError, ConnectionError, OSError)):
         return True
+    # Library errors that are not OSError subclasses: redis ConnectionError/TimeoutError, botocore
+    # EndpointConnectionError / ConnectTimeoutError, aiomysql OperationalError (lost connection) ...
+    names = {cls.__name__ for cls in type(exc).__mro__}
+    if any("Connection" in n or "Timeout" in n or n == "OperationalError" for n in names):
+        return True
     status = getattr(exc, "status", None)  # ProviderRejected from the LLM Gateway
     if isinstance(status, int):
         return status in (408, 429, 500, 502, 503, 504)
     text = str(exc).lower()
-    return "timed out" in text or "temporarily" in text or "connection" in text or "lost connection" in text
+    return any(word in text for word in ("timed out", "temporarily", "connect", "name or service not known"))
 
 
 def next_attempt(retry_count: int, exc: BaseException) -> int | None:
