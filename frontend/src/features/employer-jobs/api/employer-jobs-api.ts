@@ -48,3 +48,17 @@ export function useCloseJob() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: employerJobKeys.mine }),
   });
 }
+
+/** AI suggestion from POST /companies/me/jobs/analyze (reads only the job text). */
+export interface JdAnalysis {
+  skills: { skillId: number; name: string; requirement: 'REQUIRED' | 'PREFERRED'; minLevel: number | null; reason: string }[];
+  unmatched: string[];
+  warnings: string[];
+}
+
+export function useAnalyzeJob() {
+  return useMutation({
+    mutationFn: (body: { title: string; description: string; requirements: string }) =>
+      apiClient<JdAnalysis>('/companies/me/jobs/analyze', { method: 'POST', body: JSON.stringify(body) }),
+  });
+}

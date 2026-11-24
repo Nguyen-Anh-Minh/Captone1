@@ -1,10 +1,10 @@
 import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
-import { MessagingService } from '../../infrastructure/messaging/messaging.service';
-import { CvsService } from '../cvs/cvs.service';
+import { MessagingService } from '../../../infrastructure/messaging/messaging.service';
+import { CvsService } from '../../cvs/cvs.service';
 import { AiJobsService } from './ai-jobs.service';
-import { AssessmentService, GeneratedQuestion } from './assessment.service';
-import { CompetencyService } from './competency.service';
-import { LearningPlanContent } from './entities/learning.entity';
+import { AssessmentService, GeneratedQuestion } from '../assessments/assessment.service';
+import { CompetencyService } from '../roadmap/competency.service';
+import { LearningPlanContent } from '../entities/learning.entity';
 
 /** New CV skills whose question bank is generated ahead of the first attempt (0 turns pre-warm off). */
 const prewarmLimit = () => {

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { CvsService } from '../cvs/cvs.service';
-import { CurrentCvSkills, ProfileService } from '../profile/profile.service';
+import { CvsService } from '../../cvs/cvs.service';
+import { CurrentCvSkills, ProfileService } from '../../profile/profile.service';
 
 /**
  * What "the student's current CV" is, for levels, assessments and the roadmap.

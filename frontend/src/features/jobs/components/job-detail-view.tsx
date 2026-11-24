@@ -12,9 +12,10 @@ import {
   Heart,
   MapPin,
   RefreshCw,
+  XCircle,
 } from 'lucide-react';
 import { useAppliedJobIds, useBookmarkIds, useCvOptions, useJob, useJobs, useMatch, useToggleBookmark } from '../api/jobs-api';
-import type { MatchResult } from '../types';
+import type { MatchFactor, MatchResult } from '../types';
 import { JOB_TYPE_LABEL, formatSalary } from '../utils/format';
 import { ApplyDialog } from './apply-dialog';
 import { useSessionRole } from '@/hooks/use-session-role';
@@ -337,7 +338,55 @@ function MatchPanel({
         </div>
         <ScProgress value={match.displayScore} />
       </div>
+      <MatchReasons factors={match.factors ?? []} confidence={match.confidence ?? null} />
       <p className="text-[12px] text-sc-chip-text">{match.label ?? 'Gợi ý của AI — chỉ để tham khảo.'}</p>
+    </div>
+  );
+}
+
+const CONFIDENCE_TEXT = (c: number) =>
+  c >= 0.8 ? 'Cao: phần lớn kỹ năng đã được xác thực qua bài đánh giá'
+    : c >= 0.55 ? 'Trung bình: một phần kỹ năng mới là tự khai'
+      : 'Thấp: kỹ năng chủ yếu chỉ có trong CV, hãy làm bài đánh giá để tăng độ tin cậy';
+
+/** OKF explanation: why the score is what it is, strongest reasons first, and how much of it is verified. */
+function MatchReasons({ factors, confidence }: { factors: MatchFactor[]; confidence: number | null }) {
+  const skills = factors.filter((f) => f.type === 'skill' || f.type === 'skill_missing');
+  if (!skills.length) return null;
+  const good = skills.filter((f) => f.value >= 0.5).sort((a, b) => b.value - a.value).slice(0, 3);
+  const weak = skills.filter((f) => f.value < 0.5).sort((a, b) =>
+    Number(b.requirement === 'REQUIRED') - Number(a.requirement === 'REQUIRED')).slice(0, 3);
+  return (
+    <div className="space-y-3 rounded-xl border border-sc-line p-3.5 text-[13px]">
+      {good.length > 0 && (
+        <div>
+          <p className="font-semibold text-sc-ink">Vì sao phù hợp</p>
+          <ul className="mt-1 space-y-1">
+            {good.map((f) => (
+              <li key={f.label} className="flex gap-1.5 text-sc-ink">
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sc-success-text" aria-hidden="true" />{f.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {weak.length > 0 && (
+        <div>
+          <p className="font-semibold text-sc-ink">Còn thiếu hoặc chưa đủ</p>
+          <ul className="mt-1 space-y-1">
+            {weak.map((f) => (
+              <li key={f.label} className="flex gap-1.5 text-sc-muted">
+                <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sc-danger-text" aria-hidden="true" />{f.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {confidence !== null && (
+        <p className="text-[12px] text-sc-muted">
+          <span className="font-semibold text-sc-ink">Độ tin cậy {Math.round(confidence * 100)}%</span> · {CONFIDENCE_TEXT(confidence)}
+        </p>
+      )}
     </div>
   );
 }

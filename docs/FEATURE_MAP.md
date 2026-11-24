@@ -185,3 +185,12 @@ Route FE thật mà link thông báo trỏ tới: `/applications` (đơn + lịc
 | Admin → Duyệt công ty | `GET /admin/companies?status`, `PATCH /admin/companies/:id/verification` |
 | Chuông thông báo (header + sidebar) | `GET /notifications/unread-count`, `GET /notifications`, `PATCH /notifications/:id/read`, `POST /notifications/read-all` |
 Chưa gắn được: đăng nhập Google/Facebook, xu hướng kỹ năng (`/skill-trends` vẫn là dữ liệu mẫu), phân tích CV chi tiết kiểu "báo cáo" (component `cv-report` cũ không còn dùng). Trợ lý AI yêu cầu `LLM_PROVIDER=gemini` và `LLM_API_KEY` trong `.env`.
+
+## Verified Hiring trụ 3 (2026-11-20)
+| Route | API | Module |
+|---|---|---|
+| `/employer/talent?jobId=` | `GET /companies/me/jobs/:id/talent`, `POST …/talent/:ref/invite` | talent |
+| `/employer/jobs/*` (nút "Phân tích bằng AI") | `POST /companies/me/jobs/analyze` | talent → AI `/internal/ai/jd-analysis` |
+| `/student/profile` (công tắc) | `PUT /students/me/discoverable` | talent → profile |
+| `/applications` (Lời mời ứng tuyển) | `GET /students/me/invitations`, `POST /students/me/invitations/:id/respond` | talent |
+| `/admin/assessment-banks` | `GET /admin/assessment-banks[/:id]`, `POST …/:id/approve|retire` | competency |

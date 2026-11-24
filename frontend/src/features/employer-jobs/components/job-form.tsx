@@ -9,7 +9,7 @@ import { ScCard } from '@/components/sc/card';
 import { FIGMA } from '@/config/figma-assets';
 import { ScField, ScInput, ScSelect, ScTextarea } from '@/components/sc/field';
 import { cn } from '@/utils/cn';
-import { useSaveJob, useSkillCatalog } from '../api/employer-jobs-api';
+import { useAnalyzeJob, useSaveJob, useSkillCatalog, type JdAnalysis } from '../api/employer-jobs-api';
 import { JOB_TYPE_LABEL, MAX_JOB_SKILLS, type JobType, type SkillRequirement } from '../types';
 import { EMPTY_JOB_FORM, toJobInput, validateJob, type JobFormErrors, type JobFormValues } from '../utils/job-form';
 
@@ -117,6 +117,7 @@ export function JobForm({ jobId, initial = EMPTY_JOB_FORM }: Props) {
             <Labeled label="Quyền lợi" id="benefits">
               <ScTextarea id="benefits" rows={3} value={values.benefits} onChange={(e) => set('benefits', e.target.value)} />
             </Labeled>
+            <JdAssist values={values} onApply={(skills) => set('skills', skills)} />
             <SkillPicker value={values.skills} onChange={(skills) => set('skills', skills)} />
           </div>
 
@@ -248,5 +249,56 @@ function SkillPicker({ value, onChange }: { value: JobFormValues['skills']; onCh
         </ul>
       )}
     </fieldset>
+  );
+}
+
+/** "Phân tích bằng AI": suggests skills with a minimum level from the job text; HR reviews before saving. */
+function JdAssist({ values, onApply }: { values: JobFormValues; onApply: (skills: JobFormValues['skills']) => void }) {
+  const toast = useToast();
+  const analyze = useAnalyzeJob();
+  const [result, setResult] = useState<JdAnalysis | null>(null);
+  const ready = values.title.trim() && values.description.trim().length >= 30;
+
+  function run() {
+    analyze.mutate(
+      { title: values.title, description: values.description, requirements: values.requirements },
+      { onSuccess: setResult, onError: (e) => toast(e.message, 'danger') },
+    );
+  }
+
+  function apply() {
+    if (!result) return;
+    const have = new Set(values.skills.map((s) => s.skillId));
+    const added = result.skills.filter((s) => !have.has(s.skillId)).map((s) => ({
+      skillId: s.skillId, name: s.name, requirement: s.requirement, minProficiency: s.minLevel,
+    }));
+    onApply([...values.skills, ...added].slice(0, MAX_JOB_SKILLS));
+    setResult(null);
+  }
+
+  return (
+    <div className="rounded-xl border border-dashed border-slate-300 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-sc-muted">AI đọc tiêu đề và mô tả, gợi ý kỹ năng và level tối thiểu. Bạn xem lại trước khi lưu.</p>
+        <ScButton type="button" variant="outline" onClick={run} disabled={!ready || analyze.isPending}>
+          {analyze.isPending ? 'Đang phân tích…' : 'Phân tích bằng AI'}
+        </ScButton>
+      </div>
+      {result && (
+        <div className="mt-3 space-y-2 text-sm">
+          {result.warnings.map((w) => <p key={w} className="text-amber-700">⚠ {w}</p>)}
+          <ul className="space-y-1">
+            {result.skills.map((s) => (
+              <li key={s.skillId}>
+                <span className="font-semibold">{s.name}</span> · {s.requirement === 'REQUIRED' ? 'bắt buộc' : 'ưu tiên'}
+                {s.minLevel ? ` · level ≥ ${s.minLevel}` : ''} <span className="text-sc-muted">— {s.reason}</span>
+              </li>
+            ))}
+          </ul>
+          {result.unmatched.length > 0 && <p className="text-sc-muted">Chưa có trong danh mục: {result.unmatched.join(', ')}</p>}
+          <ScButton type="button" onClick={apply} disabled={result.skills.length === 0}>Thêm các kỹ năng gợi ý</ScButton>
+        </div>
+      )}
+    </div>
   );
 }

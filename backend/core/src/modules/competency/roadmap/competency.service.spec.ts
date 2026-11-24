@@ -1,14 +1,14 @@
 import { NotFoundException } from '@nestjs/common';
 import { Repository } from 'typeorm';
-import { JobPosting } from '../jobs/entities/job-posting.entity';
-import { JobSkillRequirement, JobsService } from '../jobs/jobs.service';
-import { SkillsService } from '../skills/skills.service';
-import { AiJobsService } from './ai-jobs.service';
-import { AssessmentService } from './assessment.service';
+import { JobPosting } from '../../jobs/entities/job-posting.entity';
+import { JobSkillRequirement, JobsService } from '../../jobs/jobs.service';
+import { SkillsService } from '../../skills/skills.service';
+import { AiJobsService } from '../ai-processing/ai-jobs.service';
+import { AssessmentService } from '../assessments/assessment.service';
 import { CompetencyService } from './competency.service';
-import { CvScope, CvScopeService } from './cv-scope.service';
-import { AssessedFact } from './domain/skill-level';
-import { LearningProgress, SkillLearningPlan } from './entities/learning.entity';
+import { CvScope, CvScopeService } from '../cv-scope/cv-scope.service';
+import { AssessedFact } from '../domain/skill-level';
+import { LearningProgress, SkillLearningPlan } from '../entities/learning.entity';
 
 const requirement = (skillId: number, skillName: string, over: Partial<JobSkillRequirement> = {}): JobSkillRequirement => ({
   jobId: 'j1', jobTitle: 'IT Support', skillId, skillName, requirement: 'REQUIRED', minProficiency: null, ...over,

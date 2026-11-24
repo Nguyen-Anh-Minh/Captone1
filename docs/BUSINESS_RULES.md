@@ -156,3 +156,8 @@ Tạo từ sự kiện (cv.parsed, application.status_changed, account status...
 | `canScheduleInterview(app)` | `app.status === 'INTERVIEW'` |
 | `canReschedule(i)` / `canCancel(i)` | `i.status` ∈ `SCHEDULED | RESCHEDULED` |
 | `canComplete(i)` | đang hoạt động và `scheduledAt ≤ now` |
+
+## Tìm ứng viên (Verified Hiring trụ 3)
+- SV chỉ xuất hiện khi tự bật "Cho phép nhà tuyển dụng tìm thấy" (đồng ý, Luật 91/2025/QH15); tắt thì biến mất ngay khỏi kết quả.
+- NTD chỉ thấy mã ẩn danh theo từng tin, điểm OKF, độ tin cậy, kỹ năng khớp/thiếu. Danh tính hiện khi lời mời `ACCEPTED` hoặc SV đã ứng tuyển tin đó.
+- Lời mời: `PENDING → ACCEPTED | DECLINED`, trả lời một lần; chỉ mời vào tin `PUBLISHED`; một lời mời cho mỗi (tin, SV).

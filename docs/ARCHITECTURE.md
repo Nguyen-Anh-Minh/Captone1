@@ -149,7 +149,7 @@ backend/core/src/
 ├── migrations/                 # 0001-..., nguồn chuẩn của schema
 └── modules/
     ├── auth/  users/  profile/  skills/  cvs/  companies/  jobs/
-    ├── applications/  match/  interviews/  competency/
+    ├── applications/  match/  interviews/  competency/  assistant/  talent/
     ├── notifications/  moderation/  admin/
 ```
 
@@ -172,6 +172,28 @@ Quy tắc:
 - Entity nằm trong module sở hữu; bỏ dần `src/entities/index.ts` gộp.
 - SQL viết cho MySQL 8: không `ILIKE`, `::int`, `interval '7 days'`, `NULLS LAST`, `RETURNING`. Tìm job dùng FULLTEXT ngram (`MATCH ... AGAINST`).
 
+### 4.2b Module lớn: tổ chức theo feature (ADR-11)
+Module có nhiều nhóm chức năng (hiện chỉ `competency`) chia **thư mục con theo feature** nhưng vẫn là **một NestJS module duy nhất** (`competency.module.ts` giữ nguyên provider/controller/imports/exports). Không tạo module Nest hay service triển khai riêng cho từng feature. Entity và `domain/` dùng chung nên giữ ở cấp module (entity được `data-source.ts` import theo đường dẫn tường minh).
+```text
+modules/competency/
+├── competency.module.ts            # module duy nhất, đăng ký mọi provider/controller
+├── roadmap/                        # lộ trình, kế hoạch học, tiến độ học (/students/me/roadmap)
+│   ├── competency.controller.ts  competency.service.ts  competency.service.spec.ts
+│   └── dto/roadmap.dto.ts
+├── assessments/                    # bài đánh giá kỹ năng (/students/me)
+│   ├── assessment.controller.ts  assessment.service.ts  assessment.service.spec.ts
+│   └── dto/assessment.dto.ts
+├── question-bank/                  # admin duyệt bộ câu AI (/admin/assessment-banks)
+│   └── bank-review.controller.ts  bank-review.service.ts
+├── ai-processing/                  # hàng việc AI nền + nhận kết quả từ RabbitMQ
+│   └── ai-jobs.service.ts  ai-results.consumer.ts
+├── cv-scope/                       # phạm vi kỹ năng của CV hiện tại
+│   └── cv-scope.service.ts
+├── domain/                         # logic thuần dùng chung các feature (skill-level, scoring, roadmap-plan, skill-gap, ai-job-policy)
+└── entities/                       # ai-job, assessment, learning
+```
+Quy tắc: feature trong cùng module gọi nhau qua service (đã inject), không với tay vào file nội bộ feature khác ngoài service/domain/entity; module khác chỉ dùng service được `exports`.
+
 ### 4.3 Bounded context → module
 | Module | Bảng chính | Ghi chú |
 |---|---|---|
@@ -185,7 +207,9 @@ Quy tắc:
 | applications | applications, application_status_history | status machine, optimistic update |
 | match | match_results | facade gọi AI, cache Redis (ADR-06) |
 | interviews | interviews | Google Calendar (TODO) |
-| competency | roadmap/guidance | Could/Should |
+| competency | skill_rubrics, skill_competencies, assessment_questions, skill_assessment_attempts/answers, learning_progress, skill_learning_plans, ai_jobs | roadmap, đánh giá kỹ năng, duyệt bộ câu AI, việc AI nền (xem §4.2b) |
+| assistant | assistant_conversations, assistant_messages | chat trợ lý AI, gọi AI Service qua ai-client |
+| talent | talent_invitations | NTD tìm ứng viên ẩn danh theo OKF, mời; SV nhận/từ chối; phân tích JD |
 | notifications | notifications | consumer sự kiện → thông báo |
 | moderation | moderation_records | duyệt job/công ty |
 | admin | — (đọc tổng hợp) | users, stats, ai-logs; dùng service module khác |
@@ -219,6 +243,8 @@ backend/ai/app/
 tests/ unit/ (services, pii, okf stub), integration/
 ```
 Quy tắc: route/consumer mỏng → service → adapter/repository. Service nhận dependency qua tham số/constructor (dễ test). Không log nội dung CV.
+
+Hiện trạng code (2026-11-24): các lớp trên đã có đủ. `api/routes` gồm `assessment, assistant, cv, employer, health, learning_plan, match`; `consumers/` gồm `handlers, retry, runner`; `adapters/` gồm `bus, cache, llm_gateway, storage, okf/{adapter,contract,stub}`; `tools/export_okf_pairs.py`. Engine OKF nằm ở **`backend/ai/okf/`** (`engine.py`, bộ đo `eval/`), được `adapters/okf/adapter.py` gọi; kiến trúc OKF giữ nguyên.
 
 ---
 
@@ -260,3 +286,4 @@ sequenceDiagram
 | 08 | CV private, signed URL 5 phút |
 | 09 | Tuân thủ Luật 91/2025/QH15: consent, tối thiểu hóa, xóa theo yêu cầu |
 | 10 | MySQL 8 InnoDB utf8mb4_0900_ai_ci, embedding JSON, DATETIME(3) UTC |
+| 11 | Giữ modular monolith; module lớn (`competency`) tổ chức thư mục theo feature bên trong một NestJS module. Context: `competency` gom roadmap, đánh giá, duyệt bộ câu, việc AI nền. Alternatives: tách module Nest riêng (đổi DI/exports), tách service (trái ADR-02). Hệ quả: chỉ đổi vị trí file + đường dẫn import, không đổi API/DB/AI. Rủi ro: import chéo feature — kiểm soát bằng quy tắc §4.2b. Phạm vi: chỉ `competency` (2026-11-24) |

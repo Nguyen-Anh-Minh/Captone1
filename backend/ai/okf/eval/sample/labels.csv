@@ -1,0 +1,9 @@
+pair_id,job_id,cv_id,split,score,reason
+p01,j1,cv-p01,test,5,"mẫu tự tạo để kiểm thử script, không phải nhãn thật"
+p02,j1,cv-p02,test,4,"mẫu tự tạo để kiểm thử script, không phải nhãn thật"
+p03,j1,cv-p03,test,3,"mẫu tự tạo để kiểm thử script, không phải nhãn thật"
+p04,j1,cv-p04,test,1,"mẫu tự tạo để kiểm thử script, không phải nhãn thật"
+p05,j2,cv-p05,test,5,"mẫu tự tạo để kiểm thử script, không phải nhãn thật"
+p06,j2,cv-p06,test,3,"mẫu tự tạo để kiểm thử script, không phải nhãn thật"
+p07,j2,cv-p07,test,1,"mẫu tự tạo để kiểm thử script, không phải nhãn thật"
+p08,j2,cv-p08,test,3,"mẫu tự tạo để kiểm thử script, không phải nhãn thật"

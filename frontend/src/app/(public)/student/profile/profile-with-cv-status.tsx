@@ -9,13 +9,15 @@ import { useSkillLevels } from '@/features/assessments/api/assessments-api';
 import { assessmentKeys } from '@/features/assessments/api/keys';
 import { useMyCvs } from '@/features/cvs/api/cvs-api';
 import { ProfilePage } from '@/features/profile/components/profile-page';
-import { profileKeys } from '@/features/profile/api/profile-api';
+import { profileKeys, useMyProfile } from '@/features/profile/api/profile-api';
+import { DiscoverableToggle } from '@/features/talent/components/discoverable-toggle';
 
 /** App-level composition keeps the profile and CV features independent. */
 export function ProfileWithCvStatus() {
   const cvs = useMyCvs();
   const levels = useSkillLevels();
   const me = useCurrentUser();
+  const profile = useMyProfile();
   const levelBySkill = new Map((levels.data?.skills ?? []).map((s) => [s.skillId, s]));
   const queryClient = useQueryClient();
   const latestParsedVersionId = cvs.data
@@ -40,6 +42,8 @@ export function ProfileWithCvStatus() {
   const total = levels.data?.skills.length ?? 0;
 
   return (
+    <div className="space-y-4">
+    <DiscoverableToggle value={profile.data?.discoverable ?? false} hasParsedCv={hasParsedCv} />
     <ProfilePage
       hasParsedCv={hasParsedCv}
       sourceVersionId={latestParsedVersionId}
@@ -65,5 +69,6 @@ export function ProfileWithCvStatus() {
         );
       }}
     />
+    </div>
   );
 }

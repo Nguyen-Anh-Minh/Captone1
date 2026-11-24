@@ -2,9 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { randomUUID } from 'crypto';
 import { DataSource, Repository } from 'typeorm';
-import { enqueueEvent } from '../../infrastructure/messaging/outbox';
-import { jobDecision } from './domain/ai-job-policy';
-import { AiJob, AiJobType } from './entities/ai-job.entity';
+import { enqueueEvent } from '../../../infrastructure/messaging/outbox';
+import { jobDecision } from '../domain/ai-job-policy';
+import { AiJob, AiJobType } from '../entities/ai-job.entity';
 
 /** What a caller gets back while the AI Service works: wait (poll again) or the reason of a recent failure. */
 export type JobState = { status: 'PREPARING'; jobId: string } | { status: 'FAILED'; error: string };

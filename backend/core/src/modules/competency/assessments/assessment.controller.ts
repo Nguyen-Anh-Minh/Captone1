@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Query, Res } from '@nestjs/common';
-import { AuthUser, CurrentUser, Roles } from '../../common/auth';
-import { RoleCode } from '../users/entities/user.entity';
+import { AuthUser, CurrentUser, Roles } from '../../../common/auth';
+import { RoleCode } from '../../users/entities/user.entity';
 import { AssessmentService } from './assessment.service';
 import { AssessmentHistoryQuery, StartAssessmentDto, SubmitAssessmentDto } from './dto/assessment.dto';
 

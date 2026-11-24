@@ -1,15 +1,15 @@
 import { Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { QueryFailedError, Repository } from 'typeorm';
-import { JobsService } from '../jobs/jobs.service';
-import { SkillsService } from '../skills/skills.service';
-import { AiJobsService } from './ai-jobs.service';
-import { AssessmentService } from './assessment.service';
-import { CvScopeService } from './cv-scope.service';
-import { LearningStatus, planRoadmap, RoadmapItem } from './domain/roadmap-plan';
-import { guidanceFor } from './domain/skill-gap';
-import { resolveSkillLevel } from './domain/skill-level';
-import { LearningPlanContent, LearningProgress, SkillLearningPlan } from './entities/learning.entity';
+import { JobsService } from '../../jobs/jobs.service';
+import { SkillsService } from '../../skills/skills.service';
+import { AiJobsService } from '../ai-processing/ai-jobs.service';
+import { AssessmentService } from '../assessments/assessment.service';
+import { CvScopeService } from '../cv-scope/cv-scope.service';
+import { LearningStatus, planRoadmap, RoadmapItem } from '../domain/roadmap-plan';
+import { guidanceFor } from '../domain/skill-gap';
+import { resolveSkillLevel } from '../domain/skill-level';
+import { LearningPlanContent, LearningProgress, SkillLearningPlan } from '../entities/learning.entity';
 
 const isDuplicateKey = (e: unknown) =>
   e instanceof QueryFailedError && (e.driverError as { code?: string } | undefined)?.code === 'ER_DUP_ENTRY';

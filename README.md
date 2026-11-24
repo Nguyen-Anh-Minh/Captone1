@@ -136,13 +136,16 @@ smoke test khởi động Core, integration test repository của AI.
 
 ## OKF (module matching)
 
-Mọi truy cập OKF đi qua `backend/ai/app/adapters/okf/adapter.py`; hợp đồng giả định ở `contract.py` **[CHỜ XÁC NHẬN]**.
+OKF (Ontology-based Knowledge Framework) do nhóm tự xây, nằm ở `backend/ai/okf`. Mọi lời gọi đều đi qua `backend/ai/app/adapters/okf/adapter.py`.
+- **Cách chấm:** khớp kỹ năng qua bản đồ kỹ năng (`skill_relations`, ví dụ Next.js ⇒ React, MySQL ~ PostgreSQL); level đã xác thực qua bài đánh giá được tính cao hơn level tự khai; thiếu kỹ năng bắt buộc thì bị trừ điểm.
+- **Kết quả trả về:** điểm 0–1, danh sách lý do và độ tin cậy.
+- **Chất lượng:** đo bằng `python -m okf.eval` trên nhãn do giảng viên chấm (xem `docs/VERIFIED_HIRING_PLAN.md` §4).
 
 | `OKF_MODE` | Ý nghĩa |
 |---|---|
-| `stub` (mặc định) | Bản giả cho dev, kết quả gắn nhãn `STUB-NOT-OKF` — **không phải OKF thật** |
-| `http` | POST dữ liệu vào `OKF_URL` |
-| `python` | Import OKF như package: `OKF_PYTHON_ENTRY=package.module:function` |
+| `python` (mặc định) | OKF của nhóm (`okf.engine:match`) |
+| `stub` | Bản giả cũ, chỉ đếm kỹ năng trùng tên, gắn nhãn `STUB-NOT-OKF`; giữ lại để so sánh |
+| `http` | Gọi một dịch vụ OKF ở `OKF_URL` |
 
 ## Tài liệu
 

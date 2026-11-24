@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import { IsIn, IsInt, IsOptional, IsUUID, Max, Min } from 'class-validator';
-import { LEARNING_STATUSES, LearningStatus } from '../domain/roadmap-plan';
+import { LEARNING_STATUSES, LearningStatus } from '../../domain/roadmap-plan';
 
 export class RoadmapQuery {
   /** Target job; omitted = every open job. */

@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { randomUUID } from 'crypto';
 import { DataSource, Repository } from 'typeorm';
 import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
-import { AssessmentService } from '../competency/assessment.service';
+import { AssessmentService } from '../competency/assessments/assessment.service';
 import { CvHighlights, CvsService } from '../cvs/cvs.service';
 import { JobsService } from '../jobs/jobs.service';
 import { User } from '../users/entities/user.entity';

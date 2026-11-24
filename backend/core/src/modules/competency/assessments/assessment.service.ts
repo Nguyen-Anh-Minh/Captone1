@@ -4,15 +4,15 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, EntityManager, MoreThanOrEqual, QueryFailedError, Repository } from 'typeorm';
-import { SkillsService } from '../skills/skills.service';
-import { AiJobsService } from './ai-jobs.service';
-import { CvScopeService } from './cv-scope.service';
-import { User } from '../users/entities/user.entity';
-import { gradeAttempt, levelRuleText, RubricRules } from './domain/assessment-scoring';
-import { AssessedFact, resolveSkillLevel } from './domain/skill-level';
+import { SkillsService } from '../../skills/skills.service';
+import { AiJobsService } from '../ai-processing/ai-jobs.service';
+import { CvScopeService } from '../cv-scope/cv-scope.service';
+import { User } from '../../users/entities/user.entity';
+import { gradeAttempt, levelRuleText, RubricRules } from '../domain/assessment-scoring';
+import { AssessedFact, resolveSkillLevel } from '../domain/skill-level';
 import {
   AssessmentQuestion, QuestionSnapshot, SkillAssessmentAnswer, SkillAssessmentAttempt, SkillCompetency, SkillRubric,
-} from './entities/assessment.entity';
+} from '../entities/assessment.entity';
 
 /** A late submit (network, clock skew) is still accepted for this long after expiry. */
 const SUBMIT_GRACE_MS = 2 * 60_000;

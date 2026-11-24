@@ -13,9 +13,10 @@ class Settings:
     s3_bucket: str = os.getenv("S3_BUCKET", "cvs")
     s3_access_key: str = os.getenv("S3_ACCESS_KEY", "")
     s3_secret_key: str = os.getenv("S3_SECRET_KEY", "")
-    okf_mode: str = os.getenv("OKF_MODE", "stub")            # stub | http | python
+    # python = the team's OKF (backend/ai/okf); stub = old development stub (STUB-NOT-OKF); http = OKF behind a URL
+    okf_mode: str = os.getenv("OKF_MODE", "python")
     okf_url: str = os.getenv("OKF_URL", "")
-    okf_python_entry: str = os.getenv("OKF_PYTHON_ENTRY", "")  # "package.module:function"
+    okf_python_entry: str = os.getenv("OKF_PYTHON_ENTRY", "") or "okf.engine:match"  # "package.module:function"
     okf_timeout: float = float(os.getenv("OKF_TIMEOUT_SECONDS", "5"))
     match_cache_ttl: int = int(os.getenv("MATCH_CACHE_TTL_SECONDS", str(24 * 3600)))
     llm_provider: str = os.getenv("LLM_PROVIDER", "")

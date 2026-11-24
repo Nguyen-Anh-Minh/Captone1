@@ -159,6 +159,12 @@ export class JobsService {
     return this.jobs.findOne({ where: { id }, relations: { company: true } });
   }
 
+  /** Title and company of any job (used to show invitations to students). */
+  async findPublicSummary(id: string): Promise<{ id: string; title: string; companyName: string; status: string } | null> {
+    const job = await this.jobs.findOne({ where: { id }, relations: { company: true } });
+    return job ? { id: job.id, title: job.title, companyName: job.company?.name ?? '', status: job.status } : null;
+  }
+
   /** A job of the employer's own company: 404 if missing, 403 if another company's. */
   async findOwned(userId: string, id: string): Promise<JobPosting> {
     const company = await this.companies.findMine(userId);

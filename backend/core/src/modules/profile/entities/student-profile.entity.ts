@@ -10,5 +10,8 @@ export class StudentProfile {
   @Column({ name: 'cv_facts', type: 'json', nullable: true }) cvFacts: Record<string, string> | null;
   @Column({ name: 'cv_source_version_id', type: 'char', length: 36, nullable: true }) cvSourceVersionId: string | null;
   @Column({ name: 'ai_consent_at', type: 'datetime', precision: 3, nullable: true }) aiConsentAt: Date | null;
+  /** Employers may find this student in talent search (consent, off by default). */
+  @Column({ type: 'boolean', default: false }) discoverable: boolean;
+  @Column({ name: 'discoverable_at', type: 'datetime', precision: 3, nullable: true }) discoverableAt: Date | null;
   @UpdateDateColumn({ name: 'updated_at', type: 'datetime', precision: 3 }) updatedAt: Date;
 }

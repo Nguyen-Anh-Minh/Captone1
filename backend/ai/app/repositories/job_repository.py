@@ -14,5 +14,6 @@ async def published(job_id: str) -> dict[str, Any] | None:
 
 async def skills(job_id: str) -> list[dict[str, Any]]:
     return await fetch(
-        "SELECT s.canonical_name AS name, js.requirement FROM job_skills js JOIN skills s ON s.id = js.skill_id "
+        "SELECT s.canonical_name AS name, js.requirement, js.min_proficiency AS min_level "
+        "FROM job_skills js JOIN skills s ON s.id = js.skill_id "
         "WHERE js.job_id = %s", job_id)

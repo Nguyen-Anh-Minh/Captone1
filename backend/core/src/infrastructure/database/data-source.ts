@@ -13,6 +13,7 @@ import { AiJob } from '../../modules/competency/entities/ai-job.entity';
 import { LearningProgress, SkillLearningPlan } from '../../modules/competency/entities/learning.entity';
 import { Interview } from '../../modules/interviews/entities/interview.entity';
 import { CvAccessLog } from '../../modules/cvs/entities/cv-access-log.entity';
+import { TalentInvitation } from '../../modules/talent/entities/talent-invitation.entity';
 import { Cv, CvVersion } from '../../modules/cvs/entities/cv.entity';
 import { Bookmark } from '../../modules/jobs/entities/bookmark.entity';
 import { JobPosting, JobSkill } from '../../modules/jobs/entities/job-posting.entity';
@@ -39,6 +40,8 @@ import { CsharpAssessmentSeed1794000000012 } from '../../migrations/0012-csharp-
 import { AiGeneratedRubrics1794000000013 } from '../../migrations/0013-ai-generated-rubrics';
 import { LearningProgressAndPlans1794000000014 } from '../../migrations/0014-learning-progress-and-plans';
 import { CvPipelineHardening1794000000015 } from '../../migrations/0015-cv-pipeline-hardening';
+import { SkillOntology1794000000016 } from '../../migrations/0016-skill-ontology';
+import { TalentSearch1794000000017 } from '../../migrations/0017-talent-search';
 
 /** Single source of DB options for the Nest app and the TypeORM CLI (ADR-05, ADR-10). */
 /** Every entity lives in the module that owns its table (ARCHITECTURE §4.2). */
@@ -46,7 +49,7 @@ const ENTITIES = [
   User, RefreshToken, AuthToken, StudentProfile, Skill, StudentSkill, Cv, CvVersion, Company, JobPosting, JobSkill, Bookmark,
   Application, ApplicationStatusHistory, Notification, ModerationRecord, OutboxEvent, MatchResult,
   LearningProgress, SkillLearningPlan, SkillRubric, SkillCompetency, AssessmentQuestion, SkillAssessmentAttempt, SkillAssessmentAnswer,
-  Interview, AssistantConversation, AssistantMessage, AiJob, CvAccessLog,
+  Interview, AssistantConversation, AssistantMessage, AiJob, CvAccessLog, TalentInvitation,
 ];
 
 export const dataSourceOptions: DataSourceOptions = {
@@ -59,7 +62,7 @@ export const dataSourceOptions: DataSourceOptions = {
     Be2Schema1793232000004, DemoData1793232000005, CvSkillProvenance1794000000006, CvProfileAutoSync1794000000007,
     SkillDictionaryExpansion1794000000009, SkillLevelProvenance1794000000010, SkillAssessments1794000000011,
     CsharpAssessmentSeed1794000000012, AiGeneratedRubrics1794000000013,
-    LearningProgressAndPlans1794000000014, CvPipelineHardening1794000000015],
+    LearningProgressAndPlans1794000000014, CvPipelineHardening1794000000015, SkillOntology1794000000016, TalentSearch1794000000017],
   migrationsTableName: 'migrations',
   synchronize: false,
 };

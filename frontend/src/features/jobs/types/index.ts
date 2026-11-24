@@ -87,8 +87,24 @@ export type MatchResult =
       displayScore: number;
       matchedSkills: string[];
       missingSkills: string[];
+      /** OKF explanation: one entry per job skill (+ experience, field, penalty). */
+      factors?: MatchFactor[];
+      /** 0–1: how much of the evidence comes from assessed (verified) levels. */
+      confidence?: number | null;
+      okfVersion?: string | null;
       label?: string;
     };
+
+export interface MatchFactor {
+  type: 'skill' | 'skill_missing' | 'experience' | 'field' | 'penalty' | string;
+  label: string;
+  value: number;
+  skill?: string;
+  via?: string;
+  path?: string;
+  levelSource?: 'ASSESSED' | 'DECLARED' | 'CV';
+  requirement?: 'REQUIRED' | 'PREFERRED';
+}
 
 /** Skill to learn, from the student's roadmap (GET /students/me/roadmap, BE-1). */
 export interface SkillGap {

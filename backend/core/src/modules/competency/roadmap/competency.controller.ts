@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Param, ParseIntPipe, Put, Query, Res } from '@nestjs/common';
-import { AuthUser, CurrentUser, Roles } from '../../common/auth';
-import { RoleCode } from '../users/entities/user.entity';
-import { StatusSetter } from './assessment.controller';
+import { AuthUser, CurrentUser, Roles } from '../../../common/auth';
+import { RoleCode } from '../../users/entities/user.entity';
+import { StatusSetter } from '../assessments/assessment.controller';
 import { CompetencyService } from './competency.service';
 import { LearningPlanQuery, RoadmapQuery, UpdateProgressDto } from './dto/roadmap.dto';
 

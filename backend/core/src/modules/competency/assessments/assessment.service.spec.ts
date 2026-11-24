@@ -2,14 +2,14 @@ import {
   BadRequestException, ConflictException, HttpException, NotFoundException, ServiceUnavailableException, UnprocessableEntityException,
 } from '@nestjs/common';
 import { DataSource, EntityManager, Repository } from 'typeorm';
-import { SkillsService } from '../skills/skills.service';
-import { User } from '../users/entities/user.entity';
-import { AiJobsService } from './ai-jobs.service';
+import { SkillsService } from '../../skills/skills.service';
+import { User } from '../../users/entities/user.entity';
+import { AiJobsService } from '../ai-processing/ai-jobs.service';
 import { AssessmentService } from './assessment.service';
-import { CvScopeService } from './cv-scope.service';
+import { CvScopeService } from '../cv-scope/cv-scope.service';
 import {
   AssessmentQuestion, QuestionSnapshot, SkillAssessmentAnswer, SkillAssessmentAttempt, SkillCompetency, SkillRubric,
-} from './entities/assessment.entity';
+} from '../entities/assessment.entity';
 
 const rubric = {
   id: 7, skillId: 5, code: 'csharp-r1', version: 1, status: 'ACTIVE', passRatio: 0.6, minAnsweredRatio: 0.8,

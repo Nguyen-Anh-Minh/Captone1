@@ -44,6 +44,20 @@ export class ProfileService {
     return { ...profile, skills };
   }
 
+  /** Talent search pool: students who opted in and have an analysed CV. */
+  async discoverable(limit = 300): Promise<{ studentId: string; cvVersionId: string }[]> {
+    const rows = await this.profiles.createQueryBuilder('p')
+      .select(['p.userId', 'p.cvSourceVersionId'])
+      .where('p.discoverable = 1 AND p.cvSourceVersionId IS NOT NULL')
+      .orderBy('p.discoverableAt', 'DESC').take(limit).getMany();
+    return rows.map((r) => ({ studentId: r.userId, cvVersionId: r.cvSourceVersionId as string }));
+  }
+
+  async setDiscoverable(userId: string, on: boolean) {
+    await this.profiles.update({ userId }, { discoverable: on, discoverableAt: on ? new Date() : null });
+    return { discoverable: on };
+  }
+
   async update(userId: string, dto: UpdateProfileDto) {
     await this.profiles.update({ userId }, dto);
     return this.get(userId);

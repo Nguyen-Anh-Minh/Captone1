@@ -126,9 +126,16 @@ async def extracted_skills(version_id: str) -> list[dict[str, Any]]:
 
 
 async def match_skills(version_id: str) -> list[dict[str, Any]]:
-    """CV skills with the student's self-declared proficiency, if any."""
-    return await fetch(
-        """SELECT s.canonical_name AS name, ss.proficiency
+    """CV skills with the best known level for OKF: the latest graded assessment taken since the student's
+    current CV was created (ASSESSED), else the student's own level (DECLARED), else none (CV)."""
+    rows = await fetch(
+        """SELECT s.canonical_name AS name, ss.proficiency AS declared,
+                  (SELECT CONCAT(a.assessed_level, ':',
+                                 IF(r.origin = 'AI_GENERATED' AND r.reviewed_at IS NULL, 'U', 'R'))
+                     FROM skill_assessment_attempts a JOIN skill_rubrics r ON r.id = a.rubric_id
+                    WHERE a.student_id = c.student_id AND a.skill_id = cs.skill_id AND a.status = 'GRADED'
+                      AND a.result = 'ASSESSED' AND a.graded_at >= c.created_at
+                    ORDER BY a.graded_at DESC LIMIT 1) AS assessed
              FROM cv_skills cs
              JOIN skills s ON s.id = cs.skill_id
              JOIN cv_versions v ON v.id = cs.cv_version_id
@@ -136,3 +143,16 @@ async def match_skills(version_id: str) -> list[dict[str, Any]]:
              LEFT JOIN student_skills ss ON ss.student_id = c.student_id AND ss.skill_id = cs.skill_id
             WHERE cs.cv_version_id = %s AND (cs.confirmed_by_user OR COALESCE(cs.confidence, 1) >= %s)""",
         version_id, MIN_SKILL_CONFIDENCE)
+    return [with_level(r) for r in rows]
+
+
+def with_level(row: dict[str, Any]) -> dict[str, Any]:
+    """Assessed level 0 is a real result (below level 1); only a missing value means "unknown".
+    `assessed` is "<level>:<R|U>": R = curated or reviewed bank (verified), U = AI bank nobody reviewed yet."""
+    if row.get("assessed") is not None:
+        level, _, reviewed = str(row["assessed"]).partition(":")
+        source = "ASSESSED" if reviewed != "U" else "ASSESSED_UNREVIEWED"
+        return {"name": row["name"], "proficiency": int(level), "level_source": source}
+    if row.get("declared"):
+        return {"name": row["name"], "proficiency": int(row["declared"]), "level_source": "DECLARED"}
+    return {"name": row["name"], "proficiency": None, "level_source": "CV"}
