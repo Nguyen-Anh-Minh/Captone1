@@ -286,7 +286,13 @@ class LlmGateway:
         if self._provider is None:
             raise LlmDisabled()
         started = time.perf_counter()
-        text = prompt.render(**{k: mask_pii(v, full_name) for k, v in data.items()})
+        
+        # SỬA Ở ĐÂY: Dùng vòng lặp và await vì mask_pii giờ là async
+        masked_data = {}
+        for k, v in data.items():
+            masked_data[k] = await mask_pii(v, full_name)
+        text = prompt.render(**masked_data)
+
         try:
             if isinstance(self._provider, GeminiProvider):
                 completion = await self._provider.complete(text, provider_schema(schema), timeout)
