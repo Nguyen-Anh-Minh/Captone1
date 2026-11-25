@@ -30,11 +30,15 @@ services:
 
   rabbitmq:
     image: rabbitmq:3.13-management-alpine
+    # Fixed hostname: RabbitMQ stores its data under the node name, so the named volume survives container re-creation.
+    hostname: rabbitmq
     # Change RABBITMQ_USER / RABBITMQ_PASS in .env before any deployment (guest/guest is for local dev only).
+    # They only apply when the rabbitmqdata volume is first created; an existing volume keeps its users.
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-guest}
     ports: ["5672:5672", "15672:15672"]
+    volumes: [rabbitmqdata:/var/lib/rabbitmq]
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
@@ -93,6 +97,10 @@ services:
       RABBITMQ_URL: "amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASS:-guest}@rabbitmq:5672/"
       REDIS_URL: "redis://redis:6379/0"
       S3_ENDPOINT: "http://minio:9000"
+      # Local Ollama on the host masks names/addresses before any Gemini call (PII_OLLAMA_* in .env).
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    # host.docker.internal already exists on Docker Desktop; this makes it resolve on Linux too.
+    extra_hosts: ["host.docker.internal:host-gateway"]
     expose: ["8000"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=3).status == 200 else 1)"]
@@ -118,3 +126,4 @@ services:
 volumes:
   mysqldata:
   miniodata:
+  rabbitmqdata:

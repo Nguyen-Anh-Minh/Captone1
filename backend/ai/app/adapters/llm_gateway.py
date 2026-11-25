@@ -1,7 +1,7 @@
 """
 LLM Gateway Adapter (Design §2.4.2): the single point for external LLM calls.
 
-Every call: mask PII -> render a versioned prompt -> provider -> validate the JSON output
+Every call: mask PII (regex + local Ollama, fail-closed) -> render a versioned prompt -> provider -> validate the JSON output
 against a Pydantic schema -> log usage in ai_activity_logs (never the prompt text).
 Gemini is the configured external provider; it stays disabled without an API key.
 """
@@ -19,7 +19,7 @@ import httpx
 from pydantic import BaseModel, ValidationError
 
 from ..config import settings
-from ..core.pii import mask_pii
+from ..core.pii import PiiMaskingUnavailable, mask_pii_for_llm
 from ..repositories.ai_log_repository import log_ai
 
 log = logging.getLogger("llm")
@@ -168,6 +168,8 @@ def describe_failure(exc: BaseException) -> str:
         if exc.status >= 500:
             return f"Máy chủ Gemini đang lỗi ({exc.status}). Vui lòng thử lại sau ít phút."
         return f"Gemini từ chối yêu cầu ({exc.status}). Chi tiết: {str(exc)[:200]}"
+    if isinstance(exc, PiiMaskingUnavailable):
+        return "Chưa che được thông tin cá nhân (dịch vụ Ollama cục bộ không phản hồi) nên chưa gửi tới AI. Vui lòng thử lại sau."
     if isinstance(exc, LlmOutputInvalid):
         return "AI trả về nội dung chưa đúng định dạng. Vui lòng bấm thử lại."
     if "timed out" in str(exc):
@@ -286,7 +288,13 @@ class LlmGateway:
         if self._provider is None:
             raise LlmDisabled()
         started = time.perf_counter()
-        text = prompt.render(**{k: mask_pii(v, full_name) for k, v in data.items()})
+        try:
+            masked = {k: await mask_pii_for_llm(v, full_name) for k, v in data.items()}
+        except PiiMaskingUnavailable:
+            await self._log(request_type, status="FAILED", latency_ms=_ms(started), error_code="PII_MASKING_UNAVAILABLE",
+                            llm_called=False, user_id=user_id, ref_id=ref_id)
+            raise  # nothing is sent to the provider
+        text = prompt.render(**masked)
         try:
             if isinstance(self._provider, GeminiProvider):
                 completion = await self._provider.complete(text, provider_schema(schema), timeout)
