@@ -78,6 +78,9 @@ export function JobFilters({ filters, onChange, onReset, className }: JobFilters
             { id: 'INTERNSHIP', label: 'Thực tập sinh' },
             { id: 'FRESHER', label: 'Fresher' },
             { id: 'PART_TIME', label: 'Bán thời gian' },
+            { id: 'JUNIOR', label: 'Junior' },
+            { id: 'MIDDLE', label: 'Middle' },
+            { id: 'SENIOR', label: 'Senior' },
           ].map((type) => {
             const checked = filters.jobTypes.includes(type.id);
             return (

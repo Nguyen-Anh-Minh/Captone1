@@ -1,0 +1,173 @@
+[
+  {
+    "key": "fsoft",
+    "name": "FPT Software Đà Nẵng",
+    "legal_name": "Công ty TNHH Phần mềm FPT Miền Trung",
+    "industry": "Công nghệ thông tin",
+    "size_range": "500+",
+    "location": "Tòa nhà FPT Complex, đường Nam Kỳ Khởi Nghĩa, Đà Nẵng",
+    "city": "Đà Nẵng",
+    "website": "https://fptsoftware.com",
+    "logo_url": null,
+    "logo_note": "replace_with_official_logo_manually",
+    "description": "Đơn vị thành viên của FPT Software tại miền Trung, làm việc tại khu phức hợp FPT Complex (Đà Nẵng). Cung cấp dịch vụ phát triển phần mềm, chuyển đổi số và kiểm thử cho khách hàng quốc tế. FPT Complex hiện có khoảng 8.000 nhân sự CNTT.",
+    "owner_email": "hr.fptsoftware@sscip.local",
+    "verification_status": "VERIFIED",
+    "sources": [
+      "https://dauthau.net/vi/dn/CONG-TY-TNHH-PHAN-MEM-FPT-MIEN-TRUNG/",
+      "https://fpt.com/en/news/fpt-news/da-nang-s-concentrated-it-park-opens-zone-3-accommodating-10,000-employees"
+    ]
+  },
+  {
+    "key": "enclave",
+    "name": "Enclave",
+    "legal_name": "Enclave Vietnam",
+    "industry": "Công nghệ thông tin",
+    "size_range": "201-500",
+    "location": "455 Hoàng Diệu, Hải Châu, Đà Nẵng",
+    "city": "Đà Nẵng",
+    "website": "https://enclave.vn",
+    "logo_url": "/logos/enclave.webp",
+    "logo_note": "official logo, migration 0024",
+    "description": "Công ty phát triển phần mềm theo mô hình Offshore Development Center (ODC), hoạt động tại Đà Nẵng từ năm 2007. Đội ngũ hơn 250 kỹ sư, mỗi kỹ sư hoàn thành chương trình Bootcamp của Enclave trước khi vào dự án.",
+    "owner_email": "hr.enclave@sscip.local",
+    "verification_status": "VERIFIED",
+    "sources": [
+      "https://enclave.vn/",
+      "https://itviec.com/nha-tuyen-dung/enclave"
+    ]
+  },
+  {
+    "key": "axon",
+    "name": "Axon Active Vietnam",
+    "legal_name": "Công ty TNHH Axon Active Việt Nam",
+    "industry": "Công nghệ thông tin",
+    "size_range": "500+",
+    "location": "PVcomBank Building, số 2 đường 30/4, Hải Châu, Đà Nẵng",
+    "city": "Đà Nẵng",
+    "website": "https://www.axonactive.com",
+    "logo_url": "/logos/axonactive.webp",
+    "logo_note": "official logo, migration 0024",
+    "description": "Công ty phát triển phần mềm 100% vốn Thụy Sĩ, thành lập năm 2008, có văn phòng tại TP.HCM, Đà Nẵng và Cần Thơ. Làm việc theo nhóm Scrum với khách hàng châu Âu, Mỹ và Úc.",
+    "owner_email": "hr.axonactive@sscip.local",
+    "verification_status": "VERIFIED",
+    "sources": [
+      "https://topdev.vn/companies/axon-active-60469",
+      "https://business.amchamvietnam.com/list/member/axon-active-63"
+    ]
+  },
+  {
+    "key": "tgdd",
+    "name": "Thế Giới Di Động",
+    "legal_name": "Công ty Cổ phần Thế Giới Di Động",
+    "industry": "Bán lẻ thiết bị di động",
+    "size_range": "500+",
+    "location": "128 Trần Quang Khải, Phường Tân Định, TP. Hồ Chí Minh",
+    "city": "TP. Hồ Chí Minh",
+    "website": "https://www.thegioididong.com",
+    "logo_url": "/logos/thegioididong.png",
+    "logo_note": "official logo, migration 0024",
+    "description": "Chuỗi bán lẻ điện thoại, máy tính bảng, laptop và phụ kiện trên toàn quốc, vận hành website thương mại điện tử thegioididong.com, có dịch vụ bảo hành và hỗ trợ kỹ thuật tại hệ thống siêu thị.",
+    "owner_email": "hr.thegioididong@sscip.local",
+    "verification_status": "VERIFIED",
+    "sources": [
+      "https://chogia.vn/ma-so-thue/doanh-nghiep/0303217354",
+      "https://www.thegioididong.com/tos"
+    ]
+  },
+  {
+    "key": "fptshop",
+    "name": "FPT Shop",
+    "legal_name": "Công ty Cổ phần Bán lẻ Kỹ thuật số FPT",
+    "industry": "Bán lẻ thiết bị công nghệ",
+    "size_range": "500+",
+    "location": "261 - 263 Khánh Hội, Phường Vĩnh Hội, TP. Hồ Chí Minh",
+    "city": "TP. Hồ Chí Minh",
+    "website": "https://fptshop.com.vn",
+    "logo_url": "/logos/fptshop.webp",
+    "logo_note": "official logo, migration 0024",
+    "description": "Chuỗi bán lẻ điện thoại, máy tính bảng, laptop, phụ kiện và dịch vụ công nghệ thuộc Tập đoàn FPT, thành lập năm 2007, hệ thống hơn 600 cửa hàng trên toàn quốc.",
+    "owner_email": "hr.fptshop@sscip.local",
+    "verification_status": "VERIFIED",
+    "sources": [
+      "https://fptshop.com.vn/ho-tro/gioi-thieu",
+      "https://fptshop.com.vn/cua-hang/an-giang"
+    ]
+  },
+  {
+    "key": "cellphones",
+    "name": "CellphoneS",
+    "legal_name": "Hệ thống CellphoneS",
+    "industry": "Bán lẻ và sửa chữa thiết bị di động",
+    "size_range": "500+",
+    "location": "350 - 352 Võ Văn Kiệt, Phường Cô Giang, TP. Hồ Chí Minh",
+    "city": "TP. Hồ Chí Minh",
+    "website": "https://cellphones.com.vn",
+    "logo_url": "/logos/cellphones.webp",
+    "logo_note": "official logo, migration 0024",
+    "description": "Hệ thống bán lẻ và sửa chữa sản phẩm công nghệ gồm các công ty thành viên CellphoneS, Điện thoại vui, Smedia và chuỗi trung tâm bảo hành Apple AASP, quy mô hơn 2.000 nhân viên.",
+    "owner_email": "hr.cellphones@sscip.local",
+    "verification_status": "VERIFIED",
+    "sources": [
+      "https://cellphones.com.vn/gioi-thieu-cellphones",
+      "https://careerviet.vn/vi/nha-tuyen-dung/cellphones-he-thong-ban-le-dien-thoai-di-dong-laptop-va-cac-san-pham-cong-nghe-toan-quoc.35A73E64.html"
+    ]
+  },
+  {
+    "key": "phongvu",
+    "name": "Phong Vũ",
+    "legal_name": "Công ty Cổ phần Thương mại - Dịch vụ Phong Vũ",
+    "industry": "Bán lẻ máy tính, laptop",
+    "size_range": "500+",
+    "location": "Tầng 5, 117-119-121 Nguyễn Du, Phường Bến Thành, TP. Hồ Chí Minh",
+    "city": "TP. Hồ Chí Minh",
+    "website": "https://phongvu.vn",
+    "logo_url": "/logos/phongvu.svg",
+    "logo_note": "official logo, migration 0024",
+    "description": "Nhà bán lẻ máy tính, laptop, thiết bị văn phòng và gaming gear, khởi đầu từ cửa hàng máy tính năm 1997 và thành lập công ty cổ phần năm 2007, phục vụ khách hàng cá nhân và doanh nghiệp trên toàn quốc.",
+    "owner_email": "hr.phongvu@sscip.local",
+    "verification_status": "VERIFIED",
+    "sources": [
+      "https://www.careerlink.vn/en/company/cong-ty-cp-tm-dv-phong-vu/29607",
+      "https://www.emis.cn/php/company-profile/VN/Phong_Vu_Trading_-_Service_Corporation__Cong_Ty_Co_Phan_Thuong_Mai_-_Dich_Vu_Phong_Vu__en_9253670.html"
+    ]
+  },
+  {
+    "key": "gearvn",
+    "name": "GEARVN",
+    "legal_name": "Công ty TNHH Thương mại GEARVN",
+    "industry": "Bán lẻ máy tính, laptop",
+    "size_range": "201-500",
+    "location": "78-80-82 Hoàng Hoa Thám, Phường Bảy Hiền, TP. Hồ Chí Minh",
+    "city": "TP. Hồ Chí Minh",
+    "website": "https://gearvn.com",
+    "logo_url": "/logos/gearvn.svg",
+    "logo_note": "official logo, migration 0024",
+    "description": "Thành lập năm 2015, chuyên PC lắp ráp, laptop, màn hình và gaming gear, hệ thống showroom tại TP.HCM và Hà Nội.",
+    "owner_email": "hr.gearvn@sscip.local",
+    "verification_status": "VERIFIED",
+    "sources": [
+      "https://gearvn.com/pages/he-thong-cua-hang-gearvn",
+      "https://aniday.com/vi/company/gearvn-10730"
+    ]
+  },
+  {
+    "key": "hoangha",
+    "name": "Hoàng Hà Mobile",
+    "legal_name": "Công ty Cổ phần Xây dựng và Đầu tư Thương mại Hoàng Hà",
+    "industry": "Bán lẻ thiết bị di động",
+    "size_range": "500+",
+    "location": "Hà Nội (trụ sở chính)",
+    "city": "Hà Nội",
+    "website": "https://hoanghamobile.com",
+    "logo_url": "/logos/hoanghamobile.svg",
+    "logo_note": "official logo, migration 0024",
+    "description": "Chuỗi bán lẻ điện thoại, máy tính bảng, laptop và phụ kiện chính hãng, nhà bán lẻ ủy quyền của Apple tại Việt Nam từ năm 2020, mạng lưới hơn 100 chi nhánh trên cả nước.",
+    "owner_email": "hr.hoanghamobile@sscip.local",
+    "verification_status": "VERIFIED",
+    "sources": [
+      "https://hoanghamobile.com/gioi-thieu-cong-ty",
+      "https://stockbiz.vn/tin-tuc/hoang-ha-mobile-doanh-thu-lon-nhung-lai-nho-no-gap-9-lan-von-chu-so-huu/28341429"
+    ]
+  }
+]

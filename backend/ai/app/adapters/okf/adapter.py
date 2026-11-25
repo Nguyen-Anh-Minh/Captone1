@@ -13,7 +13,7 @@ from typing import Any, Awaitable, Callable
 from pydantic import ValidationError
 
 from ...config import settings
-from .contract import OkfCandidate, OkfInput, OkfJob, OkfOutput, OkfSkill
+from .contract import OkfCandidate, OkfInput, OkfJob, OkfOutput, OkfRelation, OkfSkill
 
 log = logging.getLogger("okf")
 
@@ -25,21 +25,25 @@ class OkfUnavailable(Exception):
 class OkfAdapter:
     def __init__(self, mode: str | None = None, call: Callable[[dict], Awaitable[dict]] | None = None):
         self.mode = mode or settings.okf_mode
+        self.version = "unknown"  # set by _resolve_call; part of the match cache key (ADR-06)
         self._call = call or self._resolve_call()
 
     # ---------- input mapping ----------
     @staticmethod
-    def build_input(cv: dict[str, Any], job: dict[str, Any]) -> OkfInput:
+    def build_input(cv: dict[str, Any], job: dict[str, Any], relations: list[dict[str, Any]] | None = None) -> OkfInput:
         """cv/job are platform records loaded by MatchingService (normalized skills, masked text)."""
         return OkfInput(
+            relations=[OkfRelation.model_validate(r) for r in relations or []],
             candidate=OkfCandidate(
-                skills=[OkfSkill(name=s["name"], proficiency=s.get("proficiency")) for s in cv["skills"]],
+                skills=[OkfSkill(name=s["name"], proficiency=s.get("proficiency"), level_source=s.get("level_source"))
+                        for s in cv["skills"]],
                 experience_months=cv.get("experience_months") or 0,
                 education=cv.get("education") or [],
                 text=cv.get("text") or "",
             ),
             job=OkfJob(
-                skills=[OkfSkill(name=s["name"], requirement=s["requirement"]) for s in job["skills"]],
+                skills=[OkfSkill(name=s["name"], requirement=s["requirement"], min_level=s.get("min_level"))
+                        for s in job["skills"]],
                 experience_months=job.get("experience_months") or 0,
                 field=job.get("field") or "",
                 text=job.get("text") or "",
@@ -48,7 +52,7 @@ class OkfAdapter:
 
     # ---------- call + validation ----------
     async def match(self, data: OkfInput) -> OkfOutput:
-        payload = data.model_dump()
+        payload = data.model_dump(by_alias=True)
         last: Exception | None = None
         for attempt in range(2):  # one bounded retry
             try:
@@ -80,11 +84,14 @@ class OkfAdapter:
                     r = await client.post(settings.okf_url, json=payload)
                     r.raise_for_status()
                     return r.json()
+            self.version = "http"
             return call_http
 
         if self.mode == "python":
             module_name, _, fn_name = settings.okf_python_entry.partition(":")
-            fn = getattr(importlib.import_module(module_name), fn_name)
+            module = importlib.import_module(module_name)
+            fn = getattr(module, fn_name)
+            self.version = str(getattr(module, "VERSION", module_name))
 
             async def call_py(payload: dict) -> dict:
                 result = fn(payload)
@@ -92,5 +99,6 @@ class OkfAdapter:
             return call_py
 
         from .stub import okf_stub
+        self.version = "STUB-NOT-OKF"
         log.warning("OKF_MODE=stub: using the development stub, NOT the real OKF module")
         return okf_stub

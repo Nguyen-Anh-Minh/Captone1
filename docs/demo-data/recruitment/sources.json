@@ -1,0 +1,490 @@
+[
+  {
+    "company": "Viettel",
+    "website": "https://viettel.com.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://viettel.com.vn"
+  },
+  {
+    "company": "VNPT",
+    "website": "https://vnpt.com.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://vnpt.com.vn"
+  },
+  {
+    "company": "FPT Telecom",
+    "website": "https://fpt.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://fpt.vn"
+  },
+  {
+    "company": "VNG",
+    "website": "https://vng.com.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://vng.com.vn"
+  },
+  {
+    "company": "CMC Corporation",
+    "website": "https://cmc.com.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://cmc.com.vn"
+  },
+  {
+    "company": "NashTech",
+    "website": "https://nashtechglobal.com",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://nashtechglobal.com"
+  },
+  {
+    "company": "KMS Technology",
+    "website": "https://kms-technology.com",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://kms-technology.com"
+  },
+  {
+    "company": "TMA Solutions",
+    "website": "https://tma.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://tma.vn"
+  },
+  {
+    "company": "Rikkeisoft",
+    "website": "https://rikkeisoft.com",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://rikkeisoft.com"
+  },
+  {
+    "company": "DEK Technologies",
+    "website": "https://dektech.com.au",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://dektech.com.au"
+  },
+  {
+    "company": "Bkav",
+    "website": "https://bkav.com.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://bkav.com.vn"
+  },
+  {
+    "company": "MoMo",
+    "website": "https://momo.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://momo.vn"
+  },
+  {
+    "company": "Tiki",
+    "website": "https://tiki.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://tiki.vn"
+  },
+  {
+    "company": "MISA",
+    "website": "https://misa.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://misa.vn"
+  },
+  {
+    "company": "Gameloft Việt Nam",
+    "website": "https://gameloft.com",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://gameloft.com"
+  },
+  {
+    "company": "Bosch Việt Nam",
+    "website": "https://bosch.com.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://bosch.com.vn"
+  },
+  {
+    "company": "Samsung Việt Nam",
+    "website": "https://www.samsung.com/vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.samsung.com/vn"
+  },
+  {
+    "company": "LG Electronics Việt Nam",
+    "website": "https://www.lg.com/vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.lg.com/vn"
+  },
+  {
+    "company": "Dell Technologies Việt Nam",
+    "website": "https://www.dell.com/vi-vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.dell.com/vi-vn"
+  },
+  {
+    "company": "HP Việt Nam",
+    "website": "https://www.hp.com/vn-vi",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.hp.com/vn-vi"
+  },
+  {
+    "company": "Lenovo Việt Nam",
+    "website": "https://www.lenovo.com/vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.lenovo.com/vn"
+  },
+  {
+    "company": "ASUS Việt Nam",
+    "website": "https://www.asus.com/vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.asus.com/vn"
+  },
+  {
+    "company": "Acer Việt Nam",
+    "website": "https://www.acer.com",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.acer.com"
+  },
+  {
+    "company": "MSI Việt Nam",
+    "website": "https://www.msi.com",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.msi.com"
+  },
+  {
+    "company": "Xiaomi Việt Nam",
+    "website": "https://www.mi.com/vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.mi.com/vn"
+  },
+  {
+    "company": "OPPO Việt Nam",
+    "website": "https://www.oppo.com/vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.oppo.com/vn"
+  },
+  {
+    "company": "vivo Việt Nam",
+    "website": "https://www.vivo.com/vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.vivo.com/vn"
+  },
+  {
+    "company": "Di Động Việt",
+    "website": "https://didongviet.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://didongviet.vn"
+  },
+  {
+    "company": "Nguyễn Kim",
+    "website": "https://www.nguyenkim.com",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.nguyenkim.com"
+  },
+  {
+    "company": "HACOM",
+    "website": "https://hacom.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://hacom.vn"
+  },
+  {
+    "company": "An Phát Computer",
+    "website": "https://www.anphatpc.com.vn",
+    "facts": "NOT VERIFIED (kiến thức công khai, chưa tra lại trong phiên)",
+    "logo": "Chưa có logo: cần tải từ website chính thức https://www.anphatpc.com.vn"
+  },
+  {
+    "company": "FPT Software Đà Nẵng",
+    "website": "https://fptsoftware.com",
+    "facts": "VERIFIED (nguồn: https://dauthau.net/vi/dn/CONG-TY-TNHH-PHAN-MEM-FPT-MIEN-TRUNG/, https://fpt.com/en/news/fpt-news/da-nang-s-concentrated-it-park-opens-zone-3-accommodating-10,000-employees)",
+    "logo": "Logo FPT có sẵn trong file Figma của nhóm"
+  },
+  {
+    "company": "Enclave",
+    "website": "https://enclave.vn",
+    "facts": "VERIFIED (nguồn: https://enclave.vn/, https://itviec.com/nha-tuyen-dung/enclave)",
+    "logo": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)"
+  },
+  {
+    "company": "Axon Active Vietnam",
+    "website": "https://www.axonactive.com",
+    "facts": "VERIFIED (nguồn: https://topdev.vn/companies/axon-active-60469, https://business.amchamvietnam.com/list/member/axon-active-63)",
+    "logo": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)"
+  },
+  {
+    "company": "Thế Giới Di Động",
+    "website": "https://www.thegioididong.com",
+    "facts": "VERIFIED (nguồn: https://chogia.vn/ma-so-thue/doanh-nghiep/0303217354, https://www.thegioididong.com/tos)",
+    "logo": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)"
+  },
+  {
+    "company": "FPT Shop",
+    "website": "https://fptshop.com.vn",
+    "facts": "VERIFIED (nguồn: https://fptshop.com.vn/ho-tro/gioi-thieu, https://fptshop.com.vn/cua-hang/an-giang)",
+    "logo": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)"
+  },
+  {
+    "company": "CellphoneS",
+    "website": "https://cellphones.com.vn",
+    "facts": "VERIFIED (nguồn: https://cellphones.com.vn/gioi-thieu-cellphones, https://careerviet.vn/vi/nha-tuyen-dung/cellphones-he-thong-ban-le-dien-thoai-di-dong-laptop-va-cac-san-pham-cong-nghe-toan-quoc.35A73E64.html)",
+    "logo": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)"
+  },
+  {
+    "company": "Phong Vũ",
+    "website": "https://phongvu.vn",
+    "facts": "VERIFIED (nguồn: https://www.careerlink.vn/en/company/cong-ty-cp-tm-dv-phong-vu/29607, https://www.emis.cn/php/company-profile/VN/Phong_Vu_Trading_-_Service_Corporation__Cong_Ty_Co_Phan_Thuong_Mai_-_Dich_Vu_Phong_Vu__en_9253670.html)",
+    "logo": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)"
+  },
+  {
+    "company": "GEARVN",
+    "website": "https://gearvn.com",
+    "facts": "VERIFIED (nguồn: https://gearvn.com/pages/he-thong-cua-hang-gearvn, https://aniday.com/vi/company/gearvn-10730)",
+    "logo": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)"
+  },
+  {
+    "company": "Hoàng Hà Mobile",
+    "website": "https://hoanghamobile.com",
+    "facts": "VERIFIED (nguồn: https://hoanghamobile.com/gioi-thieu-cong-ty, https://stockbiz.vn/tin-tuc/hoang-ha-mobile-doanh-thu-lon-nhung-lai-nho-no-gap-9-lan-von-chu-so-huu/28341429)",
+    "logo": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)"
+  },
+  {
+    "id": "logo-viettel",
+    "type": "logo",
+    "company": "viettel",
+    "url": "https://viettel.com.vn/static/images/logo.eef1810b1229.png",
+    "file": "frontend/public/logos/viettel.png",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-vnpt",
+    "type": "logo",
+    "company": "vnpt",
+    "url": "https://vnpt.com.vn/common/assets_v1/images/logo/vnpt_logo.png",
+    "file": "frontend/public/logos/vnpt.png",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-fpttelecom",
+    "type": "logo",
+    "company": "fpttelecom",
+    "url": "https://fpt.vn/_next/static/media/logo-ftel.06605224.svg",
+    "file": "frontend/public/logos/fpttelecom.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-vng",
+    "type": "logo",
+    "company": "vng",
+    "url": "https://vng.com.vn (SVG logo trong header trang chủ)",
+    "file": "frontend/public/logos/vng.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-cmc",
+    "type": "logo",
+    "company": "cmc",
+    "url": "https://www.cmc.com.vn/main/imgs/logo.png (thu nhỏ còn rộng 800px)",
+    "file": "frontend/public/logos/cmc.png",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-nashtech",
+    "type": "logo",
+    "company": "nashtech",
+    "url": "https://www.nashtechglobal.com/hubfs/Website/NashTech%20Logo/nashtech-logo-red.svg",
+    "file": "frontend/public/logos/nashtech.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-kms",
+    "type": "logo",
+    "company": "kms",
+    "url": "https://kms-technology.com/wp-content/uploads/kms_logo_v2_final_blue-1.svg",
+    "file": "frontend/public/logos/kms.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-tma",
+    "type": "logo",
+    "company": "tma",
+    "url": "https://www.tma.vn/logo-menu.webp",
+    "file": "frontend/public/logos/tma.webp",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-rikkei",
+    "type": "logo",
+    "company": "rikkei",
+    "url": "https://rikkeisoft.com/wp-content/uploads/2026/05/logo.png (máy chủ trả về WebP)",
+    "file": "frontend/public/logos/rikkei.webp",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-dek",
+    "type": "logo",
+    "company": "dek",
+    "url": "https://www.endava.com (SVG logo trong header; dektech.com.au chuyển hướng sang endava.com) đặt trên nền #192b37 của chính SVG",
+    "file": "frontend/public/logos/endava-plate.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-bkav",
+    "type": "logo",
+    "company": "bkav",
+    "url": "https://www.bkav.com/Bkav2021Theme/imageTheme/logo.svg",
+    "file": "frontend/public/logos/bkav.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-momo",
+    "type": "logo",
+    "company": "momo",
+    "url": "https://homepage.momocdn.net/fileuploads/svg/momo-file-240411162904.svg",
+    "file": "frontend/public/logos/momo.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-tiki",
+    "type": "logo",
+    "company": "tiki",
+    "url": "https://salt.tikicdn.com/ts/upload/0e/07/78/ee828743c9afa9792cf20d75995e134e.png",
+    "file": "frontend/public/logos/tiki.png",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-misa",
+    "type": "logo",
+    "company": "misa",
+    "url": "https://www.misa.vn/wp-content/uploads/2021/03/logo.svg",
+    "file": "frontend/public/logos/misa.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-gameloft",
+    "type": "logo",
+    "company": "gameloft",
+    "url": "https://www.gameloft.com (SVG logo trong header trang chủ)",
+    "file": "frontend/public/logos/gameloft.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-bosch",
+    "type": "logo",
+    "company": "bosch",
+    "url": "https://www.bosch.com.vn (SVG logo trong header trang chủ)",
+    "file": "frontend/public/logos/bosch.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-samsung",
+    "type": "logo",
+    "company": "samsung",
+    "url": "https://www.samsung.com/vn/ (SVG logo nhúng trong CSS của header)",
+    "file": "frontend/public/logos/samsung.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-lg",
+    "type": "logo",
+    "company": "lg",
+    "url": "https://www.lg.com/content/dam/lge/common/logo/logo-lg-100-44.svg",
+    "file": "frontend/public/logos/lg.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-dell",
+    "type": "logo",
+    "company": "dell",
+    "url": "https://www.dell.com/vi-vn (SVG logo trong header trang chủ)",
+    "file": "frontend/public/logos/dell.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-hp",
+    "type": "logo",
+    "company": "hp",
+    "url": "https://www.hp.com/vn-vi/home.html (symbol #digitnav-logo-icon, màu hiển thị #191919 trên trang)",
+    "file": "frontend/public/logos/hp.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-lenovo",
+    "type": "logo",
+    "company": "lenovo",
+    "url": "https://p4-ofp.static.pub/fes/cms/2022/11/14/h82es5y402b4rh1089sf86ay7n9sdl721044.png (máy chủ trả AVIF, đổi sang PNG)",
+    "file": "frontend/public/logos/lenovo.png",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-asus",
+    "type": "logo",
+    "company": "asus",
+    "url": "https://dlcdnimgs.asus.com/images/logo/logo-blue001.svg",
+    "file": "frontend/public/logos/asus.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-acer",
+    "type": "logo",
+    "company": "acer",
+    "url": "https://images.acer.com/is/content/acer/acer-4",
+    "file": "frontend/public/logos/acer.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-msi",
+    "type": "logo",
+    "company": "msi",
+    "url": "https://storage-asset.msi.com/global/picture/image/icons/logo.png",
+    "file": "frontend/public/logos/msi.png",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-xiaomi",
+    "type": "logo",
+    "company": "xiaomi",
+    "url": "https://www.mi.com/vn/ (SVG logo__mi trong header; giữ nguyên các path gốc, chỉ bỏ biểu tượng \"home\" của hiệu ứng và đặt chữ \"mi\" vào giữa ô cam)",
+    "file": "frontend/public/logos/xiaomi.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-oppo",
+    "type": "logo",
+    "company": "oppo",
+    "url": "https://www.oppo.com/vn/ (SVG logo trong header trang chủ)",
+    "file": "frontend/public/logos/oppo.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-vivo",
+    "type": "logo",
+    "company": "vivo",
+    "url": "https://www.vivo.com/vn (SVG logo trong header trang chủ)",
+    "file": "frontend/public/logos/vivo.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-didongviet",
+    "type": "logo",
+    "company": "didongviet",
+    "url": "https://didongviet.vn/logo.svg",
+    "file": "frontend/public/logos/didongviet.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-nguyenkim",
+    "type": "logo",
+    "company": "nguyenkim",
+    "url": "https://cdn.nguyenkimmall.com/images/logo_webnk1.svg",
+    "file": "frontend/public/logos/nguyenkim.svg",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-hacom",
+    "type": "logo",
+    "company": "hacom",
+    "url": "https://hanoicomputercdn.com/media/lib/15-07-2024/logo-hacom-since-2001.png",
+    "file": "frontend/public/logos/hacom.png",
+    "retrieved": "2026-11-26"
+  },
+  {
+    "id": "logo-anphat",
+    "type": "logo",
+    "company": "anphat",
+    "url": "https://anphat.com.vn/media/lib/01-07-2024/logo-web.png (thu nhỏ còn rộng 800px)",
+    "file": "frontend/public/logos/anphat.png",
+    "retrieved": "2026-11-26"
+  }
+]

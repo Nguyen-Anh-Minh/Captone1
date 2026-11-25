@@ -8,3 +8,6 @@ __pycache__/
 .pytest_cache/
 coverage/
 *.tsbuildinfo
+
+# Local backups (personal data)
+backups/

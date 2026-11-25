@@ -9,13 +9,14 @@ import { useMyJobs } from '../api/employer-jobs-api';
 
 /**
  * "Chọn tin" (UI Design Document v1.2, 2.1.16.2): the selected job lives in ?jobId=.
- * Without one, the newest job is selected.
+ * Without one, the job with the most new (then total) applications is selected, so HR does not land on an empty list.
  */
 export function JobSwitcher({ jobId }: { jobId: string | null }) {
   const router = useRouter();
   const pathname = usePathname();
   const query = useMyJobs();
-  const first = query.data?.[0]?.id;
+  const first = [...(query.data ?? [])].sort((a, b) =>
+    (b.newApplicationCount ?? 0) - (a.newApplicationCount ?? 0) || (b.applicationCount ?? 0) - (a.applicationCount ?? 0))[0]?.id;
 
   useEffect(() => {
     if (!jobId && first) router.replace(`${pathname}?jobId=${first}`);
@@ -40,7 +41,7 @@ export function JobSwitcher({ jobId }: { jobId: string | null }) {
       <ScSelect id="job-switcher" value={jobId ?? ''} onChange={(e) => router.push(`${pathname}?jobId=${e.target.value}`)}>
         {query.data.map((j) => (
           <option key={j.id} value={j.id}>
-            {j.title} — {j.location}
+            {j.title} — {j.location}{j.applicationCount ? ` (${j.applicationCount} đơn)` : ''}
           </option>
         ))}
       </ScSelect>

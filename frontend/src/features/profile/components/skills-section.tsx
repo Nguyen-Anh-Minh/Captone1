@@ -10,11 +10,13 @@ import { useRemoveSkill } from '../api/profile-api';
 import type { StudentSkill } from '../types';
 import { formatYears } from '../utils/skills';
 
-export function SkillsSection({ skills, hasParsedCv, skillExtra, summary }: {
+export function SkillsSection({ skills, hasParsedCv, skillExtra, summary, otherSkills = [] }: {
   skills: StudentSkill[];
   hasParsedCv: boolean;
   skillExtra?: (skillId: number) => ReactNode;
   summary?: ReactNode;
+  /** Skills the CV lists that the dictionary does not know (ADR-0008), shown as written; not used for matching. */
+  otherSkills?: string[];
 }) {
   const remove = useRemoveSkill();
   const toast = useToast();
@@ -37,7 +39,7 @@ export function SkillsSection({ skills, hasParsedCv, skillExtra, summary }: {
       </div>
       <p className="mt-0.5 text-[12px] text-sc-muted">Lấy từ CV. Có trong CV chưa có nghĩa là đã được đánh giá trình độ.</p>
 
-      {skills.length === 0 ? (
+      {skills.length === 0 && otherSkills.length > 0 ? null : skills.length === 0 ? (
         <EmptyState
           className="mt-3 p-5"
           icon={<Award className="h-5 w-5" strokeWidth={1.5} />}
@@ -66,6 +68,18 @@ export function SkillsSection({ skills, hasParsedCv, skillExtra, summary }: {
             </li>
           ))}
         </ul>
+      )}
+
+      {otherSkills.length > 0 && (
+        <div className="mt-4 border-t border-sc-line pt-3">
+          <h3 className="text-[13px] font-semibold text-sc-ink">Kỹ năng khác ghi trong CV ({otherSkills.length})</h3>
+          <p className="mt-0.5 text-[12px] text-sc-muted">Giữ nguyên như CV viết. Chưa có trong từ điển kỹ năng nên chưa dùng để tính độ phù hợp.</p>
+          <ul className="mt-2 flex flex-wrap gap-1.5">
+            {otherSkills.map((name) => (
+              <li key={name} className="rounded-full border border-sc-line bg-sc-surface px-2.5 py-1 text-[12px] text-sc-ink">{name}</li>
+            ))}
+          </ul>
+        </div>
       )}
 
       <ConfirmDialog

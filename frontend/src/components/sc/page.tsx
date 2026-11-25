@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/utils/cn';
+import { toneOf } from '@/utils/tone';
 import { ScCard } from './card';
 
 /** Page body used by every inner page: 1200 px column on the light page background (Figma inner pages). */
 export function ScPage({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('mx-auto w-full max-w-[1200px] px-4 pb-24 pt-8 sm:px-6', className)}>{children}</div>;
+  return <div className={cn('mx-auto w-full max-w-[1200px] animate-fade-up px-4 pb-24 pt-8 sm:px-6', className)}>{children}</div>;
 }
 
 /** Page title block: 26 px navy title, short description, optional actions on the right. */
@@ -53,7 +54,8 @@ export function ScPanel({ title, description, actions, className, bodyClassName,
 /** Small stat tile ("Tổng đơn đã nộp 5"), as on the Figma applications page. */
 export function ScStat({ label, value, className }: { label: ReactNode; value: ReactNode; className?: string }) {
   return (
-    <ScCard className={cn('px-5 py-4 text-center', className)}>
+    <ScCard hoverable className={cn('relative overflow-hidden px-5 py-4 text-center', className)}>
+      <span aria-hidden="true" className={cn('absolute inset-x-0 top-0 h-1', typeof label === 'string' ? toneOf(label).split(' ')[0] : 'bg-sc-surface')} />
       <p className="text-[14px] text-sc-ink">{label}</p>
       <p className="mt-1 text-[26px] font-bold text-sc-primary">{value}</p>
     </ScCard>

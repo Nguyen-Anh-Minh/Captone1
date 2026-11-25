@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
-import type { Cv, CvAnalysisReport, CvSkillExtraction, CvVersion } from '../types';
+import type { Cv, CvAccessEntry, CvAnalysisReport, CvSkillExtraction, CvVersion } from '../types';
 
 export const cvKeys = {
   all: ['cvs'] as const,
@@ -8,6 +8,7 @@ export const cvKeys = {
   detail: (id: string) => ['cvs', id] as const,
   version: (cvId: string, versionId: string) => ['cvs', cvId, 'versions', versionId] as const,
   report: (versionId: string) => ['cvs', 'report', versionId] as const,
+  accessLog: ['cvs', 'access-log'] as const,
   extractedSkills: (cvId: string, versionId: string) => ['cvs', cvId, 'versions', versionId, 'extracted-skills'] as const,
 };
 
@@ -29,6 +30,11 @@ export function useCvDownloadUrl() {
     mutationFn: async ({ cvId, versionId }: { cvId: string; versionId: string }) =>
       (await apiClient<CvVersion>(`/cvs/${cvId}/versions/${versionId}`)).downloadUrl ?? null,
   });
+}
+
+/** GET /cvs/access-log — employers that opened the student's CV through an application. */
+export function useCvAccessLog() {
+  return useQuery({ queryKey: cvKeys.accessLog, queryFn: () => apiClient<CvAccessEntry[]>('/cvs/access-log') });
 }
 
 export function useCvExtractedSkills(cvId: string, versionId: string, enabled: boolean) {

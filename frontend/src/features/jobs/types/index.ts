@@ -1,5 +1,5 @@
 /** Shapes of GET /jobs, GET /jobs/:id, GET /home/summary (Core jobs) and the student calls made from job pages. */
-export type JobType = 'INTERNSHIP' | 'FRESHER' | 'PART_TIME';
+export type JobType = 'INTERNSHIP' | 'FRESHER' | 'PART_TIME' | 'JUNIOR' | 'MIDDLE' | 'SENIOR';
 
 export interface JobSummary {
   id: string;
@@ -20,6 +20,8 @@ export type JobSort = 'newest' | 'salary';
 export interface JobQuery {
   q?: string;
   field?: string;
+  /** Nhóm ngành (ADR-0008): gồm mọi ngành con thuộc nhóm, vd. "Công nghệ thông tin" gồm cả "Thiết bị di động". */
+  sector?: string;
   location?: string;
   jobType?: JobType;
   salaryMin?: number;
@@ -66,6 +68,8 @@ export interface TopCompany {
 export interface HomeSummary {
   totalJobs: number;
   fields: { field: string; jobCount: number }[];
+  /** 10 nhóm ngành (ADR-0008) kèm số tin đang mở, nhiều tin trước; nhóm chưa có tin vẫn có với jobCount 0. */
+  sectors: { sector: string; jobCount: number }[];
   topCompanies: TopCompany[];
 }
 
@@ -87,8 +91,24 @@ export type MatchResult =
       displayScore: number;
       matchedSkills: string[];
       missingSkills: string[];
+      /** OKF explanation: one entry per job skill (+ experience, field, penalty). */
+      factors?: MatchFactor[];
+      /** 0–1: how much of the evidence comes from assessed (verified) levels. */
+      confidence?: number | null;
+      okfVersion?: string | null;
       label?: string;
     };
+
+export interface MatchFactor {
+  type: 'skill' | 'skill_missing' | 'experience' | 'field' | 'penalty' | string;
+  label: string;
+  value: number;
+  skill?: string;
+  via?: string;
+  path?: string;
+  levelSource?: 'ASSESSED' | 'DECLARED' | 'CV';
+  requirement?: 'REQUIRED' | 'PREFERRED';
+}
 
 /** Skill to learn, from the student's roadmap (GET /students/me/roadmap, BE-1). */
 export interface SkillGap {

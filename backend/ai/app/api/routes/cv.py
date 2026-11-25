@@ -4,10 +4,14 @@ import logging
 
 from fastapi import APIRouter, Depends
 
-from ...adapters.llm_gateway import build_gateway
+from ...adapters import bus
+from ...adapters.llm_gateway import may_send_cv_content
+from ...core.pii import mask_sections
 from ...repositories import cv_repository
 from ...schemas.cv_highlights import HighlightsRequest
 from ...services import cv_highlights
+from ...services.cv_parser import other_skills
+from ...services.skill_normalizer import skill_dictionary
 from ..deps import internal_only
 
 router = APIRouter(prefix="/internal/ai", dependencies=[Depends(internal_only)])
@@ -36,22 +40,38 @@ async def profile_data(version_id: str):
 
 @router.post("/cv-versions/{version_id}/highlights")
 async def highlights(version_id: str, req: HighlightsRequest):
-    """Projects, achievements, GPA, certificates, experience of one parsed CV version (cached once AI-built)."""
+    """Read-only (CV_PIPELINE_PLAN P1): the AI highlights built in the background, or the rule-based ones meanwhile.
+
+    `highlightsStatus`: READY (AI result), PENDING (being built), FAILED (gave up), SKIPPED (no LLM / not allowed).
+    A CV parsed before background highlights existed is queued on its first read.
+    """
     state = await cv_repository.parse_state(version_id)
     if state is None or state[0] != "PARSED":
-        return {"versionId": version_id, "status": state[0] if state else "NOT_FOUND", "highlights": None}
+        return {"versionId": version_id, "status": state[0] if state else "NOT_FOUND", "highlights": None,
+                "highlightsStatus": None}
     parsed = state[1]
-    cached = parsed.get("highlights")
-    if cached:
-        return {"versionId": version_id, "status": "PARSED", "highlights": cached}
-    sections = parsed.get("sections", {})
-    gateway = build_gateway()
-    if not gateway.enabled:
-        return {"versionId": version_id, "status": "PARSED", "highlights": cv_highlights.rule_based(sections).model_dump()}
+    others = await _other_skills(parsed)
+    if parsed.get("highlights"):
+        return {"versionId": version_id, "status": "PARSED", "highlights": parsed["highlights"], "highlightsStatus": "READY",
+                "otherSkills": others}
+    status = parsed.get("highlightsStatus")
+    if status is None and may_send_cv_content():
+        try:
+            await bus.publish("cv.enrich.requested", {"cvVersionId": version_id})
+            await cv_repository.set_highlights_status(version_id, "PENDING")
+            status = "PENDING"
+        except bus.BusUnavailable:
+            log.warning("CV highlights not queued yet: event bus not connected")
+    # Rule-based view from the masked copy: the same text the assistant context and the model may see.
+    masked = parsed.get("masked") or mask_sections(parsed.get("sections", {}), req.fullName)
+    return {"versionId": version_id, "status": "PARSED", "highlights": cv_highlights.rule_based(masked).model_dump(),
+            "highlightsStatus": status or "SKIPPED", "otherSkills": others}
+
+
+async def _other_skills(parsed: dict) -> list[str]:
+    """Skills the CV lists that are not in the dictionary (cv_parser.other_skills). Optional: never fails the read."""
     try:
-        result = await cv_highlights.extract(gateway, sections, req.fullName)
-    except Exception as exc:
-        log.warning("CV highlights fell back to rules: %s: %s", type(exc).__name__, str(exc)[:200])
-        return {"versionId": version_id, "status": "PARSED", "highlights": cv_highlights.rule_based(sections).model_dump()}
-    await cv_repository.save_highlights(version_id, result.model_dump())
-    return {"versionId": version_id, "status": "PARSED", "highlights": result.model_dump()}
+        return other_skills((parsed.get("sections") or {}).get("skills"), await skill_dictionary())
+    except Exception as exc:  # the profile must still show the highlights
+        log.warning("other skills skipped (%s)", type(exc).__name__)
+        return []

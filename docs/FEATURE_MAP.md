@@ -7,7 +7,7 @@
 | Route | Web feature | Core module | Endpoint |
 |---|---|---|---|
 | `/` | jobs (featured) | jobs | `GET /home/summary` (có), `GET /jobs` (có) |
-| `/jobs` | jobs | jobs | `GET /jobs?q&field&location&jobType&salaryMin&salaryMax&companyId&sort&page&size` (có) |
+| `/jobs` | jobs | jobs | `GET /jobs?q&field&sector&location&jobType&salaryMin&salaryMax&companyId&sort&page&size` (có) |
 | `/jobs/[id]` | jobs (+ match, bookmarks ghép ở page) | jobs | `GET /jobs/:id` (có) |
 | `/login` | auth | auth | `POST /auth/login` (có) |
 | `/register` | auth | auth | `POST /auth/register` (có) — body thêm `companyName?` cho BUSINESS; BUSINESS → `PENDING` |
@@ -79,11 +79,11 @@ Lộ trình **tính lại mỗi lần đọc** từ CV hiện tại (version đ�
 - `state`: `NEEDS_ASSESSMENT` = có trong CV hiện tại nhưng chưa có kết quả đánh giá (kể cả mức tự khai/cũ); `TO_LEARN` = không có trong CV hoặc đánh giá dưới mục tiêu; `ACHIEVED` = bài đánh giá đạt mục tiêu. Thứ tự: cần đánh giá → cần học (theo `priority`, `demandCount`) → đã đạt. Tuần học chỉ tính cho `TO_LEARN`.
 - Chỉ tính bài đánh giá và tiến độ **từ lúc tạo CV hiện tại**; CV đã xoá/CV trước không ảnh hưởng.
 - `PUT /students/me/roadmap/skills/:skillId/progress` `{ "status": "NOT_STARTED" | "IN_PROGRESS" | "READY" }` → `{ skillId, status }`. Không đổi level; `READY` → `nextAction = REASSESS`.
-- `GET /students/me/roadmap/skills/:skillId/plan?targetLevel=1..5` → `{ skillId, targetLevel, summary, objectives[], steps[{title, detail, hours}], practiceProject{title, description, acceptanceCriteria[]}, resources[{type, name}], selfCheck[], generatedBy, aiGenerated }`. Tạo một lần qua `POST /internal/ai/learning-plan` (nội bộ) rồi dùng chung; AI lỗi → `503`. Không có đường link trong tài nguyên (chỉ loại + tên).
+- `GET /students/me/roadmap/skills/:skillId/plan?targetLevel=1..5` → `{ skillId, targetLevel, summary, objectives[], steps[{title, detail, hours}], practiceProject{title, description, acceptanceCriteria[]}, resources[{type, name}], selfCheck[], generatedBy, aiGenerated }`. Chưa có kế hoạch → `202 { status: 'PREPARING', jobId }` (Core ghi `ai_jobs` + sự kiện `learning.plan.requested`; AI trả `learning.plan.generated` → Core lưu, dùng chung); FE hỏi lại mỗi 5 s. Lỗi trong 2 phút gần nhất → `503` kèm lý do (không gọi lại AI ngay). Từ 2026-11-20 (CV_PIPELINE_PLAN P3). Không có đường link trong tài nguyên (chỉ loại + tên).
 - Đã bỏ: `POST /students/me/roadmap/refresh`, `PUT /students/me/roadmap/items/:id` (bảng `skill_roadmaps`, `skill_roadmap_items` giữ nguyên, không còn dùng).
 
 ### Thông tin từ CV trên hồ sơ (module `cvs` → AI)
-`GET /students/me/cv-highlights` → `{ "cvVersionId": "uuid" | null, "highlights": { "source": "AI" | "RULES", "summary", "gpa", "education": [{school, degree, period, gpa}], "experience": [{role, organization, period, highlights[]}], "projects": [{name, role, period, technologies[], description}], "achievements": [], "certifications": [{name, issuer, year}], "activities": [], "languages": [] } | null }`.
+`GET /students/me/cv-highlights` → `{ "cvVersionId": "uuid" | null, "status": "READY" | "PENDING" | "FAILED" | "SKIPPED" | null, "highlights": { "source": "AI" | "RULES", "summary", "gpa", "education": [{school, degree, period, gpa}], "experience": [{role, organization, period, highlights[]}], "projects": [{name, role, period, technologies[], description}], "achievements": [], "certifications": [{name, issuer, year}], "activities": [], "languages": [] } | null }`.
 - Luôn là CV đang đồng bộ trong hồ sơ; xoá CV → `cvVersionId: null`. CV mới = version mới = thông tin mới.
 - Core gọi `POST /internal/ai/cv-versions/:id/highlights` `{ fullName }` (chỉ để che tên). AI không gửi mục đầu CV (tên, liên hệ), che PII, cache kết quả AI trong `cv_versions.parsed_data.highlights`; AI lỗi/tắt → trích theo dòng (`source: RULES`, không cache).
 
@@ -94,7 +94,7 @@ Lộ trình **tính lại mỗi lần đọc** từ CV hiện tại (version đ�
 Role STUDENT; mọi dữ liệu lọc theo người đăng nhập, attempt của người khác → `404`.
 - `assessmentAvailable` = `true` cho mọi skill khi bật tạo đề bằng AI (mặc định).
 - `GET /students/me/skill-levels` → `{ "cvVersionId", "skills": [{ "skillId", "skillName", "level": {…như trên}, "assessmentAvailable" }] }` — **chỉ kỹ năng của CV hiện tại**; level đánh giá chỉ tính bài làm từ lúc tạo CV hiện tại.
-- `POST /students/me/assessments` `{ "skillId": 5 }` → `201` attempt `IN_PROGRESS` kèm câu hỏi (không có đáp án) và `bankOrigin` (`CURATED` | `AI_GENERATED`), `bankReviewed`. Đang có attempt chưa hết giờ → trả attempt đó. Skill chưa có rubric → Core gọi `POST /internal/ai/assessment-bank` `{ skillName, category }` (nội bộ, tới 2 phút) và lưu rubric `AI_GENERATED`; AI tắt/lỗi → `503`; khi `ASSESSMENT_AI_GENERATION=false` → `422`. Quá `max_attempts_per_day` trong 24 giờ → `429`.
+- `POST /students/me/assessments` `{ "skillId": 5 }` → `201` attempt `IN_PROGRESS` kèm câu hỏi (không có đáp án) và `bankOrigin` (`CURATED` | `AI_GENERATED`), `bankReviewed`. Đang có attempt chưa hết giờ → trả attempt đó. Skill chưa có rubric → `202 { status: 'PREPARING', jobId }`: Core ghi `ai_jobs` + sự kiện `assessment.bank.requested`, AI soạn + lọc chéo rồi trả `assessment.bank.generated`, Core lưu rubric `AI_GENERATED`; FE gọi lại mỗi 5 s cho tới khi có attempt. AI tắt/lỗi gần đây (2 phút) → `503` kèm lý do; khi `ASSESSMENT_AI_GENERATION=false` → `422`. Quá `max_attempts_per_day` trong 24 giờ → `429`.
 - `GET /students/me/assessments/:attemptId` → attempt. Khi `GRADED`: `result` (`ASSESSED` | `INSUFFICIENT_DATA`), `score` 0–1, `assessedLevel` 0–5 hoặc null, `confidence` 0–1, `breakdown { answeredRatio, competencies[], levels[], levelRule }`, mỗi câu có `yourAnswer`, `correct` — **không trả đáp án đúng**.
 - `POST /students/me/assessments/:attemptId/submit` `{ "answers": [{ "questionId": 101, "answer": "B" | null }] }` → `200` attempt đã chấm. Gửi lại khi đã `GRADED` → trả kết quả cũ (idempotent). Quá hạn (+2 phút) → `409`, attempt chuyển `EXPIRED`. Câu không thuộc attempt / trùng → `400`.
 - `GET /students/me/assessments?skillId=` → lịch sử (mới nhất trước, tối đa 50).
@@ -108,6 +108,13 @@ Role STUDENT; mọi dữ liệu lọc theo người đăng nhập, attempt của
 - `GET /internal/ai/cv-versions/:versionId/profile-data` (chỉ nội bộ) trả các mục văn bản đã parse, không trả toàn bộ raw text. Sau sự kiện `cv.parsed`, Core lưu `cv_facts`, `cv_source_version_id` và thay skills trong hồ sơ theo CV đó; proficiency không được CV nêu thì để null.
 - `POST /cvs/:cvId/versions/:versionId/apply-skills` body `{ "skills": [{ "skillId": 3, "proficiency": 3, "years": 1.5 }] }`. Chỉ nhận skillId xuất hiện trong bản CV đã phân tích. Trong transaction, Core thay toàn bộ tập `student_skills` bằng danh sách sinh viên đã xem/chọn; mỗi row lưu `source_cv_version_id`. Không có kỹ năng được chọn nghĩa là làm rỗng danh sách sau xác nhận rõ ràng. Cấp độ và năm kinh nghiệm do sinh viên khai báo, AI không suy đoán.
 
+### Xử lý CV nền & bảo mật dữ liệu ứng viên (2026-11-20, `docs/CV_PIPELINE_PLAN.md`)
+- `GET /students/me/cv-highlights`: chỉ đọc; bản AI được tạo nền sau khi đọc CV. `status: PENDING` → trả bản trích theo dòng (từ bản đã che) và FE hỏi lại mỗi 5 s.
+- `GET /cvs/access-log` (STUDENT) → `[{ at, versionNo, cvName, jobTitle, companyName }]`: các lần nhà tuyển dụng mở CV qua đơn ứng tuyển (tối đa 50). Link tải CV (sinh viên và HR) ghi vào `cv_access_logs`; CV đã quá hạn lưu → `downloadUrl: null`.
+- Upload DOCX: kiểm tra cấu trúc ZIP (phải có `word/document.xml`, ≤ 2000 phần, giải nén ≤ 50 MB) → `415` kèm lý do tiếng Việt.
+- `GET /admin/ai-logs` thêm `p50LatencyMs`, `p95LatencyMs`, `avgQueueMs`.
+- Sự kiện (topic `sscip.events`): `cv.uploaded` → AI (`ai.cv-uploaded`); AI phát `cv.parsed`, `cv.enrich.requested` (→ `ai.cv-enrich`), `cv.enriched`; Core phát `assessment.bank.requested` / `learning.plan.requested` (→ `ai.assessment-bank` / `ai.learning-plan`); AI trả `assessment.bank.generated`, `learning.plan.generated`, `ai.job.failed` (→ `core.*`); Core phát `cv.purged` (→ `ai.cv-purged`). Mọi sự kiện có `occurredAt`. Lỗi tạm thời: thử lại sau 30 s, 2 phút, 10 phút (hàng đợi `<queue>.retry.<n>s`) rồi vào `.dlq`.
+
 ## Hợp đồng API — BE-2 (2026-11-05)
 
 Lỗi luôn là `{ code, message }`. Tiền tố `/api/v1`. Dữ liệu mẫu: migration `0006` (xem PHAN_CONG BE-2).
@@ -117,12 +124,15 @@ Lỗi luôn là `{ code, message }`. Tiền tố `/api/v1`. Dữ liệu mẫu: m
 ```json
 { "totalJobs": 20,
   "fields": [{ "field": "Công nghệ thông tin", "jobCount": 8 }],
+  "sectors": [{ "sector": "Công nghệ thông tin", "jobCount": 302 }, { "sector": "Luật - Pháp lý", "jobCount": 10 }],
   "topCompanies": [{ "id": "uuid", "name": "Sao Việt Software", "logoUrl": "https://...", "industry": "...", "location": "Đà Nẵng", "openJobs": 5 }] }
 ```
 Chỉ đếm tin `PUBLISHED` chưa hết hạn; TOP = công ty `VERIFIED`, nhiều tin đang mở nhất (8 công ty).
 
 ### Việc làm (public)
-`GET /jobs` — tham số (tất cả tuỳ chọn): `q` (FULLTEXT tiêu đề/mô tả/yêu cầu), `field` (ngành, khớp đúng), `location` (chứa), `jobType` (`INTERNSHIP|FRESHER|PART_TIME`), `salaryMin` (tin có `salaryMax ≥ salaryMin`; tin không ghi lương bị loại), `salaryMax` (tin có `salaryMin ≤ salaryMax`), `companyId`, `sort` (`newest` mặc định | `salary`), `page` (1), `size` (20, ≤ 50) → `{ items: Job[] (kèm company), total, page, size }`.
+`GET /match/recommended` chỉ xếp hạng tin **cùng ngành với CV** (ADR-0008) và trả thêm `sectors[]`, `sectorSource` (`CV` | `PROFILE` | null; rỗng = chưa xác định ngành, không gợi ý). Trả thêm `adjacent[]` ("Cùng lĩnh vực, cần học thêm": tin cùng lĩnh vực ngoài top 10, điểm OKF giữ nguyên, kèm `sharedDomains`, `missingRequired`; quy tắc ở `backend/ai/app/services/adjacent.py`, docs/demo-data/README.md §5).
+
+`GET /jobs` — tham số (tất cả tuỳ chọn): `q` (FULLTEXT tiêu đề/mô tả/yêu cầu), `field` (ngành, khớp đúng), `sector` (nhóm ngành ADR-0008: mọi ngành thuộc nhóm qua `job_field_sectors`), `location` (chứa), `jobType` (`INTERNSHIP|FRESHER|PART_TIME|JUNIOR|MIDDLE|SENIOR`, migration 0022), `salaryMin` (tin có `salaryMax ≥ salaryMin`; tin không ghi lương bị loại), `salaryMax` (tin có `salaryMin ≤ salaryMax`), `companyId`, `sort` (`newest` mặc định | `salary`), `page` (1), `size` (20, ≤ 50) → `{ items: Job[] (kèm company), total, page, size }`.
 `GET /jobs/:id` → job + `company` + `skills[{ skillId, requirement, minProficiency, skill{ canonicalName } }]`; tin không mở → 404.
 
 ### Ứng tuyển (STUDENT)
@@ -167,7 +177,7 @@ Chỉ đếm tin `PUBLISHED` chưa hết hạn; TOP = công ty `VERIFIED`, nhi�
 Route FE thật mà link thông báo trỏ tới: `/applications` (đơn + lịch phỏng vấn của ứng viên), `/student/cv`, `/employer/applicants?jobId=` (ứng viên mới).
 | Màn | Endpoint đã gắn |
 |---|---|
-| Trang chủ | `GET /home/summary` (ngành → `/jobs?field=`, công ty → `/jobs?companyId=`) |
+| Trang chủ | `GET /home/summary` (10 nhóm ngành `sectors[]` → `/jobs?sector=`, công ty → `/jobs?companyId=`) |
 | Việc làm | `GET /jobs?q&location&field&companyId&jobType&sort&page&size=6`, bookmark `GET /students/me/bookmarks`, `POST/DELETE /jobs/:id/bookmark`, kỹ năng thiếu `GET /students/me/roadmap` |
 | Chi tiết việc làm | `GET /jobs/:id`, việc tương tự `GET /jobs?field`, `GET /cvs` + `GET /match` (% phù hợp, kỹ năng khớp/thiếu), `POST /applications` |
 | CV của tôi | `GET/POST /cvs`, `POST /cvs/:id/versions` (428 → `POST /cvs/consent` → gửi lại), tự làm mới khi đang phân tích, `GET /cvs/:id/versions/:vid` (link tải 5 phút) |
@@ -178,3 +188,20 @@ Route FE thật mà link thông báo trỏ tới: `/applications` (đơn + lịc
 | Admin → Duyệt công ty | `GET /admin/companies?status`, `PATCH /admin/companies/:id/verification` |
 | Chuông thông báo (header + sidebar) | `GET /notifications/unread-count`, `GET /notifications`, `PATCH /notifications/:id/read`, `POST /notifications/read-all` |
 Chưa gắn được: đăng nhập Google/Facebook, xu hướng kỹ năng (`/skill-trends` vẫn là dữ liệu mẫu), phân tích CV chi tiết kiểu "báo cáo" (component `cv-report` cũ không còn dùng). Trợ lý AI yêu cầu `LLM_PROVIDER=gemini` và `LLM_API_KEY` trong `.env`.
+
+## Verified Hiring trụ 3 (2026-11-20)
+| Route | API | Module |
+|---|---|---|
+| `/employer/talent?jobId=` | `GET /companies/me/jobs/:id/talent`, `POST …/talent/:ref/invite` | talent |
+| `/employer/jobs/*` (nút "Phân tích bằng AI") | `POST /companies/me/jobs/analyze` | talent → AI `/internal/ai/jd-analysis` |
+| `/student/profile` (công tắc) | `PUT /students/me/discoverable` | talent → profile |
+| `/applications` (Lời mời ứng tuyển) | `GET /students/me/invitations`, `POST /students/me/invitations/:id/respond` | talent |
+| `/admin/assessment-banks` | `GET /admin/assessment-banks[/:id]`, `POST …/:id/approve|retire` | competency |
+
+## Cập nhật 2026-11-24
+| Route | API | Module |
+|---|---|---|
+| `/jobs` (khung "Việc phù hợp với bạn", chỉ sinh viên) | `GET /match/recommended` → AI `/internal/ai/recommend` | match |
+| `/student/profile` (công tắc "Hồ sơ năng lực công khai") | `GET`/`PUT /students/me/public-profile` | talent → profile |
+| `/p/[slug]` (công khai, không đăng nhập) | `GET /public/profiles/:slug` | talent → competency, profile, users |
+| `/admin` (thẻ "Hàng đợi xử lý nền") | `GET /admin/queues` | admin → messaging |

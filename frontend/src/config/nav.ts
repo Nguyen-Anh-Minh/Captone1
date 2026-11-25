@@ -24,6 +24,7 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
     items: [
       { href: '/employer', label: 'Tin tuyển dụng' },
       { href: '/employer/applicants', label: 'Ứng viên' },
+      { href: '/employer/talent', label: 'Tìm ứng viên' },
       { href: '/employer/company', label: 'Công ty' },
     ],
   },
@@ -33,6 +34,7 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
       { href: '/admin/users', label: 'Tài khoản' },
       { href: '/admin/companies', label: 'Duyệt công ty' },
       { href: '/admin/moderation', label: 'Kiểm duyệt tin' },
+      { href: '/admin/assessment-banks', label: 'Duyệt bộ câu' },
     ],
   },
 };

@@ -13,7 +13,7 @@ export interface JobFormValues {
   description: string;
   requirements: string;
   benefits: string;
-  skills: { skillId: number; name: string; requirement: SkillRequirement }[];
+  skills: { skillId: number; name: string; requirement: SkillRequirement; minProficiency?: number | null }[];
 }
 
 export type JobFormErrors = Partial<Record<keyof JobFormValues, string>>;
@@ -46,7 +46,7 @@ export function toFormValues(job: EmployerJob): JobFormValues {
     description: job.description,
     requirements: job.requirements,
     benefits: job.benefits ?? '',
-    skills: job.skills.map((s) => ({ skillId: s.skillId, name: s.skill.canonicalName, requirement: s.requirement })),
+    skills: job.skills.map((s) => ({ skillId: s.skillId, name: s.skill.canonicalName, requirement: s.requirement, minProficiency: s.minProficiency })),
   };
 }
 
@@ -86,6 +86,6 @@ export function toJobInput(v: JobFormValues): JobInput {
     description: v.description.trim(),
     requirements: v.requirements.trim(),
     benefits: v.benefits.trim() || undefined,
-    skills: v.skills.map((s) => ({ skillId: s.skillId, requirement: s.requirement })),
+    skills: v.skills.map((s) => ({ skillId: s.skillId, requirement: s.requirement, ...(s.minProficiency ? { minProficiency: s.minProficiency } : {}) })),
   };
 }

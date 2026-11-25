@@ -131,7 +131,8 @@ export function ProfilePage({ hasParsedCv, sourceVersionId, identity, skillExtra
             )}
           </ScCard>
 
-          <SkillsSection skills={skills} hasParsedCv={hasParsedCv} skillExtra={skillExtra} summary={skillsSummary} />
+          <SkillsSection skills={skills} hasParsedCv={hasParsedCv} skillExtra={skillExtra} summary={skillsSummary}
+            otherSkills={hasParsedCv ? highlights.data?.otherSkills ?? [] : []} />
 
           <ScCard className="p-5">
             <h2 className="text-[16px] font-bold text-sc-primary">CV hiện tại</h2>

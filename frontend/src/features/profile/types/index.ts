@@ -19,6 +19,8 @@ export interface StudentProfile {
   location: string | null;
   summary: string | null;
   aiConsentAt: string | null;
+  /** Employers may find this student in talent search (opt-in). */
+  discoverable?: boolean;
   skills: StudentSkill[];
 }
 

@@ -1,5 +1,6 @@
 import { ScFab } from '@/components/sc/fab';
 import { ScPage, ScPageTitle } from '@/components/sc/page';
+import { MyInvitations } from '@/features/talent/components/my-invitations';
 import { MyApplications } from '@/features/applications/components/my-applications';
 import { SignedInGate } from '../../signed-in-gate';
 
@@ -11,6 +12,7 @@ export default function Page() {
     <ScPage>
       <ScPageTitle title="Đơn ứng tuyển của tôi" className="mb-6" />
       <SignedInGate role="STUDENT">
+        <MyInvitations />
         <MyApplications />
       </SignedInGate>
       <ScFab />

@@ -6,6 +6,8 @@ import re
 import unicodedata
 from typing import Any
 
+from ..config import settings
+from . import ocr
 from .skill_normalizer import SkillDictionary, fold
 
 # Headings in folded form (lower-case, no diacritics): "Kỹ năng" and "Kĩ năng" both become "ky nang"/"ki nang".
@@ -24,6 +26,11 @@ SECTION_HEADINGS = {
     "achievements": ["achievements", "awards", "honors", "honors and awards", "awards and achievements",
                      "thanh tich", "thanh tuu", "giai thuong", "thanh tich dat duoc", "thanh tich va giai thuong"],
     "activities": ["activities", "hoat dong", "hoat dong ngoai khoa"],
+    # Never scanned for skills and never sent to an LLM (core/pii.PRIVATE_SECTIONS).
+    "personal": ["personal information", "personal details", "personal info", "contact", "contact information",
+                 "thong tin ca nhan", "thong tin lien he", "lien he"],
+    "references": ["references", "reference", "referees", "nguoi tham chieu", "tham chieu", "nguoi gioi thieu",
+                   "nguoi xac nhan"],
 }
 _HEADING_NOISE = re.compile(r"[^a-z0-9 ]")
 _BULLET = re.compile(r"^\s*[-•*+▪●◦–]")
@@ -40,17 +47,46 @@ class CvParseError(Exception):
     pass
 
 
-def extract_text(data: bytes, mime_type: str) -> str:
-    if mime_type == "application/pdf":
-        import pdfplumber
-        with pdfplumber.open(io.BytesIO(data)) as pdf:
-            text = "\n".join(page.extract_text() or "" for page in pdf.pages)
-    else:
-        import docx
-        text = "\n".join(p.text for p in docx.Document(io.BytesIO(data)).paragraphs)
-    if len(text.strip()) < 200:
-        raise CvParseError("The file has too little text (scanned or empty CV?)")
-    return text
+IMAGE_MIME_TYPES = ("image/jpeg", "image/png")
+MIN_TEXT_CHARS = 200
+
+
+def extract_text(data: bytes, mime_type: str, max_pages: int | None = None) -> str:
+    """Text of a PDF (first `max_pages` pages), a DOCX, or a JPG/PNG image (OCR, ADR-0007).
+    A PDF without a text layer (scanned) falls back to OCR of its first pages.
+    A locked, damaged or unreadable file is a CvParseError (no retry)."""
+    max_pages = max_pages or settings.max_pdf_pages
+    try:
+        if mime_type in IMAGE_MIME_TYPES:
+            text = ocr.image_bytes_to_text(data)
+            return _enough(text, from_ocr=True)
+        if mime_type == "application/pdf":
+            import pdfplumber
+            with pdfplumber.open(io.BytesIO(data)) as pdf:
+                text = "\n".join(page.extract_text() or "" for page in pdf.pages[:max_pages])
+                if len(text.strip()) < MIN_TEXT_CHARS:
+                    return _enough(ocr.pdf_pages_to_text(pdf), from_ocr=True)
+        else:
+            import docx
+            text = "\n".join(p.text for p in docx.Document(io.BytesIO(data)).paragraphs)
+    except ocr.OcrError as exc:
+        raise CvParseError(str(exc)) from exc
+    except CvParseError:
+        raise
+    except Exception as exc:  # pdfminer / python-docx raise many types for locked or broken files
+        kind = "PDF" if mime_type == "application/pdf" else "DOCX"
+        raise CvParseError(f"Tệp {kind} bị khoá mật khẩu hoặc bị hỏng, không đọc được nội dung "
+                           f"({type(exc).__name__}).") from exc
+    return _enough(text, from_ocr=False)
+
+
+def _enough(text: str, from_ocr: bool) -> str:
+    if len(text.strip()) >= MIN_TEXT_CHARS:
+        return text
+    if from_ocr:
+        raise CvParseError("Không đọc được đủ chữ từ ảnh CV. Hãy chụp thẳng, đủ sáng, chữ rõ nét, "
+                           "hoặc tải CV dạng PDF/DOCX.")
+    raise CvParseError("The file has too little text (scanned or empty CV?)")
 
 
 def heading_of(line: str) -> str | None:
@@ -127,5 +163,35 @@ def parse_cv(text: str, skills: SkillDictionary) -> tuple[dict[str, Any], dict[i
         "experience_months": estimate_experience_months(sections.get("experience", "")),
         "raw_text": text[:20000],
         "skills": [skills.names[sid] for sid in found],
+        "dictionary": skills.fingerprint,
     }
     return parsed, found
+
+
+_ITEM_SPLIT = re.compile(r"[\n,;|•●▪◦]+|\s[-–]\s")
+_MAX_OTHER_SKILLS = 20
+
+
+def other_skills(skills_section: str | None, skills: SkillDictionary) -> list[str]:
+    """Items of the CV's skills section that the dictionary does not know, kept as the CV wrote them.
+
+    Shown to the CV owner next to the recognised skills, so a CV of any sector shows everything it lists; they are
+    not used for matching (OKF only uses dictionary skills). A line that contains a known skill is left out: it is
+    already shown as that skill.
+    """
+    seen: set[str] = set()
+    out: list[str] = []
+    for raw in _ITEM_SPLIT.split(skills_section or ""):
+        item = _BULLET.sub("", raw).strip(" .:-–\t")
+        if not (2 <= len(item) <= 60) or len(item.split()) > 8 or heading_of(item):
+            continue
+        if skills.find_in_text(item):
+            continue
+        key = fold(item)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(item)
+        if len(out) >= _MAX_OTHER_SKILLS:
+            break
+    return out

@@ -39,7 +39,10 @@ describe('JobsService', () => {
     txRepo = { update: jest.fn(), delete: jest.fn(), insert: jest.fn() };
     companies = { findMine: jest.fn().mockResolvedValue({ id: 'c1' } as Company) };
     const em = { getRepository: () => txRepo } as unknown as EntityManager;
-    const ds = { transaction: (fn: (em: EntityManager) => unknown) => fn(em) } as unknown as DataSource;
+    const ds = {
+      transaction: (fn: (em: EntityManager) => unknown) => fn(em),
+      query: jest.fn().mockResolvedValue([{ sector: 'Công nghệ thông tin', jobCount: '12' }, { sector: 'Kinh doanh - Marketing', jobCount: '3' }]),
+    } as unknown as DataSource;
     enqueue = jest.spyOn(outbox, 'enqueueEvent').mockResolvedValue(undefined);
     service = new JobsService(
       ds,
@@ -108,6 +111,10 @@ describe('JobsService', () => {
     expect(h.totalJobs).toBe(15);
     expect(h.fields).toEqual([{ field: 'IT', jobCount: 12 }, { field: 'Logistics', jobCount: 3 }]);
     expect(h.topCompanies[0]).toMatchObject({ id: 'c1', openJobs: 5 });
+    // ADR-0008: all 10 sector groups are listed, busiest first, empty ones with 0.
+    expect(h.sectors).toHaveLength(10);
+    expect(h.sectors.slice(0, 2)).toEqual([{ sector: 'Công nghệ thông tin', jobCount: 12 }, { sector: 'Kinh doanh - Marketing', jobCount: 3 }]);
+    expect(h.sectors[2].jobCount).toBe(0);
   });
 
   it('myJobs adds applicant counts, 0 for jobs without applications', async () => {

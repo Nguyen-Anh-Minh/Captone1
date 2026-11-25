@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm nhãn OKF</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1c2430; --muted:#5b6675; --line:#dfe3e8; --accent:#1d4ed8; --ok:#047857; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12161c; --card:#1b212a; --text:#e6e9ee; --muted:#9aa4b2; --line:#2c3440; --accent:#7aa2ff; --ok:#34d399; --warn:#fbbf24; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, "Segoe UI", sans-serif; }
+  header { position:sticky; top:0; z-index:2; background:var(--card); border-bottom:1px solid var(--line); padding:10px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  header h1 { font-size:16px; margin:0 12px 0 0; }
+  main { max-width:1200px; margin:0 auto; padding:16px; }
+  button, .file { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:8px; padding:6px 12px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.5; cursor:default; }
+  .file input { display:none; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:800px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .card h2 { margin:0 0 8px; font-size:17px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .chips span { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:2px 10px; margin:2px 4px 2px 0; font-size:13px; }
+  .chips .req { border-color:var(--accent); }
+  .chips .ASSESSED { border-color:var(--ok); }
+  pre { white-space:pre-wrap; word-break:break-word; font:13px/1.5 inherit; margin:4px 0 10px; max-height:260px; overflow:auto; }
+  .scores { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .scores button { min-width:52px; font-weight:600; }
+  .scores button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .rubric { font-size:13px; color:var(--muted); margin:0; padding-left:18px; }
+  textarea { width:100%; font:inherit; border:1px solid var(--line); border-radius:8px; padding:8px; background:var(--bg); color:var(--text); }
+  .bar { height:6px; background:var(--line); border-radius:3px; flex:1; min-width:120px; }
+  .bar i { display:block; height:100%; background:var(--ok); border-radius:3px; }
+  .empty { text-align:center; padding:60px 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Chấm nhãn OKF</h1>
+  <label class="file">Mở label_sheet.json<input id="sheet" type="file" accept=".json,application/json"></label>
+  <label class="file">Nạp labels.csv đã chấm<input id="resume" type="file" accept=".csv,text/csv"></label>
+  <input id="who" placeholder="Người chấm" style="font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;width:130px;background:var(--card);color:var(--text)">
+  <div class="bar"><i id="progress" style="width:0"></i></div>
+  <span id="count" class="muted"></span>
+  <button id="export" class="primary" disabled>Xuất labels.csv</button>
+</header>
+<main id="app">
+  <div class="card empty">
+    <p><b>Quy tắc chấm mù:</b> chấm như một nhà tuyển dụng đọc tin và CV, <b>trước khi</b> xem bất kỳ điểm OKF nào.
+    Không mở trang Match Score hay Tìm ứng viên trong lúc chấm. Không sửa nhãn sau khi đã xem kết quả đánh giá.</p>
+    <p class="muted">Mở file <code>label_sheet.json</code> để bắt đầu. Tiến độ tự lưu trong trình duyệt này; nên xuất CSV sau mỗi buổi.</p>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let sheet = null, idx = 0, labels = {};
+  const key = () => sheet ? 'okf-labels:' + sheet.generatedAt : '';
+  const save = () => { try { localStorage.setItem(key(), JSON.stringify({ idx, labels, who: $('who').value })); } catch (e) {} };
+  const load = () => { try { return JSON.parse(localStorage.getItem(key()) || 'null'); } catch (e) { return null; } };
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const readText = (file) => file.text().then((t) => t.replace(/^﻿/, ''));
+
+  $('sheet').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      sheet = JSON.parse(await readText(f));
+      if (!Array.isArray(sheet.pairs)) throw new Error('Thiếu danh sách pairs');
+    } catch (err) { alertBox('File không đúng định dạng: ' + err.message); return; }
+    const saved = load();
+    labels = saved?.labels ?? {}; idx = saved?.idx ?? firstOpen(); $('who').value = saved?.who ?? '';
+    $('export').disabled = false; render();
+  });
+
+  $('resume').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; if (!f || !sheet) { alertBox('Mở label_sheet.json trước.'); return; }
+    const rows = parseCsv(await readText(f));
+    const head = rows.shift() || [];
+    const at = (n) => head.indexOf(n);
+    for (const r of rows) if (r[at('score')]) labels[r[at('pair_id')]] = { score: r[at('score')], reason: r[at('reason')] || '' };
+    save(); render();
+  });
+
+  $('who').addEventListener('input', save);
+  $('export').addEventListener('click', () => {
+    const lines = [['pair_id','job_id','cv_id','split','score','reason']];
+    for (const p of sheet.pairs) { const l = labels[p.pair_id] || {}; lines.push([p.pair_id, p.job_id, p.cv_id, p.split, l.score || '', l.reason || '']); }
+    const csv = lines.map((r) => r.map((v) => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n') + '\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const who = $('who').value.trim().replace(/[^\w-]+/g, '_');
+    a.download = who ? `labels_${who}.csv` : 'labels.csv';
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!sheet || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+    if (/^[1-5]$/.test(e.key)) setScore(e.key);
+    if (e.key === 'ArrowRight') go(idx + 1);
+    if (e.key === 'ArrowLeft') go(idx - 1);
+  });
+
+  function firstOpen() { const i = sheet.pairs.findIndex((p) => !labels[p.pair_id]?.score); return i < 0 ? 0 : i; }
+  function go(i) { if (i >= 0 && i < sheet.pairs.length) { idx = i; save(); render(); window.scrollTo(0, 0); } }
+  function setScore(v) { const id = sheet.pairs[idx].pair_id; labels[id] = { ...(labels[id] || {}), score: v }; save(); render(); }
+  function alertBox(msg) { $('app').innerHTML = `<div class="card empty"><p>${esc(msg)}</p></div>`; }
+
+  function render() {
+    const done = sheet.pairs.filter((p) => labels[p.pair_id]?.score).length;
+    $('progress').style.width = (100 * done / sheet.pairs.length) + '%';
+    $('count').textContent = `${done}/${sheet.pairs.length} đã chấm`;
+    const p = sheet.pairs[idx], l = labels[p.pair_id] || {};
+    const jobSkills = p.job.skills.map((s) => `<span class="${s.requirement === 'REQUIRED' ? 'req' : ''}">${esc(s.name)} · ${s.requirement === 'REQUIRED' ? 'bắt buộc' : 'ưu tiên'}${s.min_level ? ' · level ≥ ' + s.min_level : ''}</span>`).join('');
+    const src = { ASSESSED: 'đã đánh giá', ASSESSED_UNREVIEWED: 'đánh giá (bộ câu chưa duyệt)', DECLARED: 'tự khai', CV: 'chỉ có trong CV' };
+    const cvSkills = p.cv.skills.map((s) => `<span class="${s.level_source}">${esc(s.name)}${s.level != null ? ' · level ' + s.level : ''} · ${src[s.level_source] || s.level_source}</span>`).join('');
+    const sections = Object.entries(p.cv.sections || {}).map(([k, v]) => `<div class="muted">${esc(k)}</div><pre>${esc(v)}</pre>`).join('') || '<p class="muted">Không có văn bản CV.</p>';
+    const rubric = Object.entries(sheet.rubric || {}).sort((a, b) => b[0] - a[0]).map(([k, v]) => `<li><b>${k}</b> — ${esc(v)}</li>`).join('');
+    $('app').innerHTML = `
+      <p class="muted">Cặp ${idx + 1}/${sheet.pairs.length} · ${esc(p.pair_id)}</p>
+      <div class="grid">
+        <section class="card"><h2>Tin: ${esc(p.job.title)}</h2>
+          <p class="muted">Ngành: ${esc(p.job.field)} · Kinh nghiệm yêu cầu: ${p.job.experience_months || 0} tháng</p>
+          <div class="chips">${jobSkills}</div>
+          <div class="muted" style="margin-top:10px">Mô tả</div><pre>${esc(p.job.description)}</pre>
+          <div class="muted">Yêu cầu</div><pre>${esc(p.job.requirements)}</pre>
+        </section>
+        <section class="card"><h2>CV ứng viên (đã che thông tin cá nhân)</h2>
+          <p class="muted">Kinh nghiệm: ${p.cv.experience_months || 0} tháng</p>
+          <div class="chips">${cvSkills}</div>
+          <div style="margin-top:10px">${sections}</div>
+        </section>
+      </div>
+      <section class="card" style="margin-top:16px">
+        <h2>Ứng viên này phù hợp với tin ở mức nào?</h2>
+        <div class="scores">${[5,4,3,2,1].map((n) => `<button data-s="${n}" class="${String(l.score) === String(n) ? 'on' : ''}">${n}</button>`).join('')}</div>
+        <ul class="rubric">${rubric}</ul>
+        <p class="muted" style="margin-top:12px">Lý do ngắn (tuỳ chọn, giúp phân tích các cặp OKF chấm lệch)</p>
+        <textarea id="reason" rows="2">${esc(l.reason)}</textarea>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button id="prev" ${idx === 0 ? 'disabled' : ''}>← Trước</button>
+          <button id="next" class="primary" ${idx === sheet.pairs.length - 1 ? 'disabled' : ''}>Tiếp →</button>
+          <button id="open">Cặp chưa chấm đầu tiên</button>
+          <span class="muted" style="align-self:center">Phím tắt: 1–5 chấm điểm, ← → chuyển cặp</span>
+        </div>
+      </section>`;
+    document.querySelectorAll('.scores button').forEach((b) => b.addEventListener('click', () => setScore(b.dataset.s)));
+    $('reason').addEventListener('input', (e) => { labels[p.pair_id] = { ...(labels[p.pair_id] || {}), reason: e.target.value }; save(); });
+    $('prev').addEventListener('click', () => go(idx - 1));
+    $('next').addEventListener('click', () => go(idx + 1));
+    $('open').addEventListener('click', () => go(firstOpen()));
+  }
+
+  function parseCsv(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter((r) => r.some((v) => v !== ''));
+  }
+})();
+</script>
+</body>
+</html>

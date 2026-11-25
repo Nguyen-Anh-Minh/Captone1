@@ -14,6 +14,8 @@ export class CvsController {
   constructor(private readonly svc: CvsService) {}
 
   @Get() list(@CurrentUser() u: AuthUser) { return this.svc.list(u.id); }
+  /** Employers that opened the student's CV through an application (S6). */
+  @Get('access-log') accessLog(@CurrentUser() u: AuthUser) { return this.svc.accessLog(u.id); }
   @Post() create(@CurrentUser() u: AuthUser, @Body() dto: CreateCvDto) { return this.svc.create(u.id, dto.name); }
   @Post('consent') @HttpCode(204) consent(@CurrentUser() u: AuthUser) { return this.svc.giveConsent(u.id); }
 

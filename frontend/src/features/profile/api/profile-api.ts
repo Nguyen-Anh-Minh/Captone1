@@ -9,13 +9,23 @@ export const profileKeys = {
 };
 
 /** Projects, achievements, GPA, certificates, experience of the current CV (first load may take AI time). */
+/** READY: AI version; PENDING: AI version still being built in the background; FAILED / SKIPPED: rule-based only. */
+export type HighlightsStatus = 'READY' | 'PENDING' | 'FAILED' | 'SKIPPED';
+
+/**
+ * CV highlights of the current CV. The server builds the AI version in the background after the CV is parsed
+ * and returns the rule-based version meanwhile (`status: PENDING`); poll every 5 s for up to 3 minutes.
+ */
 export function useCvHighlights(cvVersionId: string | null) {
   return useQuery({
     queryKey: profileKeys.highlights(cvVersionId),
-    queryFn: () => apiClient<{ cvVersionId: string | null; highlights: CvHighlights | null }>('/students/me/cv-highlights'),
+    // otherSkills (ADR-0008): skills the CV lists that the dictionary does not know, as written; not used for matching.
+    queryFn: () => apiClient<{ cvVersionId: string | null; status: HighlightsStatus | null; highlights: CvHighlights | null;
+      otherSkills?: string[] }>('/students/me/cv-highlights'),
     enabled: cvVersionId !== null,
     staleTime: Infinity,
     retry: false,
+    refetchInterval: (query) => (query.state.data?.status === 'PENDING' && query.state.dataUpdateCount < 36 ? 5000 : false),
   });
 }
 

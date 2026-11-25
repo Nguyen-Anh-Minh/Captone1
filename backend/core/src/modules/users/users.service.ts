@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { ROLE_IDS, RoleCode, User } from './entities/user.entity';
 
 export interface UserSearch { q?: string; role?: RoleCode; status?: string; page: number; }
@@ -33,6 +33,12 @@ export class UsersService {
 
   findSummary(id: string): Promise<UserSummary | null> {
     return this.users.findOne({ where: { id }, select: ['id', 'email', 'fullName', 'roleId', 'status', 'emailVerifiedAt'] });
+  }
+
+  /** Several summaries in one query (talent search reveals identities in bulk). */
+  findSummaries(ids: string[]): Promise<UserSummary[]> {
+    if (!ids.length) return Promise.resolve([]);
+    return this.users.find({ where: { id: In(ids) }, select: ['id', 'email', 'fullName', 'roleId', 'status', 'emailVerifiedAt'] });
   }
 
   /** AD-02: newest first, 20 per page. */

@@ -4,28 +4,33 @@ import { JobsModule } from '../jobs/jobs.module';
 import { CvsModule } from '../cvs/cvs.module';
 import { ProfileModule } from '../profile/profile.module';
 import { SkillsModule } from '../skills/skills.module';
-import { AssessmentController } from './assessment.controller';
-import { AssessmentService } from './assessment.service';
-import { CompetencyController } from './competency.controller';
-import { CompetencyService } from './competency.service';
-import { CvScopeService } from './cv-scope.service';
+import { AiJobsService } from './ai-processing/ai-jobs.service';
+import { BankReviewController } from './question-bank/bank-review.controller';
+import { BankReviewService } from './question-bank/bank-review.service';
+import { AiResultsConsumer } from './ai-processing/ai-results.consumer';
+import { AssessmentController } from './assessments/assessment.controller';
+import { AssessmentService } from './assessments/assessment.service';
+import { CompetencyController } from './roadmap/competency.controller';
+import { CompetencyService } from './roadmap/competency.service';
+import { CvScopeService } from './cv-scope/cv-scope.service';
 import {
   AssessmentQuestion, SkillAssessmentAnswer, SkillAssessmentAttempt, SkillCompetency, SkillRubric,
 } from './entities/assessment.entity';
+import { AiJob } from './entities/ai-job.entity';
 import { LearningProgress, SkillLearningPlan } from './entities/learning.entity';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([
-      LearningProgress, SkillLearningPlan, SkillRubric, SkillCompetency, AssessmentQuestion, SkillAssessmentAttempt, SkillAssessmentAnswer,
+      AiJob, LearningProgress, SkillLearningPlan, SkillRubric, SkillCompetency, AssessmentQuestion, SkillAssessmentAttempt, SkillAssessmentAnswer,
     ]),
     JobsModule,
     ProfileModule,
     CvsModule,
     SkillsModule,
   ],
-  controllers: [CompetencyController, AssessmentController],
-  providers: [CompetencyService, AssessmentService, CvScopeService],
+  controllers: [CompetencyController, AssessmentController, BankReviewController],
+  providers: [BankReviewService, CompetencyService, AssessmentService, CvScopeService, AiJobsService, AiResultsConsumer],
   exports: [AssessmentService],
 })
 export class CompetencyModule {}

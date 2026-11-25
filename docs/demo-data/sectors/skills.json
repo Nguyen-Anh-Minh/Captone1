@@ -1,0 +1,1779 @@
+{
+  "sectors": [
+    "Công nghệ thông tin",
+    "Y tế - Dược",
+    "Kinh doanh - Marketing",
+    "Kế toán - Tài chính",
+    "Giáo dục - Đào tạo",
+    "Kỹ thuật - Xây dựng",
+    "Thiết kế - Sáng tạo",
+    "Nhân sự - Hành chính",
+    "Luật - Pháp lý",
+    "Du lịch - Nhà hàng - Khách sạn"
+  ],
+  "field_sectors": {
+    "Công nghệ thông tin": "Công nghệ thông tin",
+    "Phần cứng - Thiết bị CNTT": "Công nghệ thông tin",
+    "Thiết bị di động": "Công nghệ thông tin",
+    "Kinh doanh - Bán hàng": "Kinh doanh - Marketing",
+    "Marketing - Truyền thông": "Kinh doanh - Marketing",
+    "Logistics": "Kinh doanh - Marketing",
+    "Kế toán - Kiểm toán": "Kế toán - Tài chính",
+    "Thiết kế": "Thiết kế - Sáng tạo",
+    "Nhân sự": "Nhân sự - Hành chính",
+    "Y tế - Dược": "Y tế - Dược",
+    "Kinh doanh - Marketing": "Kinh doanh - Marketing",
+    "Kế toán - Tài chính": "Kế toán - Tài chính",
+    "Giáo dục - Đào tạo": "Giáo dục - Đào tạo",
+    "Kỹ thuật - Xây dựng": "Kỹ thuật - Xây dựng",
+    "Thiết kế - Sáng tạo": "Thiết kế - Sáng tạo",
+    "Nhân sự - Hành chính": "Nhân sự - Hành chính",
+    "Luật - Pháp lý": "Luật - Pháp lý",
+    "Du lịch - Nhà hàng - Khách sạn": "Du lịch - Nhà hàng - Khách sạn"
+  },
+  "generic": [
+    "Communication",
+    "Teamwork",
+    "English",
+    "Problem Solving",
+    "Time Management",
+    "Presentation",
+    "Leadership",
+    "Critical Thinking",
+    "Japanese",
+    "Korean",
+    "Chinese",
+    "Excel",
+    "PowerPoint",
+    "Microsoft Word",
+    "Customer Service",
+    "Windows",
+    "macOS",
+    "Tin học văn phòng",
+    "Đàm phán",
+    "Quản lý dự án"
+  ],
+  "existing_sector": {
+    "Kinh doanh - Marketing": [
+      "Digital Marketing",
+      "SEO",
+      "Content Marketing",
+      "Google Ads",
+      "Facebook Ads",
+      "Sales",
+      "Import-Export",
+      "Logistics",
+      "CRM"
+    ],
+    "Kế toán - Tài chính": [
+      "Accounting",
+      "Auditing"
+    ],
+    "Nhân sự - Hành chính": [
+      "Human Resources",
+      "Recruitment"
+    ],
+    "Thiết kế - Sáng tạo": [
+      "Photoshop",
+      "Illustrator",
+      "Canva"
+    ]
+  },
+  "skills": [
+    {
+      "name": "Tin học văn phòng",
+      "category": "Tool",
+      "sector": null,
+      "aliases": [
+        "microsoft office",
+        "ms office",
+        "chứng chỉ mos"
+      ]
+    },
+    {
+      "name": "Đàm phán",
+      "category": "Soft skill",
+      "sector": null,
+      "aliases": [
+        "kỹ năng đàm phán",
+        "negotiation",
+        "thương lượng"
+      ]
+    },
+    {
+      "name": "Quản lý dự án",
+      "category": "Soft skill",
+      "sector": null,
+      "aliases": [
+        "project management",
+        "quản lý dự án chung"
+      ]
+    },
+    {
+      "name": "Khám chữa bệnh",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "khám bệnh",
+        "khám và điều trị",
+        "khám điều trị",
+        "clinical examination"
+      ]
+    },
+    {
+      "name": "Chẩn đoán lâm sàng",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "chẩn đoán bệnh",
+        "clinical diagnosis"
+      ]
+    },
+    {
+      "name": "Nội khoa",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "internal medicine",
+        "bác sĩ nội khoa"
+      ]
+    },
+    {
+      "name": "Nhi khoa",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "pediatrics",
+        "bác sĩ nhi"
+      ]
+    },
+    {
+      "name": "Lão khoa",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "geriatrics",
+        "chăm sóc người cao tuổi"
+      ]
+    },
+    {
+      "name": "Chăm sóc giảm nhẹ",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "palliative care",
+        "y học chăm sóc giảm nhẹ"
+      ]
+    },
+    {
+      "name": "Cơ xương khớp",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "bệnh thấp khớp",
+        "thấp khớp",
+        "rheumatology",
+        "bệnh cơ xương khớp"
+      ]
+    },
+    {
+      "name": "Điều dưỡng",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "nursing",
+        "chăm sóc người bệnh",
+        "chăm sóc bệnh nhân",
+        "điều dưỡng viên"
+      ]
+    },
+    {
+      "name": "Sơ cấp cứu",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "cấp cứu",
+        "first aid",
+        "hồi sức cấp cứu",
+        "hồi sức tim phổi"
+      ]
+    },
+    {
+      "name": "Tiêm chủng",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "tiêm phòng",
+        "vaccination",
+        "immunization",
+        "chương trình tiêm chủng"
+      ]
+    },
+    {
+      "name": "Giáo dục sức khỏe",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "health education",
+        "truyền thông sức khỏe",
+        "giáo dục sức khỏe cộng đồng"
+      ]
+    },
+    {
+      "name": "Hồ sơ bệnh án điện tử",
+      "category": "Tool",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "bệnh án điện tử",
+        "electronic medical record",
+        "hồ sơ sức khỏe điện tử",
+        "hồ sơ chăm sóc sức khỏe"
+      ]
+    },
+    {
+      "name": "Dược lâm sàng",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "clinical pharmacy",
+        "tư vấn sử dụng thuốc",
+        "dược sĩ lâm sàng"
+      ]
+    },
+    {
+      "name": "Xét nghiệm y học",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "xét nghiệm",
+        "kỹ thuật xét nghiệm",
+        "medical laboratory"
+      ]
+    },
+    {
+      "name": "Kiểm soát nhiễm khuẩn",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "infection control",
+        "chống nhiễm khuẩn"
+      ]
+    },
+    {
+      "name": "Y tế công cộng",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "public health",
+        "sức khỏe cộng đồng"
+      ]
+    },
+    {
+      "name": "Chẩn đoán hình ảnh",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "siêu âm",
+        "x-quang",
+        "radiology"
+      ]
+    },
+    {
+      "name": "Quản lý dược phẩm",
+      "category": "Domain",
+      "sector": "Y tế - Dược",
+      "aliases": [
+        "quản lý thuốc",
+        "cấp phát thuốc",
+        "bán thuốc theo đơn",
+        "gpp"
+      ]
+    },
+    {
+      "name": "Nghiên cứu thị trường",
+      "category": "Domain",
+      "sector": "Kinh doanh - Marketing",
+      "aliases": [
+        "market research",
+        "khảo sát thị trường"
+      ]
+    },
+    {
+      "name": "Quản lý thương hiệu",
+      "category": "Domain",
+      "sector": "Kinh doanh - Marketing",
+      "aliases": [
+        "brand management",
+        "xây dựng thương hiệu"
+      ]
+    },
+    {
+      "name": "Social Media Marketing",
+      "category": "Domain",
+      "sector": "Kinh doanh - Marketing",
+      "aliases": [
+        "quản lý fanpage",
+        "tiktok marketing",
+        "social media"
+      ]
+    },
+    {
+      "name": "Phát triển kinh doanh",
+      "category": "Domain",
+      "sector": "Kinh doanh - Marketing",
+      "aliases": [
+        "business development",
+        "mở rộng thị trường"
+      ]
+    },
+    {
+      "name": "Bán hàng B2B",
+      "category": "Domain",
+      "sector": "Kinh doanh - Marketing",
+      "aliases": [
+        "b2b sales",
+        "bán hàng doanh nghiệp"
+      ]
+    },
+    {
+      "name": "Quản lý chuỗi cung ứng",
+      "category": "Domain",
+      "sector": "Kinh doanh - Marketing",
+      "aliases": [
+        "supply chain",
+        "chuỗi cung ứng"
+      ]
+    },
+    {
+      "name": "Thương mại điện tử",
+      "category": "Domain",
+      "sector": "Kinh doanh - Marketing",
+      "aliases": [
+        "e-commerce",
+        "ecommerce",
+        "sàn thương mại điện tử",
+        "vận hành gian hàng"
+      ]
+    },
+    {
+      "name": "Telesales",
+      "category": "Domain",
+      "sector": "Kinh doanh - Marketing",
+      "aliases": [
+        "bán hàng qua điện thoại"
+      ]
+    },
+    {
+      "name": "Quan hệ công chúng",
+      "category": "Domain",
+      "sector": "Kinh doanh - Marketing",
+      "aliases": [
+        "public relations",
+        "truyền thông báo chí",
+        "quan hệ báo chí"
+      ]
+    },
+    {
+      "name": "Tổ chức sự kiện",
+      "category": "Domain",
+      "sector": "Kinh doanh - Marketing",
+      "aliases": [
+        "event management",
+        "tổ chức event",
+        "mice"
+      ]
+    },
+    {
+      "name": "Chăm sóc khách hàng doanh nghiệp",
+      "category": "Domain",
+      "sector": "Kinh doanh - Marketing",
+      "aliases": [
+        "account management",
+        "quản lý khách hàng doanh nghiệp"
+      ]
+    },
+    {
+      "name": "Kế toán thuế",
+      "category": "Domain",
+      "sector": "Kế toán - Tài chính",
+      "aliases": [
+        "tax accounting",
+        "khai báo thuế",
+        "quyết toán thuế",
+        "kê khai thuế"
+      ]
+    },
+    {
+      "name": "Báo cáo tài chính",
+      "category": "Domain",
+      "sector": "Kế toán - Tài chính",
+      "aliases": [
+        "lập báo cáo tài chính",
+        "financial reporting",
+        "financial statements"
+      ]
+    },
+    {
+      "name": "Phân tích tài chính",
+      "category": "Domain",
+      "sector": "Kế toán - Tài chính",
+      "aliases": [
+        "financial analysis",
+        "phân tích báo cáo tài chính"
+      ]
+    },
+    {
+      "name": "Kế toán quản trị",
+      "category": "Domain",
+      "sector": "Kế toán - Tài chính",
+      "aliases": [
+        "management accounting"
+      ]
+    },
+    {
+      "name": "Phần mềm kế toán MISA",
+      "category": "Tool",
+      "sector": "Kế toán - Tài chính",
+      "aliases": [
+        "misa sme",
+        "misa amis",
+        "phần mềm misa"
+      ]
+    },
+    {
+      "name": "IFRS",
+      "category": "Domain",
+      "sector": "Kế toán - Tài chính",
+      "aliases": [
+        "chuẩn mực báo cáo tài chính quốc tế"
+      ]
+    },
+    {
+      "name": "Chuẩn mực kế toán Việt Nam",
+      "category": "Domain",
+      "sector": "Kế toán - Tài chính",
+      "aliases": [
+        "vas",
+        "chuẩn mực kế toán vn"
+      ]
+    },
+    {
+      "name": "Thẩm định tín dụng",
+      "category": "Domain",
+      "sector": "Kế toán - Tài chính",
+      "aliases": [
+        "credit appraisal",
+        "thẩm định hồ sơ vay",
+        "phân tích tín dụng"
+      ]
+    },
+    {
+      "name": "Nghiệp vụ ngân hàng",
+      "category": "Domain",
+      "sector": "Kế toán - Tài chính",
+      "aliases": [
+        "banking operations",
+        "giao dịch viên ngân hàng",
+        "ngân hàng bán lẻ"
+      ]
+    },
+    {
+      "name": "Quản lý rủi ro",
+      "category": "Domain",
+      "sector": "Kế toán - Tài chính",
+      "aliases": [
+        "risk management",
+        "quản trị rủi ro"
+      ]
+    },
+    {
+      "name": "Kiểm soát nội bộ",
+      "category": "Domain",
+      "sector": "Kế toán - Tài chính",
+      "aliases": [
+        "internal control"
+      ]
+    },
+    {
+      "name": "Phân tích đầu tư",
+      "category": "Domain",
+      "sector": "Kế toán - Tài chính",
+      "aliases": [
+        "investment analysis",
+        "phân tích chứng khoán"
+      ]
+    },
+    {
+      "name": "Giảng dạy",
+      "category": "Domain",
+      "sector": "Giáo dục - Đào tạo",
+      "aliases": [
+        "teaching",
+        "đứng lớp",
+        "kinh nghiệm giảng dạy"
+      ]
+    },
+    {
+      "name": "Soạn giáo án",
+      "category": "Domain",
+      "sector": "Giáo dục - Đào tạo",
+      "aliases": [
+        "lesson planning",
+        "thiết kế bài giảng",
+        "soạn bài giảng"
+      ]
+    },
+    {
+      "name": "Quản lý lớp học",
+      "category": "Domain",
+      "sector": "Giáo dục - Đào tạo",
+      "aliases": [
+        "classroom management"
+      ]
+    },
+    {
+      "name": "Giảng dạy tiếng Anh",
+      "category": "Domain",
+      "sector": "Giáo dục - Đào tạo",
+      "aliases": [
+        "tesol",
+        "tefl",
+        "celta",
+        "dạy tiếng anh",
+        "giáo viên tiếng anh"
+      ]
+    },
+    {
+      "name": "Kiểm tra đánh giá học sinh",
+      "category": "Domain",
+      "sector": "Giáo dục - Đào tạo",
+      "aliases": [
+        "đánh giá học sinh",
+        "student assessment",
+        "ra đề kiểm tra"
+      ]
+    },
+    {
+      "name": "Tư vấn tuyển sinh",
+      "category": "Domain",
+      "sector": "Giáo dục - Đào tạo",
+      "aliases": [
+        "tư vấn giáo dục",
+        "admission counseling",
+        "tư vấn du học"
+      ]
+    },
+    {
+      "name": "E-learning",
+      "category": "Tool",
+      "sector": "Giáo dục - Đào tạo",
+      "aliases": [
+        "thiết kế khóa học trực tuyến",
+        "moodle",
+        "learning management system"
+      ]
+    },
+    {
+      "name": "Giáo dục mầm non",
+      "category": "Domain",
+      "sector": "Giáo dục - Đào tạo",
+      "aliases": [
+        "early childhood education",
+        "giáo viên mầm non"
+      ]
+    },
+    {
+      "name": "Tâm lý giáo dục",
+      "category": "Domain",
+      "sector": "Giáo dục - Đào tạo",
+      "aliases": [
+        "educational psychology",
+        "tâm lý học đường"
+      ]
+    },
+    {
+      "name": "Phát triển chương trình học",
+      "category": "Domain",
+      "sector": "Giáo dục - Đào tạo",
+      "aliases": [
+        "curriculum development",
+        "xây dựng chương trình đào tạo"
+      ]
+    },
+    {
+      "name": "Chủ nhiệm lớp",
+      "category": "Domain",
+      "sector": "Giáo dục - Đào tạo",
+      "aliases": [
+        "giáo viên chủ nhiệm",
+        "công tác chủ nhiệm"
+      ]
+    },
+    {
+      "name": "AutoCAD",
+      "category": "Tool",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "cad 2d"
+      ]
+    },
+    {
+      "name": "Revit",
+      "category": "Tool",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "bim",
+        "autodesk revit"
+      ]
+    },
+    {
+      "name": "SolidWorks",
+      "category": "Tool",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": []
+    },
+    {
+      "name": "Thiết kế kết cấu",
+      "category": "Domain",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "structural design",
+        "tính toán kết cấu"
+      ]
+    },
+    {
+      "name": "Giám sát thi công",
+      "category": "Domain",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "giám sát công trình",
+        "construction supervision"
+      ]
+    },
+    {
+      "name": "Dự toán công trình",
+      "category": "Domain",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "bóc tách khối lượng",
+        "lập dự toán",
+        "quantity surveying"
+      ]
+    },
+    {
+      "name": "Quản lý dự án xây dựng",
+      "category": "Domain",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "construction project management",
+        "quản lý thi công"
+      ]
+    },
+    {
+      "name": "Hệ thống điện công nghiệp",
+      "category": "Domain",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "điện công nghiệp",
+        "thiết kế hệ thống điện",
+        "electrical systems"
+      ]
+    },
+    {
+      "name": "PLC",
+      "category": "Tool",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "lập trình plc",
+        "siemens plc"
+      ]
+    },
+    {
+      "name": "Bảo trì máy móc",
+      "category": "Domain",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "bảo trì bảo dưỡng",
+        "bảo trì thiết bị công nghiệp"
+      ]
+    },
+    {
+      "name": "Gia công cơ khí",
+      "category": "Domain",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "cnc",
+        "tiện phay",
+        "machining"
+      ]
+    },
+    {
+      "name": "An toàn lao động",
+      "category": "Domain",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "hse",
+        "an toàn vệ sinh lao động",
+        "occupational safety"
+      ]
+    },
+    {
+      "name": "Đọc bản vẽ kỹ thuật",
+      "category": "Domain",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "đọc bản vẽ",
+        "bản vẽ kỹ thuật"
+      ]
+    },
+    {
+      "name": "Quản lý sản xuất",
+      "category": "Domain",
+      "sector": "Kỹ thuật - Xây dựng",
+      "aliases": [
+        "production management",
+        "lean manufacturing"
+      ]
+    },
+    {
+      "name": "Thiết kế đồ họa",
+      "category": "Domain",
+      "sector": "Thiết kế - Sáng tạo",
+      "aliases": [
+        "graphic design",
+        "graphic designer"
+      ]
+    },
+    {
+      "name": "Nhận diện thương hiệu",
+      "category": "Domain",
+      "sector": "Thiết kế - Sáng tạo",
+      "aliases": [
+        "brand identity",
+        "thiết kế logo",
+        "bộ nhận diện"
+      ]
+    },
+    {
+      "name": "Premiere Pro",
+      "category": "Tool",
+      "sector": "Thiết kế - Sáng tạo",
+      "aliases": [
+        "adobe premiere"
+      ]
+    },
+    {
+      "name": "After Effects",
+      "category": "Tool",
+      "sector": "Thiết kế - Sáng tạo",
+      "aliases": [
+        "adobe after effects",
+        "motion graphics"
+      ]
+    },
+    {
+      "name": "Dựng video",
+      "category": "Domain",
+      "sector": "Thiết kế - Sáng tạo",
+      "aliases": [
+        "video editing",
+        "biên tập video",
+        "capcut"
+      ]
+    },
+    {
+      "name": "Nhiếp ảnh",
+      "category": "Domain",
+      "sector": "Thiết kế - Sáng tạo",
+      "aliases": [
+        "photography",
+        "chụp ảnh sản phẩm"
+      ]
+    },
+    {
+      "name": "Vẽ minh họa",
+      "category": "Domain",
+      "sector": "Thiết kế - Sáng tạo",
+      "aliases": [
+        "digital painting",
+        "vẽ tranh minh họa"
+      ]
+    },
+    {
+      "name": "Thiết kế 3D",
+      "category": "Domain",
+      "sector": "Thiết kế - Sáng tạo",
+      "aliases": [
+        "3d modeling",
+        "blender",
+        "3ds max",
+        "sketchup"
+      ]
+    },
+    {
+      "name": "InDesign",
+      "category": "Tool",
+      "sector": "Thiết kế - Sáng tạo",
+      "aliases": [
+        "adobe indesign",
+        "dàn trang"
+      ]
+    },
+    {
+      "name": "Thiết kế nội thất",
+      "category": "Domain",
+      "sector": "Thiết kế - Sáng tạo",
+      "aliases": [
+        "interior design"
+      ]
+    },
+    {
+      "name": "Copywriting",
+      "category": "Domain",
+      "sector": "Thiết kế - Sáng tạo",
+      "aliases": [
+        "copywriter",
+        "viết nội dung quảng cáo"
+      ]
+    },
+    {
+      "name": "Tính lương",
+      "category": "Domain",
+      "sector": "Nhân sự - Hành chính",
+      "aliases": [
+        "payroll",
+        "compensation and benefits",
+        "tính lương thưởng"
+      ]
+    },
+    {
+      "name": "Bảo hiểm xã hội",
+      "category": "Domain",
+      "sector": "Nhân sự - Hành chính",
+      "aliases": [
+        "bhxh",
+        "thủ tục bảo hiểm xã hội"
+      ]
+    },
+    {
+      "name": "Đào tạo và phát triển nhân sự",
+      "category": "Domain",
+      "sector": "Nhân sự - Hành chính",
+      "aliases": [
+        "training and development",
+        "đào tạo nội bộ"
+      ]
+    },
+    {
+      "name": "Quản lý hiệu suất",
+      "category": "Domain",
+      "sector": "Nhân sự - Hành chính",
+      "aliases": [
+        "performance management",
+        "đánh giá nhân viên"
+      ]
+    },
+    {
+      "name": "Hành chính văn phòng",
+      "category": "Domain",
+      "sector": "Nhân sự - Hành chính",
+      "aliases": [
+        "quản trị văn phòng",
+        "office administration"
+      ]
+    },
+    {
+      "name": "Văn thư lưu trữ",
+      "category": "Domain",
+      "sector": "Nhân sự - Hành chính",
+      "aliases": [
+        "soạn thảo văn bản hành chính",
+        "lưu trữ hồ sơ"
+      ]
+    },
+    {
+      "name": "Quan hệ lao động",
+      "category": "Domain",
+      "sector": "Nhân sự - Hành chính",
+      "aliases": [
+        "employee relations"
+      ]
+    },
+    {
+      "name": "Thương hiệu tuyển dụng",
+      "category": "Domain",
+      "sector": "Nhân sự - Hành chính",
+      "aliases": [
+        "employer branding"
+      ]
+    },
+    {
+      "name": "HRIS",
+      "category": "Tool",
+      "sector": "Nhân sự - Hành chính",
+      "aliases": [
+        "phần mềm quản lý nhân sự"
+      ]
+    },
+    {
+      "name": "Tư vấn pháp lý",
+      "category": "Domain",
+      "sector": "Luật - Pháp lý",
+      "aliases": [
+        "tư vấn pháp luật",
+        "legal advice"
+      ]
+    },
+    {
+      "name": "Soạn thảo hợp đồng",
+      "category": "Domain",
+      "sector": "Luật - Pháp lý",
+      "aliases": [
+        "contract drafting",
+        "rà soát hợp đồng"
+      ]
+    },
+    {
+      "name": "Luật doanh nghiệp",
+      "category": "Domain",
+      "sector": "Luật - Pháp lý",
+      "aliases": [
+        "corporate law"
+      ]
+    },
+    {
+      "name": "Luật lao động",
+      "category": "Domain",
+      "sector": "Luật - Pháp lý",
+      "aliases": [
+        "labor law",
+        "bộ luật lao động"
+      ]
+    },
+    {
+      "name": "Luật đất đai",
+      "category": "Domain",
+      "sector": "Luật - Pháp lý",
+      "aliases": [
+        "land law",
+        "pháp lý bất động sản"
+      ]
+    },
+    {
+      "name": "Sở hữu trí tuệ",
+      "category": "Domain",
+      "sector": "Luật - Pháp lý",
+      "aliases": [
+        "intellectual property",
+        "đăng ký nhãn hiệu"
+      ]
+    },
+    {
+      "name": "Tố tụng",
+      "category": "Domain",
+      "sector": "Luật - Pháp lý",
+      "aliases": [
+        "litigation",
+        "tranh tụng"
+      ]
+    },
+    {
+      "name": "Tuân thủ pháp lý",
+      "category": "Domain",
+      "sector": "Luật - Pháp lý",
+      "aliases": [
+        "legal compliance",
+        "pháp chế doanh nghiệp"
+      ]
+    },
+    {
+      "name": "Luật thương mại",
+      "category": "Domain",
+      "sector": "Luật - Pháp lý",
+      "aliases": [
+        "commercial law"
+      ]
+    },
+    {
+      "name": "Nghiên cứu pháp luật",
+      "category": "Domain",
+      "sector": "Luật - Pháp lý",
+      "aliases": [
+        "legal research"
+      ]
+    },
+    {
+      "name": "Nghiệp vụ công chứng",
+      "category": "Domain",
+      "sector": "Luật - Pháp lý",
+      "aliases": [
+        "notary",
+        "công chứng viên"
+      ]
+    },
+    {
+      "name": "Lễ tân khách sạn",
+      "category": "Domain",
+      "sector": "Du lịch - Nhà hàng - Khách sạn",
+      "aliases": [
+        "front office",
+        "front desk",
+        "lễ tân"
+      ]
+    },
+    {
+      "name": "Hướng dẫn viên du lịch",
+      "category": "Domain",
+      "sector": "Du lịch - Nhà hàng - Khách sạn",
+      "aliases": [
+        "tour guide",
+        "hướng dẫn du lịch"
+      ]
+    },
+    {
+      "name": "Điều hành tour",
+      "category": "Domain",
+      "sector": "Du lịch - Nhà hàng - Khách sạn",
+      "aliases": [
+        "tour operation",
+        "thiết kế tour"
+      ]
+    },
+    {
+      "name": "Đặt phòng khách sạn",
+      "category": "Domain",
+      "sector": "Du lịch - Nhà hàng - Khách sạn",
+      "aliases": [
+        "hotel reservation",
+        "booking khách sạn"
+      ]
+    },
+    {
+      "name": "Phục vụ nhà hàng",
+      "category": "Domain",
+      "sector": "Du lịch - Nhà hàng - Khách sạn",
+      "aliases": [
+        "phục vụ bàn",
+        "waiter",
+        "waitress"
+      ]
+    },
+    {
+      "name": "Pha chế",
+      "category": "Domain",
+      "sector": "Du lịch - Nhà hàng - Khách sạn",
+      "aliases": [
+        "bartender",
+        "barista",
+        "pha chế đồ uống"
+      ]
+    },
+    {
+      "name": "Nấu ăn chuyên nghiệp",
+      "category": "Domain",
+      "sector": "Du lịch - Nhà hàng - Khách sạn",
+      "aliases": [
+        "đầu bếp",
+        "culinary",
+        "bếp nóng"
+      ]
+    },
+    {
+      "name": "Quản lý buồng phòng",
+      "category": "Domain",
+      "sector": "Du lịch - Nhà hàng - Khách sạn",
+      "aliases": [
+        "housekeeping",
+        "buồng phòng"
+      ]
+    },
+    {
+      "name": "Quản lý nhà hàng",
+      "category": "Domain",
+      "sector": "Du lịch - Nhà hàng - Khách sạn",
+      "aliases": [
+        "restaurant management"
+      ]
+    },
+    {
+      "name": "Phần mềm quản lý khách sạn",
+      "category": "Tool",
+      "sector": "Du lịch - Nhà hàng - Khách sạn",
+      "aliases": [
+        "opera pms",
+        "hotel pms"
+      ]
+    },
+    {
+      "name": "Vệ sinh an toàn thực phẩm",
+      "category": "Domain",
+      "sector": "Du lịch - Nhà hàng - Khách sạn",
+      "aliases": [
+        "food safety",
+        "haccp"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "Nội khoa",
+      "to": "Khám chữa bệnh",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Nhi khoa",
+      "to": "Khám chữa bệnh",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Lão khoa",
+      "to": "Khám chữa bệnh",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Cơ xương khớp",
+      "to": "Khám chữa bệnh",
+      "relation": "IMPLIES",
+      "weight": 0.7
+    },
+    {
+      "from": "Chẩn đoán lâm sàng",
+      "to": "Khám chữa bệnh",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Lão khoa",
+      "to": "Nội khoa",
+      "relation": "SIMILAR",
+      "weight": 0.5
+    },
+    {
+      "from": "Chăm sóc giảm nhẹ",
+      "to": "Lão khoa",
+      "relation": "SIMILAR",
+      "weight": 0.4
+    },
+    {
+      "from": "Nội khoa",
+      "to": "Lão khoa",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Chẩn đoán lâm sàng",
+      "to": "Nội khoa",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Điều dưỡng",
+      "to": "Sơ cấp cứu",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Sơ cấp cứu",
+      "to": "Điều dưỡng",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Kiểm soát nhiễm khuẩn",
+      "to": "Điều dưỡng",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Tiêm chủng",
+      "to": "Y tế công cộng",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "Giáo dục sức khỏe",
+      "to": "Y tế công cộng",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Dược lâm sàng",
+      "to": "Quản lý dược phẩm",
+      "relation": "SIMILAR",
+      "weight": 0.5
+    },
+    {
+      "from": "Xét nghiệm y học",
+      "to": "Chẩn đoán lâm sàng",
+      "relation": "PREREQUISITE",
+      "weight": 0.2
+    },
+    {
+      "from": "Chẩn đoán hình ảnh",
+      "to": "Chẩn đoán lâm sàng",
+      "relation": "PREREQUISITE",
+      "weight": 0.2
+    },
+    {
+      "from": "Bán hàng B2B",
+      "to": "Sales",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Telesales",
+      "to": "Sales",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Phát triển kinh doanh",
+      "to": "Sales",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Social Media Marketing",
+      "to": "Digital Marketing",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Thương mại điện tử",
+      "to": "Digital Marketing",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "Nghiên cứu thị trường",
+      "to": "Quản lý thương hiệu",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Quan hệ công chúng",
+      "to": "Quản lý thương hiệu",
+      "relation": "SIMILAR",
+      "weight": 0.4
+    },
+    {
+      "from": "Quản lý chuỗi cung ứng",
+      "to": "Logistics",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Chăm sóc khách hàng doanh nghiệp",
+      "to": "Customer Service",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Đàm phán",
+      "to": "Bán hàng B2B",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Tổ chức sự kiện",
+      "to": "Quan hệ công chúng",
+      "relation": "SIMILAR",
+      "weight": 0.3
+    },
+    {
+      "from": "Content Marketing",
+      "to": "Social Media Marketing",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Kế toán thuế",
+      "to": "Accounting",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Kế toán quản trị",
+      "to": "Accounting",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Báo cáo tài chính",
+      "to": "Accounting",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Phần mềm kế toán MISA",
+      "to": "Accounting",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "Chuẩn mực kế toán Việt Nam",
+      "to": "Báo cáo tài chính",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "IFRS",
+      "to": "Báo cáo tài chính",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "IFRS",
+      "to": "Chuẩn mực kế toán Việt Nam",
+      "relation": "SIMILAR",
+      "weight": 0.4
+    },
+    {
+      "from": "Accounting",
+      "to": "Kế toán thuế",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Báo cáo tài chính",
+      "to": "Phân tích tài chính",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "Phân tích tài chính",
+      "to": "Thẩm định tín dụng",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Phân tích tài chính",
+      "to": "Phân tích đầu tư",
+      "relation": "SIMILAR",
+      "weight": 0.5
+    },
+    {
+      "from": "Kiểm soát nội bộ",
+      "to": "Auditing",
+      "relation": "SIMILAR",
+      "weight": 0.5
+    },
+    {
+      "from": "Quản lý rủi ro",
+      "to": "Thẩm định tín dụng",
+      "relation": "SIMILAR",
+      "weight": 0.3
+    },
+    {
+      "from": "Nghiệp vụ ngân hàng",
+      "to": "Thẩm định tín dụng",
+      "relation": "PREREQUISITE",
+      "weight": 0.2
+    },
+    {
+      "from": "Soạn giáo án",
+      "to": "Giảng dạy",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "Quản lý lớp học",
+      "to": "Giảng dạy",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "Giảng dạy tiếng Anh",
+      "to": "Giảng dạy",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Giáo dục mầm non",
+      "to": "Giảng dạy",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Chủ nhiệm lớp",
+      "to": "Quản lý lớp học",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Kiểm tra đánh giá học sinh",
+      "to": "Giảng dạy",
+      "relation": "IMPLIES",
+      "weight": 0.4
+    },
+    {
+      "from": "Phát triển chương trình học",
+      "to": "Soạn giáo án",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "E-learning",
+      "to": "Soạn giáo án",
+      "relation": "SIMILAR",
+      "weight": 0.3
+    },
+    {
+      "from": "Tâm lý giáo dục",
+      "to": "Quản lý lớp học",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Tâm lý giáo dục",
+      "to": "Giáo dục mầm non",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "English",
+      "to": "Giảng dạy tiếng Anh",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "Đọc bản vẽ kỹ thuật",
+      "to": "AutoCAD",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "Revit",
+      "to": "AutoCAD",
+      "relation": "SIMILAR",
+      "weight": 0.4
+    },
+    {
+      "from": "AutoCAD",
+      "to": "Thiết kế kết cấu",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Giám sát thi công",
+      "to": "Đọc bản vẽ kỹ thuật",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Dự toán công trình",
+      "to": "Đọc bản vẽ kỹ thuật",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Quản lý dự án xây dựng",
+      "to": "Giám sát thi công",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Quản lý dự án xây dựng",
+      "to": "Quản lý dự án",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Giám sát thi công",
+      "to": "An toàn lao động",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "PLC",
+      "to": "Hệ thống điện công nghiệp",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Bảo trì máy móc",
+      "to": "Đọc bản vẽ kỹ thuật",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "SolidWorks",
+      "to": "AutoCAD",
+      "relation": "SIMILAR",
+      "weight": 0.4
+    },
+    {
+      "from": "Gia công cơ khí",
+      "to": "Đọc bản vẽ kỹ thuật",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Quản lý sản xuất",
+      "to": "An toàn lao động",
+      "relation": "IMPLIES",
+      "weight": 0.4
+    },
+    {
+      "from": "Photoshop",
+      "to": "Thiết kế đồ họa",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Illustrator",
+      "to": "Thiết kế đồ họa",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "InDesign",
+      "to": "Thiết kế đồ họa",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "Canva",
+      "to": "Thiết kế đồ họa",
+      "relation": "IMPLIES",
+      "weight": 0.3
+    },
+    {
+      "from": "Nhận diện thương hiệu",
+      "to": "Thiết kế đồ họa",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "Thiết kế đồ họa",
+      "to": "Nhận diện thương hiệu",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "Premiere Pro",
+      "to": "Dựng video",
+      "relation": "IMPLIES",
+      "weight": 0.8
+    },
+    {
+      "from": "After Effects",
+      "to": "Dựng video",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Premiere Pro",
+      "to": "After Effects",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Vẽ minh họa",
+      "to": "Thiết kế đồ họa",
+      "relation": "SIMILAR",
+      "weight": 0.4
+    },
+    {
+      "from": "Thiết kế 3D",
+      "to": "Thiết kế nội thất",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "AutoCAD",
+      "to": "Thiết kế nội thất",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Copywriting",
+      "to": "Content Marketing",
+      "relation": "SIMILAR",
+      "weight": 0.5
+    },
+    {
+      "from": "Recruitment",
+      "to": "Human Resources",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Tính lương",
+      "to": "Human Resources",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Bảo hiểm xã hội",
+      "to": "Tính lương",
+      "relation": "SIMILAR",
+      "weight": 0.4
+    },
+    {
+      "from": "Luật lao động",
+      "to": "Quan hệ lao động",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "Luật lao động",
+      "to": "Bảo hiểm xã hội",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Đào tạo và phát triển nhân sự",
+      "to": "Human Resources",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Quản lý hiệu suất",
+      "to": "Human Resources",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "Thương hiệu tuyển dụng",
+      "to": "Recruitment",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "HRIS",
+      "to": "Human Resources",
+      "relation": "IMPLIES",
+      "weight": 0.4
+    },
+    {
+      "from": "Văn thư lưu trữ",
+      "to": "Hành chính văn phòng",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Tin học văn phòng",
+      "to": "Hành chính văn phòng",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Luật doanh nghiệp",
+      "to": "Tư vấn pháp lý",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Luật lao động",
+      "to": "Tư vấn pháp lý",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "Luật đất đai",
+      "to": "Tư vấn pháp lý",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "Luật thương mại",
+      "to": "Soạn thảo hợp đồng",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "Luật doanh nghiệp",
+      "to": "Tuân thủ pháp lý",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "Nghiên cứu pháp luật",
+      "to": "Tư vấn pháp lý",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "Nghiên cứu pháp luật",
+      "to": "Tố tụng",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "Sở hữu trí tuệ",
+      "to": "Tư vấn pháp lý",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "Luật thương mại",
+      "to": "Luật doanh nghiệp",
+      "relation": "SIMILAR",
+      "weight": 0.5
+    },
+    {
+      "from": "Đặt phòng khách sạn",
+      "to": "Lễ tân khách sạn",
+      "relation": "SIMILAR",
+      "weight": 0.5
+    },
+    {
+      "from": "Phần mềm quản lý khách sạn",
+      "to": "Lễ tân khách sạn",
+      "relation": "IMPLIES",
+      "weight": 0.5
+    },
+    {
+      "from": "Phần mềm quản lý khách sạn",
+      "to": "Đặt phòng khách sạn",
+      "relation": "IMPLIES",
+      "weight": 0.6
+    },
+    {
+      "from": "Điều hành tour",
+      "to": "Hướng dẫn viên du lịch",
+      "relation": "SIMILAR",
+      "weight": 0.4
+    },
+    {
+      "from": "Phục vụ nhà hàng",
+      "to": "Quản lý nhà hàng",
+      "relation": "PREREQUISITE",
+      "weight": 0.4
+    },
+    {
+      "from": "Vệ sinh an toàn thực phẩm",
+      "to": "Nấu ăn chuyên nghiệp",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Vệ sinh an toàn thực phẩm",
+      "to": "Quản lý nhà hàng",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    },
+    {
+      "from": "Pha chế",
+      "to": "Phục vụ nhà hàng",
+      "relation": "SIMILAR",
+      "weight": 0.3
+    },
+    {
+      "from": "Quản lý buồng phòng",
+      "to": "Lễ tân khách sạn",
+      "relation": "SIMILAR",
+      "weight": 0.3
+    },
+    {
+      "from": "English",
+      "to": "Hướng dẫn viên du lịch",
+      "relation": "PREREQUISITE",
+      "weight": 0.3
+    }
+  ]
+}

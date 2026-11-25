@@ -1,0 +1,4995 @@
+[
+ {
+  "external_id": "SSCIP-DEMO-0201",
+  "title": "Thực tập sinh Chuyên viên chẩn đoán máy tính",
+  "company_reference": "msi",
+  "company_name": "MSI Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.msi.com",
+  "company_website": "https://www.msi.com",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Chẩn đoán thiết bị",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 4500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 6,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "MSI Việt Nam tuyển Thực tập sinh Chuyên viên chẩn đoán máy tính cho nhóm Chẩn đoán thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "MSI Việt Nam tuyển Thực tập sinh Chuyên viên chẩn đoán máy tính cho nhóm Chẩn đoán thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Phân loại lỗi phần cứng và phần mềm\n- Kiểm tra máy trả bảo hành\n- Cập nhật quy trình chẩn đoán\n- Chẩn đoán lỗi máy tính bằng công cụ chuyên dụng\n- Lập báo cáo chẩn đoán cho khách\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phân loại lỗi phần cứng và phần mềm",
+   "Kiểm tra máy trả bảo hành",
+   "Cập nhật quy trình chẩn đoán",
+   "Chẩn đoán lỗi máy tính bằng công cụ chuyên dụng",
+   "Lập báo cáo chẩn đoán cho khách",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Hiểu cấu trúc phần cứng máy tính",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Biết dùng card test mainboard",
+   "Biết thêm Windows",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Hardware Troubleshooting",
+   "Computer Hardware",
+   "Windows",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "chẩn đoán máy tính"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-24T01:00:00Z",
+  "deadline": "2026-12-24T01:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "pcdiag",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0202",
+  "title": "Thực tập sinh Kiểm soát chất lượng phần cứng",
+  "company_reference": "asus",
+  "company_name": "ASUS Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.asus.com/vn",
+  "company_website": "https://www.asus.com/vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Quality Control",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 2500000,
+  "salary_max": 3500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 4,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "ASUS Việt Nam tuyển Thực tập sinh Kiểm soát chất lượng phần cứng cho nhóm Quality Control, làm việc tại TP. Hồ Chí Minh.",
+  "description": "ASUS Việt Nam tuyển Thực tập sinh Kiểm soát chất lượng phần cứng cho nhóm Quality Control, làm việc tại TP. Hồ Chí Minh.\n- Ghi nhận và phân tích lỗi\n- Thực hiện kiểm thử chức năng theo tiêu chuẩn\n- Kiểm tra chất lượng máy tính và linh kiện đầu vào\n- Phối hợp với nhà cung cấp xử lý lô lỗi\n- Lập báo cáo chất lượng hằng tuần\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Ghi nhận và phân tích lỗi",
+   "Thực hiện kiểm thử chức năng theo tiêu chuẩn",
+   "Kiểm tra chất lượng máy tính và linh kiện đầu vào",
+   "Phối hợp với nhà cung cấp xử lý lô lỗi",
+   "Lập báo cáo chất lượng hằng tuần",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Quality Control (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Testing (level 1/5)",
+   "Cẩn thận, tuân thủ quy trình",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết công cụ thống kê chất lượng",
+   "Biết thêm Excel",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Quality Control",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Testing",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Excel",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Quality Control",
+   "Hardware Testing",
+   "Excel",
+   "English",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "qc",
+   "phần cứng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-07T08:00:00Z",
+  "deadline": "2026-12-07T08:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "hwqc",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0203",
+  "title": "Thực tập sinh Kỹ thuật viên bảo hành laptop",
+  "company_reference": "lenovo",
+  "company_name": "Lenovo Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.lenovo.com/vn",
+  "company_website": "https://www.lenovo.com/vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Bảo hành thiết bị",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 4500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 6,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "Lenovo Việt Nam tuyển Thực tập sinh Kỹ thuật viên bảo hành laptop cho nhóm Bảo hành thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Lenovo Việt Nam tuyển Thực tập sinh Kỹ thuật viên bảo hành laptop cho nhóm Bảo hành thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Lưu hồ sơ bảo hành\n- Thực hiện sửa chữa theo quy trình của hãng\n- Tiếp nhận laptop bảo hành và kiểm tra ban đầu\n- Đặt linh kiện bảo hành\n- Cập nhật trạng thái cho khách\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Lưu hồ sơ bảo hành",
+   "Thực hiện sửa chữa theo quy trình của hãng",
+   "Tiếp nhận laptop bảo hành và kiểm tra ban đầu",
+   "Đặt linh kiện bảo hành",
+   "Cập nhật trạng thái cho khách",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Laptop Repair (level 1/5)",
+   "Có kiến thức cơ bản về Customer Service (level 1/5)",
+   "Hiểu chính sách bảo hành",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ kỹ thuật viên của hãng",
+   "Biết thêm Windows",
+   "Biết thêm macOS"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Laptop Repair",
+    "min_level": 1
+   },
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "macOS",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Laptop Repair",
+   "Customer Service",
+   "Windows",
+   "macOS",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "bảo hành"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-13T08:00:00Z",
+  "deadline": "2026-12-04T08:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "warranty",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0204",
+  "title": "Thực tập sinh Kỹ thuật viên lắp ráp PC",
+  "company_reference": "fptshop",
+  "company_name": "FPT Shop",
+  "company_logo_path": "/logos/fptshop.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://fptshop.com.vn",
+  "industry": "Bán lẻ thiết bị công nghệ",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Lắp ráp PC",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 4500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 6,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "FPT Shop tuyển Thực tập sinh Kỹ thuật viên lắp ráp PC cho nhóm Lắp ráp PC, làm việc tại TP. Hồ Chí Minh.",
+  "description": "FPT Shop tuyển Thực tập sinh Kỹ thuật viên lắp ráp PC cho nhóm Lắp ráp PC, làm việc tại TP. Hồ Chí Minh.\n- Đi dây gọn gàng và kiểm tra nhiệt độ\n- Chạy kiểm tra tải và ghi kết quả\n- Lắp ráp PC theo cấu hình đơn hàng\n- Đóng gói và bàn giao cho bộ phận giao hàng\n- Cài đặt BIOS và hệ điều hành\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Đi dây gọn gàng và kiểm tra nhiệt độ",
+   "Chạy kiểm tra tải và ghi kết quả",
+   "Lắp ráp PC theo cấu hình đơn hàng",
+   "Đóng gói và bàn giao cho bộ phận giao hàng",
+   "Cài đặt BIOS và hệ điều hành",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Biết lắp ráp PC",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết tản nhiệt nước",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Windows",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "lắp ráp pc"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-07T20:00:00Z",
+  "deadline": "2026-12-22T20:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "pcassembly",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0205",
+  "title": "Kỹ thuật viên sửa mainboard",
+  "company_reference": "msi",
+  "company_name": "MSI Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.msi.com",
+  "company_website": "https://www.msi.com",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Sửa chữa mainboard",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 10000000,
+  "salary_max": 14000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "MSI Việt Nam tuyển Kỹ thuật viên sửa mainboard cho nhóm Sửa chữa mainboard, làm việc tại TP. Hồ Chí Minh.",
+  "description": "MSI Việt Nam tuyển Kỹ thuật viên sửa mainboard cho nhóm Sửa chữa mainboard, làm việc tại TP. Hồ Chí Minh.\n- Thay chip, tụ, cổng kết nối\n- Sửa lỗi mainboard laptop và PC ở mức linh kiện\n- Nạp lại BIOS\n- Đo kiểm nguồn và tín hiệu trên bo mạch\n- Hướng dẫn kỹ thuật viên mới\n- Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Thay chip, tụ, cổng kết nối",
+   "Sửa lỗi mainboard laptop và PC ở mức linh kiện",
+   "Nạp lại BIOS",
+   "Đo kiểm nguồn và tín hiệu trên bo mạch",
+   "Hướng dẫn kỹ thuật viên mới",
+   "Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Motherboard Repair (level 2/5)",
+   "Có kinh nghiệm thực tế về Soldering (level 2/5)",
+   "Có kinh nghiệm thực tế về Electronics (level 2/5)",
+   "Đọc được sơ đồ mạch",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Biết dùng máy hàn BGA",
+   "Biết thêm Laptop Repair",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Cấp đồ nghề sửa chữa",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Motherboard Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Soldering",
+    "min_level": 2
+   },
+   {
+    "skill": "Electronics",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Laptop Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Motherboard Repair",
+   "Soldering",
+   "Electronics",
+   "Laptop Repair",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "mainboard"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-15T19:00:00Z",
+  "deadline": "2026-12-06T19:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mainboard",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0206",
+  "title": "Thực tập sinh Hardware Testing Engineer",
+  "company_reference": "dell",
+  "company_name": "Dell Technologies Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.dell.com/vi-vn",
+  "company_website": "https://www.dell.com/vi-vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Hardware Testing",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 4000000,
+  "salary_max": 6000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 6,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "Dell Technologies Việt Nam tuyển Thực tập sinh Hardware Testing Engineer cho nhóm Hardware Testing, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Dell Technologies Việt Nam tuyển Thực tập sinh Hardware Testing Engineer cho nhóm Hardware Testing, làm việc tại TP. Hồ Chí Minh.\n- Tự động hóa kiểm thử bằng script\n- Đo kiểm nhiệt độ, điện năng và độ bền\n- Phối hợp với đội thiết kế sửa lỗi\n- Phân tích kết quả và báo cáo lỗi\n- Xây dựng kịch bản kiểm thử phần cứng\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tự động hóa kiểm thử bằng script",
+   "Đo kiểm nhiệt độ, điện năng và độ bền",
+   "Phối hợp với đội thiết kế sửa lỗi",
+   "Phân tích kết quả và báo cáo lỗi",
+   "Xây dựng kịch bản kiểm thử phần cứng",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Hardware Testing (level 1/5)",
+   "Có kiến thức cơ bản về Electronics (level 1/5)",
+   "Có kiến thức cơ bản về Python (level 1/5)",
+   "Hiểu thiết bị đo điện tử",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Biết LabVIEW",
+   "Biết thêm Linux",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Hardware Testing",
+    "min_level": 1
+   },
+   {
+    "skill": "Electronics",
+    "min_level": 1
+   },
+   {
+    "skill": "Python",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Hardware Testing",
+   "Electronics",
+   "Python",
+   "Linux",
+   "English",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "hardware test"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-08T15:00:00Z",
+  "deadline": "2026-11-29T15:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "hwtest",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0207",
+  "title": "Chuyên viên sản phẩm máy tính",
+  "company_reference": "acer",
+  "company_name": "Acer Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.acer.com",
+  "company_website": "https://www.acer.com",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Product / Category",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 12500000,
+  "salary_max": 17000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Acer Việt Nam tuyển Chuyên viên sản phẩm máy tính cho nhóm Product / Category, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Acer Việt Nam tuyển Chuyên viên sản phẩm máy tính cho nhóm Product / Category, làm việc tại TP. Hồ Chí Minh.\n- Làm việc với hãng về chương trình khuyến mại\n- Quản lý thông tin sản phẩm laptop và PC\n- Đề xuất danh mục sản phẩm theo mùa\n- Đào tạo sản phẩm cho đội bán hàng\n- So sánh cấu hình và giá với đối thủ\n- Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Làm việc với hãng về chương trình khuyến mại",
+   "Quản lý thông tin sản phẩm laptop và PC",
+   "Đề xuất danh mục sản phẩm theo mùa",
+   "Đào tạo sản phẩm cho đội bán hàng",
+   "So sánh cấu hình và giá với đối thủ",
+   "Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Computer Hardware (level 2/5)",
+   "Có kinh nghiệm thực tế về Presentation (level 2/5)",
+   "Có kinh nghiệm thực tế về Excel (level 2/5)",
+   "Am hiểu phân khúc máy tính",
+   "Giao tiếp tự tin"
+  ],
+  "preferred_qualifications": [
+   "Đọc hiểu tiếng Anh",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Lộ trình lên quản lý cửa hàng hoặc khu vực",
+   "Thưởng thi đua theo quý",
+   "Phụ cấp điện thoại và đi lại",
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 2
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 2
+   },
+   {
+    "skill": "Excel",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Presentation",
+   "Excel",
+   "English"
+  ],
+  "domain_tags": [
+   "tech-sales",
+   "hardware-support"
+  ],
+  "keywords": [
+   "product specialist"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-23T08:00:00Z",
+  "deadline": "2026-12-23T08:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "pcproduct",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0208",
+  "title": "Fresher Device Maintenance Engineer",
+  "company_reference": "hp",
+  "company_name": "HP Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.hp.com/vn-vi",
+  "company_website": "https://www.hp.com/vn-vi",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Bảo trì thiết bị",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 7500000,
+  "salary_max": 9500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "HP Việt Nam tuyển Fresher Device Maintenance Engineer cho nhóm Bảo trì thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "HP Việt Nam tuyển Fresher Device Maintenance Engineer cho nhóm Bảo trì thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Bảo trì thiết bị điện tử và hệ thống kỹ thuật\n- Lập kế hoạch bảo trì phòng ngừa\n- Lập báo cáo tình trạng thiết bị\n- Xử lý sự cố thiết bị trong ca\n- Quản lý linh kiện dự phòng\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Bảo trì thiết bị điện tử và hệ thống kỹ thuật",
+   "Lập kế hoạch bảo trì phòng ngừa",
+   "Lập báo cáo tình trạng thiết bị",
+   "Xử lý sự cố thiết bị trong ca",
+   "Quản lý linh kiện dự phòng",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Electronics (level 1/5)",
+   "Có kiến thức điện tử",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết đọc bản vẽ kỹ thuật",
+   "Biết thêm Networking",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Xét tăng lương định kỳ",
+   "Phụ cấp ăn trưa và đồng phục",
+   "Cấp đồ nghề sửa chữa",
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Electronics",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Hardware Troubleshooting",
+   "Electronics",
+   "Networking",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "bảo trì thiết bị"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-09T09:00:00Z",
+  "deadline": "2026-12-24T09:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "devicemaint",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0209",
+  "title": "Thực tập sinh Hỗ trợ phần cứng",
+  "company_reference": "asus",
+  "company_name": "ASUS Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.asus.com/vn",
+  "company_website": "https://www.asus.com/vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Hỗ trợ phần cứng",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 2500000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 3,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "ASUS Việt Nam tuyển Thực tập sinh Hỗ trợ phần cứng cho nhóm Hỗ trợ phần cứng, làm việc tại TP. Hồ Chí Minh.",
+  "description": "ASUS Việt Nam tuyển Thực tập sinh Hỗ trợ phần cứng cho nhóm Hỗ trợ phần cứng, làm việc tại TP. Hồ Chí Minh.\n- Hỗ trợ kỹ thuật viên kiểm tra và vệ sinh máy\n- Học quy trình chẩn đoán lỗi\n- Ghi phiếu tiếp nhận thiết bị\n- Sắp xếp kho linh kiện\n- Cài đặt hệ điều hành theo hướng dẫn\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Hỗ trợ kỹ thuật viên kiểm tra và vệ sinh máy",
+   "Học quy trình chẩn đoán lỗi",
+   "Ghi phiếu tiếp nhận thiết bị",
+   "Sắp xếp kho linh kiện",
+   "Cài đặt hệ điều hành theo hướng dẫn",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Ham học hỏi, khéo tay",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Đã tự lắp hoặc sửa máy tính",
+   "Biết thêm Windows",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Windows",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "thực tập",
+   "phần cứng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-12T08:00:00Z",
+  "deadline": "2026-12-03T08:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "hwintern",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0210",
+  "title": "Kỹ thuật viên sửa chữa laptop",
+  "company_reference": "hp",
+  "company_name": "HP Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.hp.com/vn-vi",
+  "company_website": "https://www.hp.com/vn-vi",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Sửa chữa laptop",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 11000000,
+  "salary_max": 14500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "HP Việt Nam tuyển Kỹ thuật viên sửa chữa laptop cho nhóm Sửa chữa laptop, làm việc tại TP. Hồ Chí Minh.",
+  "description": "HP Việt Nam tuyển Kỹ thuật viên sửa chữa laptop cho nhóm Sửa chữa laptop, làm việc tại TP. Hồ Chí Minh.\n- Cài đặt hệ điều hành và driver\n- Bàn giao máy và hướng dẫn khách\n- Vệ sinh và tra keo tản nhiệt\n- Tiếp nhận và kiểm tra tình trạng laptop\n- Thay màn hình, bàn phím, pin, ổ cứng\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Cài đặt hệ điều hành và driver",
+   "Bàn giao máy và hướng dẫn khách",
+   "Vệ sinh và tra keo tản nhiệt",
+   "Tiếp nhận và kiểm tra tình trạng laptop",
+   "Thay màn hình, bàn phím, pin, ổ cứng",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Laptop Repair (level 2/5)",
+   "Có kinh nghiệm thực tế về Hardware Troubleshooting (level 2/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Hiểu cấu tạo laptop",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Biết hàn linh kiện dán",
+   "Biết thêm Soldering",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Cấp đồ nghề sửa chữa",
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Phụ cấp ăn trưa và đồng phục",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Laptop Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 2
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Soldering",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Laptop Repair",
+   "Hardware Troubleshooting",
+   "Windows",
+   "Soldering",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "sửa laptop"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-24T19:00:00Z",
+  "deadline": "2026-12-24T19:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "laptoprepair",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0211",
+  "title": "Thực tập sinh Kỹ thuật viên sửa chữa PC",
+  "company_reference": "lenovo",
+  "company_name": "Lenovo Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.lenovo.com/vn",
+  "company_website": "https://www.lenovo.com/vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Sửa chữa PC",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 4,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "Lenovo Việt Nam tuyển Thực tập sinh Kỹ thuật viên sửa chữa PC cho nhóm Sửa chữa PC, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Lenovo Việt Nam tuyển Thực tập sinh Kỹ thuật viên sửa chữa PC cho nhóm Sửa chữa PC, làm việc tại TP. Hồ Chí Minh.\n- Nâng cấp cấu hình theo yêu cầu khách\n- Bảo trì máy tính định kỳ cho khách doanh nghiệp\n- Chẩn đoán lỗi máy tính để bàn\n- Cài đặt phần mềm và sao lưu dữ liệu\n- Thay thế nguồn, RAM, ổ cứng, card đồ họa\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Nâng cấp cấu hình theo yêu cầu khách",
+   "Bảo trì máy tính định kỳ cho khách doanh nghiệp",
+   "Chẩn đoán lỗi máy tính để bàn",
+   "Cài đặt phần mềm và sao lưu dữ liệu",
+   "Thay thế nguồn, RAM, ổ cứng, card đồ họa",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Hiểu tương thích linh kiện PC",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết sửa nguồn máy tính",
+   "Biết thêm Networking",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Hardware Troubleshooting",
+   "Windows",
+   "Networking",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "sửa pc"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-20T06:00:00Z",
+  "deadline": "2026-12-20T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "pcrepair",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0212",
+  "title": "Fresher Computer Hardware Engineer",
+  "company_reference": "acer",
+  "company_name": "Acer Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.acer.com",
+  "company_website": "https://www.acer.com",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Hardware Engineering",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Hybrid",
+  "salary_min": 9500000,
+  "salary_max": 13000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 5,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Acer Việt Nam tuyển Fresher Computer Hardware Engineer cho nhóm Hardware Engineering, làm việc tại TP. Hồ Chí Minh (hybrid).",
+  "description": "Acer Việt Nam tuyển Fresher Computer Hardware Engineer cho nhóm Hardware Engineering, làm việc tại TP. Hồ Chí Minh (hybrid).\n- Làm việc với nhà cung cấp linh kiện\n- Đánh giá thiết kế phần cứng máy tính mới\n- Phân tích lỗi phần cứng ở mức mạch\n- Viết báo cáo kỹ thuật bằng tiếng Anh\n- Lập kế hoạch và thực hiện kiểm thử phần cứng\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Làm việc với nhà cung cấp linh kiện",
+   "Đánh giá thiết kế phần cứng máy tính mới",
+   "Phân tích lỗi phần cứng ở mức mạch",
+   "Viết báo cáo kỹ thuật bằng tiếng Anh",
+   "Lập kế hoạch và thực hiện kiểm thử phần cứng",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Computer Hardware (level 2/5)",
+   "Có kiến thức cơ bản về Electronics (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Testing (level 1/5)",
+   "Tốt nghiệp ngành Điện tử hoặc Kỹ thuật máy tính",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Biết đọc schematic",
+   "Biết thêm English",
+   "Biết thêm C"
+  ],
+  "benefits": [
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Cấp laptop và màn hình làm việc",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 2
+   },
+   {
+    "skill": "Electronics",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Testing",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "C",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Electronics",
+   "Hardware Testing",
+   "English",
+   "C",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "hardware engineer"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-20T09:00:00Z",
+  "deadline": "2026-12-11T09:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "hweng",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0213",
+  "title": "Thực tập sinh Kỹ thuật viên bảo trì laptop",
+  "company_reference": "msi",
+  "company_name": "MSI Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.msi.com",
+  "company_website": "https://www.msi.com",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Bảo trì thiết bị",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 4500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 6,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "MSI Việt Nam tuyển Thực tập sinh Kỹ thuật viên bảo trì laptop cho nhóm Bảo trì thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "MSI Việt Nam tuyển Thực tập sinh Kỹ thuật viên bảo trì laptop cho nhóm Bảo trì thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Cập nhật hệ điều hành và phần mềm bảo mật\n- Đề xuất thay thế linh kiện xuống cấp\n- Bảo trì định kỳ laptop cho khách hàng doanh nghiệp\n- Lập biên bản bảo trì\n- Kiểm tra pin, nhiệt độ và tình trạng ổ cứng\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Cập nhật hệ điều hành và phần mềm bảo mật",
+   "Đề xuất thay thế linh kiện xuống cấp",
+   "Bảo trì định kỳ laptop cho khách hàng doanh nghiệp",
+   "Lập biên bản bảo trì",
+   "Kiểm tra pin, nhiệt độ và tình trạng ổ cứng",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Laptop Repair (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Cẩn thận, đúng giờ",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Có xe máy để đi bảo trì tại văn phòng khách",
+   "Biết thêm macOS",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Laptop Repair",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "macOS",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Laptop Repair",
+   "Windows",
+   "Hardware Troubleshooting",
+   "macOS",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "bảo trì laptop"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-23T15:00:00Z",
+  "deadline": "2027-01-22T15:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "laptopmaint",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0214",
+  "title": "Junior IT Hardware Specialist",
+  "company_reference": "momo",
+  "company_name": "MoMo",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://momo.vn",
+  "company_website": "https://momo.vn",
+  "industry": "Công nghệ tài chính",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "IT Hardware",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 12000000,
+  "salary_max": 16000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "MoMo tuyển Junior IT Hardware Specialist cho nhóm IT Hardware, làm việc tại TP. Hồ Chí Minh.",
+  "description": "MoMo tuyển Junior IT Hardware Specialist cho nhóm IT Hardware, làm việc tại TP. Hồ Chí Minh.\n- Sửa chữa và thay thế linh kiện thiết bị nội bộ\n- Chuẩn bị máy cho nhân viên mới\n- Quản lý vòng đời thiết bị CNTT của công ty\n- Kiểm kê tài sản CNTT định kỳ\n- Làm việc với nhà cung cấp về bảo hành\n- Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Sửa chữa và thay thế linh kiện thiết bị nội bộ",
+   "Chuẩn bị máy cho nhân viên mới",
+   "Quản lý vòng đời thiết bị CNTT của công ty",
+   "Kiểm kê tài sản CNTT định kỳ",
+   "Làm việc với nhà cung cấp về bảo hành",
+   "Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Computer Hardware (level 2/5)",
+   "Có kinh nghiệm thực tế về Windows (level 2/5)",
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Hiểu phần cứng máy tính và máy in văn phòng",
+   "Giao tiếp dễ hiểu với người không chuyên"
+  ],
+  "preferred_qualifications": [
+   "Biết phần mềm quản lý tài sản",
+   "Biết thêm Linux",
+   "Biết thêm Communication"
+  ],
+  "benefits": [
+   "Cấp thiết bị làm việc",
+   "Phụ cấp ca trực",
+   "Xét tăng lương định kỳ",
+   "Môi trường làm việc ổn định",
+   "Hỗ trợ thi chứng chỉ chuyên môn",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 2
+   },
+   {
+    "skill": "Windows",
+    "min_level": 2
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 2
+   },
+   {
+    "skill": "Communication",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Windows",
+   "Networking",
+   "Linux",
+   "Communication"
+  ],
+  "domain_tags": [
+   "hardware-support",
+   "it-support"
+  ],
+  "keywords": [
+   "phần cứng",
+   "tài sản cntt"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-10T01:00:00Z",
+  "deadline": "2027-01-09T01:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "ithw",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0215",
+  "title": "Fresher Technical Support Engineer",
+  "company_reference": "dell",
+  "company_name": "Dell Technologies Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.dell.com/vi-vn",
+  "company_website": "https://www.dell.com/vi-vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Technical Support",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 8000000,
+  "salary_max": 11000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Dell Technologies Việt Nam tuyển Fresher Technical Support Engineer cho nhóm Technical Support, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Dell Technologies Việt Nam tuyển Fresher Technical Support Engineer cho nhóm Technical Support, làm việc tại TP. Hồ Chí Minh.\n- Hỗ trợ kỹ thuật cho khách hàng doanh nghiệp về máy tính và máy chủ\n- Theo dõi cam kết thời gian xử lý\n- Chẩn đoán từ xa và điều phối kỹ thuật viên\n- Viết bài hướng dẫn xử lý sự cố\n- Báo lỗi sản phẩm cho hãng\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Hỗ trợ kỹ thuật cho khách hàng doanh nghiệp về máy tính và máy chủ",
+   "Theo dõi cam kết thời gian xử lý",
+   "Chẩn đoán từ xa và điều phối kỹ thuật viên",
+   "Viết bài hướng dẫn xử lý sự cố",
+   "Báo lỗi sản phẩm cho hãng",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về English (level 1/5)",
+   "Giao tiếp tiếng Anh với hãng",
+   "Giao tiếp dễ hiểu với người không chuyên"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ của hãng máy tính",
+   "Biết thêm Linux",
+   "Biết thêm Networking"
+  ],
+  "benefits": [
+   "Lương tháng 13",
+   "Cấp thiết bị làm việc",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Phụ cấp ca trực",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Computer Hardware",
+   "English",
+   "Linux",
+   "Networking",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support",
+   "hardware-support"
+  ],
+  "keywords": [
+   "technical support"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-08T20:00:00Z",
+  "deadline": "2026-12-08T20:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "techsupporteng",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0216",
+  "title": "Chuyên viên chẩn đoán máy tính - Fresher",
+  "company_reference": "asus",
+  "company_name": "ASUS Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.asus.com/vn",
+  "company_website": "https://www.asus.com/vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Chẩn đoán thiết bị",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 7000000,
+  "salary_max": 9000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "ASUS Việt Nam tuyển Chuyên viên chẩn đoán máy tính - Fresher cho nhóm Chẩn đoán thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "ASUS Việt Nam tuyển Chuyên viên chẩn đoán máy tính - Fresher cho nhóm Chẩn đoán thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Kiểm tra máy trả bảo hành\n- Cập nhật quy trình chẩn đoán\n- Phân loại lỗi phần cứng và phần mềm\n- Chẩn đoán lỗi máy tính bằng công cụ chuyên dụng\n- Lập báo cáo chẩn đoán cho khách\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Kiểm tra máy trả bảo hành",
+   "Cập nhật quy trình chẩn đoán",
+   "Phân loại lỗi phần cứng và phần mềm",
+   "Chẩn đoán lỗi máy tính bằng công cụ chuyên dụng",
+   "Lập báo cáo chẩn đoán cho khách",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Hiểu cấu trúc phần cứng máy tính",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Biết dùng card test mainboard",
+   "Biết thêm Windows",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Phụ cấp ăn trưa và đồng phục",
+   "Xét tăng lương định kỳ",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Hardware Troubleshooting",
+   "Computer Hardware",
+   "Windows",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "chẩn đoán máy tính"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-06T00:00:00Z",
+  "deadline": "2027-01-05T00:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "pcdiag",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0217",
+  "title": "Kiểm soát chất lượng phần cứng - Fresher",
+  "company_reference": "hp",
+  "company_name": "HP Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.hp.com/vn-vi",
+  "company_website": "https://www.hp.com/vn-vi",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Quality Control",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 8000000,
+  "salary_max": 9500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 4,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "HP Việt Nam tuyển Kiểm soát chất lượng phần cứng - Fresher cho nhóm Quality Control, làm việc tại TP. Hồ Chí Minh.",
+  "description": "HP Việt Nam tuyển Kiểm soát chất lượng phần cứng - Fresher cho nhóm Quality Control, làm việc tại TP. Hồ Chí Minh.\n- Lập báo cáo chất lượng hằng tuần\n- Kiểm tra chất lượng máy tính và linh kiện đầu vào\n- Ghi nhận và phân tích lỗi\n- Phối hợp với nhà cung cấp xử lý lô lỗi\n- Thực hiện kiểm thử chức năng theo tiêu chuẩn\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Lập báo cáo chất lượng hằng tuần",
+   "Kiểm tra chất lượng máy tính và linh kiện đầu vào",
+   "Ghi nhận và phân tích lỗi",
+   "Phối hợp với nhà cung cấp xử lý lô lỗi",
+   "Thực hiện kiểm thử chức năng theo tiêu chuẩn",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Quality Control (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Testing (level 1/5)",
+   "Cẩn thận, tuân thủ quy trình",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Biết công cụ thống kê chất lượng",
+   "Biết thêm Excel",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Đào tạo kỹ thuật bởi hãng",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Phụ cấp ăn trưa và đồng phục",
+   "Xét tăng lương định kỳ",
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Quality Control",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Testing",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Excel",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Quality Control",
+   "Hardware Testing",
+   "Excel",
+   "English",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "qc",
+   "phần cứng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-25T01:00:00Z",
+  "deadline": "2026-12-25T01:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "hwqc",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0218",
+  "title": "Thực tập sinh Kỹ thuật viên bảo hành laptop",
+  "company_reference": "acer",
+  "company_name": "Acer Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.acer.com",
+  "company_website": "https://www.acer.com",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Bảo hành thiết bị",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 3,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "Acer Việt Nam tuyển Thực tập sinh Kỹ thuật viên bảo hành laptop cho nhóm Bảo hành thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Acer Việt Nam tuyển Thực tập sinh Kỹ thuật viên bảo hành laptop cho nhóm Bảo hành thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Tiếp nhận laptop bảo hành và kiểm tra ban đầu\n- Thực hiện sửa chữa theo quy trình của hãng\n- Cập nhật trạng thái cho khách\n- Đặt linh kiện bảo hành\n- Lưu hồ sơ bảo hành\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tiếp nhận laptop bảo hành và kiểm tra ban đầu",
+   "Thực hiện sửa chữa theo quy trình của hãng",
+   "Cập nhật trạng thái cho khách",
+   "Đặt linh kiện bảo hành",
+   "Lưu hồ sơ bảo hành",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Laptop Repair (level 1/5)",
+   "Có kiến thức cơ bản về Customer Service (level 1/5)",
+   "Hiểu chính sách bảo hành",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ kỹ thuật viên của hãng",
+   "Biết thêm Windows",
+   "Biết thêm macOS"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Laptop Repair",
+    "min_level": 1
+   },
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "macOS",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Laptop Repair",
+   "Customer Service",
+   "Windows",
+   "macOS",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "bảo hành"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-04T18:00:00Z",
+  "deadline": "2026-11-25T18:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "warranty",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0219",
+  "title": "Thực tập sinh Kỹ thuật viên lắp ráp PC",
+  "company_reference": "didongviet",
+  "company_name": "Di Động Việt",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://didongviet.vn",
+  "company_website": "https://didongviet.vn",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Lắp ráp PC",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 5,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "Di Động Việt tuyển Thực tập sinh Kỹ thuật viên lắp ráp PC cho nhóm Lắp ráp PC, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Di Động Việt tuyển Thực tập sinh Kỹ thuật viên lắp ráp PC cho nhóm Lắp ráp PC, làm việc tại TP. Hồ Chí Minh.\n- Đóng gói và bàn giao cho bộ phận giao hàng\n- Đi dây gọn gàng và kiểm tra nhiệt độ\n- Lắp ráp PC theo cấu hình đơn hàng\n- Chạy kiểm tra tải và ghi kết quả\n- Cài đặt BIOS và hệ điều hành\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Đóng gói và bàn giao cho bộ phận giao hàng",
+   "Đi dây gọn gàng và kiểm tra nhiệt độ",
+   "Lắp ráp PC theo cấu hình đơn hàng",
+   "Chạy kiểm tra tải và ghi kết quả",
+   "Cài đặt BIOS và hệ điều hành",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Biết lắp ráp PC",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Biết tản nhiệt nước",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Windows",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "lắp ráp pc"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-05T20:00:00Z",
+  "deadline": "2026-12-05T20:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "pcassembly",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0220",
+  "title": "Kỹ thuật viên sửa mainboard",
+  "company_reference": "nguyenkim",
+  "company_name": "Nguyễn Kim",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.nguyenkim.com",
+  "company_website": "https://www.nguyenkim.com",
+  "industry": "Bán lẻ điện máy",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Sửa chữa mainboard",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 10500000,
+  "salary_max": 14000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 3,
+  "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần",
+  "summary": "Nguyễn Kim tuyển Kỹ thuật viên sửa mainboard cho nhóm Sửa chữa mainboard, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Nguyễn Kim tuyển Kỹ thuật viên sửa mainboard cho nhóm Sửa chữa mainboard, làm việc tại TP. Hồ Chí Minh.\n- Thay chip, tụ, cổng kết nối\n- Nạp lại BIOS\n- Sửa lỗi mainboard laptop và PC ở mức linh kiện\n- Đo kiểm nguồn và tín hiệu trên bo mạch\n- Hướng dẫn kỹ thuật viên mới\n- Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình\nHình thức làm việc: Onsite\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Thay chip, tụ, cổng kết nối",
+   "Nạp lại BIOS",
+   "Sửa lỗi mainboard laptop và PC ở mức linh kiện",
+   "Đo kiểm nguồn và tín hiệu trên bo mạch",
+   "Hướng dẫn kỹ thuật viên mới",
+   "Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Motherboard Repair (level 2/5)",
+   "Có kinh nghiệm thực tế về Soldering (level 2/5)",
+   "Có kinh nghiệm thực tế về Electronics (level 2/5)",
+   "Đọc được sơ đồ mạch",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết dùng máy hàn BGA",
+   "Biết thêm Laptop Repair",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Đào tạo kỹ thuật bởi hãng",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Cấp đồ nghề sửa chữa",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Motherboard Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Soldering",
+    "min_level": 2
+   },
+   {
+    "skill": "Electronics",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Laptop Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Motherboard Repair",
+   "Soldering",
+   "Electronics",
+   "Laptop Repair",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "mainboard"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-16T01:00:00Z",
+  "deadline": "2026-12-16T01:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mainboard",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0221",
+  "title": "Thực tập sinh Hardware Testing Engineer",
+  "company_reference": "lenovo",
+  "company_name": "Lenovo Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.lenovo.com/vn",
+  "company_website": "https://www.lenovo.com/vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Hardware Testing",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 6000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 4,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "Lenovo Việt Nam tuyển Thực tập sinh Hardware Testing Engineer cho nhóm Hardware Testing, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Lenovo Việt Nam tuyển Thực tập sinh Hardware Testing Engineer cho nhóm Hardware Testing, làm việc tại TP. Hồ Chí Minh.\n- Xây dựng kịch bản kiểm thử phần cứng\n- Phân tích kết quả và báo cáo lỗi\n- Phối hợp với đội thiết kế sửa lỗi\n- Tự động hóa kiểm thử bằng script\n- Đo kiểm nhiệt độ, điện năng và độ bền\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng kịch bản kiểm thử phần cứng",
+   "Phân tích kết quả và báo cáo lỗi",
+   "Phối hợp với đội thiết kế sửa lỗi",
+   "Tự động hóa kiểm thử bằng script",
+   "Đo kiểm nhiệt độ, điện năng và độ bền",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Hardware Testing (level 1/5)",
+   "Có kiến thức cơ bản về Electronics (level 1/5)",
+   "Có kiến thức cơ bản về Python (level 1/5)",
+   "Hiểu thiết bị đo điện tử",
+   "Ham học hỏi công nghệ mới"
+  ],
+  "preferred_qualifications": [
+   "Biết LabVIEW",
+   "Biết thêm Linux",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Hardware Testing",
+    "min_level": 1
+   },
+   {
+    "skill": "Electronics",
+    "min_level": 1
+   },
+   {
+    "skill": "Python",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Hardware Testing",
+   "Electronics",
+   "Python",
+   "Linux",
+   "English",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "hardware test"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-04T10:00:00Z",
+  "deadline": "2026-12-19T10:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "hwtest",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0222",
+  "title": "Chuyên viên sản phẩm máy tính - Fresher",
+  "company_reference": "dell",
+  "company_name": "Dell Technologies Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.dell.com/vi-vn",
+  "company_website": "https://www.dell.com/vi-vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Product / Category",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 7500000,
+  "salary_max": 11000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 5,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Dell Technologies Việt Nam tuyển Chuyên viên sản phẩm máy tính - Fresher cho nhóm Product / Category, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Dell Technologies Việt Nam tuyển Chuyên viên sản phẩm máy tính - Fresher cho nhóm Product / Category, làm việc tại TP. Hồ Chí Minh.\n- Làm việc với hãng về chương trình khuyến mại\n- Đề xuất danh mục sản phẩm theo mùa\n- Quản lý thông tin sản phẩm laptop và PC\n- Đào tạo sản phẩm cho đội bán hàng\n- So sánh cấu hình và giá với đối thủ\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Làm việc với hãng về chương trình khuyến mại",
+   "Đề xuất danh mục sản phẩm theo mùa",
+   "Quản lý thông tin sản phẩm laptop và PC",
+   "Đào tạo sản phẩm cho đội bán hàng",
+   "So sánh cấu hình và giá với đối thủ",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về Presentation (level 1/5)",
+   "Có kiến thức cơ bản về Excel (level 1/5)",
+   "Am hiểu phân khúc máy tính",
+   "Chủ động chăm sóc khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Đọc hiểu tiếng Anh",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Phụ cấp điện thoại và đi lại",
+   "Lộ trình lên quản lý cửa hàng hoặc khu vực",
+   "Thưởng thi đua theo quý",
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 1
+   },
+   {
+    "skill": "Excel",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Presentation",
+   "Excel",
+   "English"
+  ],
+  "domain_tags": [
+   "tech-sales",
+   "hardware-support"
+  ],
+  "keywords": [
+   "product specialist"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-13T23:00:00Z",
+  "deadline": "2027-01-12T23:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "pcproduct",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0223",
+  "title": "Fresher Device Maintenance Engineer",
+  "company_reference": "msi",
+  "company_name": "MSI Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.msi.com",
+  "company_website": "https://www.msi.com",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Bảo trì thiết bị",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 7000000,
+  "salary_max": 9000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 5,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "MSI Việt Nam tuyển Fresher Device Maintenance Engineer cho nhóm Bảo trì thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "MSI Việt Nam tuyển Fresher Device Maintenance Engineer cho nhóm Bảo trì thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Bảo trì thiết bị điện tử và hệ thống kỹ thuật\n- Lập kế hoạch bảo trì phòng ngừa\n- Quản lý linh kiện dự phòng\n- Xử lý sự cố thiết bị trong ca\n- Lập báo cáo tình trạng thiết bị\n- Tham gia chương trình đào tạo dành cho nhân sự mới\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Bảo trì thiết bị điện tử và hệ thống kỹ thuật",
+   "Lập kế hoạch bảo trì phòng ngừa",
+   "Quản lý linh kiện dự phòng",
+   "Xử lý sự cố thiết bị trong ca",
+   "Lập báo cáo tình trạng thiết bị",
+   "Tham gia chương trình đào tạo dành cho nhân sự mới"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Electronics (level 1/5)",
+   "Có kiến thức điện tử",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Biết đọc bản vẽ kỹ thuật",
+   "Biết thêm Networking",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Cấp đồ nghề sửa chữa",
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Electronics",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Hardware Troubleshooting",
+   "Electronics",
+   "Networking",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "bảo trì thiết bị"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-23T14:00:00Z",
+  "deadline": "2027-01-22T14:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "devicemaint",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0224",
+  "title": "Thực tập sinh Hỗ trợ phần cứng",
+  "company_reference": "hoangha",
+  "company_name": "Hoàng Hà Mobile",
+  "company_logo_path": "/logos/hoanghamobile.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://hoanghamobile.com",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Hỗ trợ phần cứng",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 4,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "Hoàng Hà Mobile tuyển Thực tập sinh Hỗ trợ phần cứng cho nhóm Hỗ trợ phần cứng, làm việc tại Hà Nội.",
+  "description": "Hoàng Hà Mobile tuyển Thực tập sinh Hỗ trợ phần cứng cho nhóm Hỗ trợ phần cứng, làm việc tại Hà Nội.\n- Sắp xếp kho linh kiện\n- Cài đặt hệ điều hành theo hướng dẫn\n- Ghi phiếu tiếp nhận thiết bị\n- Học quy trình chẩn đoán lỗi\n- Hỗ trợ kỹ thuật viên kiểm tra và vệ sinh máy\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Sắp xếp kho linh kiện",
+   "Cài đặt hệ điều hành theo hướng dẫn",
+   "Ghi phiếu tiếp nhận thiết bị",
+   "Học quy trình chẩn đoán lỗi",
+   "Hỗ trợ kỹ thuật viên kiểm tra và vệ sinh máy",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Ham học hỏi, khéo tay",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Đã tự lắp hoặc sửa máy tính",
+   "Biết thêm Windows",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Windows",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "thực tập",
+   "phần cứng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-14T01:00:00Z",
+  "deadline": "2026-12-14T01:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "hwintern",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0225",
+  "title": "Thực tập sinh Kỹ thuật viên sửa chữa laptop",
+  "company_reference": "tgdd",
+  "company_name": "Thế Giới Di Động",
+  "company_logo_path": "/logos/thegioididong.png",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://www.thegioididong.com",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Sửa chữa laptop",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 4500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 5,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "Thế Giới Di Động tuyển Thực tập sinh Kỹ thuật viên sửa chữa laptop cho nhóm Sửa chữa laptop, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Thế Giới Di Động tuyển Thực tập sinh Kỹ thuật viên sửa chữa laptop cho nhóm Sửa chữa laptop, làm việc tại TP. Hồ Chí Minh.\n- Tiếp nhận và kiểm tra tình trạng laptop\n- Bàn giao máy và hướng dẫn khách\n- Cài đặt hệ điều hành và driver\n- Thay màn hình, bàn phím, pin, ổ cứng\n- Vệ sinh và tra keo tản nhiệt\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tiếp nhận và kiểm tra tình trạng laptop",
+   "Bàn giao máy và hướng dẫn khách",
+   "Cài đặt hệ điều hành và driver",
+   "Thay màn hình, bàn phím, pin, ổ cứng",
+   "Vệ sinh và tra keo tản nhiệt",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Laptop Repair (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Hiểu cấu tạo laptop",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết hàn linh kiện dán",
+   "Biết thêm Soldering",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Laptop Repair",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Soldering",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Laptop Repair",
+   "Hardware Troubleshooting",
+   "Windows",
+   "Soldering",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "sửa laptop"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-11T18:00:00Z",
+  "deadline": "2027-01-10T18:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "laptoprepair",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0226",
+  "title": "Kỹ thuật viên sửa chữa PC - Fresher",
+  "company_reference": "hoangha",
+  "company_name": "Hoàng Hà Mobile",
+  "company_logo_path": "/logos/hoanghamobile.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://hoanghamobile.com",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Sửa chữa PC",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 7500000,
+  "salary_max": 9500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 2,
+  "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần",
+  "summary": "Hoàng Hà Mobile tuyển Kỹ thuật viên sửa chữa PC - Fresher cho nhóm Sửa chữa PC, làm việc tại Hà Nội.",
+  "description": "Hoàng Hà Mobile tuyển Kỹ thuật viên sửa chữa PC - Fresher cho nhóm Sửa chữa PC, làm việc tại Hà Nội.\n- Chẩn đoán lỗi máy tính để bàn\n- Cài đặt phần mềm và sao lưu dữ liệu\n- Nâng cấp cấu hình theo yêu cầu khách\n- Bảo trì máy tính định kỳ cho khách doanh nghiệp\n- Thay thế nguồn, RAM, ổ cứng, card đồ họa\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Chẩn đoán lỗi máy tính để bàn",
+   "Cài đặt phần mềm và sao lưu dữ liệu",
+   "Nâng cấp cấu hình theo yêu cầu khách",
+   "Bảo trì máy tính định kỳ cho khách doanh nghiệp",
+   "Thay thế nguồn, RAM, ổ cứng, card đồ họa",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Hiểu tương thích linh kiện PC",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Biết sửa nguồn máy tính",
+   "Biết thêm Networking",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Đào tạo kỹ thuật bởi hãng",
+   "Phụ cấp ăn trưa và đồng phục",
+   "Xét tăng lương định kỳ",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Hardware Troubleshooting",
+   "Windows",
+   "Networking",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "sửa pc"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-05T10:00:00Z",
+  "deadline": "2027-01-04T10:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "pcrepair",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0227",
+  "title": "Fresher Computer Hardware Engineer",
+  "company_reference": "lenovo",
+  "company_name": "Lenovo Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.lenovo.com/vn",
+  "company_website": "https://www.lenovo.com/vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Hardware Engineering",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Hybrid",
+  "salary_min": 9000000,
+  "salary_max": 13000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 6,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Lenovo Việt Nam tuyển Fresher Computer Hardware Engineer cho nhóm Hardware Engineering, làm việc tại TP. Hồ Chí Minh (hybrid).",
+  "description": "Lenovo Việt Nam tuyển Fresher Computer Hardware Engineer cho nhóm Hardware Engineering, làm việc tại TP. Hồ Chí Minh (hybrid).\n- Lập kế hoạch và thực hiện kiểm thử phần cứng\n- Làm việc với nhà cung cấp linh kiện\n- Viết báo cáo kỹ thuật bằng tiếng Anh\n- Phân tích lỗi phần cứng ở mức mạch\n- Đánh giá thiết kế phần cứng máy tính mới\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Lập kế hoạch và thực hiện kiểm thử phần cứng",
+   "Làm việc với nhà cung cấp linh kiện",
+   "Viết báo cáo kỹ thuật bằng tiếng Anh",
+   "Phân tích lỗi phần cứng ở mức mạch",
+   "Đánh giá thiết kế phần cứng máy tính mới",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Computer Hardware (level 2/5)",
+   "Có kiến thức cơ bản về Electronics (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Testing (level 1/5)",
+   "Tốt nghiệp ngành Điện tử hoặc Kỹ thuật máy tính",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Biết đọc schematic",
+   "Biết thêm English",
+   "Biết thêm C"
+  ],
+  "benefits": [
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Cấp laptop và màn hình làm việc",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 2
+   },
+   {
+    "skill": "Electronics",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Testing",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "C",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Electronics",
+   "Hardware Testing",
+   "English",
+   "C",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "hardware engineer"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-06T11:00:00Z",
+  "deadline": "2027-01-05T11:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "hweng",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0228",
+  "title": "Thực tập sinh Kỹ thuật viên bảo trì laptop",
+  "company_reference": "nguyenkim",
+  "company_name": "Nguyễn Kim",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.nguyenkim.com",
+  "company_website": "https://www.nguyenkim.com",
+  "industry": "Bán lẻ điện máy",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Bảo trì thiết bị",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 6,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "Nguyễn Kim tuyển Thực tập sinh Kỹ thuật viên bảo trì laptop cho nhóm Bảo trì thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Nguyễn Kim tuyển Thực tập sinh Kỹ thuật viên bảo trì laptop cho nhóm Bảo trì thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Cập nhật hệ điều hành và phần mềm bảo mật\n- Kiểm tra pin, nhiệt độ và tình trạng ổ cứng\n- Lập biên bản bảo trì\n- Đề xuất thay thế linh kiện xuống cấp\n- Bảo trì định kỳ laptop cho khách hàng doanh nghiệp\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Cập nhật hệ điều hành và phần mềm bảo mật",
+   "Kiểm tra pin, nhiệt độ và tình trạng ổ cứng",
+   "Lập biên bản bảo trì",
+   "Đề xuất thay thế linh kiện xuống cấp",
+   "Bảo trì định kỳ laptop cho khách hàng doanh nghiệp",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Laptop Repair (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Cẩn thận, đúng giờ",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Có xe máy để đi bảo trì tại văn phòng khách",
+   "Biết thêm macOS",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Laptop Repair",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "macOS",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Laptop Repair",
+   "Windows",
+   "Hardware Troubleshooting",
+   "macOS",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "bảo trì laptop"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-18T16:00:00Z",
+  "deadline": "2026-12-18T16:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "laptopmaint",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0229",
+  "title": "IT Hardware Specialist",
+  "company_reference": "axon",
+  "company_name": "Axon Active Vietnam",
+  "company_logo_path": "/logos/axonactive.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://www.axonactive.com",
+  "industry": "Công nghệ thông tin",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "IT Hardware",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "Đà Nẵng",
+  "work_mode": "Onsite",
+  "salary_min": 18000000,
+  "salary_max": 28000000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Axon Active Vietnam tuyển IT Hardware Specialist cho nhóm IT Hardware, làm việc tại Đà Nẵng.",
+  "description": "Axon Active Vietnam tuyển IT Hardware Specialist cho nhóm IT Hardware, làm việc tại Đà Nẵng.\n- Chuẩn bị máy cho nhân viên mới\n- Kiểm kê tài sản CNTT định kỳ\n- Sửa chữa và thay thế linh kiện thiết bị nội bộ\n- Quản lý vòng đời thiết bị CNTT của công ty\n- Làm việc với nhà cung cấp về bảo hành\n- Review công việc của thành viên junior và đưa phản hồi\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Đà Nẵng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Chuẩn bị máy cho nhân viên mới",
+   "Kiểm kê tài sản CNTT định kỳ",
+   "Sửa chữa và thay thế linh kiện thiết bị nội bộ",
+   "Quản lý vòng đời thiết bị CNTT của công ty",
+   "Làm việc với nhà cung cấp về bảo hành",
+   "Review công việc của thành viên junior và đưa phản hồi"
+  ],
+  "requirements": [
+   "Thành thạo Computer Hardware (level 3/5)",
+   "Thành thạo Windows (level 3/5)",
+   "Có kinh nghiệm thực tế về Networking (level 2/5)",
+   "Hiểu phần cứng máy tính và máy in văn phòng",
+   "Giao tiếp dễ hiểu với người không chuyên"
+  ],
+  "preferred_qualifications": [
+   "Biết phần mềm quản lý tài sản",
+   "Biết thêm Linux",
+   "Biết thêm Communication"
+  ],
+  "benefits": [
+   "Phụ cấp ca trực",
+   "Lương tháng 13",
+   "Hỗ trợ thi chứng chỉ chuyên môn",
+   "Xét tăng lương định kỳ",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 3
+   },
+   {
+    "skill": "Windows",
+    "min_level": 3
+   },
+   {
+    "skill": "Networking",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 2
+   },
+   {
+    "skill": "Communication",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Windows",
+   "Networking",
+   "Linux",
+   "Communication"
+  ],
+  "domain_tags": [
+   "hardware-support",
+   "it-support"
+  ],
+  "keywords": [
+   "phần cứng",
+   "tài sản cntt"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-17T19:00:00Z",
+  "deadline": "2026-12-17T19:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "ithw",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0230",
+  "title": "Junior Technical Support Engineer",
+  "company_reference": "phongvu",
+  "company_name": "Phong Vũ",
+  "company_logo_path": "/logos/phongvu.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://phongvu.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Technical Support",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Quảng Ninh",
+  "work_mode": "Onsite",
+  "salary_min": 11500000,
+  "salary_max": 17000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Phong Vũ tuyển Junior Technical Support Engineer cho nhóm Technical Support, làm việc tại Quảng Ninh.",
+  "description": "Phong Vũ tuyển Junior Technical Support Engineer cho nhóm Technical Support, làm việc tại Quảng Ninh.\n- Hỗ trợ kỹ thuật cho khách hàng doanh nghiệp về máy tính và máy chủ\n- Theo dõi cam kết thời gian xử lý\n- Chẩn đoán từ xa và điều phối kỹ thuật viên\n- Báo lỗi sản phẩm cho hãng\n- Viết bài hướng dẫn xử lý sự cố\n- Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: Quảng Ninh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Hỗ trợ kỹ thuật cho khách hàng doanh nghiệp về máy tính và máy chủ",
+   "Theo dõi cam kết thời gian xử lý",
+   "Chẩn đoán từ xa và điều phối kỹ thuật viên",
+   "Báo lỗi sản phẩm cho hãng",
+   "Viết bài hướng dẫn xử lý sự cố",
+   "Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Technical Support (level 2/5)",
+   "Có kinh nghiệm thực tế về Computer Hardware (level 2/5)",
+   "Có kinh nghiệm thực tế về English (level 2/5)",
+   "Giao tiếp tiếng Anh với hãng",
+   "Giao tiếp dễ hiểu với người không chuyên"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ của hãng máy tính",
+   "Biết thêm Linux",
+   "Biết thêm Networking"
+  ],
+  "benefits": [
+   "Hỗ trợ thi chứng chỉ chuyên môn",
+   "Môi trường làm việc ổn định",
+   "Xét tăng lương định kỳ",
+   "Phụ cấp ca trực",
+   "Cấp thiết bị làm việc",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 2
+   },
+   {
+    "skill": "Computer Hardware",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 2
+   },
+   {
+    "skill": "Networking",
+    "min_level": 2
+   },
+   {
+    "skill": "Communication",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Computer Hardware",
+   "English",
+   "Linux",
+   "Networking",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support",
+   "hardware-support"
+  ],
+  "keywords": [
+   "technical support"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-20T15:00:00Z",
+  "deadline": "2026-12-20T15:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "techsupporteng",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0231",
+  "title": "Thực tập sinh Chuyên viên chẩn đoán máy tính",
+  "company_reference": "didongviet",
+  "company_name": "Di Động Việt",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://didongviet.vn",
+  "company_website": "https://didongviet.vn",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Chẩn đoán thiết bị",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Đà Nẵng",
+  "work_mode": "Onsite",
+  "salary_min": 2500000,
+  "salary_max": 3500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 5,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "Di Động Việt tuyển Thực tập sinh Chuyên viên chẩn đoán máy tính cho nhóm Chẩn đoán thiết bị, làm việc tại Đà Nẵng.",
+  "description": "Di Động Việt tuyển Thực tập sinh Chuyên viên chẩn đoán máy tính cho nhóm Chẩn đoán thiết bị, làm việc tại Đà Nẵng.\n- Phân loại lỗi phần cứng và phần mềm\n- Chẩn đoán lỗi máy tính bằng công cụ chuyên dụng\n- Cập nhật quy trình chẩn đoán\n- Lập báo cáo chẩn đoán cho khách\n- Kiểm tra máy trả bảo hành\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: Đà Nẵng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phân loại lỗi phần cứng và phần mềm",
+   "Chẩn đoán lỗi máy tính bằng công cụ chuyên dụng",
+   "Cập nhật quy trình chẩn đoán",
+   "Lập báo cáo chẩn đoán cho khách",
+   "Kiểm tra máy trả bảo hành",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Hiểu cấu trúc phần cứng máy tính",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết dùng card test mainboard",
+   "Biết thêm Windows",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Hardware Troubleshooting",
+   "Computer Hardware",
+   "Windows",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "chẩn đoán máy tính"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-08T00:00:00Z",
+  "deadline": "2026-12-23T00:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "pcdiag",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0232",
+  "title": "Thực tập sinh Kiểm soát chất lượng phần cứng",
+  "company_reference": "acer",
+  "company_name": "Acer Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.acer.com",
+  "company_website": "https://www.acer.com",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Quality Control",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 2,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "Acer Việt Nam tuyển Thực tập sinh Kiểm soát chất lượng phần cứng cho nhóm Quality Control, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Acer Việt Nam tuyển Thực tập sinh Kiểm soát chất lượng phần cứng cho nhóm Quality Control, làm việc tại TP. Hồ Chí Minh.\n- Phối hợp với nhà cung cấp xử lý lô lỗi\n- Kiểm tra chất lượng máy tính và linh kiện đầu vào\n- Ghi nhận và phân tích lỗi\n- Thực hiện kiểm thử chức năng theo tiêu chuẩn\n- Lập báo cáo chất lượng hằng tuần\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phối hợp với nhà cung cấp xử lý lô lỗi",
+   "Kiểm tra chất lượng máy tính và linh kiện đầu vào",
+   "Ghi nhận và phân tích lỗi",
+   "Thực hiện kiểm thử chức năng theo tiêu chuẩn",
+   "Lập báo cáo chất lượng hằng tuần",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Quality Control (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Testing (level 1/5)",
+   "Cẩn thận, tuân thủ quy trình",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Biết công cụ thống kê chất lượng",
+   "Biết thêm Excel",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Quality Control",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Testing",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Excel",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Quality Control",
+   "Hardware Testing",
+   "Excel",
+   "English",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "qc",
+   "phần cứng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-17T21:00:00Z",
+  "deadline": "2026-12-17T21:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "hwqc",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0233",
+  "title": "Thực tập sinh Kỹ thuật viên bảo hành laptop",
+  "company_reference": "asus",
+  "company_name": "ASUS Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.asus.com/vn",
+  "company_website": "https://www.asus.com/vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Bảo hành thiết bị",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 2500000,
+  "salary_max": 3500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 2,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "ASUS Việt Nam tuyển Thực tập sinh Kỹ thuật viên bảo hành laptop cho nhóm Bảo hành thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "ASUS Việt Nam tuyển Thực tập sinh Kỹ thuật viên bảo hành laptop cho nhóm Bảo hành thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Thực hiện sửa chữa theo quy trình của hãng\n- Tiếp nhận laptop bảo hành và kiểm tra ban đầu\n- Cập nhật trạng thái cho khách\n- Lưu hồ sơ bảo hành\n- Đặt linh kiện bảo hành\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Thực hiện sửa chữa theo quy trình của hãng",
+   "Tiếp nhận laptop bảo hành và kiểm tra ban đầu",
+   "Cập nhật trạng thái cho khách",
+   "Lưu hồ sơ bảo hành",
+   "Đặt linh kiện bảo hành",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Laptop Repair (level 1/5)",
+   "Có kiến thức cơ bản về Customer Service (level 1/5)",
+   "Hiểu chính sách bảo hành",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ kỹ thuật viên của hãng",
+   "Biết thêm Windows",
+   "Biết thêm macOS"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Laptop Repair",
+    "min_level": 1
+   },
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "macOS",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Laptop Repair",
+   "Customer Service",
+   "Windows",
+   "macOS",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "bảo hành"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-14T05:00:00Z",
+  "deadline": "2027-01-13T05:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "warranty",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0234",
+  "title": "Thực tập sinh Kỹ thuật viên lắp ráp PC",
+  "company_reference": "gearvn",
+  "company_name": "GEARVN",
+  "company_logo_path": "/logos/gearvn.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://gearvn.com",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Lắp ráp PC",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 3,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "GEARVN tuyển Thực tập sinh Kỹ thuật viên lắp ráp PC cho nhóm Lắp ráp PC, làm việc tại TP. Hồ Chí Minh.",
+  "description": "GEARVN tuyển Thực tập sinh Kỹ thuật viên lắp ráp PC cho nhóm Lắp ráp PC, làm việc tại TP. Hồ Chí Minh.\n- Cài đặt BIOS và hệ điều hành\n- Đi dây gọn gàng và kiểm tra nhiệt độ\n- Chạy kiểm tra tải và ghi kết quả\n- Đóng gói và bàn giao cho bộ phận giao hàng\n- Lắp ráp PC theo cấu hình đơn hàng\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Cài đặt BIOS và hệ điều hành",
+   "Đi dây gọn gàng và kiểm tra nhiệt độ",
+   "Chạy kiểm tra tải và ghi kết quả",
+   "Đóng gói và bàn giao cho bộ phận giao hàng",
+   "Lắp ráp PC theo cấu hình đơn hàng",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Biết lắp ráp PC",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết tản nhiệt nước",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Windows",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "lắp ráp pc"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-05T13:00:00Z",
+  "deadline": "2026-12-20T13:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "pcassembly",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0235",
+  "title": "Kỹ thuật viên sửa mainboard",
+  "company_reference": "fptshop",
+  "company_name": "FPT Shop",
+  "company_logo_path": "/logos/fptshop.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://fptshop.com.vn",
+  "industry": "Bán lẻ thiết bị công nghệ",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Sửa chữa mainboard",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Đà Nẵng",
+  "work_mode": "Onsite",
+  "salary_min": 10000000,
+  "salary_max": 14000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 3,
+  "working_time": "Ca sáng hoặc ca chiều, 8 tiếng mỗi ca",
+  "summary": "FPT Shop tuyển Kỹ thuật viên sửa mainboard cho nhóm Sửa chữa mainboard, làm việc tại Đà Nẵng.",
+  "description": "FPT Shop tuyển Kỹ thuật viên sửa mainboard cho nhóm Sửa chữa mainboard, làm việc tại Đà Nẵng.\n- Sửa lỗi mainboard laptop và PC ở mức linh kiện\n- Đo kiểm nguồn và tín hiệu trên bo mạch\n- Hướng dẫn kỹ thuật viên mới\n- Nạp lại BIOS\n- Thay chip, tụ, cổng kết nối\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Ca sáng hoặc ca chiều, 8 tiếng mỗi ca\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Đà Nẵng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Sửa lỗi mainboard laptop và PC ở mức linh kiện",
+   "Đo kiểm nguồn và tín hiệu trên bo mạch",
+   "Hướng dẫn kỹ thuật viên mới",
+   "Nạp lại BIOS",
+   "Thay chip, tụ, cổng kết nối",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Motherboard Repair (level 2/5)",
+   "Có kinh nghiệm thực tế về Soldering (level 2/5)",
+   "Có kinh nghiệm thực tế về Electronics (level 2/5)",
+   "Đọc được sơ đồ mạch",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Biết dùng máy hàn BGA",
+   "Biết thêm Laptop Repair",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Cấp đồ nghề sửa chữa",
+   "Xét tăng lương định kỳ",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Motherboard Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Soldering",
+    "min_level": 2
+   },
+   {
+    "skill": "Electronics",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Laptop Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Motherboard Repair",
+   "Soldering",
+   "Electronics",
+   "Laptop Repair",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "mainboard"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-22T17:00:00Z",
+  "deadline": "2026-12-13T17:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mainboard",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0236",
+  "title": "Thực tập sinh Hardware Testing Engineer",
+  "company_reference": "hp",
+  "company_name": "HP Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.hp.com/vn-vi",
+  "company_website": "https://www.hp.com/vn-vi",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Hardware Testing",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 5000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 5,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "HP Việt Nam tuyển Thực tập sinh Hardware Testing Engineer cho nhóm Hardware Testing, làm việc tại TP. Hồ Chí Minh.",
+  "description": "HP Việt Nam tuyển Thực tập sinh Hardware Testing Engineer cho nhóm Hardware Testing, làm việc tại TP. Hồ Chí Minh.\n- Xây dựng kịch bản kiểm thử phần cứng\n- Tự động hóa kiểm thử bằng script\n- Phân tích kết quả và báo cáo lỗi\n- Đo kiểm nhiệt độ, điện năng và độ bền\n- Phối hợp với đội thiết kế sửa lỗi\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng kịch bản kiểm thử phần cứng",
+   "Tự động hóa kiểm thử bằng script",
+   "Phân tích kết quả và báo cáo lỗi",
+   "Đo kiểm nhiệt độ, điện năng và độ bền",
+   "Phối hợp với đội thiết kế sửa lỗi",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Hardware Testing (level 1/5)",
+   "Có kiến thức cơ bản về Electronics (level 1/5)",
+   "Có kiến thức cơ bản về Python (level 1/5)",
+   "Hiểu thiết bị đo điện tử",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Biết LabVIEW",
+   "Biết thêm Linux",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Hardware Testing",
+    "min_level": 1
+   },
+   {
+    "skill": "Electronics",
+    "min_level": 1
+   },
+   {
+    "skill": "Python",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Hardware Testing",
+   "Electronics",
+   "Python",
+   "Linux",
+   "English",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "hardware test"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-17T17:00:00Z",
+  "deadline": "2026-12-08T17:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "hwtest",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0237",
+  "title": "Chuyên viên sản phẩm máy tính - Fresher",
+  "company_reference": "anphat",
+  "company_name": "An Phát Computer",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.anphatpc.com.vn",
+  "company_website": "https://www.anphatpc.com.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Product / Category",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Bình Dương",
+  "work_mode": "Onsite",
+  "salary_min": 8000000,
+  "salary_max": 11500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 2,
+  "working_time": "Ca sáng hoặc ca chiều, 8 tiếng mỗi ca",
+  "summary": "An Phát Computer tuyển Chuyên viên sản phẩm máy tính - Fresher cho nhóm Product / Category, làm việc tại Bình Dương.",
+  "description": "An Phát Computer tuyển Chuyên viên sản phẩm máy tính - Fresher cho nhóm Product / Category, làm việc tại Bình Dương.\n- Đào tạo sản phẩm cho đội bán hàng\n- So sánh cấu hình và giá với đối thủ\n- Đề xuất danh mục sản phẩm theo mùa\n- Quản lý thông tin sản phẩm laptop và PC\n- Làm việc với hãng về chương trình khuyến mại\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Ca sáng hoặc ca chiều, 8 tiếng mỗi ca\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Bình Dương\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Đào tạo sản phẩm cho đội bán hàng",
+   "So sánh cấu hình và giá với đối thủ",
+   "Đề xuất danh mục sản phẩm theo mùa",
+   "Quản lý thông tin sản phẩm laptop và PC",
+   "Làm việc với hãng về chương trình khuyến mại",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về Presentation (level 1/5)",
+   "Có kiến thức cơ bản về Excel (level 1/5)",
+   "Am hiểu phân khúc máy tính",
+   "Chịu được áp lực doanh số"
+  ],
+  "preferred_qualifications": [
+   "Đọc hiểu tiếng Anh",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Thưởng thi đua theo quý",
+   "Phụ cấp điện thoại và đi lại",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Lộ trình lên quản lý cửa hàng hoặc khu vực",
+   "Lương cứng và hoa hồng theo doanh số",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 1
+   },
+   {
+    "skill": "Excel",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Presentation",
+   "Excel",
+   "English"
+  ],
+  "domain_tags": [
+   "tech-sales",
+   "hardware-support"
+  ],
+  "keywords": [
+   "product specialist"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-22T10:00:00Z",
+  "deadline": "2026-12-13T10:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "pcproduct",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0238",
+  "title": "Fresher Device Maintenance Engineer",
+  "company_reference": "dell",
+  "company_name": "Dell Technologies Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.dell.com/vi-vn",
+  "company_website": "https://www.dell.com/vi-vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Bảo trì thiết bị",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 7500000,
+  "salary_max": 9500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Dell Technologies Việt Nam tuyển Fresher Device Maintenance Engineer cho nhóm Bảo trì thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Dell Technologies Việt Nam tuyển Fresher Device Maintenance Engineer cho nhóm Bảo trì thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Lập kế hoạch bảo trì phòng ngừa\n- Bảo trì thiết bị điện tử và hệ thống kỹ thuật\n- Quản lý linh kiện dự phòng\n- Lập báo cáo tình trạng thiết bị\n- Xử lý sự cố thiết bị trong ca\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Lập kế hoạch bảo trì phòng ngừa",
+   "Bảo trì thiết bị điện tử và hệ thống kỹ thuật",
+   "Quản lý linh kiện dự phòng",
+   "Lập báo cáo tình trạng thiết bị",
+   "Xử lý sự cố thiết bị trong ca",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Electronics (level 1/5)",
+   "Có kiến thức điện tử",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Biết đọc bản vẽ kỹ thuật",
+   "Biết thêm Networking",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Xét tăng lương định kỳ",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Phụ cấp ăn trưa và đồng phục",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Electronics",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Hardware Troubleshooting",
+   "Electronics",
+   "Networking",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "bảo trì thiết bị"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-16T09:00:00Z",
+  "deadline": "2027-01-15T09:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "devicemaint",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0239",
+  "title": "Thực tập sinh Hỗ trợ phần cứng",
+  "company_reference": "cellphones",
+  "company_name": "CellphoneS",
+  "company_logo_path": "/logos/cellphones.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://cellphones.com.vn",
+  "industry": "Bán lẻ và sửa chữa thiết bị di động",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Hỗ trợ phần cứng",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 6,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "CellphoneS tuyển Thực tập sinh Hỗ trợ phần cứng cho nhóm Hỗ trợ phần cứng, làm việc tại TP. Hồ Chí Minh.",
+  "description": "CellphoneS tuyển Thực tập sinh Hỗ trợ phần cứng cho nhóm Hỗ trợ phần cứng, làm việc tại TP. Hồ Chí Minh.\n- Cài đặt hệ điều hành theo hướng dẫn\n- Ghi phiếu tiếp nhận thiết bị\n- Học quy trình chẩn đoán lỗi\n- Sắp xếp kho linh kiện\n- Hỗ trợ kỹ thuật viên kiểm tra và vệ sinh máy\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Cài đặt hệ điều hành theo hướng dẫn",
+   "Ghi phiếu tiếp nhận thiết bị",
+   "Học quy trình chẩn đoán lỗi",
+   "Sắp xếp kho linh kiện",
+   "Hỗ trợ kỹ thuật viên kiểm tra và vệ sinh máy",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Ham học hỏi, khéo tay",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Đã tự lắp hoặc sửa máy tính",
+   "Biết thêm Windows",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Windows",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "thực tập",
+   "phần cứng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-11T22:00:00Z",
+  "deadline": "2027-01-10T22:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "hwintern",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0240",
+  "title": "AI Engineer",
+  "company_reference": "vnpt",
+  "company_name": "VNPT",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://vnpt.com.vn",
+  "company_website": "https://vnpt.com.vn",
+  "industry": "Viễn thông - Công nghệ",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "AI / Machine Learning",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 29000000,
+  "salary_max": 44500000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "VNPT tuyển AI Engineer cho nhóm AI / Machine Learning, làm việc tại Hà Nội.",
+  "description": "VNPT tuyển AI Engineer cho nhóm AI / Machine Learning, làm việc tại Hà Nội.\n- Tối ưu mô hình về độ chính xác và tốc độ\n- Theo dõi chất lượng mô hình sau triển khai\n- Chuẩn bị dữ liệu huấn luyện và bộ đánh giá\n- Xây dựng và đưa mô hình AI vào sản phẩm\n- Xây dựng API phục vụ mô hình\n- Dẫn dắt kỹ thuật cho một nhóm nhỏ trong dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tối ưu mô hình về độ chính xác và tốc độ",
+   "Theo dõi chất lượng mô hình sau triển khai",
+   "Chuẩn bị dữ liệu huấn luyện và bộ đánh giá",
+   "Xây dựng và đưa mô hình AI vào sản phẩm",
+   "Xây dựng API phục vụ mô hình",
+   "Dẫn dắt kỹ thuật cho một nhóm nhỏ trong dự án"
+  ],
+  "requirements": [
+   "Thành thạo Python (level 3/5)",
+   "Thành thạo Machine Learning (level 3/5)",
+   "Thành thạo Deep Learning (level 3/5)",
+   "Hiểu nền tảng toán cho học máy",
+   "Tư duy phân tích và trình bày kết quả rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Có bài báo hoặc dự án nghiên cứu",
+   "Biết thêm PyTorch",
+   "Biết thêm Docker"
+  ],
+  "benefits": [
+   "Lương tháng 13 và thưởng hiệu suất",
+   "Thời gian học tập trong giờ làm",
+   "Xét tăng lương định kỳ",
+   "Bảo hiểm sức khỏe",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 3
+   },
+   {
+    "skill": "Machine Learning",
+    "min_level": 3
+   },
+   {
+    "skill": "Deep Learning",
+    "min_level": 3
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "PyTorch",
+    "min_level": 2
+   },
+   {
+    "skill": "Docker",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "Machine Learning",
+   "Deep Learning",
+   "PyTorch",
+   "Docker",
+   "English"
+  ],
+  "domain_tags": [
+   "ai"
+  ],
+  "keywords": [
+   "ai engineer"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-20T18:00:00Z",
+  "deadline": "2026-12-20T18:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "aieng",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0241",
+  "title": "Junior Machine Learning Engineer",
+  "company_reference": "tiki",
+  "company_name": "Tiki",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://tiki.vn",
+  "company_website": "https://tiki.vn",
+  "industry": "Thương mại điện tử",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "AI / Machine Learning",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Hybrid",
+  "salary_min": 16500000,
+  "salary_max": 27500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Tiki tuyển Junior Machine Learning Engineer cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh (hybrid).",
+  "description": "Tiki tuyển Junior Machine Learning Engineer cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh (hybrid).\n- Thiết kế đặc trưng từ dữ liệu sản phẩm\n- Xây dựng pipeline huấn luyện và đánh giá mô hình\n- Đóng gói mô hình để triển khai\n- Thiết lập giám sát độ lệch dữ liệu\n- Thử nghiệm A/B cho mô hình mới\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Thiết kế đặc trưng từ dữ liệu sản phẩm",
+   "Xây dựng pipeline huấn luyện và đánh giá mô hình",
+   "Đóng gói mô hình để triển khai",
+   "Thiết lập giám sát độ lệch dữ liệu",
+   "Thử nghiệm A/B cho mô hình mới",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Python (level 2/5)",
+   "Có kinh nghiệm thực tế về Machine Learning (level 2/5)",
+   "Có kinh nghiệm thực tế về Scikit-learn (level 2/5)",
+   "Hiểu các thuật toán học máy cổ điển",
+   "Chủ động tìm hiểu tài liệu mới"
+  ],
+  "preferred_qualifications": [
+   "Biết MLflow",
+   "Biết thêm Docker",
+   "Biết thêm SQL"
+  ],
+  "benefits": [
+   "Lương tháng 13 và thưởng hiệu suất",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "Machine Learning",
+    "min_level": 2
+   },
+   {
+    "skill": "Scikit-learn",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Docker",
+    "min_level": 2
+   },
+   {
+    "skill": "SQL",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "Machine Learning",
+   "Scikit-learn",
+   "Docker",
+   "SQL",
+   "English"
+  ],
+  "domain_tags": [
+   "ai"
+  ],
+  "keywords": [
+   "machine learning"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-20T07:00:00Z",
+  "deadline": "2026-12-20T07:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mleng",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0242",
+  "title": "Junior NLP Engineer",
+  "company_reference": "dek",
+  "company_name": "DEK Technologies",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://dektech.com.au",
+  "company_website": "https://dektech.com.au",
+  "industry": "Công nghệ thông tin",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "AI / Machine Learning",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 16000000,
+  "salary_max": 27500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "DEK Technologies tuyển Junior NLP Engineer cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh.",
+  "description": "DEK Technologies tuyển Junior NLP Engineer cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh.\n- Xây dựng mô hình xử lý ngôn ngữ tiếng Việt\n- Tối ưu chi phí suy luận\n- Đánh giá mô hình ngôn ngữ trên bộ dữ liệu nội bộ\n- Xây dựng bộ dữ liệu gán nhãn\n- Thiết kế hệ thống truy xuất và trả lời câu hỏi\n- Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng mô hình xử lý ngôn ngữ tiếng Việt",
+   "Tối ưu chi phí suy luận",
+   "Đánh giá mô hình ngôn ngữ trên bộ dữ liệu nội bộ",
+   "Xây dựng bộ dữ liệu gán nhãn",
+   "Thiết kế hệ thống truy xuất và trả lời câu hỏi",
+   "Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Python (level 2/5)",
+   "Có kinh nghiệm thực tế về NLP (level 2/5)",
+   "Có kinh nghiệm thực tế về Deep Learning (level 2/5)",
+   "Hiểu kiến trúc Transformer",
+   "Cẩn thận với dữ liệu"
+  ],
+  "preferred_qualifications": [
+   "Có kinh nghiệm RAG",
+   "Biết thêm PyTorch",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Xét tăng lương định kỳ",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Bảo hiểm sức khỏe",
+   "Thời gian học tập trong giờ làm",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "NLP",
+    "min_level": 2
+   },
+   {
+    "skill": "Deep Learning",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "PyTorch",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "NLP",
+   "Deep Learning",
+   "PyTorch",
+   "English"
+  ],
+  "domain_tags": [
+   "ai"
+  ],
+  "keywords": [
+   "nlp",
+   "llm"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-18T17:00:00Z",
+  "deadline": "2027-01-17T17:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "nlp",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0243",
+  "title": "Junior Computer Vision Engineer",
+  "company_reference": "bosch",
+  "company_name": "Bosch Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://bosch.com.vn",
+  "company_website": "https://bosch.com.vn",
+  "industry": "Công nghệ - Kỹ thuật",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "AI / Machine Learning",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 16000000,
+  "salary_max": 28000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "Bosch Việt Nam tuyển Junior Computer Vision Engineer cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Bosch Việt Nam tuyển Junior Computer Vision Engineer cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh.\n- Đánh giá độ chính xác trên dữ liệu thực tế\n- Tối ưu mô hình chạy trên thiết bị biên\n- Chuẩn bị và gán nhãn dữ liệu ảnh\n- Xây dựng mô hình nhận dạng và phát hiện đối tượng\n- Tích hợp mô hình vào ứng dụng\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Đánh giá độ chính xác trên dữ liệu thực tế",
+   "Tối ưu mô hình chạy trên thiết bị biên",
+   "Chuẩn bị và gán nhãn dữ liệu ảnh",
+   "Xây dựng mô hình nhận dạng và phát hiện đối tượng",
+   "Tích hợp mô hình vào ứng dụng",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Python (level 2/5)",
+   "Có kinh nghiệm thực tế về Computer Vision (level 2/5)",
+   "Có kinh nghiệm thực tế về Deep Learning (level 2/5)",
+   "Hiểu xử lý ảnh cơ bản",
+   "Cẩn thận với dữ liệu"
+  ],
+  "preferred_qualifications": [
+   "Biết OpenCV",
+   "Biết thêm PyTorch",
+   "Biết thêm C++"
+  ],
+  "benefits": [
+   "Bảo hiểm sức khỏe",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Xét tăng lương định kỳ",
+   "Lương tháng 13 và thưởng hiệu suất",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "Computer Vision",
+    "min_level": 2
+   },
+   {
+    "skill": "Deep Learning",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "PyTorch",
+    "min_level": 2
+   },
+   {
+    "skill": "C++",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "Computer Vision",
+   "Deep Learning",
+   "PyTorch",
+   "C++",
+   "English"
+  ],
+  "domain_tags": [
+   "ai"
+  ],
+  "keywords": [
+   "computer vision"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-12T14:00:00Z",
+  "deadline": "2026-12-03T14:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "cv",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0244",
+  "title": "Fresher Data Analyst",
+  "company_reference": "hacom",
+  "company_name": "HACOM",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://hacom.vn",
+  "company_website": "https://hacom.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Data / BI",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 10000000,
+  "salary_max": 15000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "HACOM tuyển Fresher Data Analyst cho nhóm Data / BI, làm việc tại Hà Nội.",
+  "description": "HACOM tuyển Fresher Data Analyst cho nhóm Data / BI, làm việc tại Hà Nội.\n- Xây dựng dashboard theo dõi chỉ số\n- Trình bày kết quả cho các phòng ban\n- Phân tích nguyên nhân biến động chỉ số\n- Truy vấn và tổng hợp dữ liệu kinh doanh\n- Đề xuất chỉ số đo lường mới\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng dashboard theo dõi chỉ số",
+   "Trình bày kết quả cho các phòng ban",
+   "Phân tích nguyên nhân biến động chỉ số",
+   "Truy vấn và tổng hợp dữ liệu kinh doanh",
+   "Đề xuất chỉ số đo lường mới",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về SQL (level 1/5)",
+   "Có kiến thức cơ bản về Data Analysis (level 1/5)",
+   "Có kiến thức cơ bản về Excel (level 1/5)",
+   "Tư duy logic và thống kê cơ bản",
+   "Chủ động tìm hiểu tài liệu mới"
+  ],
+  "preferred_qualifications": [
+   "Biết Python Pandas",
+   "Biết thêm Power BI",
+   "Biết thêm Python"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Thời gian học tập trong giờ làm",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Bảo hiểm sức khỏe",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "SQL",
+    "min_level": 1
+   },
+   {
+    "skill": "Data Analysis",
+    "min_level": 1
+   },
+   {
+    "skill": "Excel",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Power BI",
+    "min_level": 1
+   },
+   {
+    "skill": "Python",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "SQL",
+   "Data Analysis",
+   "Excel",
+   "Power BI",
+   "Python",
+   "English"
+  ],
+  "domain_tags": [
+   "data"
+  ],
+  "keywords": [
+   "data analyst"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-24T05:00:00Z",
+  "deadline": "2027-01-23T05:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "da",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0245",
+  "title": "Junior Data Scientist",
+  "company_reference": "misa",
+  "company_name": "MISA",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://misa.vn",
+  "company_website": "https://misa.vn",
+  "industry": "Phần mềm doanh nghiệp",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Data Science",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Hà Nội",
+  "work_mode": "Hybrid",
+  "salary_min": 16500000,
+  "salary_max": 28000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "MISA tuyển Junior Data Scientist cho nhóm Data Science, làm việc tại Hà Nội (hybrid).",
+  "description": "MISA tuyển Junior Data Scientist cho nhóm Data Science, làm việc tại Hà Nội (hybrid).\n- Xây dựng mô hình dự báo và phân khúc khách hàng\n- Phối hợp kỹ sư dữ liệu chuẩn hóa nguồn dữ liệu\n- Thiết kế thí nghiệm và phân tích kết quả\n- Trình bày phát hiện cho lãnh đạo\n- Khám phá dữ liệu để tìm cơ hội kinh doanh\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng mô hình dự báo và phân khúc khách hàng",
+   "Phối hợp kỹ sư dữ liệu chuẩn hóa nguồn dữ liệu",
+   "Thiết kế thí nghiệm và phân tích kết quả",
+   "Trình bày phát hiện cho lãnh đạo",
+   "Khám phá dữ liệu để tìm cơ hội kinh doanh",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Python (level 2/5)",
+   "Có kinh nghiệm thực tế về Machine Learning (level 2/5)",
+   "Có kinh nghiệm thực tế về Data Analysis (level 2/5)",
+   "Có kinh nghiệm thực tế về SQL (level 2/5)",
+   "Vững thống kê suy luận",
+   "Tư duy phân tích và trình bày kết quả rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Biết Spark",
+   "Biết thêm Pandas",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Xét tăng lương định kỳ",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Bảo hiểm sức khỏe",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "Machine Learning",
+    "min_level": 2
+   },
+   {
+    "skill": "Data Analysis",
+    "min_level": 2
+   },
+   {
+    "skill": "SQL",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Pandas",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "Machine Learning",
+   "Data Analysis",
+   "SQL",
+   "Pandas",
+   "English"
+  ],
+  "domain_tags": [
+   "data",
+   "ai"
+  ],
+  "keywords": [
+   "data scientist"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-16T19:00:00Z",
+  "deadline": "2026-12-16T19:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "ds",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0246",
+  "title": "Data Engineer",
+  "company_reference": "tma",
+  "company_name": "TMA Solutions",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://tma.vn",
+  "company_website": "https://tma.vn",
+  "industry": "Công nghệ thông tin",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Data Engineering",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 28000000,
+  "salary_max": 44500000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "TMA Solutions tuyển Data Engineer cho nhóm Data Engineering, làm việc tại TP. Hồ Chí Minh.",
+  "description": "TMA Solutions tuyển Data Engineer cho nhóm Data Engineering, làm việc tại TP. Hồ Chí Minh.\n- Tối ưu chi phí lưu trữ và xử lý\n- Phân quyền truy cập dữ liệu\n- Bảo đảm chất lượng và tính kịp thời của dữ liệu\n- Xây dựng pipeline thu thập và xử lý dữ liệu\n- Thiết kế kho dữ liệu và mô hình dữ liệu phân tích\n- Làm việc trực tiếp với khách hàng hoặc các phòng ban để chốt yêu cầu\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tối ưu chi phí lưu trữ và xử lý",
+   "Phân quyền truy cập dữ liệu",
+   "Bảo đảm chất lượng và tính kịp thời của dữ liệu",
+   "Xây dựng pipeline thu thập và xử lý dữ liệu",
+   "Thiết kế kho dữ liệu và mô hình dữ liệu phân tích",
+   "Làm việc trực tiếp với khách hàng hoặc các phòng ban để chốt yêu cầu"
+  ],
+  "requirements": [
+   "Chuyên sâu về SQL (level 4/5)",
+   "Thành thạo Python (level 3/5)",
+   "Thành thạo ETL (level 3/5)",
+   "Hiểu mô hình dữ liệu dạng sao",
+   "Cẩn thận với dữ liệu"
+  ],
+  "preferred_qualifications": [
+   "Biết Kafka",
+   "Biết thêm Apache Spark",
+   "Biết thêm Airflow"
+  ],
+  "benefits": [
+   "Bảo hiểm sức khỏe",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Thời gian học tập trong giờ làm",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "SQL",
+    "min_level": 4
+   },
+   {
+    "skill": "Python",
+    "min_level": 3
+   },
+   {
+    "skill": "ETL",
+    "min_level": 3
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Apache Spark",
+    "min_level": 2
+   },
+   {
+    "skill": "Airflow",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "SQL",
+   "Python",
+   "ETL",
+   "Apache Spark",
+   "Airflow",
+   "English"
+  ],
+  "domain_tags": [
+   "data"
+  ],
+  "keywords": [
+   "data engineer",
+   "etl"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-22T00:00:00Z",
+  "deadline": "2026-12-22T00:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "de",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0247",
+  "title": "Fresher AI Application Developer",
+  "company_reference": "rikkei",
+  "company_name": "Rikkeisoft",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://rikkeisoft.com",
+  "company_website": "https://rikkeisoft.com",
+  "industry": "Công nghệ thông tin",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "AI Application",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 10000000,
+  "salary_max": 15000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 4,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Rikkeisoft tuyển Fresher AI Application Developer cho nhóm AI Application, làm việc tại Hà Nội.",
+  "description": "Rikkeisoft tuyển Fresher AI Application Developer cho nhóm AI Application, làm việc tại Hà Nội.\n- Xây dựng API cho tính năng AI\n- Tích hợp mô hình ngôn ngữ lớn vào ứng dụng\n- Theo dõi chất lượng phản hồi của tính năng AI\n- Thiết kế prompt và bộ đánh giá đầu ra\n- Giới hạn chi phí và kiểm soát dữ liệu gửi tới mô hình\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng API cho tính năng AI",
+   "Tích hợp mô hình ngôn ngữ lớn vào ứng dụng",
+   "Theo dõi chất lượng phản hồi của tính năng AI",
+   "Thiết kế prompt và bộ đánh giá đầu ra",
+   "Giới hạn chi phí và kiểm soát dữ liệu gửi tới mô hình",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Python (level 1/5)",
+   "Có kiến thức cơ bản về REST API (level 1/5)",
+   "Có kiến thức cơ bản về NLP (level 1/5)",
+   "Hiểu giới hạn của mô hình ngôn ngữ",
+   "Tư duy phân tích và trình bày kết quả rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Biết vector database",
+   "Biết thêm FastAPI",
+   "Biết thêm Docker"
+  ],
+  "benefits": [
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Thời gian học tập trong giờ làm",
+   "Xét tăng lương định kỳ",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 1
+   },
+   {
+    "skill": "REST API",
+    "min_level": 1
+   },
+   {
+    "skill": "NLP",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "FastAPI",
+    "min_level": 1
+   },
+   {
+    "skill": "Docker",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "REST API",
+   "NLP",
+   "FastAPI",
+   "Docker",
+   "English"
+  ],
+  "domain_tags": [
+   "ai"
+  ],
+  "keywords": [
+   "ai app",
+   "llm"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-04T06:00:00Z",
+  "deadline": "2026-11-25T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "aiapp",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0248",
+  "title": "Fresher Cybersecurity Analyst",
+  "company_reference": "misa",
+  "company_name": "MISA",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://misa.vn",
+  "company_website": "https://misa.vn",
+  "industry": "Phần mềm doanh nghiệp",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Cybersecurity",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 11000000,
+  "salary_max": 16000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 4,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "MISA tuyển Fresher Cybersecurity Analyst cho nhóm Cybersecurity, làm việc tại Hà Nội.",
+  "description": "MISA tuyển Fresher Cybersecurity Analyst cho nhóm Cybersecurity, làm việc tại Hà Nội.\n- Giám sát và phân tích cảnh báo an ninh\n- Đánh giá lỗ hổng hệ thống định kỳ\n- Viết báo cáo an ninh hằng tháng\n- Đề xuất biện pháp khắc phục\n- Điều tra sự cố an ninh\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Giám sát và phân tích cảnh báo an ninh",
+   "Đánh giá lỗ hổng hệ thống định kỳ",
+   "Viết báo cáo an ninh hằng tháng",
+   "Đề xuất biện pháp khắc phục",
+   "Điều tra sự cố an ninh",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Network Security (level 1/5)",
+   "Có kiến thức cơ bản về Linux (level 1/5)",
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Hiểu mô hình tấn công phổ biến",
+   "Chủ động tìm hiểu tài liệu mới"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ Security+",
+   "Biết thêm SIEM",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Thời gian học tập trong giờ làm",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Lương tháng 13 và thưởng hiệu suất",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Network Security",
+    "min_level": 1
+   },
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "SIEM",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Network Security",
+   "Linux",
+   "Networking",
+   "SIEM",
+   "English"
+  ],
+  "domain_tags": [
+   "cybersecurity"
+  ],
+  "keywords": [
+   "security"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-11T07:00:00Z",
+  "deadline": "2026-12-26T07:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "secanalyst",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0249",
+  "title": "Junior Security Engineer",
+  "company_reference": "fpttelecom",
+  "company_name": "FPT Telecom",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://fpt.vn",
+  "company_website": "https://fpt.vn",
+  "industry": "Viễn thông - Internet",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Cybersecurity",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Huế",
+  "work_mode": "Hybrid",
+  "salary_min": 16500000,
+  "salary_max": 28000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "FPT Telecom tuyển Junior Security Engineer cho nhóm Cybersecurity, làm việc tại Huế (hybrid).",
+  "description": "FPT Telecom tuyển Junior Security Engineer cho nhóm Cybersecurity, làm việc tại Huế (hybrid).\n- Rà soát mã nguồn về bảo mật\n- Thiết kế kiểm soát bảo mật cho hệ thống mới\n- Đào tạo nhận thức bảo mật cho nhân viên\n- Kiểm thử xâm nhập ứng dụng và hạ tầng\n- Xây dựng quy trình phản ứng sự cố\n- Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Huế\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Rà soát mã nguồn về bảo mật",
+   "Thiết kế kiểm soát bảo mật cho hệ thống mới",
+   "Đào tạo nhận thức bảo mật cho nhân viên",
+   "Kiểm thử xâm nhập ứng dụng và hạ tầng",
+   "Xây dựng quy trình phản ứng sự cố",
+   "Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình"
+  ],
+  "requirements": [
+   "Thành thạo Network Security (level 3/5)",
+   "Có kinh nghiệm thực tế về Penetration Testing (level 2/5)",
+   "Có kinh nghiệm thực tế về Linux (level 2/5)",
+   "Hiểu OWASP Top 10",
+   "Chủ động tìm hiểu tài liệu mới"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ OSCP",
+   "Biết thêm Python",
+   "Biết thêm Docker"
+  ],
+  "benefits": [
+   "Thời gian học tập trong giờ làm",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Lương tháng 13 và thưởng hiệu suất",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Network Security",
+    "min_level": 3
+   },
+   {
+    "skill": "Penetration Testing",
+    "min_level": 2
+   },
+   {
+    "skill": "Linux",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "Docker",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Network Security",
+   "Penetration Testing",
+   "Linux",
+   "Python",
+   "Docker",
+   "English"
+  ],
+  "domain_tags": [
+   "cybersecurity"
+  ],
+  "keywords": [
+   "security engineer"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-23T06:00:00Z",
+  "deadline": "2026-12-23T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "seceng",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0250",
+  "title": "Fresher SOC Analyst",
+  "company_reference": "fsoft",
+  "company_name": "FPT Software Đà Nẵng",
+  "company_logo_path": null,
+  "company_logo_source": "Logo FPT có sẵn trong file Figma của nhóm",
+  "company_website": "https://fptsoftware.com",
+  "industry": "Công nghệ thông tin",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Cybersecurity",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Đà Nẵng",
+  "work_mode": "Onsite",
+  "salary_min": 10000000,
+  "salary_max": 16000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 5,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "FPT Software Đà Nẵng tuyển Fresher SOC Analyst cho nhóm Cybersecurity, làm việc tại Đà Nẵng.",
+  "description": "FPT Software Đà Nẵng tuyển Fresher SOC Analyst cho nhóm Cybersecurity, làm việc tại Đà Nẵng.\n- Giám sát cảnh báo trên hệ thống SIEM theo ca\n- Tinh chỉnh luật phát hiện\n- Ghi nhận sự cố và hành động xử lý\n- Phân loại và leo thang sự cố\n- Phối hợp với đội hạ tầng cô lập máy bị nhiễm\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: Đà Nẵng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Giám sát cảnh báo trên hệ thống SIEM theo ca",
+   "Tinh chỉnh luật phát hiện",
+   "Ghi nhận sự cố và hành động xử lý",
+   "Phân loại và leo thang sự cố",
+   "Phối hợp với đội hạ tầng cô lập máy bị nhiễm",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về SIEM (level 1/5)",
+   "Có kiến thức cơ bản về Network Security (level 1/5)",
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Chịu được làm ca",
+   "Chủ động tìm hiểu tài liệu mới"
+  ],
+  "preferred_qualifications": [
+   "Biết Splunk hoặc Wazuh",
+   "Biết thêm Linux",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Lương tháng 13 và thưởng hiệu suất",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "SIEM",
+    "min_level": 1
+   },
+   {
+    "skill": "Network Security",
+    "min_level": 1
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "SIEM",
+   "Network Security",
+   "Networking",
+   "Linux",
+   "English"
+  ],
+  "domain_tags": [
+   "cybersecurity"
+  ],
+  "keywords": [
+   "soc"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-14T14:00:00Z",
+  "deadline": "2026-12-29T14:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "soc",
+  "field": "Công nghệ thông tin"
+ }
+]

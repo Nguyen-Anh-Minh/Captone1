@@ -12,9 +12,10 @@ import {
   Heart,
   MapPin,
   RefreshCw,
+  XCircle,
 } from 'lucide-react';
 import { useAppliedJobIds, useBookmarkIds, useCvOptions, useJob, useJobs, useMatch, useToggleBookmark } from '../api/jobs-api';
-import type { MatchResult } from '../types';
+import type { MatchFactor, MatchResult } from '../types';
 import { JOB_TYPE_LABEL, formatSalary } from '../utils/format';
 import { ApplyDialog } from './apply-dialog';
 import { useSessionRole } from '@/hooks/use-session-role';
@@ -28,6 +29,8 @@ import { ScDonut } from '@/components/sc/donut';
 import { ScProgress } from '@/components/sc/progress';
 import { FigmaImage } from '@/components/ui/figma-image';
 import { companyLogo, fitScale } from '@/config/figma-assets';
+import { toneOf } from '@/utils/tone';
+import { CompanyLogoImg } from '@/components/sc/logo';
 
 /**
  * FE-1 — Job Detail theo UI Design Document v1.2, mục 2.1.11:
@@ -207,6 +210,8 @@ export function JobDetailView({ jobId }: { jobId: string }) {
               </div>
             </ScCard>
           )}
+
+          <ApplySteps hasApplied={hasApplied} />
         </div>
 
         <aside className="space-y-6">
@@ -262,19 +267,54 @@ export function JobDetailView({ jobId }: { jobId: string }) {
   );
 }
 
-/** Figma logo when the company name matches one, else the company's own logo, else its initials. */
+/** Application flow, from the status machine in BUSINESS_RULES §applications (SUBMITTED → … → ACCEPTED/REJECTED). */
+const APPLY_STEPS = [
+  { title: 'Nộp đơn', text: 'Chọn một bản CV của bạn và gửi đơn. Mỗi tin chỉ nộp một lần.' },
+  { title: 'Nhà tuyển dụng xem xét', text: 'HR xem hồ sơ cùng độ phù hợp kỹ năng của bạn.' },
+  { title: 'Phỏng vấn', text: 'Nếu phù hợp, bạn nhận lời mời phỏng vấn qua thông báo.' },
+  { title: 'Kết quả', text: 'Trúng tuyển hoặc chưa phù hợp. Bạn được báo ngay khi có kết quả.' },
+];
+
+function ApplySteps({ hasApplied }: { hasApplied: boolean }) {
+  return (
+    <ScCard className="p-6">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-[18px] font-bold text-sc-primary">Quy trình ứng tuyển</h2>
+        {hasApplied && (
+          <Link href="/applications" className="text-[13px] font-semibold text-sc-primary hover:underline">Theo dõi đơn của bạn</Link>
+        )}
+      </div>
+      <ol className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {APPLY_STEPS.map((s, i) => (
+          <li key={s.title} className="flex gap-3">
+            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${
+              hasApplied && i === 0 ? 'bg-sc-success-bg text-sc-success-text' : 'bg-sc-surface text-sc-primary'}`}>
+              {hasApplied && i === 0 ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : i + 1}
+            </span>
+            <span>
+              <span className="block text-[14px] font-semibold text-sc-title">{s.title}</span>
+              <span className="block text-[13px] leading-relaxed text-sc-muted">{s.text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-4 text-[12px] text-sc-muted">Bạn có thể rút đơn khi đơn còn ở bước nộp hoặc đang xem xét.</p>
+    </ScCard>
+  );
+}
+
+/** The company's own logo, else a Figma logo when the name matches one, else its initials. */
 function CompanyLogo({ name, logoUrl, box }: { name: string; logoUrl?: string | null; box: number }) {
-  const figma = companyLogo(name);
+  const figma = logoUrl ? null : companyLogo(name);
   const abbr = name.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'SC';
   return (
     <span className="flex shrink-0 items-center justify-center" style={{ width: box, height: box * 0.75 }}>
       {figma ? (
         <FigmaImage image={figma} scale={fitScale(figma, box, box * 0.75)} />
       ) : logoUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element -- external company logo URL (companies.logo_url)
-        <img src={logoUrl} alt="" className="h-full w-auto rounded-xl object-contain" />
+        <CompanyLogoImg src={logoUrl} alt="" className="h-full w-full" />
       ) : (
-        <span className="flex h-full w-full items-center justify-center rounded-xl bg-sc-surface font-bold text-sc-primary" style={{ fontSize: box / 4 }}>
+        <span className={`flex h-full w-full items-center justify-center rounded-xl font-bold ${toneOf(name)}`} style={{ fontSize: box / 4 }}>
           {abbr}
         </span>
       )}
@@ -337,7 +377,55 @@ function MatchPanel({
         </div>
         <ScProgress value={match.displayScore} />
       </div>
+      <MatchReasons factors={match.factors ?? []} confidence={match.confidence ?? null} />
       <p className="text-[12px] text-sc-chip-text">{match.label ?? 'Gợi ý của AI — chỉ để tham khảo.'}</p>
+    </div>
+  );
+}
+
+const CONFIDENCE_TEXT = (c: number) =>
+  c >= 0.8 ? 'Cao: phần lớn kỹ năng đã được xác thực qua bài đánh giá'
+    : c >= 0.55 ? 'Trung bình: một phần kỹ năng mới là tự khai'
+      : 'Thấp: kỹ năng chủ yếu chỉ có trong CV, hãy làm bài đánh giá để tăng độ tin cậy';
+
+/** OKF explanation: why the score is what it is, strongest reasons first, and how much of it is verified. */
+function MatchReasons({ factors, confidence }: { factors: MatchFactor[]; confidence: number | null }) {
+  const skills = factors.filter((f) => f.type === 'skill' || f.type === 'skill_missing');
+  if (!skills.length) return null;
+  const good = skills.filter((f) => f.value >= 0.5).sort((a, b) => b.value - a.value).slice(0, 3);
+  const weak = skills.filter((f) => f.value < 0.5).sort((a, b) =>
+    Number(b.requirement === 'REQUIRED') - Number(a.requirement === 'REQUIRED')).slice(0, 3);
+  return (
+    <div className="space-y-3 rounded-xl border border-sc-line p-3.5 text-[13px]">
+      {good.length > 0 && (
+        <div>
+          <p className="font-semibold text-sc-ink">Vì sao phù hợp</p>
+          <ul className="mt-1 space-y-1">
+            {good.map((f) => (
+              <li key={f.label} className="flex gap-1.5 text-sc-ink">
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sc-success-text" aria-hidden="true" />{f.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {weak.length > 0 && (
+        <div>
+          <p className="font-semibold text-sc-ink">Còn thiếu hoặc chưa đủ</p>
+          <ul className="mt-1 space-y-1">
+            {weak.map((f) => (
+              <li key={f.label} className="flex gap-1.5 text-sc-muted">
+                <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sc-danger-text" aria-hidden="true" />{f.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {confidence !== null && (
+        <p className="text-[12px] text-sc-muted">
+          <span className="font-semibold text-sc-ink">Độ tin cậy {Math.round(confidence * 100)}%</span> · {CONFIDENCE_TEXT(confidence)}
+        </p>
+      )}
     </div>
   );
 }

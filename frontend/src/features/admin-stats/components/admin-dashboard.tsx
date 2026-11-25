@@ -6,6 +6,7 @@ import { EmptyState, ErrorState, LoadingSkeleton } from '@/components/feedback/s
 import { DataTable, type Column } from '@/components/ui/data-table';
 import { tokens } from '@/styles/tokens';
 import { formatNumber } from '@/utils/format';
+import { toneOf } from '@/utils/tone';
 import { useAdminStats, useAiLogs, type AdminStats, type AiLogRow } from '../api/admin-stats-api';
 
 const TILES: { key: keyof AdminStats; label: string; icon: typeof Users }[] = [
@@ -46,9 +47,11 @@ export function AdminDashboard() {
     <div className="space-y-6">
       <div className="grid grid-cols-6 gap-4">
         {TILES.map(({ key, label, icon: Icon }) => (
-          <div key={key} className="rounded-2xl border border-sc-input-line/25 bg-white shadow-[0_1px_3px_rgba(21,49,120,0.05)] p-4 shadow-subtle">
+          <div key={key} className="rounded-2xl border border-sc-input-line/25 bg-white p-4 shadow-subtle transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(21,49,120,0.10)]">
             <div className="flex items-center gap-2 text-xs text-muted">
-              <Icon className="h-4 w-4" strokeWidth={1.5} />
+              <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${toneOf(label)}`}>
+                <Icon className="h-4 w-4" strokeWidth={1.7} />
+              </span>
               {label}
             </div>
             <p className="mt-2 text-2xl font-bold text-navy-800">{formatNumber(s[key])}</p>
@@ -120,14 +123,24 @@ const AI_COLUMNS: Column<AiLogRow>[] = [
     align: 'right',
     cell: (r) => <span className={r.failed > 0 ? 'font-semibold' : undefined} style={r.failed > 0 ? { color: RED } : undefined}>{formatNumber(r.failed)}</span>,
   },
-  { key: 'latency', header: 'Độ trễ TB', align: 'right', cell: (r) => (r.avgLatencyMs == null ? '—' : `${formatNumber(r.avgLatencyMs)} ms`) },
+  { key: 'latency', header: 'Độ trễ TB', align: 'right', cell: (r) => ms(r.avgLatencyMs) },
+  { key: 'p50', header: 'Trung vị', align: 'right', cell: (r) => ms(r.p50LatencyMs) },
+  { key: 'p95', header: 'p95', align: 'right', cell: (r) => ms(r.p95LatencyMs) },
+  { key: 'queue', header: 'Chờ hàng đợi TB', align: 'right', cell: (r) => ms(r.avgQueueMs) },
 ];
+
+/** Latency for people: "850 ms", "12,4 s". */
+function ms(value: number | null) {
+  if (value == null) return '—';
+  return value < 1000 ? `${formatNumber(value)} ms` : `${(value / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} s`;
+}
 
 function AiActivity() {
   const logs = useAiLogs();
   return (
     <section className="space-y-3">
       <h2 className="text-base font-semibold text-navy-800">Hoạt động AI (7 ngày qua)</h2>
+      <p className="text-xs text-sc-muted">Thời gian xử lý từng loại việc AI: trung vị là mức thường gặp, p95 là mức chậm nhất của 5% lượt chậm nhất. &quot;Chờ hàng đợi&quot; là thời gian việc nền nằm chờ trước khi được xử lý.</p>
       {logs.isPending ? (
         <LoadingSkeleton rows={2} />
       ) : logs.isError ? (
