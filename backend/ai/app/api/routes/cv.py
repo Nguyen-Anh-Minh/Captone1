@@ -10,6 +10,8 @@ from ...core.pii import mask_sections
 from ...repositories import cv_repository
 from ...schemas.cv_highlights import HighlightsRequest
 from ...services import cv_highlights
+from ...services.cv_parser import other_skills
+from ...services.skill_normalizer import skill_dictionary
 from ..deps import internal_only
 
 router = APIRouter(prefix="/internal/ai", dependencies=[Depends(internal_only)])
@@ -48,8 +50,10 @@ async def highlights(version_id: str, req: HighlightsRequest):
         return {"versionId": version_id, "status": state[0] if state else "NOT_FOUND", "highlights": None,
                 "highlightsStatus": None}
     parsed = state[1]
+    others = await _other_skills(parsed)
     if parsed.get("highlights"):
-        return {"versionId": version_id, "status": "PARSED", "highlights": parsed["highlights"], "highlightsStatus": "READY"}
+        return {"versionId": version_id, "status": "PARSED", "highlights": parsed["highlights"], "highlightsStatus": "READY",
+                "otherSkills": others}
     status = parsed.get("highlightsStatus")
     if status is None and may_send_cv_content():
         try:
@@ -61,4 +65,13 @@ async def highlights(version_id: str, req: HighlightsRequest):
     # Rule-based view from the masked copy: the same text the assistant context and the model may see.
     masked = parsed.get("masked") or mask_sections(parsed.get("sections", {}), req.fullName)
     return {"versionId": version_id, "status": "PARSED", "highlights": cv_highlights.rule_based(masked).model_dump(),
-            "highlightsStatus": status or "SKIPPED"}
+            "highlightsStatus": status or "SKIPPED", "otherSkills": others}
+
+
+async def _other_skills(parsed: dict) -> list[str]:
+    """Skills the CV lists that are not in the dictionary (cv_parser.other_skills). Optional: never fails the read."""
+    try:
+        return other_skills((parsed.get("sections") or {}).get("skills"), await skill_dictionary())
+    except Exception as exc:  # the profile must still show the highlights
+        log.warning("other skills skipped (%s)", type(exc).__name__)
+        return []

@@ -3,6 +3,7 @@ import { Interval } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as amqp from 'amqplib';
 import { Repository } from 'typeorm';
+import { withRequestId } from '../../common/context/request-context';
 import { OutboxEvent } from './outbox-event.entity';
 import { nextRetry, RETRY_DELAYS_MS, RETRY_HEADER, retryQueueName } from './retry-policy';
 
@@ -12,6 +13,7 @@ type Handler = (payload: Record<string, any>) => Promise<void>;
 /**
  * RabbitMQ connection + outbox relay (Design §2.5).
  * Every 2 s pending outbox rows are published to the topic exchange and marked SENT.
+ * Rows are claimed with SELECT … FOR UPDATE SKIP LOCKED, so several Core instances never publish the same row.
  */
 @Injectable()
 export class MessagingService implements OnModuleDestroy {
@@ -72,7 +74,8 @@ export class MessagingService implements OnModuleDestroy {
       await ch.consume(queue, async (msg) => {
         if (!msg) return;
         try {
-          await handler(JSON.parse(msg.content.toString()));
+          const payload = JSON.parse(msg.content.toString()) as Record<string, any>;
+          await withRequestId(typeof payload.traceId === 'string' ? payload.traceId : undefined, () => handler(payload));
           ch.ack(msg);
         } catch (e) {
           const attempt = nextRetry(msg.properties.headers?.[RETRY_HEADER]);
@@ -96,21 +99,46 @@ export class MessagingService implements OnModuleDestroy {
     if (this.relaying) return;
     this.relaying = true;
     try {
-      const pending = await this.outbox.find({ where: { status: 'PENDING' }, order: { id: 'ASC' }, take: 50 });
-      if (!pending.length) return;
       const ch = await this.channel();
-      for (const ev of pending) {
-        // occurredAt: when the business change happened, so consumers can log the queue wait (P6).
-        ch.publish(EXCHANGE, ev.eventType, Buffer.from(JSON.stringify({ eventId: ev.eventId, occurredAt: ev.createdAt, ...ev.payload })), {
-          persistent: true, messageId: ev.eventId, type: ev.eventType,
-        });
-        await this.outbox.update(ev.id, { status: 'SENT', sentAt: new Date(), attempts: ev.attempts + 1 });
-      }
+      await this.outbox.manager.transaction(async (em) => {
+        const pending = await em.getRepository(OutboxEvent).createQueryBuilder('o')
+          .where('o.status = :s', { s: 'PENDING' }).orderBy('o.id', 'ASC').take(50)
+          .setLock('pessimistic_write').setOnLocked('skip_locked').getMany();
+        for (const ev of pending) {
+          // occurredAt: when the business change happened, so consumers can log the queue wait (P6).
+          ch.publish(EXCHANGE, ev.eventType, Buffer.from(JSON.stringify({ eventId: ev.eventId, occurredAt: ev.createdAt, ...ev.payload })), {
+            persistent: true, messageId: ev.eventId, type: ev.eventType,
+          });
+          await em.getRepository(OutboxEvent).update(ev.id, { status: 'SENT', sentAt: new Date(), attempts: ev.attempts + 1 });
+        }
+      });
     } catch (e) {
       this.log.warn(`Outbox relay paused: ${(e as Error).message}`); // retried on next tick
     } finally {
       this.relaying = false;
     }
+  }
+
+  /**
+   * Messages waiting in each queue and its dead-letter queue (admin health view). Uses a throwaway channel because
+   * checkQueue closes the channel when a queue does not exist yet.
+   */
+  async queueDepths(queues: string[]): Promise<{ queue: string; ready: number | null; dead: number | null }[]> {
+    await this.channel();
+    const conn = this.conn;
+    if (!conn) return queues.map((queue) => ({ queue, ready: null, dead: null }));
+    const count = async (name: string): Promise<number | null> => {
+      const probe = await conn.createChannel();
+      probe.on('error', () => undefined);
+      try {
+        return (await probe.checkQueue(name)).messageCount;
+      } catch {
+        return null;
+      } finally {
+        await probe.close().catch(() => undefined);
+      }
+    };
+    return Promise.all(queues.map(async (queue) => ({ queue, ready: await count(queue), dead: await count(`${queue}.dlq`) })));
   }
 
   async onModuleDestroy() {

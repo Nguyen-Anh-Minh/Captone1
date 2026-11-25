@@ -48,6 +48,12 @@ export class ApplicationsService {
   }
 
   /** ST-15: one application per job, with an owned CV version. */
+  /** Students who already applied to a job (talent search shows them as "đã ứng tuyển"). */
+  async applicantIds(jobId: string): Promise<Set<string>> {
+    const rows: { s: string }[] = await this.ds.query('SELECT student_id AS s FROM applications WHERE job_id = ?', [jobId]);
+    return new Set(rows.map((r) => r.s));
+  }
+
   async apply(studentId: string, dto: ApplyDto) {
     const job = await this.jobs.findWithCompany(dto.jobId);
     if (!job) throw new NotFoundException('Job not found');

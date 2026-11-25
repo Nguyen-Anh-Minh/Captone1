@@ -2,16 +2,28 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Building2 } from 'lucide-react';
+import { ArrowRight, Building2, GraduationCap, HardHat, Palette, Plane, Scale, Stethoscope, type LucideIcon } from 'lucide-react';
 import { FigmaImage } from '@/components/ui/figma-image';
 import { companyLogo, FIGMA, fieldIcon } from '@/config/figma-assets';
 import { useHomeSummary } from '@/features/jobs/api/jobs-api';
+import { toneOf } from '@/utils/tone';
+import { CompanyLogoImg } from '@/components/sc/logo';
 
 /**
  * Trang chủ theo Figma "1. Trang chủ" (bản nhóm CareerIgnite): hero ảnh thành phố + lớp phủ #03194A 60%,
  * tiêu đề Dela Gothic One, khung tìm kiếm trắng; "Top ngành nghề nổi bật" và "Nhà tuyển dụng nổi bật".
  * Ngành, số việc làm và công ty lấy từ GET /home/summary — không dùng số mẫu của Figma.
  */
+
+/** Icons of the sector groups that have no Figma icon (ADR-0008: the board covers every sector, not only IT). */
+const SECTOR_ICONS: { match: RegExp; icon: LucideIcon }[] = [
+  { match: /y tế|dược/i, icon: Stethoscope },
+  { match: /giáo dục|đào tạo/i, icon: GraduationCap },
+  { match: /kỹ thuật|xây dựng/i, icon: HardHat },
+  { match: /thiết kế|sáng tạo/i, icon: Palette },
+  { match: /luật|pháp lý/i, icon: Scale },
+  { match: /du lịch|khách sạn|nhà hàng/i, icon: Plane },
+];
 
 const abbrOf = (name: string) =>
   name
@@ -24,7 +36,8 @@ const abbrOf = (name: string) =>
 export default function HomePage() {
   const router = useRouter();
   const summary = useHomeSummary();
-  const fields = (summary.data?.fields ?? []).slice(0, 8);
+  // Every sector group (ADR-0008), busiest first; an empty group stays visible so the board shows its breadth.
+  const sectors = summary.data?.sectors ?? (summary.data?.fields ?? []).map((f) => ({ sector: f.field, jobCount: f.jobCount }));
   const companies = (summary.data?.topCompanies ?? []).slice(0, 5);
   const [keyword, setKeyword] = useState('');
   const [location, setLocation] = useState('');
@@ -103,26 +116,31 @@ export default function HomePage() {
             </button>
           </p>
         )}
-        {summary.isSuccess && fields.length === 0 && <p className="mt-6 text-[15px] text-sc-muted">Chưa có tin tuyển dụng nào đang mở.</p>}
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5">
-          {fields.map((ind) => {
-            const icon = fieldIcon(ind.field);
+        {summary.isSuccess && sectors.length === 0 && <p className="mt-6 text-[15px] text-sc-muted">Chưa có tin tuyển dụng nào đang mở.</p>}
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
+          {sectors.map((ind) => {
+            const icon = fieldIcon(ind.sector);
+            const Lucide = SECTOR_ICONS.find((s) => s.match.test(ind.sector))?.icon ?? Building2;
             return (
               <button
-                key={ind.field}
+                key={ind.sector}
                 type="button"
-                onClick={() => router.push(`/jobs?field=${encodeURIComponent(ind.field)}`)}
+                onClick={() => router.push(`/jobs?sector=${encodeURIComponent(ind.sector)}`)}
                 className="group flex h-[156px] flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 text-center transition-all hover:-translate-y-0.5 hover:border-sc-input-line hover:shadow-[0_8px_24px_rgba(21,49,120,0.12)]"
               >
                 <span className="flex h-[52px] items-center justify-center">
                   {icon ? (
                     <FigmaImage image={icon} scale={0.72} />
                   ) : (
-                    <Building2 className="h-10 w-10 text-sc-primary" strokeWidth={1.5} aria-hidden="true" />
+                    <span className={`flex h-[52px] w-[52px] items-center justify-center rounded-2xl transition-transform group-hover:scale-110 ${toneOf(ind.sector)}`}>
+                      <Lucide className="h-7 w-7" strokeWidth={1.6} aria-hidden="true" />
+                    </span>
                   )}
                 </span>
-                <span className="mt-3 text-[15px] font-semibold text-sc-ink">{ind.field}</span>
-                <span className="mt-1 text-[13px] font-medium text-sc-primary">{ind.jobCount.toLocaleString('vi-VN')} việc làm</span>
+                <span className="mt-3 text-[15px] font-semibold leading-snug text-sc-ink">{ind.sector}</span>
+                <span className="mt-1 text-[13px] font-medium text-sc-primary">
+                  {ind.jobCount > 0 ? `${ind.jobCount.toLocaleString('vi-VN')} việc làm` : 'Sắp có việc làm'}
+                </span>
               </button>
             );
           })}
@@ -144,7 +162,7 @@ export default function HomePage() {
         {summary.isSuccess && companies.length === 0 && <p className="mt-6 text-[15px] text-sc-muted">Chưa có nhà tuyển dụng nào.</p>}
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
           {companies.map((c) => {
-            const logo = companyLogo(c.name);
+            const logo = c.logoUrl ? null : companyLogo(c.name);
             return (
               <button
                 key={c.id}
@@ -161,10 +179,9 @@ export default function HomePage() {
                 {logo ? (
                   <FigmaImage image={logo} scale={0.7} alt={c.name} className="max-w-full" />
                 ) : c.logoUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- external company logo URL (companies.logo_url)
-                  <img src={c.logoUrl} alt="" className="h-12 w-12 rounded-xl object-cover" />
+                  <CompanyLogoImg src={c.logoUrl} alt={c.name} className="h-14 w-[140px]" />
                 ) : (
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-sc-primary text-[15px] font-bold text-white">
+                  <span className={`flex h-12 w-12 items-center justify-center rounded-xl text-[15px] font-bold ${toneOf(c.name)}`}>
                     {abbrOf(c.name)}
                   </span>
                 )}

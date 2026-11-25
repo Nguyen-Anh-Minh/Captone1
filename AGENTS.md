@@ -37,7 +37,7 @@ Bỏ qua: `node_modules`, `.next`, `dist`, `__pycache__`, `*.docx`, `*.pdf`, `*.
 ## 4. Stack cố định (không được đổi khi chưa có ADR)
 - **Web** `frontend`: Next.js 14 App Router, React 18, TypeScript strict, Tailwind CSS, TanStack React Query, Recharts. Student Portal + Employer Portal + Admin Panel trong 1 app.
 - **Core** `backend/core`: NestJS 10 modular monolith, TypeORM (migrations sở hữu schema), MySQL 8.4, @nestjs/jwt, bcryptjs, class-validator, amqplib (RabbitMQ), AWS SDK S3 (MinIO local).
-- **AI** `backend/ai`: Python 3.11 FastAPI, Pydantic v2, aiomysql, aio-pika, redis, boto3, pdfplumber, python-docx, rapidfuzz, httpx. LLM chỉ qua `LLM Gateway Adapter`, matching chỉ qua `OKF Adapter`.
+- **AI** `backend/ai`: Python 3.11 FastAPI, Pydantic v2, aiomysql, aio-pika, redis, boto3, pdfplumber, python-docx, rapidfuzz, httpx; OCR bằng Tesseract (`tesseract-ocr`, `tesseract-ocr-vie`, ADR-0007). LLM chỉ qua `LLM Gateway Adapter`, matching chỉ qua `OKF Adapter`.
 - **Infra**: Redis 7, RabbitMQ 3.13 (topic exchange, durable queue, DLQ), Docker Compose, GitHub Actions.
 - Không thêm thư viện mới (Zustand, Redux, Prisma, Axios thứ 2, shadcn...) nếu chưa ghi vào memo và được user đồng ý.
 
@@ -71,7 +71,9 @@ backend/core/src/
     ├── domain/                     # status machine, policy thuần (không Nest/TypeORM) — chỉ khi cần
     └── <context>.service.spec.ts
 ```
-Context: `auth, users, profile, skills, cvs, companies, jobs, applications, match, interviews, competency, notifications, moderation, admin`. Module khác chỉ dùng **service được export**, không đụng repository của module khác. Sự kiện bất đồng bộ qua **outbox → RabbitMQ**.
+Context: `auth, users, profile, skills, cvs, companies, jobs, applications, match, interviews, competency, assistant, talent, notifications, moderation, admin`. Module khác chỉ dùng **service được export**, không đụng repository của module khác. Sự kiện bất đồng bộ qua **outbox → RabbitMQ**.
+
+**Module lớn tổ chức theo feature (ADR-11, hiện chỉ `competency`)**: thư mục con theo nhóm chức năng (`roadmap/ assessments/ question-bank/ ai-processing/ cv-scope/`) nhưng vẫn **một** `*.module.ts`; `domain/` và `entities/` giữ ở cấp module. Không tạo NestJS module/service triển khai riêng cho từng feature nếu chưa có ADR. File mới đặt vào đúng feature; module khác chỉ import service được export (đường dẫn thật, ví dụ `competency/assessments/assessment.service`). Engine OKF nằm ở `backend/ai/okf/`, được `app/adapters/okf` gọi.
 
 ### AI — FastAPI theo lớp
 ```
@@ -104,6 +106,12 @@ backend/ai/app/
 ## 8. Kỷ luật thay đổi
 Trước khi sửa: xem module đích + phụ thuộc trực tiếp, tìm code có sẵn để tái sử dụng, sửa thay đổi nhỏ nhất mạch lạc.
 Không: viết lại app, thêm HTTP client thứ 2, thêm state lib cho 1 feature, đổi schema ngoài migration, refactor ngoài phạm vi task, commit khi user chưa yêu cầu.
+
+**Refactor cấu trúc an toàn** (khi task chỉ là di chuyển/tổ chức lại, không đổi nghiệp vụ):
+- Chỉ đổi vị trí file và đường dẫn import/export/test; không sửa thân hàm, chữ ký public, DTO, decorator/guard/role, entity, transaction, error handling, provider/DI, event name/payload, prompt/model AI. Thay đổi nghiệp vụ hợp lệ làm ở task riêng, đúng phạm vi, có test.
+- Không chạy migration/seed/restart container có thể tự chạy migration; không `git reset --hard`, `git clean`, stash, force push; không commit/push/merge khi user chưa yêu cầu. Làm trên branch riêng, giữ code chưa commit của user.
+- Quy trình: baseline (`lint`, `test`, `build`) → di chuyển từng nhóm nhỏ + `tsc` sau mỗi nhóm → so sánh nội dung file cũ/mới (bỏ qua đường dẫn import) → kiểm tra vòng phụ thuộc → chạy lại toàn bộ check → cập nhật tài liệu. Không dùng `forwardRef`, `any`, `@ts-ignore` để che lỗi. Không sửa/tắt test để PASS.
+- Ghi rõ IMPLEMENTED khác VERIFIED; chức năng cần MySQL/Docker thật mà chưa chạy thì ghi NOT VERIFIED.
 
 ## 9. Kiểm tra (chạy thật, không tự nhận đã pass)
 - Web: `npm run lint` (tsc), `npm run build` trong `frontend`.

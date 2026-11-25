@@ -1,0 +1,2517 @@
+[
+  {
+    "id": "job-001",
+    "job_title": "Thực tập sinh Frontend Developer (ReactJS)",
+    "company_name": "FPT Software Đà Nẵng",
+    "company_logo": "replace_with_official_logo_manually",
+    "company_size": "500+",
+    "company_industry": "Công nghệ thông tin",
+    "company_description": "Đơn vị thành viên của FPT Software tại miền Trung, làm việc tại khu phức hợp FPT Complex (Đà Nẵng). Cung cấp dịch vụ phát triển phần mềm, chuyển đổi số và kiểm thử cho khách hàng quốc tế. FPT Complex hiện có khoảng 8.000 nhân sự CNTT.",
+    "company_address": "Tòa nhà FPT Complex, đường Nam Kỳ Khởi Nghĩa, Đà Nẵng",
+    "location": "Đà Nẵng",
+    "job_level": "Thực tập sinh",
+    "job_level_code": "INTERNSHIP",
+    "employment_type": "Thực tập",
+    "salary_min": 3000000,
+    "salary_max": 5000000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu kinh nghiệm",
+    "experience_months": 0,
+    "education_required": "Sinh viên năm 3, năm 4 ngành CNTT",
+    "vacancy": 5,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2026-12-30T00:00:00Z",
+    "category": "IT / Software",
+    "subcategory": "Frontend Development",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Tham gia đội phát triển web cho khách hàng Nhật Bản, xây dựng giao diện bằng ReactJS dưới sự hướng dẫn của mentor.",
+    "job_description": "Tham gia đội phát triển web cho khách hàng Nhật Bản, xây dựng giao diện bằng ReactJS dưới sự hướng dẫn của mentor.\n- Xây dựng màn hình web từ thiết kế Figma bằng ReactJS và TypeScript\n- Kết nối giao diện với REST API do đội backend cung cấp\n- Viết unit test cho component với Jest\n- Sửa lỗi giao diện theo phản hồi của tester\n- Tham gia daily meeting và sprint review theo Scrum\n- Viết tài liệu hướng dẫn cho component dùng chung\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: Tòa nhà FPT Complex, đường Nam Kỳ Khởi Nghĩa, Đà Nẵng\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Software Đà Nẵng. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Xây dựng màn hình web từ thiết kế Figma bằng ReactJS và TypeScript",
+      "Kết nối giao diện với REST API do đội backend cung cấp",
+      "Viết unit test cho component với Jest",
+      "Sửa lỗi giao diện theo phản hồi của tester",
+      "Tham gia daily meeting và sprint review theo Scrum",
+      "Viết tài liệu hướng dẫn cho component dùng chung"
+    ],
+    "requirements": [
+      "Nắm vững HTML, CSS và JavaScript",
+      "Đã làm ít nhất một project cá nhân hoặc đồ án dùng ReactJS",
+      "Biết dùng Git để quản lý mã nguồn",
+      "Đọc hiểu tài liệu kỹ thuật tiếng Anh",
+      "Có thể làm toàn thời gian tối thiểu ba tháng"
+    ],
+    "preferred_qualifications": [
+      "Biết TypeScript",
+      "Có tiếng Nhật N4 trở lên"
+    ],
+    "benefits": [
+      "Trợ cấp thực tập hằng tháng",
+      "Mentor hướng dẫn 1 kèm 1",
+      "Làm dự án thật cùng đội ngũ chính thức",
+      "Xác nhận thực tập cho nhà trường",
+      "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập"
+    ],
+    "keywords": [
+      "reactjs",
+      "frontend",
+      "thực tập",
+      "javascript"
+    ],
+    "tech_stack": [
+      "React",
+      "TypeScript",
+      "Jest",
+      "Git"
+    ],
+    "domain_tags": [
+      "web-development",
+      "frontend"
+    ],
+    "normalized_skills": [
+      "React",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git",
+      "TypeScript"
+    ],
+    "related_skills": [
+      "Next.js",
+      "Redux",
+      "Tailwind CSS"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Software Đà Nẵng. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-20T00:00:00Z",
+    "updated_at": "2026-11-20T00:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-002",
+    "job_title": "Backend Developer (Java Spring Boot)",
+    "company_name": "Axon Active Vietnam",
+    "company_logo": "/logos/axonactive.webp",
+    "company_size": "500+",
+    "company_industry": "Công nghệ thông tin",
+    "company_description": "Công ty phát triển phần mềm 100% vốn Thụy Sĩ, thành lập năm 2008, có văn phòng tại TP.HCM, Đà Nẵng và Cần Thơ. Làm việc theo nhóm Scrum với khách hàng châu Âu, Mỹ và Úc.",
+    "company_address": "PVcomBank Building, số 2 đường 30/4, Hải Châu, Đà Nẵng",
+    "location": "Đà Nẵng",
+    "job_level": "Junior",
+    "job_level_code": "JUNIOR",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 15000000,
+    "salary_max": 25000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 1 năm kinh nghiệm Java",
+    "experience_months": 12,
+    "education_required": "Tốt nghiệp Đại học CNTT hoặc tương đương",
+    "vacancy": 3,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2027-01-03T23:00:00Z",
+    "category": "IT / Software",
+    "subcategory": "Backend Development",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Phát triển dịch vụ backend cho sản phẩm của khách hàng châu Âu trong nhóm Scrum đa chức năng.",
+    "job_description": "Phát triển dịch vụ backend cho sản phẩm của khách hàng châu Âu trong nhóm Scrum đa chức năng.\n- Thiết kế và phát triển REST API bằng Java Spring Boot\n- Thiết kế cơ sở dữ liệu và tối ưu truy vấn SQL\n- Viết unit test và integration test\n- Review code cho đồng đội trong nhóm\n- Làm việc trực tiếp với Product Owner người nước ngoài để làm rõ yêu cầu\n- Hỗ trợ triển khai và theo dõi lỗi trên môi trường staging\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: PVcomBank Building, số 2 đường 30/4, Hải Châu, Đà Nẵng\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Axon Active Vietnam. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Thiết kế và phát triển REST API bằng Java Spring Boot",
+      "Thiết kế cơ sở dữ liệu và tối ưu truy vấn SQL",
+      "Viết unit test và integration test",
+      "Review code cho đồng đội trong nhóm",
+      "Làm việc trực tiếp với Product Owner người nước ngoài để làm rõ yêu cầu",
+      "Hỗ trợ triển khai và theo dõi lỗi trên môi trường staging"
+    ],
+    "requirements": [
+      "Có kinh nghiệm Java và Spring Boot từ một năm",
+      "Hiểu OOP, REST API và mô hình MVC",
+      "Thành thạo SQL với MySQL hoặc PostgreSQL",
+      "Sử dụng Git trong làm việc nhóm",
+      "Giao tiếp tiếng Anh tốt trong công việc"
+    ],
+    "preferred_qualifications": [
+      "Biết Docker",
+      "Đã làm việc theo Scrum"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng theo kết quả dự án",
+      "Đóng BHXH, BHYT, BHTN đầy đủ theo lương thực tế",
+      "Bảo hiểm sức khỏe cao cấp cho nhân viên",
+      "Cấp laptop và màn hình làm việc",
+      "Ngân sách đào tạo, thi chứng chỉ chuyên môn",
+      "Môi trường làm việc Agile, đồng nghiệp hỗ trợ",
+      "Xét tăng lương định kỳ hằng năm",
+      "Cơ hội công tác ngắn hạn tại châu Âu"
+    ],
+    "keywords": [
+      "java",
+      "spring boot",
+      "backend",
+      "rest api"
+    ],
+    "tech_stack": [
+      "Java",
+      "Spring Boot",
+      "MySQL",
+      "Docker"
+    ],
+    "domain_tags": [
+      "backend-development",
+      "software-engineering"
+    ],
+    "normalized_skills": [
+      "Java",
+      "Spring Boot",
+      "SQL",
+      "REST API",
+      "Git",
+      "English",
+      "Docker",
+      "Scrum"
+    ],
+    "related_skills": [
+      "Hibernate",
+      "PostgreSQL",
+      "Kubernetes"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Axon Active Vietnam. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-14T23:00:00Z",
+    "updated_at": "2026-11-14T23:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-003",
+    "job_title": "Full-stack Developer (Node.js / React)",
+    "company_name": "Enclave",
+    "company_logo": "/logos/enclave.webp",
+    "company_size": "201-500",
+    "company_industry": "Công nghệ thông tin",
+    "company_description": "Công ty phát triển phần mềm theo mô hình Offshore Development Center (ODC), hoạt động tại Đà Nẵng từ năm 2007. Đội ngũ hơn 250 kỹ sư, mỗi kỹ sư hoàn thành chương trình Bootcamp của Enclave trước khi vào dự án.",
+    "company_address": "455 Hoàng Diệu, Hải Châu, Đà Nẵng",
+    "location": "Đà Nẵng",
+    "job_level": "Middle",
+    "job_level_code": "MIDDLE",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 25000000,
+    "salary_max": 40000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 3 năm kinh nghiệm phát triển web",
+    "experience_months": 36,
+    "education_required": "Tốt nghiệp Đại học CNTT",
+    "vacancy": 2,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2027-01-22T22:00:00Z",
+    "category": "IT / Software",
+    "subcategory": "Full-stack Development",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Đảm nhận cả frontend và backend cho nền tảng SaaS của khách hàng Mỹ trong mô hình ODC dài hạn.",
+    "job_description": "Đảm nhận cả frontend và backend cho nền tảng SaaS của khách hàng Mỹ trong mô hình ODC dài hạn.\n- Phát triển tính năng end-to-end với React và Node.js\n- Thiết kế API và mô hình dữ liệu cho tính năng mới\n- Tối ưu hiệu năng tải trang và truy vấn cơ sở dữ liệu\n- Hướng dẫn kỹ thuật cho thành viên junior\n- Tham gia ước lượng công việc và lập kế hoạch sprint\n- Đảm bảo chất lượng mã qua review và test tự động\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: 455 Hoàng Diệu, Hải Châu, Đà Nẵng\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Enclave. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Phát triển tính năng end-to-end với React và Node.js",
+      "Thiết kế API và mô hình dữ liệu cho tính năng mới",
+      "Tối ưu hiệu năng tải trang và truy vấn cơ sở dữ liệu",
+      "Hướng dẫn kỹ thuật cho thành viên junior",
+      "Tham gia ước lượng công việc và lập kế hoạch sprint",
+      "Đảm bảo chất lượng mã qua review và test tự động"
+    ],
+    "requirements": [
+      "Ba năm kinh nghiệm với JavaScript hoặc TypeScript ở cả frontend và backend",
+      "Thành thạo React và Node.js",
+      "Có kinh nghiệm MySQL hoặc PostgreSQL",
+      "Hiểu CI/CD và Docker",
+      "Tiếng Anh giao tiếp trực tiếp với khách hàng"
+    ],
+    "preferred_qualifications": [
+      "Từng làm NestJS",
+      "Có kinh nghiệm AWS"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng theo kết quả dự án",
+      "Đóng BHXH, BHYT, BHTN đầy đủ theo lương thực tế",
+      "Bảo hiểm sức khỏe cao cấp cho nhân viên",
+      "Cấp laptop và màn hình làm việc",
+      "Ngân sách đào tạo, thi chứng chỉ chuyên môn",
+      "Môi trường làm việc Agile, đồng nghiệp hỗ trợ",
+      "Xét tăng lương định kỳ hằng năm"
+    ],
+    "keywords": [
+      "fullstack",
+      "nodejs",
+      "react",
+      "typescript"
+    ],
+    "tech_stack": [
+      "React",
+      "Node.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "domain_tags": [
+      "web-development",
+      "backend-development"
+    ],
+    "normalized_skills": [
+      "React",
+      "Node.js",
+      "TypeScript",
+      "SQL",
+      "Docker",
+      "English",
+      "NestJS",
+      "AWS"
+    ],
+    "related_skills": [
+      "Next.js",
+      "Express.js",
+      "CI/CD"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Enclave. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-23T22:00:00Z",
+    "updated_at": "2026-11-23T22:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-004",
+    "job_title": "QA Tester (Manual & Automation)",
+    "company_name": "Enclave",
+    "company_logo": "/logos/enclave.webp",
+    "company_size": "201-500",
+    "company_industry": "Công nghệ thông tin",
+    "company_description": "Công ty phát triển phần mềm theo mô hình Offshore Development Center (ODC), hoạt động tại Đà Nẵng từ năm 2007. Đội ngũ hơn 250 kỹ sư, mỗi kỹ sư hoàn thành chương trình Bootcamp của Enclave trước khi vào dự án.",
+    "company_address": "455 Hoàng Diệu, Hải Châu, Đà Nẵng",
+    "location": "Đà Nẵng",
+    "job_level": "Fresher",
+    "job_level_code": "FRESHER",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 9000000,
+    "salary_max": 13000000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu, ưu tiên đã thực tập kiểm thử",
+    "experience_months": 0,
+    "education_required": "Tốt nghiệp Cao đẳng hoặc Đại học CNTT",
+    "vacancy": 4,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2026-12-18T21:00:00Z",
+    "category": "IT / Software",
+    "subcategory": "Quality Assurance",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Kiểm thử chức năng web và API, từng bước chuyển sang kiểm thử tự động sau Bootcamp nội bộ.",
+    "job_description": "Kiểm thử chức năng web và API, từng bước chuyển sang kiểm thử tự động sau Bootcamp nội bộ.\n- Phân tích yêu cầu và viết test case\n- Thực hiện kiểm thử chức năng, hồi quy cho web và API\n- Ghi nhận và theo dõi lỗi trên Jira\n- Kiểm thử API bằng Postman\n- Viết script kiểm thử tự động cơ bản với Selenium\n- Báo cáo kết quả kiểm thử cuối mỗi sprint\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: 455 Hoàng Diệu, Hải Châu, Đà Nẵng\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Enclave. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Phân tích yêu cầu và viết test case",
+      "Thực hiện kiểm thử chức năng, hồi quy cho web và API",
+      "Ghi nhận và theo dõi lỗi trên Jira",
+      "Kiểm thử API bằng Postman",
+      "Viết script kiểm thử tự động cơ bản với Selenium",
+      "Báo cáo kết quả kiểm thử cuối mỗi sprint"
+    ],
+    "requirements": [
+      "Hiểu quy trình phát triển phần mềm và các loại kiểm thử",
+      "Biết viết test case rõ ràng",
+      "Có kiến thức SQL cơ bản để kiểm tra dữ liệu",
+      "Cẩn thận, tỉ mỉ, chủ động báo cáo",
+      "Đọc hiểu tiếng Anh kỹ thuật"
+    ],
+    "preferred_qualifications": [
+      "Biết Selenium",
+      "Có chứng chỉ ISTQB Foundation"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng theo kết quả dự án",
+      "Đóng BHXH, BHYT, BHTN đầy đủ theo lương thực tế",
+      "Bảo hiểm sức khỏe cao cấp cho nhân viên",
+      "Cấp laptop và màn hình làm việc",
+      "Ngân sách đào tạo, thi chứng chỉ chuyên môn",
+      "Môi trường làm việc Agile, đồng nghiệp hỗ trợ",
+      "Xét tăng lương định kỳ hằng năm"
+    ],
+    "keywords": [
+      "tester",
+      "qa",
+      "kiểm thử",
+      "automation"
+    ],
+    "tech_stack": [
+      "Jira",
+      "Postman",
+      "Selenium"
+    ],
+    "domain_tags": [
+      "quality-assurance"
+    ],
+    "normalized_skills": [
+      "Manual Testing",
+      "SQL",
+      "Jira",
+      "Postman",
+      "English",
+      "Selenium"
+    ],
+    "related_skills": [
+      "Unit Testing",
+      "Agile"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Enclave. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-18T21:00:00Z",
+    "updated_at": "2026-11-18T21:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-005",
+    "job_title": "UI/UX Designer",
+    "company_name": "Axon Active Vietnam",
+    "company_logo": "/logos/axonactive.webp",
+    "company_size": "500+",
+    "company_industry": "Công nghệ thông tin",
+    "company_description": "Công ty phát triển phần mềm 100% vốn Thụy Sĩ, thành lập năm 2008, có văn phòng tại TP.HCM, Đà Nẵng và Cần Thơ. Làm việc theo nhóm Scrum với khách hàng châu Âu, Mỹ và Úc.",
+    "company_address": "PVcomBank Building, số 2 đường 30/4, Hải Châu, Đà Nẵng",
+    "location": "Đà Nẵng",
+    "job_level": "Junior",
+    "job_level_code": "JUNIOR",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 14000000,
+    "salary_max": 22000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 1 năm thiết kế sản phẩm số",
+    "experience_months": 12,
+    "education_required": "Đại học Thiết kế, CNTT hoặc ngành liên quan",
+    "vacancy": 1,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2026-12-23T20:00:00Z",
+    "category": "IT / Software",
+    "subcategory": "Product Design",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Thiết kế trải nghiệm cho ứng dụng web và mobile của khách hàng châu Âu, làm việc cùng nhóm Scrum.",
+    "job_description": "Thiết kế trải nghiệm cho ứng dụng web và mobile của khách hàng châu Âu, làm việc cùng nhóm Scrum.\n- Nghiên cứu người dùng và phân tích luồng sử dụng\n- Thiết kế wireframe, prototype và giao diện hoàn chỉnh trên Figma\n- Xây dựng và duy trì design system\n- Phối hợp với developer để giao diện được triển khai đúng thiết kế\n- Tham gia kiểm thử khả dụng và cải tiến thiết kế\n- Trình bày phương án thiết kế với Product Owner\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: PVcomBank Building, số 2 đường 30/4, Hải Châu, Đà Nẵng\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Axon Active Vietnam. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Nghiên cứu người dùng và phân tích luồng sử dụng",
+      "Thiết kế wireframe, prototype và giao diện hoàn chỉnh trên Figma",
+      "Xây dựng và duy trì design system",
+      "Phối hợp với developer để giao diện được triển khai đúng thiết kế",
+      "Tham gia kiểm thử khả dụng và cải tiến thiết kế",
+      "Trình bày phương án thiết kế với Product Owner"
+    ],
+    "requirements": [
+      "Thành thạo Figma",
+      "Có portfolio sản phẩm web hoặc mobile",
+      "Hiểu nguyên tắc UX, khả năng truy cập và responsive",
+      "Giao tiếp tiếng Anh tốt",
+      "Biết làm việc với developer theo Agile"
+    ],
+    "preferred_qualifications": [
+      "Biết HTML, CSS cơ bản",
+      "Có kinh nghiệm thiết kế ứng dụng di động"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng theo kết quả dự án",
+      "Đóng BHXH, BHYT, BHTN đầy đủ theo lương thực tế",
+      "Bảo hiểm sức khỏe cao cấp cho nhân viên",
+      "Cấp laptop và màn hình làm việc",
+      "Ngân sách đào tạo, thi chứng chỉ chuyên môn",
+      "Môi trường làm việc Agile, đồng nghiệp hỗ trợ",
+      "Xét tăng lương định kỳ hằng năm"
+    ],
+    "keywords": [
+      "ui/ux",
+      "figma",
+      "product design"
+    ],
+    "tech_stack": [
+      "Figma"
+    ],
+    "domain_tags": [
+      "design"
+    ],
+    "normalized_skills": [
+      "Figma",
+      "UI/UX Design",
+      "English",
+      "Communication",
+      "Mobile UI",
+      "HTML"
+    ],
+    "related_skills": [
+      "Photoshop",
+      "Illustrator"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Axon Active Vietnam. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-13T20:00:00Z",
+    "updated_at": "2026-11-13T20:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-006",
+    "job_title": "DevOps Engineer",
+    "company_name": "FPT Software Đà Nẵng",
+    "company_logo": "replace_with_official_logo_manually",
+    "company_size": "500+",
+    "company_industry": "Công nghệ thông tin",
+    "company_description": "Đơn vị thành viên của FPT Software tại miền Trung, làm việc tại khu phức hợp FPT Complex (Đà Nẵng). Cung cấp dịch vụ phát triển phần mềm, chuyển đổi số và kiểm thử cho khách hàng quốc tế. FPT Complex hiện có khoảng 8.000 nhân sự CNTT.",
+    "company_address": "Tòa nhà FPT Complex, đường Nam Kỳ Khởi Nghĩa, Đà Nẵng",
+    "location": "Đà Nẵng",
+    "job_level": "Middle",
+    "job_level_code": "MIDDLE",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 28000000,
+    "salary_max": 45000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 3 năm vận hành hệ thống",
+    "experience_months": 36,
+    "education_required": "Tốt nghiệp Đại học CNTT, Mạng máy tính",
+    "vacancy": 2,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2027-01-11T19:00:00Z",
+    "category": "IT / Software",
+    "subcategory": "DevOps / Cloud",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Xây dựng và vận hành hạ tầng cloud, pipeline CI/CD cho các dự án chuyển đổi số quy mô lớn.",
+    "job_description": "Xây dựng và vận hành hạ tầng cloud, pipeline CI/CD cho các dự án chuyển đổi số quy mô lớn.\n- Thiết kế pipeline CI/CD cho nhiều dự án\n- Vận hành cụm Kubernetes và hạ tầng AWS\n- Thiết lập giám sát, cảnh báo và quản lý log\n- Tự động hóa hạ tầng bằng script và Infrastructure as Code\n- Phối hợp với đội phát triển xử lý sự cố production\n- Đảm bảo bảo mật và sao lưu hệ thống\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Tòa nhà FPT Complex, đường Nam Kỳ Khởi Nghĩa, Đà Nẵng\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Software Đà Nẵng. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Thiết kế pipeline CI/CD cho nhiều dự án",
+      "Vận hành cụm Kubernetes và hạ tầng AWS",
+      "Thiết lập giám sát, cảnh báo và quản lý log",
+      "Tự động hóa hạ tầng bằng script và Infrastructure as Code",
+      "Phối hợp với đội phát triển xử lý sự cố production",
+      "Đảm bảo bảo mật và sao lưu hệ thống"
+    ],
+    "requirements": [
+      "Ba năm kinh nghiệm DevOps hoặc System Admin",
+      "Thành thạo Linux, Docker và Kubernetes",
+      "Có kinh nghiệm AWS hoặc cloud tương đương",
+      "Viết script Bash hoặc Python",
+      "Hiểu mạng máy tính và bảo mật cơ bản"
+    ],
+    "preferred_qualifications": [
+      "Có chứng chỉ AWS",
+      "Biết Jenkins hoặc GitLab CI"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng theo kết quả dự án",
+      "Đóng BHXH, BHYT, BHTN đầy đủ theo lương thực tế",
+      "Bảo hiểm sức khỏe cao cấp cho nhân viên",
+      "Cấp laptop và màn hình làm việc",
+      "Ngân sách đào tạo, thi chứng chỉ chuyên môn",
+      "Môi trường làm việc Agile, đồng nghiệp hỗ trợ",
+      "Xét tăng lương định kỳ hằng năm"
+    ],
+    "keywords": [
+      "devops",
+      "kubernetes",
+      "aws",
+      "ci/cd"
+    ],
+    "tech_stack": [
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "Jenkins",
+      "Linux"
+    ],
+    "domain_tags": [
+      "devops",
+      "cloud"
+    ],
+    "normalized_skills": [
+      "Linux",
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "CI/CD",
+      "Bash",
+      "Networking",
+      "Jenkins"
+    ],
+    "related_skills": [
+      "Azure",
+      "Google Cloud",
+      "Python"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Software Đà Nẵng. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-22T19:00:00Z",
+    "updated_at": "2026-11-22T19:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-007",
+    "job_title": "Data Analyst",
+    "company_name": "Thế Giới Di Động",
+    "company_logo": "/logos/thegioididong.png",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ thiết bị di động",
+    "company_description": "Chuỗi bán lẻ điện thoại, máy tính bảng, laptop và phụ kiện trên toàn quốc, vận hành website thương mại điện tử thegioididong.com, có dịch vụ bảo hành và hỗ trợ kỹ thuật tại hệ thống siêu thị.",
+    "company_address": "128 Trần Quang Khải, Phường Tân Định, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Fresher",
+    "job_level_code": "FRESHER",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 10000000,
+    "salary_max": 15000000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu, ưu tiên đã làm dự án phân tích",
+    "experience_months": 0,
+    "education_required": "Đại học CNTT, Thống kê, Kinh tế",
+    "vacancy": 2,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2027-01-16T18:00:00Z",
+    "category": "IT / Software",
+    "subcategory": "Data / BI",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Phân tích dữ liệu bán hàng của chuỗi bán lẻ để hỗ trợ quyết định về sản phẩm, giá và tồn kho.",
+    "job_description": "Phân tích dữ liệu bán hàng của chuỗi bán lẻ để hỗ trợ quyết định về sản phẩm, giá và tồn kho.\n- Truy vấn và tổng hợp dữ liệu bán hàng bằng SQL\n- Xây dựng dashboard theo dõi doanh số trên Power BI\n- Phân tích xu hướng tiêu thụ theo ngành hàng và khu vực\n- Làm sạch và chuẩn hóa dữ liệu bằng Python\n- Trình bày kết quả phân tích cho phòng kinh doanh\n- Đề xuất chỉ số theo dõi mới\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: 128 Trần Quang Khải, Phường Tân Định, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Thế Giới Di Động. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Truy vấn và tổng hợp dữ liệu bán hàng bằng SQL",
+      "Xây dựng dashboard theo dõi doanh số trên Power BI",
+      "Phân tích xu hướng tiêu thụ theo ngành hàng và khu vực",
+      "Làm sạch và chuẩn hóa dữ liệu bằng Python",
+      "Trình bày kết quả phân tích cho phòng kinh doanh",
+      "Đề xuất chỉ số theo dõi mới"
+    ],
+    "requirements": [
+      "Thành thạo SQL",
+      "Biết Excel nâng cao hoặc Power BI",
+      "Có kiến thức thống kê cơ bản",
+      "Tư duy logic, trình bày rõ ràng",
+      "Biết Python là lợi thế lớn"
+    ],
+    "preferred_qualifications": [
+      "Biết Python Pandas",
+      "Hiểu ngành bán lẻ"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng hiệu suất",
+      "Đóng BHXH, BHYT, BHTN đầy đủ",
+      "Làm việc với dữ liệu quy mô lớn",
+      "Đào tạo nghiệp vụ bán lẻ",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Xét tăng lương hằng năm"
+    ],
+    "keywords": [
+      "data analyst",
+      "sql",
+      "power bi",
+      "bán lẻ"
+    ],
+    "tech_stack": [
+      "SQL",
+      "Power BI",
+      "Python",
+      "Excel"
+    ],
+    "domain_tags": [
+      "data"
+    ],
+    "normalized_skills": [
+      "SQL",
+      "Data Analysis",
+      "Power BI",
+      "Excel",
+      "Python",
+      "Presentation"
+    ],
+    "related_skills": [
+      "Pandas",
+      "Tableau"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Thế Giới Di Động. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-17T18:00:00Z",
+    "updated_at": "2026-11-17T18:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-008",
+    "job_title": "AI Engineer (Computer Vision / LLM)",
+    "company_name": "FPT Software Đà Nẵng",
+    "company_logo": "replace_with_official_logo_manually",
+    "company_size": "500+",
+    "company_industry": "Công nghệ thông tin",
+    "company_description": "Đơn vị thành viên của FPT Software tại miền Trung, làm việc tại khu phức hợp FPT Complex (Đà Nẵng). Cung cấp dịch vụ phát triển phần mềm, chuyển đổi số và kiểm thử cho khách hàng quốc tế. FPT Complex hiện có khoảng 8.000 nhân sự CNTT.",
+    "company_address": "Tòa nhà FPT Complex, đường Nam Kỳ Khởi Nghĩa, Đà Nẵng",
+    "location": "Đà Nẵng",
+    "job_level": "Senior",
+    "job_level_code": "SENIOR",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 45000000,
+    "salary_max": 70000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 5 năm, trong đó 3 năm làm AI/ML",
+    "experience_months": 60,
+    "education_required": "Đại học hoặc Thạc sĩ CNTT, Khoa học máy tính",
+    "vacancy": 1,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2026-12-12T17:00:00Z",
+    "category": "IT / Software",
+    "subcategory": "AI / Machine Learning",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Dẫn dắt kỹ thuật cho các giải pháp AI về thị giác máy tính và mô hình ngôn ngữ lớn cho khách hàng quốc tế.",
+    "job_description": "Dẫn dắt kỹ thuật cho các giải pháp AI về thị giác máy tính và mô hình ngôn ngữ lớn cho khách hàng quốc tế.\n- Thiết kế kiến trúc giải pháp AI từ dữ liệu đến triển khai\n- Huấn luyện, đánh giá và tối ưu mô hình deep learning\n- Xây dựng pipeline đưa mô hình vào production\n- Đánh giá chất lượng mô hình bằng bộ chỉ số rõ ràng\n- Hướng dẫn kỹ sư AI junior\n- Tư vấn giải pháp cho khách hàng ở giai đoạn presales\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: Tòa nhà FPT Complex, đường Nam Kỳ Khởi Nghĩa, Đà Nẵng\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Software Đà Nẵng. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Thiết kế kiến trúc giải pháp AI từ dữ liệu đến triển khai",
+      "Huấn luyện, đánh giá và tối ưu mô hình deep learning",
+      "Xây dựng pipeline đưa mô hình vào production",
+      "Đánh giá chất lượng mô hình bằng bộ chỉ số rõ ràng",
+      "Hướng dẫn kỹ sư AI junior",
+      "Tư vấn giải pháp cho khách hàng ở giai đoạn presales"
+    ],
+    "requirements": [
+      "Năm năm kinh nghiệm phần mềm, ba năm AI/ML",
+      "Thành thạo Python và PyTorch hoặc TensorFlow",
+      "Có sản phẩm AI đã chạy production",
+      "Hiểu MLOps và Docker",
+      "Tiếng Anh thành thạo"
+    ],
+    "preferred_qualifications": [
+      "Có bài báo hoặc dự án nghiên cứu",
+      "Kinh nghiệm LLM và RAG"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng theo kết quả dự án",
+      "Đóng BHXH, BHYT, BHTN đầy đủ theo lương thực tế",
+      "Bảo hiểm sức khỏe cao cấp cho nhân viên",
+      "Cấp laptop và màn hình làm việc",
+      "Ngân sách đào tạo, thi chứng chỉ chuyên môn",
+      "Môi trường làm việc Agile, đồng nghiệp hỗ trợ",
+      "Xét tăng lương định kỳ hằng năm",
+      "Ngân sách GPU và tham dự hội nghị AI"
+    ],
+    "keywords": [
+      "ai engineer",
+      "deep learning",
+      "llm",
+      "computer vision"
+    ],
+    "tech_stack": [
+      "Python",
+      "PyTorch",
+      "Docker",
+      "FastAPI"
+    ],
+    "domain_tags": [
+      "ai",
+      "data"
+    ],
+    "normalized_skills": [
+      "Python",
+      "Deep Learning",
+      "Machine Learning",
+      "PyTorch",
+      "Docker",
+      "English",
+      "FastAPI"
+    ],
+    "related_skills": [
+      "TensorFlow",
+      "Scikit-learn",
+      "NumPy"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Software Đà Nẵng. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-12T17:00:00Z",
+    "updated_at": "2026-11-12T17:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-009",
+    "job_title": "IT Support nội bộ",
+    "company_name": "FPT Shop",
+    "company_logo": "/logos/fptshop.webp",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ thiết bị công nghệ",
+    "company_description": "Chuỗi bán lẻ điện thoại, máy tính bảng, laptop, phụ kiện và dịch vụ công nghệ thuộc Tập đoàn FPT, thành lập năm 2007, hệ thống hơn 600 cửa hàng trên toàn quốc.",
+    "company_address": "261 - 263 Khánh Hội, Phường Vĩnh Hội, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Fresher",
+    "job_level_code": "FRESHER",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 8000000,
+    "salary_max": 11000000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu",
+    "experience_months": 0,
+    "education_required": "Cao đẳng hoặc Đại học CNTT, Mạng máy tính",
+    "vacancy": 2,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2026-12-31T16:00:00Z",
+    "category": "IT / Software",
+    "subcategory": "IT Support",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Hỗ trợ kỹ thuật cho văn phòng và hệ thống cửa hàng: máy tính, mạng, phần mềm bán hàng.",
+    "job_description": "Hỗ trợ kỹ thuật cho văn phòng và hệ thống cửa hàng: máy tính, mạng, phần mềm bán hàng.\n- Cài đặt, cấu hình máy tính và phần mềm cho nhân viên\n- Xử lý sự cố mạng, máy in và thiết bị văn phòng\n- Tiếp nhận yêu cầu hỗ trợ qua hệ thống ticket\n- Hỗ trợ từ xa cho cửa hàng khi phần mềm bán hàng gặp lỗi\n- Quản lý danh mục thiết bị CNTT\n- Viết hướng dẫn xử lý lỗi thường gặp\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: 261 - 263 Khánh Hội, Phường Vĩnh Hội, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Shop. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Cài đặt, cấu hình máy tính và phần mềm cho nhân viên",
+      "Xử lý sự cố mạng, máy in và thiết bị văn phòng",
+      "Tiếp nhận yêu cầu hỗ trợ qua hệ thống ticket",
+      "Hỗ trợ từ xa cho cửa hàng khi phần mềm bán hàng gặp lỗi",
+      "Quản lý danh mục thiết bị CNTT",
+      "Viết hướng dẫn xử lý lỗi thường gặp"
+    ],
+    "requirements": [
+      "Hiểu Windows và mạng LAN cơ bản",
+      "Biết chẩn đoán lỗi phần cứng máy tính",
+      "Kỹ năng giao tiếp, giải thích dễ hiểu",
+      "Sẵn sàng hỗ trợ ngoài giờ khi có sự cố"
+    ],
+    "preferred_qualifications": [
+      "Có chứng chỉ CCNA",
+      "Biết Linux cơ bản"
+    ],
+    "benefits": [
+      "Thưởng doanh số và thưởng hiệu suất hằng tháng",
+      "Đóng BHXH, BHYT, BHTN đầy đủ sau thử việc",
+      "Phụ cấp ăn trưa, gửi xe và đồng phục",
+      "Được đào tạo sản phẩm và kỹ năng kỹ thuật bởi hãng",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Lộ trình lên trưởng nhóm kỹ thuật hoặc cửa hàng",
+      "Xét tăng lương định kỳ theo năng lực"
+    ],
+    "keywords": [
+      "it support",
+      "helpdesk",
+      "mạng",
+      "windows"
+    ],
+    "tech_stack": [
+      "Windows",
+      "Networking"
+    ],
+    "domain_tags": [
+      "it-support",
+      "hardware-support"
+    ],
+    "normalized_skills": [
+      "Technical Support",
+      "Windows",
+      "Networking",
+      "Hardware Troubleshooting",
+      "Communication",
+      "Linux"
+    ],
+    "related_skills": [
+      "Computer Hardware",
+      "Customer Service"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Shop. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-21T16:00:00Z",
+    "updated_at": "2026-11-21T16:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-010",
+    "job_title": "Thực tập sinh Backend Python",
+    "company_name": "Enclave",
+    "company_logo": "/logos/enclave.webp",
+    "company_size": "201-500",
+    "company_industry": "Công nghệ thông tin",
+    "company_description": "Công ty phát triển phần mềm theo mô hình Offshore Development Center (ODC), hoạt động tại Đà Nẵng từ năm 2007. Đội ngũ hơn 250 kỹ sư, mỗi kỹ sư hoàn thành chương trình Bootcamp của Enclave trước khi vào dự án.",
+    "company_address": "455 Hoàng Diệu, Hải Châu, Đà Nẵng",
+    "location": "Đà Nẵng",
+    "job_level": "Thực tập sinh",
+    "job_level_code": "INTERNSHIP",
+    "employment_type": "Thực tập",
+    "salary_min": 3500000,
+    "salary_max": 5000000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu",
+    "experience_months": 0,
+    "education_required": "Sinh viên năm 3, năm 4 ngành CNTT",
+    "vacancy": 4,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2027-01-05T15:00:00Z",
+    "category": "IT / Software",
+    "subcategory": "Backend Development",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Học và làm backend Python qua chương trình Bootcamp, sau đó tham gia dự án ODC thật.",
+    "job_description": "Học và làm backend Python qua chương trình Bootcamp, sau đó tham gia dự án ODC thật.\n- Hoàn thành chương trình Bootcamp backend\n- Viết API bằng FastAPI theo hướng dẫn\n- Thiết kế bảng dữ liệu và viết truy vấn SQL\n- Viết unit test cho API\n- Trình bày kết quả cuối mỗi tuần\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: 455 Hoàng Diệu, Hải Châu, Đà Nẵng\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Enclave. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Hoàn thành chương trình Bootcamp backend",
+      "Viết API bằng FastAPI theo hướng dẫn",
+      "Thiết kế bảng dữ liệu và viết truy vấn SQL",
+      "Viết unit test cho API",
+      "Trình bày kết quả cuối mỗi tuần"
+    ],
+    "requirements": [
+      "Biết Python cơ bản",
+      "Hiểu SQL và cơ sở dữ liệu quan hệ",
+      "Biết Git",
+      "Ham học hỏi, chủ động hỏi khi vướng"
+    ],
+    "preferred_qualifications": [
+      "Đã làm project dùng Flask hoặc FastAPI"
+    ],
+    "benefits": [
+      "Trợ cấp thực tập hằng tháng",
+      "Mentor hướng dẫn 1 kèm 1",
+      "Làm dự án thật cùng đội ngũ chính thức",
+      "Xác nhận thực tập cho nhà trường",
+      "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập"
+    ],
+    "keywords": [
+      "python",
+      "backend",
+      "thực tập",
+      "fastapi"
+    ],
+    "tech_stack": [
+      "Python",
+      "FastAPI",
+      "MySQL",
+      "Git"
+    ],
+    "domain_tags": [
+      "backend-development"
+    ],
+    "normalized_skills": [
+      "Python",
+      "SQL",
+      "Git",
+      "REST API",
+      "FastAPI"
+    ],
+    "related_skills": [
+      "Flask",
+      "Django",
+      "Docker"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Enclave. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-16T15:00:00Z",
+    "updated_at": "2026-11-16T15:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-011",
+    "job_title": "Senior Backend Engineer (Java)",
+    "company_name": "Axon Active Vietnam",
+    "company_logo": "/logos/axonactive.webp",
+    "company_size": "500+",
+    "company_industry": "Công nghệ thông tin",
+    "company_description": "Công ty phát triển phần mềm 100% vốn Thụy Sĩ, thành lập năm 2008, có văn phòng tại TP.HCM, Đà Nẵng và Cần Thơ. Làm việc theo nhóm Scrum với khách hàng châu Âu, Mỹ và Úc.",
+    "company_address": "PVcomBank Building, số 2 đường 30/4, Hải Châu, Đà Nẵng",
+    "location": "Đà Nẵng",
+    "job_level": "Senior",
+    "job_level_code": "SENIOR",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 40000000,
+    "salary_max": 65000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 5 năm kinh nghiệm backend",
+    "experience_months": 60,
+    "education_required": "Tốt nghiệp Đại học CNTT",
+    "vacancy": 1,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2027-01-10T14:00:00Z",
+    "category": "IT / Software",
+    "subcategory": "Backend Development",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Giữ vai trò kỹ sư chính về kiến trúc backend cho hệ thống doanh nghiệp của khách hàng Thụy Sĩ.",
+    "job_description": "Giữ vai trò kỹ sư chính về kiến trúc backend cho hệ thống doanh nghiệp của khách hàng Thụy Sĩ.\n- Thiết kế kiến trúc dịch vụ và hướng dẫn nhóm triển khai\n- Phân tích hiệu năng và xử lý điểm nghẽn hệ thống\n- Đặt chuẩn code, review và nâng chất lượng mã của nhóm\n- Làm việc trực tiếp với kiến trúc sư phía khách hàng\n- Mentor kỹ sư junior và middle\n- Tham gia phỏng vấn kỹ thuật ứng viên\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: PVcomBank Building, số 2 đường 30/4, Hải Châu, Đà Nẵng\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Axon Active Vietnam. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Thiết kế kiến trúc dịch vụ và hướng dẫn nhóm triển khai",
+      "Phân tích hiệu năng và xử lý điểm nghẽn hệ thống",
+      "Đặt chuẩn code, review và nâng chất lượng mã của nhóm",
+      "Làm việc trực tiếp với kiến trúc sư phía khách hàng",
+      "Mentor kỹ sư junior và middle",
+      "Tham gia phỏng vấn kỹ thuật ứng viên"
+    ],
+    "requirements": [
+      "Năm năm kinh nghiệm Java, Spring Boot",
+      "Hiểu sâu cơ sở dữ liệu, giao dịch và tối ưu truy vấn",
+      "Có kinh nghiệm microservices và message queue",
+      "Thành thạo Docker và CI/CD",
+      "Tiếng Anh lưu loát"
+    ],
+    "preferred_qualifications": [
+      "Có kinh nghiệm Kubernetes",
+      "Từng làm Tech Lead"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng theo kết quả dự án",
+      "Đóng BHXH, BHYT, BHTN đầy đủ theo lương thực tế",
+      "Bảo hiểm sức khỏe cao cấp cho nhân viên",
+      "Cấp laptop và màn hình làm việc",
+      "Ngân sách đào tạo, thi chứng chỉ chuyên môn",
+      "Môi trường làm việc Agile, đồng nghiệp hỗ trợ",
+      "Xét tăng lương định kỳ hằng năm",
+      "Cơ hội onsite tại châu Âu"
+    ],
+    "keywords": [
+      "senior",
+      "java",
+      "architecture",
+      "microservices"
+    ],
+    "tech_stack": [
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Docker",
+      "Kubernetes"
+    ],
+    "domain_tags": [
+      "backend-development",
+      "software-engineering"
+    ],
+    "normalized_skills": [
+      "Java",
+      "Spring Boot",
+      "SQL",
+      "Docker",
+      "CI/CD",
+      "English",
+      "Kubernetes",
+      "Leadership"
+    ],
+    "related_skills": [
+      "Hibernate",
+      "REST API",
+      "AWS"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Axon Active Vietnam. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-11T14:00:00Z",
+    "updated_at": "2026-11-11T14:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-012",
+    "job_title": "Thực tập sinh QA Automation",
+    "company_name": "FPT Software Đà Nẵng",
+    "company_logo": "replace_with_official_logo_manually",
+    "company_size": "500+",
+    "company_industry": "Công nghệ thông tin",
+    "company_description": "Đơn vị thành viên của FPT Software tại miền Trung, làm việc tại khu phức hợp FPT Complex (Đà Nẵng). Cung cấp dịch vụ phát triển phần mềm, chuyển đổi số và kiểm thử cho khách hàng quốc tế. FPT Complex hiện có khoảng 8.000 nhân sự CNTT.",
+    "company_address": "Tòa nhà FPT Complex, đường Nam Kỳ Khởi Nghĩa, Đà Nẵng",
+    "location": "Đà Nẵng",
+    "job_level": "Thực tập sinh",
+    "job_level_code": "INTERNSHIP",
+    "employment_type": "Thực tập",
+    "salary_min": 3000000,
+    "salary_max": 4500000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu",
+    "experience_months": 0,
+    "education_required": "Sinh viên năm 3, năm 4 ngành CNTT",
+    "vacancy": 4,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2026-12-20T13:00:00Z",
+    "category": "IT / Software",
+    "subcategory": "Quality Assurance",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Làm quen kiểm thử tự động cho web và API trong dự án thật cùng đội QA.",
+    "job_description": "Làm quen kiểm thử tự động cho web và API trong dự án thật cùng đội QA.\n- Viết test case theo yêu cầu dự án\n- Viết script kiểm thử tự động với Selenium\n- Kiểm thử API với Postman\n- Ghi nhận lỗi trên Jira\n- Tham gia buổi review chất lượng cuối sprint\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: Tòa nhà FPT Complex, đường Nam Kỳ Khởi Nghĩa, Đà Nẵng\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Software Đà Nẵng. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Viết test case theo yêu cầu dự án",
+      "Viết script kiểm thử tự động với Selenium",
+      "Kiểm thử API với Postman",
+      "Ghi nhận lỗi trên Jira",
+      "Tham gia buổi review chất lượng cuối sprint"
+    ],
+    "requirements": [
+      "Biết một ngôn ngữ lập trình như Java hoặc Python",
+      "Hiểu các loại kiểm thử phần mềm",
+      "Cẩn thận và có trách nhiệm"
+    ],
+    "preferred_qualifications": [
+      "Đã dùng Selenium hoặc Appium"
+    ],
+    "benefits": [
+      "Trợ cấp thực tập hằng tháng",
+      "Mentor hướng dẫn 1 kèm 1",
+      "Làm dự án thật cùng đội ngũ chính thức",
+      "Xác nhận thực tập cho nhà trường",
+      "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập"
+    ],
+    "keywords": [
+      "qa automation",
+      "selenium",
+      "thực tập"
+    ],
+    "tech_stack": [
+      "Selenium",
+      "Postman",
+      "Jira"
+    ],
+    "domain_tags": [
+      "quality-assurance"
+    ],
+    "normalized_skills": [
+      "Manual Testing",
+      "Java",
+      "Python",
+      "Selenium",
+      "Postman"
+    ],
+    "related_skills": [
+      "Appium",
+      "Unit Testing"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Software Đà Nẵng. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-20T13:00:00Z",
+    "updated_at": "2026-11-20T13:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-013",
+    "job_title": "Kỹ thuật viên sửa chữa Laptop",
+    "company_name": "Phong Vũ",
+    "company_logo": "/logos/phongvu.svg",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ máy tính, laptop",
+    "company_description": "Nhà bán lẻ máy tính, laptop, thiết bị văn phòng và gaming gear, khởi đầu từ cửa hàng máy tính năm 1997 và thành lập công ty cổ phần năm 2007, phục vụ khách hàng cá nhân và doanh nghiệp trên toàn quốc.",
+    "company_address": "Tầng 5, 117-119-121 Nguyễn Du, Phường Bến Thành, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Fresher",
+    "job_level_code": "FRESHER",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 8000000,
+    "salary_max": 12000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 6 tháng sửa chữa laptop",
+    "experience_months": 6,
+    "education_required": "Trung cấp trở lên ngành Điện tử, CNTT",
+    "vacancy": 3,
+    "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng",
+    "deadline": "2026-12-25T12:00:00Z",
+    "category": "Laptop / PC / Hardware",
+    "subcategory": "Sửa chữa Laptop",
+    "field": "Phần cứng - Thiết bị CNTT",
+    "job_summary": "Tiếp nhận, chẩn đoán và sửa chữa laptop cho khách hàng tại trung tâm bảo hành.",
+    "job_description": "Tiếp nhận, chẩn đoán và sửa chữa laptop cho khách hàng tại trung tâm bảo hành.\n- Kiểm tra tình trạng máy và báo giá sửa chữa cho khách\n- Chẩn đoán lỗi phần cứng như nguồn, màn hình, bàn phím, mainboard\n- Thay thế linh kiện và vệ sinh máy theo quy trình\n- Cài đặt hệ điều hành, driver và phần mềm cơ bản\n- Cập nhật tình trạng sửa chữa trên hệ thống\n- Bàn giao máy và hướng dẫn khách sử dụng\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Tầng 5, 117-119-121 Nguyễn Du, Phường Bến Thành, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Phong Vũ. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Kiểm tra tình trạng máy và báo giá sửa chữa cho khách",
+      "Chẩn đoán lỗi phần cứng như nguồn, màn hình, bàn phím, mainboard",
+      "Thay thế linh kiện và vệ sinh máy theo quy trình",
+      "Cài đặt hệ điều hành, driver và phần mềm cơ bản",
+      "Cập nhật tình trạng sửa chữa trên hệ thống",
+      "Bàn giao máy và hướng dẫn khách sử dụng"
+    ],
+    "requirements": [
+      "Hiểu cấu tạo laptop và linh kiện",
+      "Biết dùng đồng hồ đo và dụng cụ sửa chữa",
+      "Cài đặt Windows thành thạo",
+      "Cẩn thận, trung thực, chịu khó",
+      "Giao tiếp lịch sự với khách hàng"
+    ],
+    "preferred_qualifications": [
+      "Biết hàn linh kiện SMD",
+      "Đã làm tại cửa hàng sửa chữa"
+    ],
+    "benefits": [
+      "Thưởng doanh số và thưởng hiệu suất hằng tháng",
+      "Đóng BHXH, BHYT, BHTN đầy đủ sau thử việc",
+      "Phụ cấp ăn trưa, gửi xe và đồng phục",
+      "Được đào tạo sản phẩm và kỹ năng kỹ thuật bởi hãng",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Lộ trình lên trưởng nhóm kỹ thuật hoặc cửa hàng",
+      "Xét tăng lương định kỳ theo năng lực"
+    ],
+    "keywords": [
+      "kỹ thuật viên",
+      "sửa laptop",
+      "phần cứng"
+    ],
+    "tech_stack": [
+      "Windows",
+      "macOS"
+    ],
+    "domain_tags": [
+      "hardware-support"
+    ],
+    "normalized_skills": [
+      "Laptop Repair",
+      "Hardware Troubleshooting",
+      "Windows",
+      "Customer Service",
+      "Soldering",
+      "macOS"
+    ],
+    "related_skills": [
+      "Computer Hardware",
+      "Electronics"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Phong Vũ. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-15T12:00:00Z",
+    "updated_at": "2026-11-15T12:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-014",
+    "job_title": "Kỹ thuật viên phần cứng máy tính (lắp ráp PC)",
+    "company_name": "GEARVN",
+    "company_logo": "/logos/gearvn.svg",
+    "company_size": "201-500",
+    "company_industry": "Bán lẻ máy tính, laptop",
+    "company_description": "Thành lập năm 2015, chuyên PC lắp ráp, laptop, màn hình và gaming gear, hệ thống showroom tại TP.HCM và Hà Nội.",
+    "company_address": "78-80-82 Hoàng Hoa Thám, Phường Bảy Hiền, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Fresher",
+    "job_level_code": "FRESHER",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 8000000,
+    "salary_max": 11000000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu, đã tự lắp PC là lợi thế",
+    "experience_months": 0,
+    "education_required": "Trung cấp trở lên",
+    "vacancy": 4,
+    "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng",
+    "deadline": "2027-01-13T11:00:00Z",
+    "category": "Laptop / PC / Hardware",
+    "subcategory": "Lắp ráp & bảo trì PC",
+    "field": "Phần cứng - Thiết bị CNTT",
+    "job_summary": "Lắp ráp, kiểm tra và tối ưu PC gaming, workstation theo cấu hình khách đặt.",
+    "job_description": "Lắp ráp, kiểm tra và tối ưu PC gaming, workstation theo cấu hình khách đặt.\n- Lắp ráp PC theo cấu hình đơn hàng\n- Đi dây gọn gàng và kiểm tra nhiệt độ, hiệu năng sau lắp\n- Cài đặt hệ điều hành, driver, BIOS\n- Chạy phần mềm stress test và ghi nhận kết quả\n- Tư vấn nâng cấp linh kiện cho khách tại showroom\n- Kiểm tra máy bảo hành và đề xuất hướng xử lý\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: 78-80-82 Hoàng Hoa Thám, Phường Bảy Hiền, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của GEARVN. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Lắp ráp PC theo cấu hình đơn hàng",
+      "Đi dây gọn gàng và kiểm tra nhiệt độ, hiệu năng sau lắp",
+      "Cài đặt hệ điều hành, driver, BIOS",
+      "Chạy phần mềm stress test và ghi nhận kết quả",
+      "Tư vấn nâng cấp linh kiện cho khách tại showroom",
+      "Kiểm tra máy bảo hành và đề xuất hướng xử lý"
+    ],
+    "requirements": [
+      "Hiểu CPU, mainboard, RAM, VGA, nguồn và tương thích linh kiện",
+      "Cài đặt Windows thành thạo",
+      "Cẩn thận, ngăn nắp",
+      "Đam mê công nghệ và gaming gear"
+    ],
+    "preferred_qualifications": [
+      "Biết custom tản nhiệt nước",
+      "Đã lắp PC cho người khác"
+    ],
+    "benefits": [
+      "Thưởng doanh số và thưởng hiệu suất hằng tháng",
+      "Đóng BHXH, BHYT, BHTN đầy đủ sau thử việc",
+      "Phụ cấp ăn trưa, gửi xe và đồng phục",
+      "Được đào tạo sản phẩm và kỹ năng kỹ thuật bởi hãng",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Lộ trình lên trưởng nhóm kỹ thuật hoặc cửa hàng",
+      "Xét tăng lương định kỳ theo năng lực"
+    ],
+    "keywords": [
+      "lắp ráp pc",
+      "phần cứng",
+      "gaming"
+    ],
+    "tech_stack": [
+      "Windows"
+    ],
+    "domain_tags": [
+      "hardware-support"
+    ],
+    "normalized_skills": [
+      "Computer Hardware",
+      "Hardware Troubleshooting",
+      "Windows",
+      "Teamwork"
+    ],
+    "related_skills": [
+      "Laptop Repair"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của GEARVN. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-24T11:00:00Z",
+    "updated_at": "2026-11-24T11:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-015",
+    "job_title": "Nhân viên bảo hành Laptop",
+    "company_name": "FPT Shop",
+    "company_logo": "/logos/fptshop.webp",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ thiết bị công nghệ",
+    "company_description": "Chuỗi bán lẻ điện thoại, máy tính bảng, laptop, phụ kiện và dịch vụ công nghệ thuộc Tập đoàn FPT, thành lập năm 2007, hệ thống hơn 600 cửa hàng trên toàn quốc.",
+    "company_address": "261 - 263 Khánh Hội, Phường Vĩnh Hội, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Fresher",
+    "job_level_code": "FRESHER",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 7500000,
+    "salary_max": 10000000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu",
+    "experience_months": 0,
+    "education_required": "Cao đẳng trở lên ngành Kỹ thuật, CNTT",
+    "vacancy": 5,
+    "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng",
+    "deadline": "2027-01-18T10:00:00Z",
+    "category": "Laptop / PC / Hardware",
+    "subcategory": "Bảo hành thiết bị",
+    "field": "Phần cứng - Thiết bị CNTT",
+    "job_summary": "Tiếp nhận laptop bảo hành tại cửa hàng, kiểm tra ban đầu và phối hợp với trung tâm bảo hành hãng.",
+    "job_description": "Tiếp nhận laptop bảo hành tại cửa hàng, kiểm tra ban đầu và phối hợp với trung tâm bảo hành hãng.\n- Tiếp nhận máy bảo hành và kiểm tra lỗi ban đầu\n- Sao lưu dữ liệu cho khách theo quy định\n- Lập phiếu bảo hành và theo dõi tiến độ với hãng\n- Thông báo kết quả và bàn giao máy cho khách\n- Giải đáp chính sách bảo hành, đổi trả\n- Hỗ trợ cài đặt phần mềm cơ bản\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: 261 - 263 Khánh Hội, Phường Vĩnh Hội, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Shop. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Tiếp nhận máy bảo hành và kiểm tra lỗi ban đầu",
+      "Sao lưu dữ liệu cho khách theo quy định",
+      "Lập phiếu bảo hành và theo dõi tiến độ với hãng",
+      "Thông báo kết quả và bàn giao máy cho khách",
+      "Giải đáp chính sách bảo hành, đổi trả",
+      "Hỗ trợ cài đặt phần mềm cơ bản"
+    ],
+    "requirements": [
+      "Hiểu phần cứng laptop cơ bản",
+      "Biết Windows và macOS",
+      "Kỹ năng chăm sóc khách hàng tốt",
+      "Trung thực, cẩn thận"
+    ],
+    "preferred_qualifications": [
+      "Từng làm tại trung tâm bảo hành"
+    ],
+    "benefits": [
+      "Thưởng doanh số và thưởng hiệu suất hằng tháng",
+      "Đóng BHXH, BHYT, BHTN đầy đủ sau thử việc",
+      "Phụ cấp ăn trưa, gửi xe và đồng phục",
+      "Được đào tạo sản phẩm và kỹ năng kỹ thuật bởi hãng",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Lộ trình lên trưởng nhóm kỹ thuật hoặc cửa hàng",
+      "Xét tăng lương định kỳ theo năng lực"
+    ],
+    "keywords": [
+      "bảo hành",
+      "laptop",
+      "chăm sóc khách hàng"
+    ],
+    "tech_stack": [
+      "Windows",
+      "macOS"
+    ],
+    "domain_tags": [
+      "hardware-support",
+      "customer-facing"
+    ],
+    "normalized_skills": [
+      "Customer Service",
+      "Hardware Troubleshooting",
+      "Windows",
+      "macOS",
+      "Communication"
+    ],
+    "related_skills": [
+      "Laptop Repair",
+      "Technical Support"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Shop. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-19T10:00:00Z",
+    "updated_at": "2026-11-19T10:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-016",
+    "job_title": "IT Helpdesk",
+    "company_name": "Axon Active Vietnam",
+    "company_logo": "/logos/axonactive.webp",
+    "company_size": "500+",
+    "company_industry": "Công nghệ thông tin",
+    "company_description": "Công ty phát triển phần mềm 100% vốn Thụy Sĩ, thành lập năm 2008, có văn phòng tại TP.HCM, Đà Nẵng và Cần Thơ. Làm việc theo nhóm Scrum với khách hàng châu Âu, Mỹ và Úc.",
+    "company_address": "PVcomBank Building, số 2 đường 30/4, Hải Châu, Đà Nẵng",
+    "location": "Đà Nẵng",
+    "job_level": "Junior",
+    "job_level_code": "JUNIOR",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 12000000,
+    "salary_max": 17000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 1 năm helpdesk hoặc IT support",
+    "experience_months": 12,
+    "education_required": "Cao đẳng hoặc Đại học CNTT",
+    "vacancy": 1,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2026-12-14T09:00:00Z",
+    "category": "Laptop / PC / Hardware",
+    "subcategory": "IT Helpdesk",
+    "field": "Phần cứng - Thiết bị CNTT",
+    "job_summary": "Hỗ trợ kỹ thuật cho hơn ba trăm kỹ sư tại văn phòng Đà Nẵng, bảo đảm thiết bị và mạng luôn sẵn sàng.",
+    "job_description": "Hỗ trợ kỹ thuật cho hơn ba trăm kỹ sư tại văn phòng Đà Nẵng, bảo đảm thiết bị và mạng luôn sẵn sàng.\n- Xử lý yêu cầu hỗ trợ của nhân viên qua hệ thống ticket\n- Chuẩn bị laptop, tài khoản và quyền truy cập cho nhân viên mới\n- Quản lý thiết bị, bản quyền phần mềm\n- Hỗ trợ phòng họp trực tuyến và thiết bị hội nghị\n- Phối hợp với đội hạ tầng xử lý sự cố mạng\n- Viết tài liệu hướng dẫn bằng tiếng Anh\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: PVcomBank Building, số 2 đường 30/4, Hải Châu, Đà Nẵng\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Axon Active Vietnam. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Xử lý yêu cầu hỗ trợ của nhân viên qua hệ thống ticket",
+      "Chuẩn bị laptop, tài khoản và quyền truy cập cho nhân viên mới",
+      "Quản lý thiết bị, bản quyền phần mềm",
+      "Hỗ trợ phòng họp trực tuyến và thiết bị hội nghị",
+      "Phối hợp với đội hạ tầng xử lý sự cố mạng",
+      "Viết tài liệu hướng dẫn bằng tiếng Anh"
+    ],
+    "requirements": [
+      "Một năm kinh nghiệm helpdesk",
+      "Thành thạo Windows và macOS",
+      "Hiểu mạng LAN, Wi-Fi, VPN",
+      "Giao tiếp tiếng Anh tốt",
+      "Thái độ phục vụ chuyên nghiệp"
+    ],
+    "preferred_qualifications": [
+      "Biết Linux",
+      "Có chứng chỉ ITIL"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng theo kết quả dự án",
+      "Đóng BHXH, BHYT, BHTN đầy đủ theo lương thực tế",
+      "Bảo hiểm sức khỏe cao cấp cho nhân viên",
+      "Cấp laptop và màn hình làm việc",
+      "Ngân sách đào tạo, thi chứng chỉ chuyên môn",
+      "Môi trường làm việc Agile, đồng nghiệp hỗ trợ",
+      "Xét tăng lương định kỳ hằng năm"
+    ],
+    "keywords": [
+      "helpdesk",
+      "it support",
+      "văn phòng"
+    ],
+    "tech_stack": [
+      "Windows",
+      "macOS",
+      "Networking"
+    ],
+    "domain_tags": [
+      "it-support"
+    ],
+    "normalized_skills": [
+      "Technical Support",
+      "Windows",
+      "macOS",
+      "Networking",
+      "English",
+      "Linux"
+    ],
+    "related_skills": [
+      "Hardware Troubleshooting",
+      "Customer Service"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Axon Active Vietnam. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-14T09:00:00Z",
+    "updated_at": "2026-11-14T09:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-017",
+    "job_title": "Technical Support (PC & Gaming Gear)",
+    "company_name": "GEARVN",
+    "company_logo": "/logos/gearvn.svg",
+    "company_size": "201-500",
+    "company_industry": "Bán lẻ máy tính, laptop",
+    "company_description": "Thành lập năm 2015, chuyên PC lắp ráp, laptop, màn hình và gaming gear, hệ thống showroom tại TP.HCM và Hà Nội.",
+    "company_address": "78-80-82 Hoàng Hoa Thám, Phường Bảy Hiền, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Junior",
+    "job_level_code": "JUNIOR",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 11000000,
+    "salary_max": 16000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 1 năm hỗ trợ kỹ thuật",
+    "experience_months": 12,
+    "education_required": "Cao đẳng trở lên",
+    "vacancy": 2,
+    "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng",
+    "deadline": "2027-01-02T08:00:00Z",
+    "category": "Laptop / PC / Hardware",
+    "subcategory": "Technical Support",
+    "field": "Phần cứng - Thiết bị CNTT",
+    "job_summary": "Hỗ trợ kỹ thuật cho khách mua PC, laptop, màn hình và gaming gear qua điện thoại, chat và tại showroom.",
+    "job_description": "Hỗ trợ kỹ thuật cho khách mua PC, laptop, màn hình và gaming gear qua điện thoại, chat và tại showroom.\n- Hướng dẫn khách xử lý lỗi phần cứng và phần mềm\n- Hỗ trợ từ xa cài đặt driver và phần mềm\n- Tiếp nhận và điều phối ca bảo hành\n- Ghi nhận phản hồi sản phẩm gửi bộ phận ngành hàng\n- Xây dựng kho câu hỏi thường gặp\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: 78-80-82 Hoàng Hoa Thám, Phường Bảy Hiền, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của GEARVN. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Hướng dẫn khách xử lý lỗi phần cứng và phần mềm",
+      "Hỗ trợ từ xa cài đặt driver và phần mềm",
+      "Tiếp nhận và điều phối ca bảo hành",
+      "Ghi nhận phản hồi sản phẩm gửi bộ phận ngành hàng",
+      "Xây dựng kho câu hỏi thường gặp"
+    ],
+    "requirements": [
+      "Một năm kinh nghiệm hỗ trợ kỹ thuật",
+      "Am hiểu linh kiện PC và gaming gear",
+      "Thành thạo Windows",
+      "Giao tiếp rõ ràng, kiên nhẫn"
+    ],
+    "preferred_qualifications": [
+      "Biết macOS",
+      "Từng làm tổng đài kỹ thuật"
+    ],
+    "benefits": [
+      "Thưởng doanh số và thưởng hiệu suất hằng tháng",
+      "Đóng BHXH, BHYT, BHTN đầy đủ sau thử việc",
+      "Phụ cấp ăn trưa, gửi xe và đồng phục",
+      "Được đào tạo sản phẩm và kỹ năng kỹ thuật bởi hãng",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Lộ trình lên trưởng nhóm kỹ thuật hoặc cửa hàng",
+      "Xét tăng lương định kỳ theo năng lực"
+    ],
+    "keywords": [
+      "technical support",
+      "pc",
+      "gaming gear"
+    ],
+    "tech_stack": [
+      "Windows"
+    ],
+    "domain_tags": [
+      "it-support",
+      "hardware-support"
+    ],
+    "normalized_skills": [
+      "Technical Support",
+      "Computer Hardware",
+      "Windows",
+      "Customer Service",
+      "macOS"
+    ],
+    "related_skills": [
+      "Hardware Troubleshooting"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của GEARVN. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-23T08:00:00Z",
+    "updated_at": "2026-11-23T08:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-018",
+    "job_title": "Product Specialist Laptop",
+    "company_name": "Phong Vũ",
+    "company_logo": "/logos/phongvu.svg",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ máy tính, laptop",
+    "company_description": "Nhà bán lẻ máy tính, laptop, thiết bị văn phòng và gaming gear, khởi đầu từ cửa hàng máy tính năm 1997 và thành lập công ty cổ phần năm 2007, phục vụ khách hàng cá nhân và doanh nghiệp trên toàn quốc.",
+    "company_address": "Tầng 5, 117-119-121 Nguyễn Du, Phường Bến Thành, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Junior",
+    "job_level_code": "JUNIOR",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 12000000,
+    "salary_max": 18000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 1 năm trong ngành hàng công nghệ",
+    "experience_months": 12,
+    "education_required": "Đại học Kinh tế, CNTT hoặc liên quan",
+    "vacancy": 1,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2027-01-07T07:00:00Z",
+    "category": "Laptop / PC / Hardware",
+    "subcategory": "Product / Category",
+    "field": "Phần cứng - Thiết bị CNTT",
+    "job_summary": "Quản lý thông tin và chiến lược sản phẩm ngành hàng laptop, đào tạo kiến thức sản phẩm cho đội bán hàng.",
+    "job_description": "Quản lý thông tin và chiến lược sản phẩm ngành hàng laptop, đào tạo kiến thức sản phẩm cho đội bán hàng.\n- Theo dõi thị trường, đối thủ và xu hướng laptop\n- Xây dựng nội dung thông số, so sánh sản phẩm cho website\n- Đào tạo sản phẩm cho nhân viên bán hàng\n- Làm việc với hãng về chương trình khuyến mại\n- Phân tích doanh số theo dòng máy\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: Tầng 5, 117-119-121 Nguyễn Du, Phường Bến Thành, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Phong Vũ. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Theo dõi thị trường, đối thủ và xu hướng laptop",
+      "Xây dựng nội dung thông số, so sánh sản phẩm cho website",
+      "Đào tạo sản phẩm cho nhân viên bán hàng",
+      "Làm việc với hãng về chương trình khuyến mại",
+      "Phân tích doanh số theo dòng máy"
+    ],
+    "requirements": [
+      "Am hiểu cấu hình và phân khúc laptop",
+      "Kỹ năng thuyết trình và đào tạo",
+      "Thành thạo Excel",
+      "Giao tiếp tốt với đối tác"
+    ],
+    "preferred_qualifications": [
+      "Đọc hiểu tiếng Anh tài liệu sản phẩm"
+    ],
+    "benefits": [
+      "Thưởng doanh số và thưởng hiệu suất hằng tháng",
+      "Đóng BHXH, BHYT, BHTN đầy đủ sau thử việc",
+      "Phụ cấp ăn trưa, gửi xe và đồng phục",
+      "Được đào tạo sản phẩm và kỹ năng kỹ thuật bởi hãng",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Lộ trình lên trưởng nhóm kỹ thuật hoặc cửa hàng",
+      "Xét tăng lương định kỳ theo năng lực"
+    ],
+    "keywords": [
+      "product specialist",
+      "laptop",
+      "ngành hàng"
+    ],
+    "tech_stack": [
+      "Excel"
+    ],
+    "domain_tags": [
+      "tech-sales",
+      "hardware-support"
+    ],
+    "normalized_skills": [
+      "Computer Hardware",
+      "Presentation",
+      "Excel",
+      "Communication",
+      "English"
+    ],
+    "related_skills": [
+      "Sales",
+      "Data Analysis"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Phong Vũ. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-18T07:00:00Z",
+    "updated_at": "2026-11-18T07:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-019",
+    "job_title": "Sales Engineer thiết bị CNTT (Khách hàng doanh nghiệp)",
+    "company_name": "Phong Vũ",
+    "company_logo": "/logos/phongvu.svg",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ máy tính, laptop",
+    "company_description": "Nhà bán lẻ máy tính, laptop, thiết bị văn phòng và gaming gear, khởi đầu từ cửa hàng máy tính năm 1997 và thành lập công ty cổ phần năm 2007, phục vụ khách hàng cá nhân và doanh nghiệp trên toàn quốc.",
+    "company_address": "Tầng 5, 117-119-121 Nguyễn Du, Phường Bến Thành, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Middle",
+    "job_level_code": "MIDDLE",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 18000000,
+    "salary_max": 30000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 3 năm bán giải pháp CNTT",
+    "experience_months": 36,
+    "education_required": "Đại học CNTT, Điện tử viễn thông",
+    "vacancy": 2,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2027-01-12T06:00:00Z",
+    "category": "Laptop / PC / Hardware",
+    "subcategory": "Tech Sales B2B",
+    "field": "Phần cứng - Thiết bị CNTT",
+    "job_summary": "Tư vấn và bán giải pháp máy tính, máy chủ, thiết bị mạng cho khách hàng doanh nghiệp.",
+    "job_description": "Tư vấn và bán giải pháp máy tính, máy chủ, thiết bị mạng cho khách hàng doanh nghiệp.\n- Tìm kiếm và chăm sóc khách hàng doanh nghiệp\n- Khảo sát nhu cầu và đề xuất cấu hình phù hợp\n- Lập báo giá và hồ sơ thầu\n- Phối hợp kỹ thuật triển khai và nghiệm thu\n- Đạt chỉ tiêu doanh số theo quý\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Tầng 5, 117-119-121 Nguyễn Du, Phường Bến Thành, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Phong Vũ. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Tìm kiếm và chăm sóc khách hàng doanh nghiệp",
+      "Khảo sát nhu cầu và đề xuất cấu hình phù hợp",
+      "Lập báo giá và hồ sơ thầu",
+      "Phối hợp kỹ thuật triển khai và nghiệm thu",
+      "Đạt chỉ tiêu doanh số theo quý"
+    ],
+    "requirements": [
+      "Ba năm kinh nghiệm bán hàng thiết bị CNTT",
+      "Hiểu máy tính, máy chủ, mạng",
+      "Kỹ năng đàm phán và thuyết trình",
+      "Chủ động, chịu áp lực doanh số"
+    ],
+    "preferred_qualifications": [
+      "Có mạng lưới khách hàng doanh nghiệp"
+    ],
+    "benefits": [
+      "Thưởng doanh số và thưởng hiệu suất hằng tháng",
+      "Đóng BHXH, BHYT, BHTN đầy đủ sau thử việc",
+      "Phụ cấp ăn trưa, gửi xe và đồng phục",
+      "Được đào tạo sản phẩm và kỹ năng kỹ thuật bởi hãng",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Lộ trình lên trưởng nhóm kỹ thuật hoặc cửa hàng",
+      "Xét tăng lương định kỳ theo năng lực",
+      "Hoa hồng theo dự án"
+    ],
+    "keywords": [
+      "sales engineer",
+      "b2b",
+      "thiết bị cntt"
+    ],
+    "tech_stack": [
+      "Networking"
+    ],
+    "domain_tags": [
+      "tech-sales"
+    ],
+    "normalized_skills": [
+      "Sales",
+      "Presales",
+      "Computer Hardware",
+      "Networking",
+      "Presentation",
+      "English"
+    ],
+    "related_skills": [
+      "Technical Support",
+      "Communication"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Phong Vũ. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-13T06:00:00Z",
+    "updated_at": "2026-11-13T06:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-020",
+    "job_title": "Presales kỹ thuật máy tính",
+    "company_name": "GEARVN",
+    "company_logo": "/logos/gearvn.svg",
+    "company_size": "201-500",
+    "company_industry": "Bán lẻ máy tính, laptop",
+    "company_description": "Thành lập năm 2015, chuyên PC lắp ráp, laptop, màn hình và gaming gear, hệ thống showroom tại TP.HCM và Hà Nội.",
+    "company_address": "78-80-82 Hoàng Hoa Thám, Phường Bảy Hiền, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Middle",
+    "job_level_code": "MIDDLE",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 16000000,
+    "salary_max": 25000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 2 năm presales hoặc kỹ thuật",
+    "experience_months": 24,
+    "education_required": "Đại học CNTT, Điện tử",
+    "vacancy": 1,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2026-12-22T05:00:00Z",
+    "category": "Laptop / PC / Hardware",
+    "subcategory": "Presales",
+    "field": "Phần cứng - Thiết bị CNTT",
+    "job_summary": "Thiết kế cấu hình PC, workstation và giải pháp hiển thị cho dự án doanh nghiệp, studio, phòng game.",
+    "job_description": "Thiết kế cấu hình PC, workstation và giải pháp hiển thị cho dự án doanh nghiệp, studio, phòng game.\n- Phân tích nhu cầu và thiết kế cấu hình tối ưu chi phí\n- Demo sản phẩm và giải pháp cho khách\n- Hỗ trợ đội bán hàng làm báo giá kỹ thuật\n- Theo dõi sản phẩm mới của các hãng\n- Đào tạo kỹ thuật cho nhân viên bán hàng\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: 78-80-82 Hoàng Hoa Thám, Phường Bảy Hiền, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của GEARVN. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Phân tích nhu cầu và thiết kế cấu hình tối ưu chi phí",
+      "Demo sản phẩm và giải pháp cho khách",
+      "Hỗ trợ đội bán hàng làm báo giá kỹ thuật",
+      "Theo dõi sản phẩm mới của các hãng",
+      "Đào tạo kỹ thuật cho nhân viên bán hàng"
+    ],
+    "requirements": [
+      "Hai năm kinh nghiệm presales hoặc kỹ thuật phần cứng",
+      "Am hiểu sâu linh kiện PC và màn hình",
+      "Thuyết trình tốt",
+      "Viết tài liệu kỹ thuật rõ ràng"
+    ],
+    "preferred_qualifications": [
+      "Đọc tài liệu tiếng Anh"
+    ],
+    "benefits": [
+      "Thưởng doanh số và thưởng hiệu suất hằng tháng",
+      "Đóng BHXH, BHYT, BHTN đầy đủ sau thử việc",
+      "Phụ cấp ăn trưa, gửi xe và đồng phục",
+      "Được đào tạo sản phẩm và kỹ năng kỹ thuật bởi hãng",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Lộ trình lên trưởng nhóm kỹ thuật hoặc cửa hàng",
+      "Xét tăng lương định kỳ theo năng lực"
+    ],
+    "keywords": [
+      "presales",
+      "workstation",
+      "pc"
+    ],
+    "tech_stack": [
+      "Windows"
+    ],
+    "domain_tags": [
+      "tech-sales",
+      "hardware-support"
+    ],
+    "normalized_skills": [
+      "Presales",
+      "Computer Hardware",
+      "Presentation",
+      "Technical Support",
+      "English"
+    ],
+    "related_skills": [
+      "Sales"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của GEARVN. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-22T05:00:00Z",
+    "updated_at": "2026-11-22T05:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-021",
+    "job_title": "Kỹ thuật viên lắp ráp PC (bán thời gian)",
+    "company_name": "GEARVN",
+    "company_logo": "/logos/gearvn.svg",
+    "company_size": "201-500",
+    "company_industry": "Bán lẻ máy tính, laptop",
+    "company_description": "Thành lập năm 2015, chuyên PC lắp ráp, laptop, màn hình và gaming gear, hệ thống showroom tại TP.HCM và Hà Nội.",
+    "company_address": "78-80-82 Hoàng Hoa Thám, Phường Bảy Hiền, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Bán thời gian",
+    "job_level_code": "PART_TIME",
+    "employment_type": "Bán thời gian",
+    "salary_min": 3500000,
+    "salary_max": 5500000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu",
+    "experience_months": 0,
+    "education_required": "Sinh viên các trường Kỹ thuật, CNTT",
+    "vacancy": 4,
+    "working_time": "Ca 4 tiếng, tối thiểu 4 ca mỗi tuần",
+    "deadline": "2026-12-27T04:00:00Z",
+    "category": "Laptop / PC / Hardware",
+    "subcategory": "Lắp ráp & bảo trì PC",
+    "field": "Phần cứng - Thiết bị CNTT",
+    "job_summary": "Công việc bán thời gian phù hợp sinh viên: lắp ráp và kiểm tra PC theo đơn hàng tại kho.",
+    "job_description": "Công việc bán thời gian phù hợp sinh viên: lắp ráp và kiểm tra PC theo đơn hàng tại kho.\n- Lắp ráp PC theo phiếu cấu hình\n- Kiểm tra máy sau lắp ráp\n- Đóng gói và bàn giao cho bộ phận giao hàng\n- Giữ khu vực làm việc gọn gàng\nThời gian làm việc: Ca 4 tiếng, tối thiểu 4 ca mỗi tuần\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: 78-80-82 Hoàng Hoa Thám, Phường Bảy Hiền, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của GEARVN. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Lắp ráp PC theo phiếu cấu hình",
+      "Kiểm tra máy sau lắp ráp",
+      "Đóng gói và bàn giao cho bộ phận giao hàng",
+      "Giữ khu vực làm việc gọn gàng"
+    ],
+    "requirements": [
+      "Biết lắp ráp PC cơ bản",
+      "Cẩn thận",
+      "Đi làm đúng ca đã đăng ký"
+    ],
+    "preferred_qualifications": [
+      "Đã tự lắp PC"
+    ],
+    "benefits": [
+      "Lương theo giờ, thanh toán hằng tháng",
+      "Được đào tạo kỹ thuật",
+      "Ưu tiên tuyển chính thức sau tốt nghiệp",
+      "Giảm giá khi mua linh kiện"
+    ],
+    "keywords": [
+      "part-time",
+      "lắp ráp pc",
+      "sinh viên"
+    ],
+    "tech_stack": [],
+    "domain_tags": [
+      "hardware-support"
+    ],
+    "normalized_skills": [
+      "Computer Hardware",
+      "Teamwork"
+    ],
+    "related_skills": [
+      "Hardware Troubleshooting"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của GEARVN. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-17T04:00:00Z",
+    "updated_at": "2026-11-17T04:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-022",
+    "job_title": "Android Developer (Kotlin)",
+    "company_name": "Thế Giới Di Động",
+    "company_logo": "/logos/thegioididong.png",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ thiết bị di động",
+    "company_description": "Chuỗi bán lẻ điện thoại, máy tính bảng, laptop và phụ kiện trên toàn quốc, vận hành website thương mại điện tử thegioididong.com, có dịch vụ bảo hành và hỗ trợ kỹ thuật tại hệ thống siêu thị.",
+    "company_address": "128 Trần Quang Khải, Phường Tân Định, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Junior",
+    "job_level_code": "JUNIOR",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 15000000,
+    "salary_max": 25000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 1 năm phát triển ứng dụng Android",
+    "experience_months": 12,
+    "education_required": "Đại học CNTT",
+    "vacancy": 2,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2027-01-01T03:00:00Z",
+    "category": "Mobile / Smartphone",
+    "subcategory": "Android Development",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Phát triển ứng dụng mua sắm trên Android phục vụ hàng triệu khách hàng của chuỗi bán lẻ.",
+    "job_description": "Phát triển ứng dụng mua sắm trên Android phục vụ hàng triệu khách hàng của chuỗi bán lẻ.\n- Phát triển tính năng mới cho ứng dụng Android bằng Kotlin\n- Xây dựng giao diện với Jetpack Compose\n- Kết nối REST API và xử lý dữ liệu JSON\n- Tích hợp Firebase cho thông báo và phân tích\n- Theo dõi crash và tối ưu hiệu năng ứng dụng\n- Phối hợp với designer và tester theo sprint\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: 128 Trần Quang Khải, Phường Tân Định, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Thế Giới Di Động. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Phát triển tính năng mới cho ứng dụng Android bằng Kotlin",
+      "Xây dựng giao diện với Jetpack Compose",
+      "Kết nối REST API và xử lý dữ liệu JSON",
+      "Tích hợp Firebase cho thông báo và phân tích",
+      "Theo dõi crash và tối ưu hiệu năng ứng dụng",
+      "Phối hợp với designer và tester theo sprint"
+    ],
+    "requirements": [
+      "Một năm kinh nghiệm Android với Kotlin",
+      "Hiểu vòng đời Activity, Fragment và kiến trúc MVVM",
+      "Có kinh nghiệm REST API",
+      "Sử dụng Git thành thạo",
+      "Biết debug và đọc crash log"
+    ],
+    "preferred_qualifications": [
+      "Biết Jetpack Compose",
+      "Có ứng dụng trên Google Play"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng theo kết quả dự án",
+      "Đóng BHXH, BHYT, BHTN đầy đủ theo lương thực tế",
+      "Bảo hiểm sức khỏe cao cấp cho nhân viên",
+      "Cấp laptop và màn hình làm việc",
+      "Ngân sách đào tạo, thi chứng chỉ chuyên môn",
+      "Môi trường làm việc Agile, đồng nghiệp hỗ trợ",
+      "Xét tăng lương định kỳ hằng năm"
+    ],
+    "keywords": [
+      "android",
+      "kotlin",
+      "mobile app"
+    ],
+    "tech_stack": [
+      "Kotlin",
+      "Android Studio",
+      "Jetpack Compose",
+      "Firebase"
+    ],
+    "domain_tags": [
+      "mobile-development"
+    ],
+    "normalized_skills": [
+      "Android",
+      "Kotlin",
+      "REST API",
+      "Git",
+      "Debugging",
+      "Jetpack Compose",
+      "Firebase"
+    ],
+    "related_skills": [
+      "Java",
+      "Mobile UI",
+      "Android Studio"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Thế Giới Di Động. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-12T03:00:00Z",
+    "updated_at": "2026-11-12T03:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-023",
+    "job_title": "iOS Developer (Swift)",
+    "company_name": "Thế Giới Di Động",
+    "company_logo": "/logos/thegioididong.png",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ thiết bị di động",
+    "company_description": "Chuỗi bán lẻ điện thoại, máy tính bảng, laptop và phụ kiện trên toàn quốc, vận hành website thương mại điện tử thegioididong.com, có dịch vụ bảo hành và hỗ trợ kỹ thuật tại hệ thống siêu thị.",
+    "company_address": "128 Trần Quang Khải, Phường Tân Định, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Junior",
+    "job_level_code": "JUNIOR",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 16000000,
+    "salary_max": 26000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 1 năm phát triển ứng dụng iOS",
+    "experience_months": 12,
+    "education_required": "Đại học CNTT",
+    "vacancy": 2,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2027-01-20T02:00:00Z",
+    "category": "Mobile / Smartphone",
+    "subcategory": "iOS Development",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Phát triển ứng dụng mua sắm trên iOS, bảo đảm trải nghiệm mượt và ổn định cho khách hàng.",
+    "job_description": "Phát triển ứng dụng mua sắm trên iOS, bảo đảm trải nghiệm mượt và ổn định cho khách hàng.\n- Phát triển tính năng mới cho ứng dụng iOS bằng Swift\n- Xây dựng giao diện với UIKit (Cocoa Touch) và SwiftUI\n- Kết nối REST API và xử lý dữ liệu JSON\n- Tối ưu bộ nhớ, hiệu năng và thời gian khởi động\n- Phát hành ứng dụng lên App Store\n- Phối hợp với đội Android để thống nhất tính năng\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: 128 Trần Quang Khải, Phường Tân Định, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Thế Giới Di Động. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Phát triển tính năng mới cho ứng dụng iOS bằng Swift",
+      "Xây dựng giao diện với UIKit (Cocoa Touch) và SwiftUI",
+      "Kết nối REST API và xử lý dữ liệu JSON",
+      "Tối ưu bộ nhớ, hiệu năng và thời gian khởi động",
+      "Phát hành ứng dụng lên App Store",
+      "Phối hợp với đội Android để thống nhất tính năng"
+    ],
+    "requirements": [
+      "Một năm kinh nghiệm iOS với Swift",
+      "Thành thạo Xcode và UIKit (Cocoa Touch)",
+      "Có kinh nghiệm REST API",
+      "Sử dụng Git trong nhóm",
+      "Hiểu nguyên tắc thiết kế giao diện iOS"
+    ],
+    "preferred_qualifications": [
+      "Biết SwiftUI",
+      "Từng phát hành ứng dụng trên App Store"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng theo kết quả dự án",
+      "Đóng BHXH, BHYT, BHTN đầy đủ theo lương thực tế",
+      "Bảo hiểm sức khỏe cao cấp cho nhân viên",
+      "Cấp laptop và màn hình làm việc",
+      "Ngân sách đào tạo, thi chứng chỉ chuyên môn",
+      "Môi trường làm việc Agile, đồng nghiệp hỗ trợ",
+      "Xét tăng lương định kỳ hằng năm"
+    ],
+    "keywords": [
+      "ios",
+      "swift",
+      "mobile app"
+    ],
+    "tech_stack": [
+      "Swift",
+      "Xcode",
+      "UIKit",
+      "SwiftUI"
+    ],
+    "domain_tags": [
+      "mobile-development"
+    ],
+    "normalized_skills": [
+      "iOS",
+      "Swift",
+      "Xcode",
+      "UIKit",
+      "REST API",
+      "Git",
+      "Mobile UI",
+      "Teamwork"
+    ],
+    "related_skills": [
+      "SwiftUI",
+      "Firebase"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Thế Giới Di Động. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-21T02:00:00Z",
+    "updated_at": "2026-11-21T02:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-024",
+    "job_title": "Flutter Developer",
+    "company_name": "CellphoneS",
+    "company_logo": "/logos/cellphones.webp",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ và sửa chữa thiết bị di động",
+    "company_description": "Hệ thống bán lẻ và sửa chữa sản phẩm công nghệ gồm các công ty thành viên CellphoneS, Điện thoại vui, Smedia và chuỗi trung tâm bảo hành Apple AASP, quy mô hơn 2.000 nhân viên.",
+    "company_address": "350 - 352 Võ Văn Kiệt, Phường Cô Giang, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Fresher",
+    "job_level_code": "FRESHER",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 10000000,
+    "salary_max": 15000000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu, cần có project Flutter",
+    "experience_months": 0,
+    "education_required": "Đại học CNTT",
+    "vacancy": 2,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2026-12-16T01:00:00Z",
+    "category": "Mobile / Smartphone",
+    "subcategory": "Cross-platform Development",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Phát triển ứng dụng đa nền tảng phục vụ khách hàng và nhân viên của hệ thống bán lẻ, sửa chữa.",
+    "job_description": "Phát triển ứng dụng đa nền tảng phục vụ khách hàng và nhân viên của hệ thống bán lẻ, sửa chữa.\n- Xây dựng màn hình ứng dụng bằng Flutter\n- Kết nối REST API và quản lý trạng thái\n- Tích hợp Firebase\n- Kiểm thử trên cả Android và iOS\n- Sửa lỗi theo phản hồi người dùng\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: 350 - 352 Võ Văn Kiệt, Phường Cô Giang, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của CellphoneS. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Xây dựng màn hình ứng dụng bằng Flutter",
+      "Kết nối REST API và quản lý trạng thái",
+      "Tích hợp Firebase",
+      "Kiểm thử trên cả Android và iOS",
+      "Sửa lỗi theo phản hồi người dùng"
+    ],
+    "requirements": [
+      "Có ít nhất một project Flutter hoàn chỉnh",
+      "Hiểu Dart và lập trình hướng đối tượng",
+      "Biết REST API và JSON",
+      "Biết Git"
+    ],
+    "preferred_qualifications": [
+      "Từng làm Android hoặc iOS native"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng theo kết quả dự án",
+      "Đóng BHXH, BHYT, BHTN đầy đủ theo lương thực tế",
+      "Bảo hiểm sức khỏe cao cấp cho nhân viên",
+      "Cấp laptop và màn hình làm việc",
+      "Ngân sách đào tạo, thi chứng chỉ chuyên môn",
+      "Môi trường làm việc Agile, đồng nghiệp hỗ trợ",
+      "Xét tăng lương định kỳ hằng năm"
+    ],
+    "keywords": [
+      "flutter",
+      "dart",
+      "cross-platform"
+    ],
+    "tech_stack": [
+      "Flutter",
+      "Dart",
+      "Firebase"
+    ],
+    "domain_tags": [
+      "mobile-development"
+    ],
+    "normalized_skills": [
+      "Flutter",
+      "Dart",
+      "REST API",
+      "Git",
+      "Firebase",
+      "Mobile UI"
+    ],
+    "related_skills": [
+      "Android",
+      "iOS",
+      "React Native"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của CellphoneS. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-16T01:00:00Z",
+    "updated_at": "2026-11-16T01:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-025",
+    "job_title": "Mobile App Tester",
+    "company_name": "Enclave",
+    "company_logo": "/logos/enclave.webp",
+    "company_size": "201-500",
+    "company_industry": "Công nghệ thông tin",
+    "company_description": "Công ty phát triển phần mềm theo mô hình Offshore Development Center (ODC), hoạt động tại Đà Nẵng từ năm 2007. Đội ngũ hơn 250 kỹ sư, mỗi kỹ sư hoàn thành chương trình Bootcamp của Enclave trước khi vào dự án.",
+    "company_address": "455 Hoàng Diệu, Hải Châu, Đà Nẵng",
+    "location": "Đà Nẵng",
+    "job_level": "Fresher",
+    "job_level_code": "FRESHER",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 9000000,
+    "salary_max": 13000000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu",
+    "experience_months": 0,
+    "education_required": "Cao đẳng hoặc Đại học CNTT",
+    "vacancy": 2,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2026-12-21T00:00:00Z",
+    "category": "Mobile / Smartphone",
+    "subcategory": "Mobile Testing",
+    "field": "Công nghệ thông tin",
+    "job_summary": "Kiểm thử ứng dụng di động trên nhiều thiết bị Android và iOS cho khách hàng ODC.",
+    "job_description": "Kiểm thử ứng dụng di động trên nhiều thiết bị Android và iOS cho khách hàng ODC.\n- Viết test case cho ứng dụng di động\n- Kiểm thử trên nhiều dòng máy, phiên bản hệ điều hành\n- Ghi nhận lỗi kèm log và video trên Jira\n- Kiểm thử API bằng Postman\n- Viết script tự động cơ bản với Appium\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: 455 Hoàng Diệu, Hải Châu, Đà Nẵng\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Enclave. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Viết test case cho ứng dụng di động",
+      "Kiểm thử trên nhiều dòng máy, phiên bản hệ điều hành",
+      "Ghi nhận lỗi kèm log và video trên Jira",
+      "Kiểm thử API bằng Postman",
+      "Viết script tự động cơ bản với Appium"
+    ],
+    "requirements": [
+      "Hiểu quy trình kiểm thử phần mềm",
+      "Quen sử dụng cả Android và iOS",
+      "Tỉ mỉ, kiên nhẫn",
+      "Đọc hiểu tiếng Anh"
+    ],
+    "preferred_qualifications": [
+      "Biết Appium"
+    ],
+    "benefits": [
+      "Lương tháng 13 và thưởng theo kết quả dự án",
+      "Đóng BHXH, BHYT, BHTN đầy đủ theo lương thực tế",
+      "Bảo hiểm sức khỏe cao cấp cho nhân viên",
+      "Cấp laptop và màn hình làm việc",
+      "Ngân sách đào tạo, thi chứng chỉ chuyên môn",
+      "Môi trường làm việc Agile, đồng nghiệp hỗ trợ",
+      "Xét tăng lương định kỳ hằng năm"
+    ],
+    "keywords": [
+      "mobile tester",
+      "kiểm thử",
+      "appium"
+    ],
+    "tech_stack": [
+      "Jira",
+      "Postman",
+      "Appium"
+    ],
+    "domain_tags": [
+      "quality-assurance",
+      "mobile-development"
+    ],
+    "normalized_skills": [
+      "Mobile Testing",
+      "Manual Testing",
+      "Jira",
+      "English",
+      "Appium",
+      "Postman"
+    ],
+    "related_skills": [
+      "Android",
+      "iOS",
+      "Selenium"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Enclave. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-11T00:00:00Z",
+    "updated_at": "2026-11-11T00:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-026",
+    "job_title": "Kỹ thuật viên sửa chữa smartphone",
+    "company_name": "CellphoneS",
+    "company_logo": "/logos/cellphones.webp",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ và sửa chữa thiết bị di động",
+    "company_description": "Hệ thống bán lẻ và sửa chữa sản phẩm công nghệ gồm các công ty thành viên CellphoneS, Điện thoại vui, Smedia và chuỗi trung tâm bảo hành Apple AASP, quy mô hơn 2.000 nhân viên.",
+    "company_address": "350 - 352 Võ Văn Kiệt, Phường Cô Giang, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Fresher",
+    "job_level_code": "FRESHER",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 9000000,
+    "salary_max": 14000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 6 tháng sửa chữa điện thoại",
+    "experience_months": 6,
+    "education_required": "Trung cấp trở lên ngành Điện tử",
+    "vacancy": 4,
+    "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng",
+    "deadline": "2027-01-08T23:00:00Z",
+    "category": "Mobile / Smartphone",
+    "subcategory": "Sửa chữa điện thoại",
+    "field": "Thiết bị di động",
+    "job_summary": "Sửa chữa iPhone, Android tại hệ thống Điện thoại vui, thay màn hình, pin, camera và xử lý lỗi main.",
+    "job_description": "Sửa chữa iPhone, Android tại hệ thống Điện thoại vui, thay màn hình, pin, camera và xử lý lỗi main.\n- Chẩn đoán lỗi và báo giá sửa chữa\n- Thay màn hình, pin, camera, cổng sạc theo quy trình\n- Xử lý lỗi main ở mức cơ bản dưới hướng dẫn của trưởng nhóm\n- Kiểm tra máy sau sửa và bàn giao cho khách\n- Ghi nhận lịch sử sửa chữa trên hệ thống\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: 350 - 352 Võ Văn Kiệt, Phường Cô Giang, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của CellphoneS. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Chẩn đoán lỗi và báo giá sửa chữa",
+      "Thay màn hình, pin, camera, cổng sạc theo quy trình",
+      "Xử lý lỗi main ở mức cơ bản dưới hướng dẫn của trưởng nhóm",
+      "Kiểm tra máy sau sửa và bàn giao cho khách",
+      "Ghi nhận lịch sử sửa chữa trên hệ thống"
+    ],
+    "requirements": [
+      "Sáu tháng kinh nghiệm sửa điện thoại",
+      "Biết hàn linh kiện",
+      "Hiểu cấu tạo smartphone",
+      "Trung thực, cẩn thận"
+    ],
+    "preferred_qualifications": [
+      "Biết sửa lỗi main iPhone"
+    ],
+    "benefits": [
+      "Thưởng doanh số và thưởng hiệu suất hằng tháng",
+      "Đóng BHXH, BHYT, BHTN đầy đủ sau thử việc",
+      "Phụ cấp ăn trưa, gửi xe và đồng phục",
+      "Được đào tạo sản phẩm và kỹ năng kỹ thuật bởi hãng",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Lộ trình lên trưởng nhóm kỹ thuật hoặc cửa hàng",
+      "Xét tăng lương định kỳ theo năng lực"
+    ],
+    "keywords": [
+      "sửa điện thoại",
+      "smartphone",
+      "kỹ thuật viên"
+    ],
+    "tech_stack": [],
+    "domain_tags": [
+      "mobile-device-support"
+    ],
+    "normalized_skills": [
+      "Smartphone Repair",
+      "Soldering",
+      "Hardware Troubleshooting",
+      "Customer Service"
+    ],
+    "related_skills": [
+      "Electronics",
+      "Laptop Repair"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của CellphoneS. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-19T23:00:00Z",
+    "updated_at": "2026-11-19T23:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-027",
+    "job_title": "Thực tập sinh Kỹ thuật viên điện thoại",
+    "company_name": "Hoàng Hà Mobile",
+    "company_logo": "/logos/hoanghamobile.svg",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ thiết bị di động",
+    "company_description": "Chuỗi bán lẻ điện thoại, máy tính bảng, laptop và phụ kiện chính hãng, nhà bán lẻ ủy quyền của Apple tại Việt Nam từ năm 2020, mạng lưới hơn 100 chi nhánh trên cả nước.",
+    "company_address": "Hà Nội (trụ sở chính)",
+    "location": "Hà Nội",
+    "job_level": "Thực tập sinh",
+    "job_level_code": "INTERNSHIP",
+    "employment_type": "Thực tập",
+    "salary_min": 3000000,
+    "salary_max": 4000000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu",
+    "experience_months": 0,
+    "education_required": "Sinh viên Cao đẳng, Đại học ngành Điện tử, CNTT",
+    "vacancy": 3,
+    "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng",
+    "deadline": "2027-01-13T22:00:00Z",
+    "category": "Mobile / Smartphone",
+    "subcategory": "Sửa chữa điện thoại",
+    "field": "Thiết bị di động",
+    "job_summary": "Thực tập tại trung tâm kỹ thuật: kiểm tra máy, hỗ trợ kỹ thuật viên chính và học sửa chữa cơ bản.",
+    "job_description": "Thực tập tại trung tâm kỹ thuật: kiểm tra máy, hỗ trợ kỹ thuật viên chính và học sửa chữa cơ bản.\n- Kiểm tra tình trạng máy khi khách gửi\n- Hỗ trợ thay linh kiện đơn giản\n- Cài đặt, cập nhật phần mềm cho máy\n- Ghi phiếu tiếp nhận\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Hà Nội (trụ sở chính)\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Hoàng Hà Mobile. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Kiểm tra tình trạng máy khi khách gửi",
+      "Hỗ trợ thay linh kiện đơn giản",
+      "Cài đặt, cập nhật phần mềm cho máy",
+      "Ghi phiếu tiếp nhận"
+    ],
+    "requirements": [
+      "Có kiến thức điện tử cơ bản",
+      "Khéo tay, cẩn thận",
+      "Ham học hỏi"
+    ],
+    "preferred_qualifications": [
+      "Đã tự thay pin hoặc màn hình điện thoại"
+    ],
+    "benefits": [
+      "Trợ cấp thực tập hằng tháng",
+      "Mentor hướng dẫn 1 kèm 1",
+      "Làm dự án thật cùng đội ngũ chính thức",
+      "Xác nhận thực tập cho nhà trường",
+      "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập"
+    ],
+    "keywords": [
+      "thực tập",
+      "kỹ thuật viên",
+      "điện thoại"
+    ],
+    "tech_stack": [],
+    "domain_tags": [
+      "mobile-device-support"
+    ],
+    "normalized_skills": [
+      "Electronics",
+      "Smartphone Repair",
+      "Teamwork"
+    ],
+    "related_skills": [
+      "Soldering"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Hoàng Hà Mobile. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-14T22:00:00Z",
+    "updated_at": "2026-11-14T22:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-028",
+    "job_title": "Nhân viên hỗ trợ kỹ thuật thiết bị di động",
+    "company_name": "Thế Giới Di Động",
+    "company_logo": "/logos/thegioididong.png",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ thiết bị di động",
+    "company_description": "Chuỗi bán lẻ điện thoại, máy tính bảng, laptop và phụ kiện trên toàn quốc, vận hành website thương mại điện tử thegioididong.com, có dịch vụ bảo hành và hỗ trợ kỹ thuật tại hệ thống siêu thị.",
+    "company_address": "128 Trần Quang Khải, Phường Tân Định, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Fresher",
+    "job_level_code": "FRESHER",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 8000000,
+    "salary_max": 12000000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu",
+    "experience_months": 0,
+    "education_required": "Cao đẳng trở lên",
+    "vacancy": 6,
+    "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng",
+    "deadline": "2026-12-23T21:00:00Z",
+    "category": "Mobile / Smartphone",
+    "subcategory": "Customer Support Mobile Devices",
+    "field": "Thiết bị di động",
+    "job_summary": "Hỗ trợ khách hàng cài đặt, chuyển dữ liệu và xử lý lỗi phần mềm trên điện thoại, máy tính bảng tại siêu thị.",
+    "job_description": "Hỗ trợ khách hàng cài đặt, chuyển dữ liệu và xử lý lỗi phần mềm trên điện thoại, máy tính bảng tại siêu thị.\n- Hướng dẫn khách thiết lập máy mới và chuyển dữ liệu\n- Xử lý lỗi phần mềm thường gặp trên Android và iOS\n- Tiếp nhận máy bảo hành và giải thích chính sách\n- Tư vấn phụ kiện phù hợp\n- Ghi nhận phản hồi của khách\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: 128 Trần Quang Khải, Phường Tân Định, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Thế Giới Di Động. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Hướng dẫn khách thiết lập máy mới và chuyển dữ liệu",
+      "Xử lý lỗi phần mềm thường gặp trên Android và iOS",
+      "Tiếp nhận máy bảo hành và giải thích chính sách",
+      "Tư vấn phụ kiện phù hợp",
+      "Ghi nhận phản hồi của khách"
+    ],
+    "requirements": [
+      "Sử dụng thành thạo điện thoại Android và iPhone",
+      "Kỹ năng giao tiếp, kiên nhẫn với khách",
+      "Chịu được làm ca"
+    ],
+    "preferred_qualifications": [
+      "Đã làm bán lẻ công nghệ"
+    ],
+    "benefits": [
+      "Thưởng doanh số và thưởng hiệu suất hằng tháng",
+      "Đóng BHXH, BHYT, BHTN đầy đủ sau thử việc",
+      "Phụ cấp ăn trưa, gửi xe và đồng phục",
+      "Được đào tạo sản phẩm và kỹ năng kỹ thuật bởi hãng",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Lộ trình lên trưởng nhóm kỹ thuật hoặc cửa hàng",
+      "Xét tăng lương định kỳ theo năng lực"
+    ],
+    "keywords": [
+      "hỗ trợ kỹ thuật",
+      "điện thoại",
+      "chăm sóc khách hàng"
+    ],
+    "tech_stack": [],
+    "domain_tags": [
+      "mobile-device-support",
+      "customer-facing"
+    ],
+    "normalized_skills": [
+      "Technical Support",
+      "Customer Service",
+      "Communication",
+      "Hardware Troubleshooting"
+    ],
+    "related_skills": [
+      "Smartphone Repair",
+      "Sales"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Thế Giới Di Động. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-23T21:00:00Z",
+    "updated_at": "2026-11-23T21:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-029",
+    "job_title": "Product Specialist Mobile",
+    "company_name": "Hoàng Hà Mobile",
+    "company_logo": "/logos/hoanghamobile.svg",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ thiết bị di động",
+    "company_description": "Chuỗi bán lẻ điện thoại, máy tính bảng, laptop và phụ kiện chính hãng, nhà bán lẻ ủy quyền của Apple tại Việt Nam từ năm 2020, mạng lưới hơn 100 chi nhánh trên cả nước.",
+    "company_address": "Hà Nội (trụ sở chính)",
+    "location": "Hà Nội",
+    "job_level": "Junior",
+    "job_level_code": "JUNIOR",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 12000000,
+    "salary_max": 18000000,
+    "salary_currency": "VND",
+    "experience_required": "Từ 1 năm ngành hàng điện thoại",
+    "experience_months": 12,
+    "education_required": "Đại học Kinh tế, Marketing, CNTT",
+    "vacancy": 1,
+    "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+    "deadline": "2026-12-28T20:00:00Z",
+    "category": "Mobile / Smartphone",
+    "subcategory": "Product / Category",
+    "field": "Thiết bị di động",
+    "job_summary": "Phụ trách ngành hàng smartphone: thông tin sản phẩm, so sánh đối thủ và đào tạo đội bán hàng.",
+    "job_description": "Phụ trách ngành hàng smartphone: thông tin sản phẩm, so sánh đối thủ và đào tạo đội bán hàng.\n- Theo dõi ra mắt sản phẩm và giá thị trường\n- Viết nội dung thông số, so sánh cho website\n- Đào tạo sản phẩm cho nhân viên cửa hàng\n- Đề xuất chương trình khuyến mại cùng hãng\n- Báo cáo doanh số theo dòng máy\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: Hà Nội (trụ sở chính)\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Hoàng Hà Mobile. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Theo dõi ra mắt sản phẩm và giá thị trường",
+      "Viết nội dung thông số, so sánh cho website",
+      "Đào tạo sản phẩm cho nhân viên cửa hàng",
+      "Đề xuất chương trình khuyến mại cùng hãng",
+      "Báo cáo doanh số theo dòng máy"
+    ],
+    "requirements": [
+      "Am hiểu smartphone và hệ sinh thái Android, iOS",
+      "Thuyết trình tốt",
+      "Thành thạo Excel",
+      "Viết nội dung rõ ràng"
+    ],
+    "preferred_qualifications": [
+      "Đọc hiểu tiếng Anh"
+    ],
+    "benefits": [
+      "Thưởng doanh số và thưởng hiệu suất hằng tháng",
+      "Đóng BHXH, BHYT, BHTN đầy đủ sau thử việc",
+      "Phụ cấp ăn trưa, gửi xe và đồng phục",
+      "Được đào tạo sản phẩm và kỹ năng kỹ thuật bởi hãng",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Lộ trình lên trưởng nhóm kỹ thuật hoặc cửa hàng",
+      "Xét tăng lương định kỳ theo năng lực"
+    ],
+    "keywords": [
+      "product specialist",
+      "smartphone",
+      "ngành hàng"
+    ],
+    "tech_stack": [
+      "Excel"
+    ],
+    "domain_tags": [
+      "tech-sales",
+      "mobile-device-support"
+    ],
+    "normalized_skills": [
+      "Presentation",
+      "Excel",
+      "Communication",
+      "Sales",
+      "English"
+    ],
+    "related_skills": [
+      "Data Analysis",
+      "Content Marketing"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của Hoàng Hà Mobile. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-18T20:00:00Z",
+    "updated_at": "2026-11-18T20:00:00Z",
+    "status": "active"
+  },
+  {
+    "id": "job-030",
+    "job_title": "Sales Consultant Smartphone",
+    "company_name": "FPT Shop",
+    "company_logo": "/logos/fptshop.webp",
+    "company_size": "500+",
+    "company_industry": "Bán lẻ thiết bị công nghệ",
+    "company_description": "Chuỗi bán lẻ điện thoại, máy tính bảng, laptop, phụ kiện và dịch vụ công nghệ thuộc Tập đoàn FPT, thành lập năm 2007, hệ thống hơn 600 cửa hàng trên toàn quốc.",
+    "company_address": "261 - 263 Khánh Hội, Phường Vĩnh Hội, TP. Hồ Chí Minh",
+    "location": "TP. Hồ Chí Minh",
+    "job_level": "Fresher",
+    "job_level_code": "FRESHER",
+    "employment_type": "Toàn thời gian",
+    "salary_min": 7000000,
+    "salary_max": 12000000,
+    "salary_currency": "VND",
+    "experience_required": "Không yêu cầu",
+    "experience_months": 0,
+    "education_required": "Tốt nghiệp THPT trở lên",
+    "vacancy": 8,
+    "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng",
+    "deadline": "2027-01-02T19:00:00Z",
+    "category": "Mobile / Smartphone",
+    "subcategory": "Tư vấn bán hàng",
+    "field": "Thiết bị di động",
+    "job_summary": "Tư vấn điện thoại, máy tính bảng và phụ kiện cho khách tại cửa hàng, thu nhập theo doanh số.",
+    "job_description": "Tư vấn điện thoại, máy tính bảng và phụ kiện cho khách tại cửa hàng, thu nhập theo doanh số.\n- Đón tiếp và tìm hiểu nhu cầu khách hàng\n- Tư vấn sản phẩm, so sánh cấu hình và giá\n- Hướng dẫn trả góp và thu cũ đổi mới\n- Hỗ trợ khách kích hoạt máy\n- Trưng bày sản phẩm theo chuẩn\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày/tuần theo lịch cửa hàng\nSố lượng tuyển: 8 người\nĐịa điểm làm việc: 261 - 263 Khánh Hội, Phường Vĩnh Hội, TP. Hồ Chí Minh\nTin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Shop. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "responsibilities": [
+      "Đón tiếp và tìm hiểu nhu cầu khách hàng",
+      "Tư vấn sản phẩm, so sánh cấu hình và giá",
+      "Hướng dẫn trả góp và thu cũ đổi mới",
+      "Hỗ trợ khách kích hoạt máy",
+      "Trưng bày sản phẩm theo chuẩn"
+    ],
+    "requirements": [
+      "Yêu thích công nghệ",
+      "Giao tiếp tốt, ngoại hình gọn gàng",
+      "Chịu được áp lực doanh số"
+    ],
+    "preferred_qualifications": [
+      "Đã bán hàng điện thoại"
+    ],
+    "benefits": [
+      "Thưởng doanh số và thưởng hiệu suất hằng tháng",
+      "Đóng BHXH, BHYT, BHTN đầy đủ sau thử việc",
+      "Phụ cấp ăn trưa, gửi xe và đồng phục",
+      "Được đào tạo sản phẩm và kỹ năng kỹ thuật bởi hãng",
+      "Giảm giá khi mua sản phẩm tại hệ thống",
+      "Lộ trình lên trưởng nhóm kỹ thuật hoặc cửa hàng",
+      "Xét tăng lương định kỳ theo năng lực"
+    ],
+    "keywords": [
+      "tư vấn bán hàng",
+      "smartphone",
+      "bán lẻ"
+    ],
+    "tech_stack": [],
+    "domain_tags": [
+      "customer-facing",
+      "tech-sales"
+    ],
+    "normalized_skills": [
+      "Sales",
+      "Communication",
+      "Customer Service",
+      "Technical Support"
+    ],
+    "related_skills": [
+      "Presentation"
+    ],
+    "language": "vi",
+    "source_note": "Tin tuyển dụng mẫu phục vụ demo đồ án SS-CIP, không phải tin tuyển dụng chính thức của FPT Shop. Thông tin công ty tóm tắt từ nguồn công khai.",
+    "created_at": "2026-11-13T19:00:00Z",
+    "updated_at": "2026-11-13T19:00:00Z",
+    "status": "active"
+  }
+]

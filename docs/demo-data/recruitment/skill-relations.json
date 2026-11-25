@@ -1,0 +1,200 @@
+[
+ {
+  "skill": "Unity",
+  "related_skill": "C#",
+  "relation": "PREREQUISITE",
+  "weight": 0.4
+ },
+ {
+  "skill": "Unity",
+  "related_skill": "Mobile Development",
+  "relation": "SIMILAR",
+  "weight": 0.3
+ },
+ {
+  "skill": "Business Analysis",
+  "related_skill": "Communication",
+  "relation": "IMPLIES",
+  "weight": 0.5
+ },
+ {
+  "skill": "Embedded Systems",
+  "related_skill": "C",
+  "relation": "PREREQUISITE",
+  "weight": 0.4
+ },
+ {
+  "skill": "Embedded Systems",
+  "related_skill": "Electronics",
+  "relation": "SIMILAR",
+  "weight": 0.4
+ },
+ {
+  "skill": "Motherboard Repair",
+  "related_skill": "Hardware Troubleshooting",
+  "relation": "IMPLIES",
+  "weight": 0.8
+ },
+ {
+  "skill": "Motherboard Repair",
+  "related_skill": "Soldering",
+  "relation": "IMPLIES",
+  "weight": 0.7
+ },
+ {
+  "skill": "Motherboard Repair",
+  "related_skill": "Laptop Repair",
+  "relation": "SIMILAR",
+  "weight": 0.5
+ },
+ {
+  "skill": "Electronics",
+  "related_skill": "Motherboard Repair",
+  "relation": "PREREQUISITE",
+  "weight": 0.3
+ },
+ {
+  "skill": "Hardware Testing",
+  "related_skill": "Quality Control",
+  "relation": "SIMILAR",
+  "weight": 0.4
+ },
+ {
+  "skill": "Hardware Testing",
+  "related_skill": "Electronics",
+  "relation": "PREREQUISITE",
+  "weight": 0.3
+ },
+ {
+  "skill": "NLP",
+  "related_skill": "Machine Learning",
+  "relation": "IMPLIES",
+  "weight": 0.8
+ },
+ {
+  "skill": "NLP",
+  "related_skill": "Deep Learning",
+  "relation": "IMPLIES",
+  "weight": 0.6
+ },
+ {
+  "skill": "Computer Vision",
+  "related_skill": "Machine Learning",
+  "relation": "IMPLIES",
+  "weight": 0.8
+ },
+ {
+  "skill": "Computer Vision",
+  "related_skill": "Deep Learning",
+  "relation": "IMPLIES",
+  "weight": 0.6
+ },
+ {
+  "skill": "ETL",
+  "related_skill": "SQL",
+  "relation": "IMPLIES",
+  "weight": 0.5
+ },
+ {
+  "skill": "Apache Spark",
+  "related_skill": "ETL",
+  "relation": "IMPLIES",
+  "weight": 0.6
+ },
+ {
+  "skill": "Airflow",
+  "related_skill": "ETL",
+  "relation": "IMPLIES",
+  "weight": 0.6
+ },
+ {
+  "skill": "Penetration Testing",
+  "related_skill": "Network Security",
+  "relation": "IMPLIES",
+  "weight": 0.8
+ },
+ {
+  "skill": "SIEM",
+  "related_skill": "Network Security",
+  "relation": "IMPLIES",
+  "weight": 0.6
+ },
+ {
+  "skill": "Networking",
+  "related_skill": "Network Security",
+  "relation": "PREREQUISITE",
+  "weight": 0.3
+ },
+ {
+  "skill": "Linux",
+  "related_skill": "Network Security",
+  "relation": "PREREQUISITE",
+  "weight": 0.2
+ },
+ {
+  "skill": "Windows Server",
+  "related_skill": "Windows",
+  "relation": "IMPLIES",
+  "weight": 0.6
+ },
+ {
+  "skill": "Active Directory",
+  "related_skill": "Windows Server",
+  "relation": "IMPLIES",
+  "weight": 0.6
+ },
+ {
+  "skill": "Cisco",
+  "related_skill": "Networking",
+  "relation": "IMPLIES",
+  "weight": 0.85
+ },
+ {
+  "skill": "Terraform",
+  "related_skill": "CI/CD",
+  "relation": "SIMILAR",
+  "weight": 0.3
+ },
+ {
+  "skill": "Terraform",
+  "related_skill": "AWS",
+  "relation": "SIMILAR",
+  "weight": 0.3
+ },
+ {
+  "skill": "Database Administration",
+  "related_skill": "SQL",
+  "relation": "IMPLIES",
+  "weight": 0.8
+ },
+ {
+  "skill": "Database Administration",
+  "related_skill": "MySQL",
+  "relation": "SIMILAR",
+  "weight": 0.4
+ },
+ {
+  "skill": "Product Management",
+  "related_skill": "Business Analysis",
+  "relation": "SIMILAR",
+  "weight": 0.4
+ },
+ {
+  "skill": "CRM",
+  "related_skill": "Sales",
+  "relation": "SIMILAR",
+  "weight": 0.3
+ },
+ {
+  "skill": "Customer Success",
+  "related_skill": "Customer Service",
+  "relation": "IMPLIES",
+  "weight": 0.6
+ },
+ {
+  "skill": "Customer Success",
+  "related_skill": "Communication",
+  "relation": "IMPLIES",
+  "weight": 0.5
+ }
+]

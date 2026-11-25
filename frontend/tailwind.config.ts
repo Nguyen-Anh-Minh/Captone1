@@ -69,6 +69,15 @@ export default {
           'info-bg': '#E3EBFF', // nhãn "Đang xử lý"
           title: '#31318A', // tên việc trong thẻ việc làm
           bar: '#234088', // thanh tiến độ
+          // Tông nhận diện (DESIGN_SYSTEM §2.1): chỉ để tô ô chữ viết tắt/avatar, không mang nghĩa trạng thái.
+          'tone-blue-bg': '#D0E7FF', 'tone-blue-text': '#153178',
+          'tone-indigo-bg': '#E3EBFF', 'tone-indigo-text': '#31318A',
+          'tone-teal-bg': '#D5F2EE', 'tone-teal-text': '#1F6B62',
+          'tone-violet-bg': '#EBE3FA', 'tone-violet-text': '#4E2A84',
+          'tone-amber-bg': '#FAF4C8', 'tone-amber-text': '#7A6A0E',
+          'tone-rose-bg': '#FBE4EC', 'tone-rose-text': '#9B2C55',
+          'tone-green-bg': '#DDF1DA', 'tone-green-text': '#2F6B36',
+          'tone-orange-bg': '#FDE9D7', 'tone-orange-text': '#8A4513',
         },
       },
       fontFamily: {
@@ -80,6 +89,10 @@ export default {
         card: '16px',
         control: '10px',
       },
+      keyframes: {
+        'fade-up': { '0%': { opacity: '0', transform: 'translateY(6px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+      },
+      animation: { 'fade-up': 'fade-up 280ms ease-out both' },
       boxShadow: {
         subtle: '0 1px 3px 0 rgb(15 23 42 / 0.05), 0 1px 2px -1px rgb(15 23 42 / 0.05)',
         card: '0 4px 6px -1px rgb(15 23 42 / 0.06), 0 2px 4px -2px rgb(15 23 42 / 0.06)',

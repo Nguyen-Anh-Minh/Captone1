@@ -1,3 +1,4 @@
+import { DataSource } from 'typeorm';
 import { ApplicationsService } from '../../applications/applications.service';
 import { CvsService } from '../cvs.service';
 import { CvVersion } from '../entities/cv.entity';
@@ -12,7 +13,7 @@ describe('CvRetentionJob', () => {
   beforeEach(() => {
     cvs = { expiredVersions: jest.fn().mockResolvedValue([{ id: 'v1' }, { id: 'v2' }] as CvVersion[]), purgeVersion: jest.fn() };
     applications = { cvVersionsStillNeeded: jest.fn().mockResolvedValue(new Set(['v2'])) };
-    job = new CvRetentionJob(cvs as unknown as CvsService, applications as unknown as ApplicationsService);
+    job = new CvRetentionJob(cvs as unknown as CvsService, applications as unknown as ApplicationsService, {} as DataSource);
   });
 
   afterEach(() => { delete process.env.CV_RETENTION_DAYS; });

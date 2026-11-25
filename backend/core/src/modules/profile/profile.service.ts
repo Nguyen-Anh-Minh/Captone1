@@ -1,5 +1,6 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { randomBytes } from 'crypto';
 import { DataSource, Repository } from 'typeorm';
 import { SkillsService } from '../skills/skills.service';
 import { UpdateProfileDto } from './dto/update-profile.dto';
@@ -18,6 +19,8 @@ export interface CurrentCvSkills {
   /** Parsed CV version the profile skills were synced from; null = no analysed CV. */
   cvVersionId: string | null;
   skills: Map<number, ProfileSkillFact & { skillName: string }>;
+  /** The profile's "Lĩnh vực" (student's choice); the roadmap falls back to its sector when the CV shows none (ADR-0008). */
+  profileField?: string | null;
 }
 
 @Injectable()
@@ -42,6 +45,37 @@ export class ProfileService {
       years: r.years, sourceCvVersionId: r.sourceCvVersionId,
     }));
     return { ...profile, skills };
+  }
+
+  /** Talent search pool: students who opted in and have an analysed CV. */
+  async discoverable(limit = 300): Promise<{ studentId: string; cvVersionId: string }[]> {
+    const rows = await this.profiles.createQueryBuilder('p')
+      .select(['p.userId', 'p.cvSourceVersionId'])
+      .where('p.discoverable = 1 AND p.cvSourceVersionId IS NOT NULL')
+      .orderBy('p.discoverableAt', 'DESC').take(limit).getMany();
+    return rows.map((r) => ({ studentId: r.userId, cvVersionId: r.cvSourceVersionId as string }));
+  }
+
+  async setDiscoverable(userId: string, on: boolean) {
+    await this.profiles.update({ userId }, { discoverable: on, discoverableAt: on ? new Date() : null });
+    return { discoverable: on };
+  }
+
+  /** Turns the public competency profile on (new random link) or off (link dies). */
+  async setPublic(userId: string, on: boolean): Promise<{ enabled: boolean; slug: string | null }> {
+    const slug = on ? randomBytes(12).toString('base64url') : null;
+    await this.profiles.update({ userId }, { publicSlug: slug, publicSince: on ? new Date() : null });
+    return { enabled: on, slug };
+  }
+
+  async publicSetting(userId: string): Promise<{ enabled: boolean; slug: string | null }> {
+    const p = await this.profiles.findOne({ where: { userId }, select: ['userId', 'publicSlug'] });
+    return { enabled: Boolean(p?.publicSlug), slug: p?.publicSlug ?? null };
+  }
+
+  /** Owner of a public profile link, or null when the link is unknown or was turned off. */
+  async findByPublicSlug(slug: string): Promise<StudentProfile | null> {
+    return this.profiles.findOneBy({ publicSlug: slug });
   }
 
   async update(userId: string, dto: UpdateProfileDto) {
@@ -152,7 +186,8 @@ export class ProfileService {
   async currentCvSkills(userId: string): Promise<CurrentCvSkills> {
     const profile = await this.profiles.findOneBy({ userId });
     const cvVersionId = profile?.cvSourceVersionId ?? null;
-    if (!cvVersionId) return { cvVersionId: null, skills: new Map() };
+    const profileField = profile?.field ?? null;
+    if (!cvVersionId) return { cvVersionId: null, skills: new Map(), profileField };
     const rows = await this.studentSkills.find({
       where: { studentId: userId, sourceCvVersionId: cvVersionId },
       relations: { skill: true },
@@ -160,6 +195,7 @@ export class ProfileService {
     });
     return {
       cvVersionId,
+      profileField,
       skills: new Map(rows.map((r) => [r.skillId, {
         skillName: r.skill.canonicalName, proficiency: r.proficiency, proficiencySource: r.proficiencySource, fromCv: true,
       }])),

@@ -68,7 +68,7 @@ describe('ProfileService', () => {
 
   it('without an analysed CV there are no current skills', async () => {
     profiles.findOneBy.mockResolvedValue({ userId: 'u1', cvSourceVersionId: null } as StudentProfile);
-    expect(await service.currentCvSkills('u1')).toEqual({ cvVersionId: null, skills: new Map() });
+    expect(await service.currentCvSkills('u1')).toEqual({ cvVersionId: null, skills: new Map(), profileField: null });
     expect(studentSkills.find).not.toHaveBeenCalled();
   });
 

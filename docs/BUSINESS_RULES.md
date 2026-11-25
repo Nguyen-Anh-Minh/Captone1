@@ -22,7 +22,7 @@ stateDiagram-v2
   PARSING --> FAILED
 ```
 - Bắt buộc consent AI (`ai_consent_at`) trước upload, thiếu → **428**.
-- Chỉ PDF/DOCX (kiểm tra mimetype + magic bytes) → sai **415**; > 5 MB → **413**.
+- Chỉ PDF, DOCX hoặc ảnh JPG/PNG (kiểm tra mimetype + đuôi file + magic bytes, phải khớp nhau) → sai **415**, thông báo nói rõ loại thật của tệp theo magic bytes (vd. "thực chất là ảnh JPG nhưng đặt đuôi .pdf", hoặc ảnh WEBP/AVIF/HEIC/GIF/BMP chưa hỗ trợ → hướng dẫn lưu lại PNG); > 10 MB → **413** (nâng từ 5 MB ngày 2026-11-26). Ảnh và PDF scan được đọc bằng OCR trong AI service (ADR-0007).
 - Mỗi lần upload tạo version mới (`versionNo` tăng), lưu file + version + outbox trong 1 transaction.
 - Chỉ chủ CV xem được; file chỉ qua signed URL 5 phút.
 - Mỗi sinh viên có tối đa một CV đang hoạt động. Upload file mới tạo version mới trong CV đó; không tạo CV container thứ hai. Backend tuần tự hóa thao tác tạo theo account và trả `409` nếu đã tồn tại CV hoạt động.
@@ -40,7 +40,7 @@ stateDiagram-v2
 - Tải lại đúng file cũ (cùng SHA-256, cùng sinh viên) → dùng lại kết quả đọc, không đọc lại / không gọi AI. Không bao giờ dùng chéo giữa sinh viên.
 - Mỗi link tải CV được ghi `cv_access_logs` (ai, vai trò, đơn nào); sinh viên xem được nhà tuyển dụng nào đã mở CV.
 - Thời hạn lưu: CV đã xoá quá `CV_RETENTION_DAYS` (mặc định 90) ngày → xoá file và văn bản trích (giữ dòng phiên bản cho lịch sử đơn), **trừ khi** còn đơn ứng tuyển dùng phiên bản đó chưa kết thúc hoặc thay đổi trong 90 ngày.
-- File: PDF đọc tối đa `CV_MAX_PDF_PAGES` (10) trang; PDF khoá mật khẩu/hỏng → `FAILED` với lý do rõ; DOCX phải đúng cấu trúc Word (xem FEATURE_MAP).
+- File: PDF đọc tối đa `CV_MAX_PDF_PAGES` (10) trang; PDF khoá mật khẩu/hỏng → `FAILED` với lý do rõ; DOCX phải đúng cấu trúc Word (xem FEATURE_MAP). Ảnh JPG/PNG và PDF không có lớp chữ → OCR Tesseract (`vie+eng`, tối đa `CV_OCR_MAX_PAGES` = 3 trang); đọc được dưới 200 ký tự → `FAILED` kèm hướng dẫn chụp lại. Ảnh không bao giờ gửi cho LLM.
 
 ## 2b. Trình độ kỹ năng & đánh giá (module competency)
 Bốn loại dữ liệu tách riêng, không suy ra lẫn nhau:
@@ -77,6 +77,15 @@ stateDiagram-v2
 - Admin chỉ duyệt được job `PENDING` (khác → 422).
 - Sửa job `PUBLISHED` mà nội dung đổi (`contentHash`) → phát `job.updated`. Có phải duyệt lại không: **OPEN_DECISIONS §5 (D-1)**.
 - `salaryMin ≤ salaryMax` (422). Chỉ công ty sở hữu mới sửa/đóng (403).
+- Cấp bậc (`job_type`): `INTERNSHIP | FRESHER | PART_TIME | JUNIOR | MIDDLE | SENIOR` (JUNIOR/MIDDLE/SENIOR thêm 2026-11-25, migration 0022). Nguồn chuẩn: `JOB_TYPES` trong `jobs/domain/job-rules.ts`.
+
+## 3a. Nhóm ngành (ADR-0008, 2026-11-26)
+- 10 nhóm ngành; nguồn chuẩn `SECTORS` trong `jobs/domain/sectors.ts`. Ngành (`field`) của tin thuộc một nhóm qua bảng `job_field_sectors`; ngành không có trong bảng là một nhóm riêng.
+- Mỗi kỹ năng có `sector` (NULL = dùng cho mọi ngành, không quyết định ngành của CV).
+- **Ngành của CV** = nhóm nhiều kỹ năng nhất trong CV, cộng mọi nhóm chiếm ≥ 30 % số kỹ năng chuyên ngành. CV không có kỹ năng chuyên ngành → nhóm của "Lĩnh vực" trong hồ sơ. Không có cả hai → không gợi ý việc, không lập lộ trình theo tin đang mở (báo cho sinh viên lý do).
+- CV là bằng chứng: hồ sơ ghi "Công nghệ thông tin" nhưng CV là bác sĩ → gợi ý việc ngành Y tế - Dược.
+- "Việc phù hợp với bạn", lộ trình học (khi chưa chọn việc cụ thể) và ngữ cảnh Trợ lý AI chỉ dùng tin cùng ngành. % phù hợp vẫn là điểm OKF, không cộng/trừ theo ngành.
+- Mục trong phần Kỹ năng của CV mà từ điển chưa có: hiện nguyên văn ở hồ sơ, không dùng để tính % phù hợp.
 
 ## 4. Company
 `verification_status`: `PENDING → VERIFIED | REJECTED`. Công ty được tạo `PENDING` lúc nhà tuyển dụng đăng ký. Hai cách duyệt, cùng kết quả: Admin `APPROVE` tài khoản (`PATCH /admin/users/:id/status`) hoặc `APPROVE` công ty (`PATCH /admin/companies/:id/verification`) → công ty `VERIFIED` (`verified_at`) và tài khoản chủ `ACTIVE`. `REJECT` công ty → `REJECTED`, tài khoản chủ giữ `PENDING` (không đăng nhập được) — xem OPEN_DECISIONS §11. Chỉ duyệt công ty `PENDING` (422). Trang chủ chỉ hiện công ty `VERIFIED`.
@@ -156,3 +165,8 @@ Tạo từ sự kiện (cv.parsed, application.status_changed, account status...
 | `canScheduleInterview(app)` | `app.status === 'INTERVIEW'` |
 | `canReschedule(i)` / `canCancel(i)` | `i.status` ∈ `SCHEDULED | RESCHEDULED` |
 | `canComplete(i)` | đang hoạt động và `scheduledAt ≤ now` |
+
+## Tìm ứng viên (Verified Hiring trụ 3)
+- SV chỉ xuất hiện khi tự bật "Cho phép nhà tuyển dụng tìm thấy" (đồng ý, Luật 91/2025/QH15); tắt thì biến mất ngay khỏi kết quả.
+- NTD chỉ thấy mã ẩn danh theo từng tin, điểm OKF, độ tin cậy, kỹ năng khớp/thiếu. Danh tính hiện khi lời mời `ACCEPTED` hoặc SV đã ứng tuyển tin đó.
+- Lời mời: `PENDING → ACCEPTED | DECLINED`, trả lời một lần; chỉ mời vào tin `PUBLISHED`; một lời mời cho mỗi (tin, SV).

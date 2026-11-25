@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
+import { DataSource } from 'typeorm';
 import { ApplicationsService } from '../../applications/applications.service';
 import { CvsService } from '../cvs.service';
 
@@ -18,15 +19,26 @@ export const retentionDays = () => {
 export class CvRetentionJob {
   private readonly log = new Logger(CvRetentionJob.name);
 
-  constructor(private readonly cvs: CvsService, private readonly applications: ApplicationsService) {}
+  constructor(private readonly cvs: CvsService, private readonly applications: ApplicationsService, private readonly ds: DataSource) {}
 
   @Cron('0 20 * * *') // 03:00 Asia/Ho_Chi_Minh (20:00 UTC)
   async nightly() {
+    // One Core instance runs the job: MySQL named lock on a dedicated connection, released at the end.
+    const runner = this.ds.createQueryRunner();
     try {
-      const purged = await this.run();
-      if (purged) this.log.log(`Retention: deleted the files of ${purged} expired CV version(s)`);
+      await runner.connect();
+      const [{ got }] = await runner.query(`SELECT GET_LOCK('sscip.cv-retention', 0) AS got`);
+      if (Number(got) !== 1) return;
+      try {
+        const purged = await this.run();
+        if (purged) this.log.log(`Retention: deleted the files of ${purged} expired CV version(s)`);
+      } finally {
+        await runner.query(`SELECT RELEASE_LOCK('sscip.cv-retention')`);
+      }
     } catch (e) {
       this.log.warn(`Retention run failed, retried tomorrow: ${(e as Error).message}`);
+    } finally {
+      await runner.release();
     }
   }
 

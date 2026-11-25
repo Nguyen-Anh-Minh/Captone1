@@ -1,0 +1,5083 @@
+[
+ {
+  "external_id": "SSCIP-DEMO-0251",
+  "title": "Thực tập sinh AI",
+  "company_reference": "tiki",
+  "company_name": "Tiki",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://tiki.vn",
+  "company_website": "https://tiki.vn",
+  "industry": "Thương mại điện tử",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "AI / Machine Learning",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 4000000,
+  "salary_max": 6000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 6,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "Tiki tuyển Thực tập sinh AI cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Tiki tuyển Thực tập sinh AI cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh.\n- Huấn luyện mô hình thử nghiệm theo hướng dẫn\n- Trình bày kết quả hằng tuần\n- Đọc và tóm tắt bài báo liên quan\n- Viết báo cáo thí nghiệm\n- Tham gia gán nhãn và làm sạch dữ liệu\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Huấn luyện mô hình thử nghiệm theo hướng dẫn",
+   "Trình bày kết quả hằng tuần",
+   "Đọc và tóm tắt bài báo liên quan",
+   "Viết báo cáo thí nghiệm",
+   "Tham gia gán nhãn và làm sạch dữ liệu",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Python (level 1/5)",
+   "Có kiến thức cơ bản về Machine Learning (level 1/5)",
+   "Có nền tảng toán và Python",
+   "Chủ động tìm hiểu tài liệu mới"
+  ],
+  "preferred_qualifications": [
+   "Đã làm đồ án học máy",
+   "Biết thêm Deep Learning",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 1
+   },
+   {
+    "skill": "Machine Learning",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Deep Learning",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "Machine Learning",
+   "Deep Learning",
+   "English"
+  ],
+  "domain_tags": [
+   "ai"
+  ],
+  "keywords": [
+   "thực tập",
+   "ai"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-18T06:00:00Z",
+  "deadline": "2027-01-02T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "aiintern",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0252",
+  "title": "Thực tập sinh Data Analyst",
+  "company_reference": "hoangha",
+  "company_name": "Hoàng Hà Mobile",
+  "company_logo_path": "/logos/hoanghamobile.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://hoanghamobile.com",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Data / BI",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 4500000,
+  "salary_max": 7000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "Hoàng Hà Mobile tuyển Thực tập sinh Data Analyst cho nhóm Data / BI, làm việc tại Hà Nội.",
+  "description": "Hoàng Hà Mobile tuyển Thực tập sinh Data Analyst cho nhóm Data / BI, làm việc tại Hà Nội.\n- Làm sạch dữ liệu bằng bảng tính\n- Hỗ trợ tổng hợp số liệu báo cáo\n- Học xây dựng dashboard\n- Kiểm tra số liệu trước khi gửi\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Làm sạch dữ liệu bằng bảng tính",
+   "Hỗ trợ tổng hợp số liệu báo cáo",
+   "Học xây dựng dashboard",
+   "Kiểm tra số liệu trước khi gửi",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về SQL (level 1/5)",
+   "Có kiến thức cơ bản về Excel (level 1/5)",
+   "Cẩn thận với số liệu",
+   "Chủ động tìm hiểu tài liệu mới"
+  ],
+  "preferred_qualifications": [
+   "Biết Power BI",
+   "Biết thêm Power BI",
+   "Biết thêm Python"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "SQL",
+    "min_level": 1
+   },
+   {
+    "skill": "Excel",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Power BI",
+    "min_level": 1
+   },
+   {
+    "skill": "Python",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "SQL",
+   "Excel",
+   "Power BI",
+   "Python",
+   "English"
+  ],
+  "domain_tags": [
+   "data"
+  ],
+  "keywords": [
+   "thực tập",
+   "data"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-06T06:00:00Z",
+  "deadline": "2027-01-05T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "daintern",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0253",
+  "title": "Thực tập sinh Information Security",
+  "company_reference": "momo",
+  "company_name": "MoMo",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://momo.vn",
+  "company_website": "https://momo.vn",
+  "industry": "Công nghệ tài chính",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Cybersecurity",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 4000000,
+  "salary_max": 6000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 4,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "MoMo tuyển Thực tập sinh Information Security cho nhóm Cybersecurity, làm việc tại TP. Hồ Chí Minh.",
+  "description": "MoMo tuyển Thực tập sinh Information Security cho nhóm Cybersecurity, làm việc tại TP. Hồ Chí Minh.\n- Hỗ trợ giám sát cảnh báo an ninh\n- Học quy trình xử lý sự cố\n- Tham gia rà soát cấu hình hệ thống\n- Viết tài liệu nhận thức an ninh\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Hỗ trợ giám sát cảnh báo an ninh",
+   "Học quy trình xử lý sự cố",
+   "Tham gia rà soát cấu hình hệ thống",
+   "Viết tài liệu nhận thức an ninh",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Có kiến thức cơ bản về Linux (level 1/5)",
+   "Có kiến thức mạng máy tính",
+   "Cẩn thận với dữ liệu"
+  ],
+  "preferred_qualifications": [
+   "Từng chơi CTF",
+   "Biết thêm Network Security",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "Linux",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Network Security",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Networking",
+   "Linux",
+   "Network Security",
+   "English"
+  ],
+  "domain_tags": [
+   "cybersecurity"
+  ],
+  "keywords": [
+   "thực tập",
+   "an ninh mạng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-07T06:00:00Z",
+  "deadline": "2026-12-07T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "secintern",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0254",
+  "title": "Junior AI Engineer",
+  "company_reference": "nashtech",
+  "company_name": "NashTech",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://nashtechglobal.com",
+  "company_website": "https://nashtechglobal.com",
+  "industry": "Công nghệ thông tin",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "AI / Machine Learning",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 16500000,
+  "salary_max": 27500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "NashTech tuyển Junior AI Engineer cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh.",
+  "description": "NashTech tuyển Junior AI Engineer cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh.\n- Chuẩn bị dữ liệu huấn luyện và bộ đánh giá\n- Xây dựng API phục vụ mô hình\n- Tối ưu mô hình về độ chính xác và tốc độ\n- Xây dựng và đưa mô hình AI vào sản phẩm\n- Theo dõi chất lượng mô hình sau triển khai\n- Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Chuẩn bị dữ liệu huấn luyện và bộ đánh giá",
+   "Xây dựng API phục vụ mô hình",
+   "Tối ưu mô hình về độ chính xác và tốc độ",
+   "Xây dựng và đưa mô hình AI vào sản phẩm",
+   "Theo dõi chất lượng mô hình sau triển khai",
+   "Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Python (level 2/5)",
+   "Có kinh nghiệm thực tế về Machine Learning (level 2/5)",
+   "Có kinh nghiệm thực tế về Deep Learning (level 2/5)",
+   "Hiểu nền tảng toán cho học máy",
+   "Cẩn thận với dữ liệu"
+  ],
+  "preferred_qualifications": [
+   "Có bài báo hoặc dự án nghiên cứu",
+   "Biết thêm PyTorch",
+   "Biết thêm Docker"
+  ],
+  "benefits": [
+   "Thời gian học tập trong giờ làm",
+   "Lương tháng 13 và thưởng hiệu suất",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "Machine Learning",
+    "min_level": 2
+   },
+   {
+    "skill": "Deep Learning",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "PyTorch",
+    "min_level": 2
+   },
+   {
+    "skill": "Docker",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "Machine Learning",
+   "Deep Learning",
+   "PyTorch",
+   "Docker",
+   "English"
+  ],
+  "domain_tags": [
+   "ai"
+  ],
+  "keywords": [
+   "ai engineer"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-23T01:00:00Z",
+  "deadline": "2026-12-23T01:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "aieng",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0255",
+  "title": "Junior Machine Learning Engineer",
+  "company_reference": "dek",
+  "company_name": "DEK Technologies",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://dektech.com.au",
+  "company_website": "https://dektech.com.au",
+  "industry": "Công nghệ thông tin",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "AI / Machine Learning",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Hybrid",
+  "salary_min": 16000000,
+  "salary_max": 27500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "DEK Technologies tuyển Junior Machine Learning Engineer cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh (hybrid).",
+  "description": "DEK Technologies tuyển Junior Machine Learning Engineer cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh (hybrid).\n- Thiết kế đặc trưng từ dữ liệu sản phẩm\n- Thử nghiệm A/B cho mô hình mới\n- Xây dựng pipeline huấn luyện và đánh giá mô hình\n- Đóng gói mô hình để triển khai\n- Thiết lập giám sát độ lệch dữ liệu\n- Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Thiết kế đặc trưng từ dữ liệu sản phẩm",
+   "Thử nghiệm A/B cho mô hình mới",
+   "Xây dựng pipeline huấn luyện và đánh giá mô hình",
+   "Đóng gói mô hình để triển khai",
+   "Thiết lập giám sát độ lệch dữ liệu",
+   "Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Python (level 2/5)",
+   "Có kinh nghiệm thực tế về Machine Learning (level 2/5)",
+   "Có kinh nghiệm thực tế về Scikit-learn (level 2/5)",
+   "Hiểu các thuật toán học máy cổ điển",
+   "Cẩn thận với dữ liệu"
+  ],
+  "preferred_qualifications": [
+   "Biết MLflow",
+   "Biết thêm Docker",
+   "Biết thêm SQL"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Bảo hiểm sức khỏe",
+   "Thời gian học tập trong giờ làm",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "Machine Learning",
+    "min_level": 2
+   },
+   {
+    "skill": "Scikit-learn",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Docker",
+    "min_level": 2
+   },
+   {
+    "skill": "SQL",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "Machine Learning",
+   "Scikit-learn",
+   "Docker",
+   "SQL",
+   "English"
+  ],
+  "domain_tags": [
+   "ai"
+  ],
+  "keywords": [
+   "machine learning"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-24T01:00:00Z",
+  "deadline": "2026-12-24T01:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mleng",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0256",
+  "title": "Junior NLP Engineer",
+  "company_reference": "kms",
+  "company_name": "KMS Technology",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://kms-technology.com",
+  "company_website": "https://kms-technology.com",
+  "industry": "Công nghệ thông tin",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "AI / Machine Learning",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 17000000,
+  "salary_max": 28000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "KMS Technology tuyển Junior NLP Engineer cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh.",
+  "description": "KMS Technology tuyển Junior NLP Engineer cho nhóm AI / Machine Learning, làm việc tại TP. Hồ Chí Minh.\n- Tối ưu chi phí suy luận\n- Xây dựng mô hình xử lý ngôn ngữ tiếng Việt\n- Thiết kế hệ thống truy xuất và trả lời câu hỏi\n- Xây dựng bộ dữ liệu gán nhãn\n- Đánh giá mô hình ngôn ngữ trên bộ dữ liệu nội bộ\n- Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tối ưu chi phí suy luận",
+   "Xây dựng mô hình xử lý ngôn ngữ tiếng Việt",
+   "Thiết kế hệ thống truy xuất và trả lời câu hỏi",
+   "Xây dựng bộ dữ liệu gán nhãn",
+   "Đánh giá mô hình ngôn ngữ trên bộ dữ liệu nội bộ",
+   "Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Python (level 2/5)",
+   "Có kinh nghiệm thực tế về NLP (level 2/5)",
+   "Có kinh nghiệm thực tế về Deep Learning (level 2/5)",
+   "Hiểu kiến trúc Transformer",
+   "Tư duy phân tích và trình bày kết quả rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Có kinh nghiệm RAG",
+   "Biết thêm PyTorch",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Bảo hiểm sức khỏe",
+   "Thời gian học tập trong giờ làm",
+   "Lương tháng 13 và thưởng hiệu suất",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "NLP",
+    "min_level": 2
+   },
+   {
+    "skill": "Deep Learning",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "PyTorch",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "NLP",
+   "Deep Learning",
+   "PyTorch",
+   "English"
+  ],
+  "domain_tags": [
+   "ai"
+  ],
+  "keywords": [
+   "nlp",
+   "llm"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-10T16:00:00Z",
+  "deadline": "2027-01-09T16:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "nlp",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0257",
+  "title": "Junior Computer Vision Engineer",
+  "company_reference": "lg",
+  "company_name": "LG Electronics Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.lg.com/vn",
+  "company_website": "https://www.lg.com/vn",
+  "industry": "Điện tử",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "AI / Machine Learning",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Hải Phòng",
+  "work_mode": "Onsite",
+  "salary_min": 16500000,
+  "salary_max": 27000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "LG Electronics Việt Nam tuyển Junior Computer Vision Engineer cho nhóm AI / Machine Learning, làm việc tại Hải Phòng.",
+  "description": "LG Electronics Việt Nam tuyển Junior Computer Vision Engineer cho nhóm AI / Machine Learning, làm việc tại Hải Phòng.\n- Xây dựng mô hình nhận dạng và phát hiện đối tượng\n- Chuẩn bị và gán nhãn dữ liệu ảnh\n- Tích hợp mô hình vào ứng dụng\n- Đánh giá độ chính xác trên dữ liệu thực tế\n- Tối ưu mô hình chạy trên thiết bị biên\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Hải Phòng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng mô hình nhận dạng và phát hiện đối tượng",
+   "Chuẩn bị và gán nhãn dữ liệu ảnh",
+   "Tích hợp mô hình vào ứng dụng",
+   "Đánh giá độ chính xác trên dữ liệu thực tế",
+   "Tối ưu mô hình chạy trên thiết bị biên",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Python (level 2/5)",
+   "Có kinh nghiệm thực tế về Computer Vision (level 2/5)",
+   "Có kinh nghiệm thực tế về Deep Learning (level 2/5)",
+   "Hiểu xử lý ảnh cơ bản",
+   "Chủ động tìm hiểu tài liệu mới"
+  ],
+  "preferred_qualifications": [
+   "Biết OpenCV",
+   "Biết thêm PyTorch",
+   "Biết thêm C++"
+  ],
+  "benefits": [
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Bảo hiểm sức khỏe",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "Computer Vision",
+    "min_level": 2
+   },
+   {
+    "skill": "Deep Learning",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "PyTorch",
+    "min_level": 2
+   },
+   {
+    "skill": "C++",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "Computer Vision",
+   "Deep Learning",
+   "PyTorch",
+   "C++",
+   "English"
+  ],
+  "domain_tags": [
+   "ai"
+  ],
+  "keywords": [
+   "computer vision"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-22T18:00:00Z",
+  "deadline": "2027-01-21T18:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "cv",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0258",
+  "title": "Fresher Data Analyst",
+  "company_reference": "nguyenkim",
+  "company_name": "Nguyễn Kim",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.nguyenkim.com",
+  "company_website": "https://www.nguyenkim.com",
+  "industry": "Bán lẻ điện máy",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Data / BI",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Hybrid",
+  "salary_min": 10000000,
+  "salary_max": 15500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "Nguyễn Kim tuyển Fresher Data Analyst cho nhóm Data / BI, làm việc tại TP. Hồ Chí Minh (hybrid).",
+  "description": "Nguyễn Kim tuyển Fresher Data Analyst cho nhóm Data / BI, làm việc tại TP. Hồ Chí Minh (hybrid).\n- Phân tích nguyên nhân biến động chỉ số\n- Đề xuất chỉ số đo lường mới\n- Trình bày kết quả cho các phòng ban\n- Truy vấn và tổng hợp dữ liệu kinh doanh\n- Xây dựng dashboard theo dõi chỉ số\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phân tích nguyên nhân biến động chỉ số",
+   "Đề xuất chỉ số đo lường mới",
+   "Trình bày kết quả cho các phòng ban",
+   "Truy vấn và tổng hợp dữ liệu kinh doanh",
+   "Xây dựng dashboard theo dõi chỉ số",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về SQL (level 1/5)",
+   "Có kiến thức cơ bản về Data Analysis (level 1/5)",
+   "Có kiến thức cơ bản về Excel (level 1/5)",
+   "Tư duy logic và thống kê cơ bản",
+   "Cẩn thận với dữ liệu"
+  ],
+  "preferred_qualifications": [
+   "Biết Python Pandas",
+   "Biết thêm Power BI",
+   "Biết thêm Python"
+  ],
+  "benefits": [
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Bảo hiểm sức khỏe",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "SQL",
+    "min_level": 1
+   },
+   {
+    "skill": "Data Analysis",
+    "min_level": 1
+   },
+   {
+    "skill": "Excel",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Power BI",
+    "min_level": 1
+   },
+   {
+    "skill": "Python",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "SQL",
+   "Data Analysis",
+   "Excel",
+   "Power BI",
+   "Python",
+   "English"
+  ],
+  "domain_tags": [
+   "data"
+  ],
+  "keywords": [
+   "data analyst"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-11T08:00:00Z",
+  "deadline": "2026-12-11T08:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "da",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0259",
+  "title": "Data Scientist",
+  "company_reference": "viettel",
+  "company_name": "Viettel",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://viettel.com.vn",
+  "company_website": "https://viettel.com.vn",
+  "industry": "Viễn thông - Công nghệ",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Data Science",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "Quảng Ninh",
+  "work_mode": "Onsite",
+  "salary_min": 28500000,
+  "salary_max": 45000000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "Viettel tuyển Data Scientist cho nhóm Data Science, làm việc tại Quảng Ninh.",
+  "description": "Viettel tuyển Data Scientist cho nhóm Data Science, làm việc tại Quảng Ninh.\n- Xây dựng mô hình dự báo và phân khúc khách hàng\n- Phối hợp kỹ sư dữ liệu chuẩn hóa nguồn dữ liệu\n- Trình bày phát hiện cho lãnh đạo\n- Khám phá dữ liệu để tìm cơ hội kinh doanh\n- Thiết kế thí nghiệm và phân tích kết quả\n- Làm việc trực tiếp với khách hàng hoặc các phòng ban để chốt yêu cầu\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Quảng Ninh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng mô hình dự báo và phân khúc khách hàng",
+   "Phối hợp kỹ sư dữ liệu chuẩn hóa nguồn dữ liệu",
+   "Trình bày phát hiện cho lãnh đạo",
+   "Khám phá dữ liệu để tìm cơ hội kinh doanh",
+   "Thiết kế thí nghiệm và phân tích kết quả",
+   "Làm việc trực tiếp với khách hàng hoặc các phòng ban để chốt yêu cầu"
+  ],
+  "requirements": [
+   "Thành thạo Python (level 3/5)",
+   "Thành thạo Machine Learning (level 3/5)",
+   "Thành thạo Data Analysis (level 3/5)",
+   "Thành thạo SQL (level 3/5)",
+   "Vững thống kê suy luận",
+   "Cẩn thận với dữ liệu"
+  ],
+  "preferred_qualifications": [
+   "Biết Spark",
+   "Biết thêm Pandas",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Bảo hiểm sức khỏe",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 3
+   },
+   {
+    "skill": "Machine Learning",
+    "min_level": 3
+   },
+   {
+    "skill": "Data Analysis",
+    "min_level": 3
+   },
+   {
+    "skill": "SQL",
+    "min_level": 3
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Pandas",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "Machine Learning",
+   "Data Analysis",
+   "SQL",
+   "Pandas",
+   "English"
+  ],
+  "domain_tags": [
+   "data",
+   "ai"
+  ],
+  "keywords": [
+   "data scientist"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-07T17:00:00Z",
+  "deadline": "2026-12-07T17:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "ds",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0260",
+  "title": "Fresher Data Engineer",
+  "company_reference": "cmc",
+  "company_name": "CMC Corporation",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://cmc.com.vn",
+  "company_website": "https://cmc.com.vn",
+  "industry": "Công nghệ thông tin",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Data Engineering",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 11000000,
+  "salary_max": 16000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "CMC Corporation tuyển Fresher Data Engineer cho nhóm Data Engineering, làm việc tại Hà Nội.",
+  "description": "CMC Corporation tuyển Fresher Data Engineer cho nhóm Data Engineering, làm việc tại Hà Nội.\n- Phân quyền truy cập dữ liệu\n- Thiết kế kho dữ liệu và mô hình dữ liệu phân tích\n- Bảo đảm chất lượng và tính kịp thời của dữ liệu\n- Xây dựng pipeline thu thập và xử lý dữ liệu\n- Tối ưu chi phí lưu trữ và xử lý\n- Tham gia chương trình đào tạo dành cho nhân sự mới\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phân quyền truy cập dữ liệu",
+   "Thiết kế kho dữ liệu và mô hình dữ liệu phân tích",
+   "Bảo đảm chất lượng và tính kịp thời của dữ liệu",
+   "Xây dựng pipeline thu thập và xử lý dữ liệu",
+   "Tối ưu chi phí lưu trữ và xử lý",
+   "Tham gia chương trình đào tạo dành cho nhân sự mới"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về SQL (level 2/5)",
+   "Có kiến thức cơ bản về Python (level 1/5)",
+   "Có kiến thức cơ bản về ETL (level 1/5)",
+   "Hiểu mô hình dữ liệu dạng sao",
+   "Cẩn thận với dữ liệu"
+  ],
+  "preferred_qualifications": [
+   "Biết Kafka",
+   "Biết thêm Apache Spark",
+   "Biết thêm Airflow"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Xét tăng lương định kỳ",
+   "Thời gian học tập trong giờ làm",
+   "Bảo hiểm sức khỏe",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "SQL",
+    "min_level": 2
+   },
+   {
+    "skill": "Python",
+    "min_level": 1
+   },
+   {
+    "skill": "ETL",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Apache Spark",
+    "min_level": 1
+   },
+   {
+    "skill": "Airflow",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "SQL",
+   "Python",
+   "ETL",
+   "Apache Spark",
+   "Airflow",
+   "English"
+  ],
+  "domain_tags": [
+   "data"
+  ],
+  "keywords": [
+   "data engineer",
+   "etl"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-16T07:00:00Z",
+  "deadline": "2026-12-07T07:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "de",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0261",
+  "title": "Fresher AI Application Developer",
+  "company_reference": "vng",
+  "company_name": "VNG",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://vng.com.vn",
+  "company_website": "https://vng.com.vn",
+  "industry": "Công nghệ - Internet",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "AI Application",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 11000000,
+  "salary_max": 16000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 4,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "VNG tuyển Fresher AI Application Developer cho nhóm AI Application, làm việc tại TP. Hồ Chí Minh.",
+  "description": "VNG tuyển Fresher AI Application Developer cho nhóm AI Application, làm việc tại TP. Hồ Chí Minh.\n- Theo dõi chất lượng phản hồi của tính năng AI\n- Giới hạn chi phí và kiểm soát dữ liệu gửi tới mô hình\n- Thiết kế prompt và bộ đánh giá đầu ra\n- Xây dựng API cho tính năng AI\n- Tích hợp mô hình ngôn ngữ lớn vào ứng dụng\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Theo dõi chất lượng phản hồi của tính năng AI",
+   "Giới hạn chi phí và kiểm soát dữ liệu gửi tới mô hình",
+   "Thiết kế prompt và bộ đánh giá đầu ra",
+   "Xây dựng API cho tính năng AI",
+   "Tích hợp mô hình ngôn ngữ lớn vào ứng dụng",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Python (level 1/5)",
+   "Có kiến thức cơ bản về REST API (level 1/5)",
+   "Có kiến thức cơ bản về NLP (level 1/5)",
+   "Hiểu giới hạn của mô hình ngôn ngữ",
+   "Tư duy phân tích và trình bày kết quả rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Biết vector database",
+   "Biết thêm FastAPI",
+   "Biết thêm Docker"
+  ],
+  "benefits": [
+   "Bảo hiểm sức khỏe",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Lương tháng 13 và thưởng hiệu suất",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 1
+   },
+   {
+    "skill": "REST API",
+    "min_level": 1
+   },
+   {
+    "skill": "NLP",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "FastAPI",
+    "min_level": 1
+   },
+   {
+    "skill": "Docker",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "REST API",
+   "NLP",
+   "FastAPI",
+   "Docker",
+   "English"
+  ],
+  "domain_tags": [
+   "ai"
+  ],
+  "keywords": [
+   "ai app",
+   "llm"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-15T23:00:00Z",
+  "deadline": "2026-12-15T23:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "aiapp",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0262",
+  "title": "Fresher Cybersecurity Analyst",
+  "company_reference": "enclave",
+  "company_name": "Enclave",
+  "company_logo_path": "/logos/enclave.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://enclave.vn",
+  "industry": "Công nghệ thông tin",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Cybersecurity",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Đà Nẵng",
+  "work_mode": "Hybrid",
+  "salary_min": 10500000,
+  "salary_max": 15000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 6,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Enclave tuyển Fresher Cybersecurity Analyst cho nhóm Cybersecurity, làm việc tại Đà Nẵng (hybrid).",
+  "description": "Enclave tuyển Fresher Cybersecurity Analyst cho nhóm Cybersecurity, làm việc tại Đà Nẵng (hybrid).\n- Đánh giá lỗ hổng hệ thống định kỳ\n- Đề xuất biện pháp khắc phục\n- Viết báo cáo an ninh hằng tháng\n- Giám sát và phân tích cảnh báo an ninh\n- Điều tra sự cố an ninh\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: Đà Nẵng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Đánh giá lỗ hổng hệ thống định kỳ",
+   "Đề xuất biện pháp khắc phục",
+   "Viết báo cáo an ninh hằng tháng",
+   "Giám sát và phân tích cảnh báo an ninh",
+   "Điều tra sự cố an ninh",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Network Security (level 1/5)",
+   "Có kiến thức cơ bản về Linux (level 1/5)",
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Hiểu mô hình tấn công phổ biến",
+   "Chủ động tìm hiểu tài liệu mới"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ Security+",
+   "Biết thêm SIEM",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Thời gian học tập trong giờ làm",
+   "Xét tăng lương định kỳ",
+   "Bảo hiểm sức khỏe",
+   "Lương tháng 13 và thưởng hiệu suất",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Network Security",
+    "min_level": 1
+   },
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "SIEM",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Network Security",
+   "Linux",
+   "Networking",
+   "SIEM",
+   "English"
+  ],
+  "domain_tags": [
+   "cybersecurity"
+  ],
+  "keywords": [
+   "security"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-23T11:00:00Z",
+  "deadline": "2027-01-07T11:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "secanalyst",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0263",
+  "title": "Junior Security Engineer",
+  "company_reference": "axon",
+  "company_name": "Axon Active Vietnam",
+  "company_logo_path": "/logos/axonactive.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://www.axonactive.com",
+  "industry": "Công nghệ thông tin",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Cybersecurity",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Đà Nẵng",
+  "work_mode": "Hybrid",
+  "salary_min": 16500000,
+  "salary_max": 27500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Axon Active Vietnam tuyển Junior Security Engineer cho nhóm Cybersecurity, làm việc tại Đà Nẵng (hybrid).",
+  "description": "Axon Active Vietnam tuyển Junior Security Engineer cho nhóm Cybersecurity, làm việc tại Đà Nẵng (hybrid).\n- Xây dựng quy trình phản ứng sự cố\n- Đào tạo nhận thức bảo mật cho nhân viên\n- Kiểm thử xâm nhập ứng dụng và hạ tầng\n- Rà soát mã nguồn về bảo mật\n- Thiết kế kiểm soát bảo mật cho hệ thống mới\n- Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: Đà Nẵng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng quy trình phản ứng sự cố",
+   "Đào tạo nhận thức bảo mật cho nhân viên",
+   "Kiểm thử xâm nhập ứng dụng và hạ tầng",
+   "Rà soát mã nguồn về bảo mật",
+   "Thiết kế kiểm soát bảo mật cho hệ thống mới",
+   "Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình"
+  ],
+  "requirements": [
+   "Thành thạo Network Security (level 3/5)",
+   "Có kinh nghiệm thực tế về Penetration Testing (level 2/5)",
+   "Có kinh nghiệm thực tế về Linux (level 2/5)",
+   "Hiểu OWASP Top 10",
+   "Tư duy phân tích và trình bày kết quả rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ OSCP",
+   "Biết thêm Python",
+   "Biết thêm Docker"
+  ],
+  "benefits": [
+   "Lương tháng 13 và thưởng hiệu suất",
+   "Bảo hiểm sức khỏe",
+   "Xét tăng lương định kỳ",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Network Security",
+    "min_level": 3
+   },
+   {
+    "skill": "Penetration Testing",
+    "min_level": 2
+   },
+   {
+    "skill": "Linux",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "Docker",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Network Security",
+   "Penetration Testing",
+   "Linux",
+   "Python",
+   "Docker",
+   "English"
+  ],
+  "domain_tags": [
+   "cybersecurity"
+  ],
+  "keywords": [
+   "security engineer"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-06T01:00:00Z",
+  "deadline": "2026-12-06T01:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "seceng",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0264",
+  "title": "Fresher SOC Analyst",
+  "company_reference": "vnpt",
+  "company_name": "VNPT",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://vnpt.com.vn",
+  "company_website": "https://vnpt.com.vn",
+  "industry": "Viễn thông - Công nghệ",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Cybersecurity",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Bình Dương",
+  "work_mode": "Onsite",
+  "salary_min": 11000000,
+  "salary_max": 16000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "VNPT tuyển Fresher SOC Analyst cho nhóm Cybersecurity, làm việc tại Bình Dương.",
+  "description": "VNPT tuyển Fresher SOC Analyst cho nhóm Cybersecurity, làm việc tại Bình Dương.\n- Ghi nhận sự cố và hành động xử lý\n- Phân loại và leo thang sự cố\n- Phối hợp với đội hạ tầng cô lập máy bị nhiễm\n- Giám sát cảnh báo trên hệ thống SIEM theo ca\n- Tinh chỉnh luật phát hiện\n- Tham gia chương trình đào tạo dành cho nhân sự mới\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Bình Dương\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Ghi nhận sự cố và hành động xử lý",
+   "Phân loại và leo thang sự cố",
+   "Phối hợp với đội hạ tầng cô lập máy bị nhiễm",
+   "Giám sát cảnh báo trên hệ thống SIEM theo ca",
+   "Tinh chỉnh luật phát hiện",
+   "Tham gia chương trình đào tạo dành cho nhân sự mới"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về SIEM (level 1/5)",
+   "Có kiến thức cơ bản về Network Security (level 1/5)",
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Chịu được làm ca",
+   "Cẩn thận với dữ liệu"
+  ],
+  "preferred_qualifications": [
+   "Biết Splunk hoặc Wazuh",
+   "Biết thêm Linux",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Xét tăng lương định kỳ",
+   "Bảo hiểm sức khỏe",
+   "Thời gian học tập trong giờ làm",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "SIEM",
+    "min_level": 1
+   },
+   {
+    "skill": "Network Security",
+    "min_level": 1
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "SIEM",
+   "Network Security",
+   "Networking",
+   "Linux",
+   "English"
+  ],
+  "domain_tags": [
+   "cybersecurity"
+  ],
+  "keywords": [
+   "soc"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-22T07:00:00Z",
+  "deadline": "2026-12-13T07:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "soc",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0265",
+  "title": "Thực tập sinh AI",
+  "company_reference": "bkav",
+  "company_name": "Bkav",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://bkav.com.vn",
+  "company_website": "https://bkav.com.vn",
+  "industry": "Công nghệ - An ninh mạng",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "AI / Machine Learning",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 5000000,
+  "salary_max": 7000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 5,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "Bkav tuyển Thực tập sinh AI cho nhóm AI / Machine Learning, làm việc tại Hà Nội.",
+  "description": "Bkav tuyển Thực tập sinh AI cho nhóm AI / Machine Learning, làm việc tại Hà Nội.\n- Đọc và tóm tắt bài báo liên quan\n- Huấn luyện mô hình thử nghiệm theo hướng dẫn\n- Trình bày kết quả hằng tuần\n- Tham gia gán nhãn và làm sạch dữ liệu\n- Viết báo cáo thí nghiệm\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Đọc và tóm tắt bài báo liên quan",
+   "Huấn luyện mô hình thử nghiệm theo hướng dẫn",
+   "Trình bày kết quả hằng tuần",
+   "Tham gia gán nhãn và làm sạch dữ liệu",
+   "Viết báo cáo thí nghiệm",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Python (level 1/5)",
+   "Có kiến thức cơ bản về Machine Learning (level 1/5)",
+   "Có nền tảng toán và Python",
+   "Chủ động tìm hiểu tài liệu mới"
+  ],
+  "preferred_qualifications": [
+   "Đã làm đồ án học máy",
+   "Biết thêm Deep Learning",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "min_level": 1
+   },
+   {
+    "skill": "Machine Learning",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Deep Learning",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Python",
+   "Machine Learning",
+   "Deep Learning",
+   "English"
+  ],
+  "domain_tags": [
+   "ai"
+  ],
+  "keywords": [
+   "thực tập",
+   "ai"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-14T22:00:00Z",
+  "deadline": "2027-01-13T22:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "aiintern",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0266",
+  "title": "Thực tập sinh Data Analyst",
+  "company_reference": "anphat",
+  "company_name": "An Phát Computer",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.anphatpc.com.vn",
+  "company_website": "https://www.anphatpc.com.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Data / BI",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 5000000,
+  "salary_max": 7000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "An Phát Computer tuyển Thực tập sinh Data Analyst cho nhóm Data / BI, làm việc tại Hà Nội.",
+  "description": "An Phát Computer tuyển Thực tập sinh Data Analyst cho nhóm Data / BI, làm việc tại Hà Nội.\n- Hỗ trợ tổng hợp số liệu báo cáo\n- Kiểm tra số liệu trước khi gửi\n- Học xây dựng dashboard\n- Làm sạch dữ liệu bằng bảng tính\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Hỗ trợ tổng hợp số liệu báo cáo",
+   "Kiểm tra số liệu trước khi gửi",
+   "Học xây dựng dashboard",
+   "Làm sạch dữ liệu bằng bảng tính",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về SQL (level 1/5)",
+   "Có kiến thức cơ bản về Excel (level 1/5)",
+   "Cẩn thận với số liệu",
+   "Chủ động tìm hiểu tài liệu mới"
+  ],
+  "preferred_qualifications": [
+   "Biết Power BI",
+   "Biết thêm Power BI",
+   "Biết thêm Python"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "SQL",
+    "min_level": 1
+   },
+   {
+    "skill": "Excel",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Power BI",
+    "min_level": 1
+   },
+   {
+    "skill": "Python",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "SQL",
+   "Excel",
+   "Power BI",
+   "Python",
+   "English"
+  ],
+  "domain_tags": [
+   "data"
+  ],
+  "keywords": [
+   "thực tập",
+   "data"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-15T22:00:00Z",
+  "deadline": "2026-12-15T22:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "daintern",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0267",
+  "title": "Thực tập sinh Information Security",
+  "company_reference": "nashtech",
+  "company_name": "NashTech",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://nashtechglobal.com",
+  "company_website": "https://nashtechglobal.com",
+  "industry": "Công nghệ thông tin",
+  "category": "AI, Data & Cybersecurity",
+  "subcategory": "Cybersecurity",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 4000000,
+  "salary_max": 7000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "NashTech tuyển Thực tập sinh Information Security cho nhóm Cybersecurity, làm việc tại TP. Hồ Chí Minh.",
+  "description": "NashTech tuyển Thực tập sinh Information Security cho nhóm Cybersecurity, làm việc tại TP. Hồ Chí Minh.\n- Tham gia rà soát cấu hình hệ thống\n- Học quy trình xử lý sự cố\n- Hỗ trợ giám sát cảnh báo an ninh\n- Viết tài liệu nhận thức an ninh\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tham gia rà soát cấu hình hệ thống",
+   "Học quy trình xử lý sự cố",
+   "Hỗ trợ giám sát cảnh báo an ninh",
+   "Viết tài liệu nhận thức an ninh",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Có kiến thức cơ bản về Linux (level 1/5)",
+   "Có kiến thức mạng máy tính",
+   "Cẩn thận với dữ liệu"
+  ],
+  "preferred_qualifications": [
+   "Từng chơi CTF",
+   "Biết thêm Network Security",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "Linux",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Network Security",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Networking",
+   "Linux",
+   "Network Security",
+   "English"
+  ],
+  "domain_tags": [
+   "cybersecurity"
+  ],
+  "keywords": [
+   "thực tập",
+   "an ninh mạng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-08T20:00:00Z",
+  "deadline": "2026-12-08T20:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "secintern",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0268",
+  "title": "Thực tập sinh IT Helpdesk",
+  "company_reference": "phongvu",
+  "company_name": "Phong Vũ",
+  "company_logo_path": "/logos/phongvu.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://phongvu.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "IT Helpdesk",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Đồng Nai",
+  "work_mode": "Onsite",
+  "salary_min": 2500000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 6,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "Phong Vũ tuyển Thực tập sinh IT Helpdesk cho nhóm IT Helpdesk, làm việc tại Đồng Nai.",
+  "description": "Phong Vũ tuyển Thực tập sinh IT Helpdesk cho nhóm IT Helpdesk, làm việc tại Đồng Nai.\n- Cài đặt máy tính và phần mềm cho nhân viên\n- Tiếp nhận yêu cầu hỗ trợ qua ticket và điện thoại\n- Xử lý sự cố email, máy in, mạng nội bộ\n- Viết hướng dẫn tự xử lý lỗi\n- Quản lý tài khoản người dùng\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: Đồng Nai\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Cài đặt máy tính và phần mềm cho nhân viên",
+   "Tiếp nhận yêu cầu hỗ trợ qua ticket và điện thoại",
+   "Xử lý sự cố email, máy in, mạng nội bộ",
+   "Viết hướng dẫn tự xử lý lỗi",
+   "Quản lý tài khoản người dùng",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Giao tiếp rõ ràng",
+   "Bình tĩnh khi xử lý sự cố"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ ITIL",
+   "Biết thêm Networking",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Windows",
+   "Networking",
+   "English",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support"
+  ],
+  "keywords": [
+   "helpdesk"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-15T17:00:00Z",
+  "deadline": "2026-12-30T17:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "helpdesk",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0269",
+  "title": "Fresher IT Support Specialist",
+  "company_reference": "msi",
+  "company_name": "MSI Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.msi.com",
+  "company_website": "https://www.msi.com",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "IT Support",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 8000000,
+  "salary_max": 11000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "MSI Việt Nam tuyển Fresher IT Support Specialist cho nhóm IT Support, làm việc tại TP. Hồ Chí Minh.",
+  "description": "MSI Việt Nam tuyển Fresher IT Support Specialist cho nhóm IT Support, làm việc tại TP. Hồ Chí Minh.\n- Hỗ trợ chi nhánh từ xa\n- Báo cáo tình trạng hệ thống hằng tháng\n- Triển khai chính sách bảo mật cho máy trạm\n- Phối hợp nhà cung cấp dịch vụ mạng\n- Quản trị hệ thống máy tính văn phòng\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Hỗ trợ chi nhánh từ xa",
+   "Báo cáo tình trạng hệ thống hằng tháng",
+   "Triển khai chính sách bảo mật cho máy trạm",
+   "Phối hợp nhà cung cấp dịch vụ mạng",
+   "Quản trị hệ thống máy tính văn phòng",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Hiểu mạng LAN và Wi-Fi doanh nghiệp",
+   "Giao tiếp dễ hiểu với người không chuyên"
+  ],
+  "preferred_qualifications": [
+   "Biết Microsoft 365 quản trị",
+   "Biết thêm Active Directory",
+   "Biết thêm Communication"
+  ],
+  "benefits": [
+   "Phụ cấp ca trực",
+   "Lương tháng 13",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Môi trường làm việc ổn định",
+   "Hỗ trợ thi chứng chỉ chuyên môn",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Active Directory",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Windows",
+   "Networking",
+   "Active Directory",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support"
+  ],
+  "keywords": [
+   "it support"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-20T21:00:00Z",
+  "deadline": "2026-12-11T21:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "itsupport",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0270",
+  "title": "Junior System Administrator",
+  "company_reference": "dek",
+  "company_name": "DEK Technologies",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://dektech.com.au",
+  "company_website": "https://dektech.com.au",
+  "industry": "Công nghệ thông tin",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "System Administration",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 12000000,
+  "salary_max": 16500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "DEK Technologies tuyển Junior System Administrator cho nhóm System Administration, làm việc tại TP. Hồ Chí Minh.",
+  "description": "DEK Technologies tuyển Junior System Administrator cho nhóm System Administration, làm việc tại TP. Hồ Chí Minh.\n- Tự động hóa tác vụ quản trị bằng script\n- Vá lỗi bảo mật hệ điều hành\n- Quản trị máy chủ Linux và Windows\n- Sao lưu và kiểm tra khả năng khôi phục\n- Giám sát tài nguyên máy chủ\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tự động hóa tác vụ quản trị bằng script",
+   "Vá lỗi bảo mật hệ điều hành",
+   "Quản trị máy chủ Linux và Windows",
+   "Sao lưu và kiểm tra khả năng khôi phục",
+   "Giám sát tài nguyên máy chủ",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Thành thạo Linux (level 3/5)",
+   "Có kinh nghiệm thực tế về Windows Server (level 2/5)",
+   "Có kinh nghiệm thực tế về Networking (level 2/5)",
+   "Hiểu DNS, DHCP và tường lửa",
+   "Thái độ phục vụ chuyên nghiệp"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ RHCSA",
+   "Biết thêm Bash",
+   "Biết thêm Docker"
+  ],
+  "benefits": [
+   "Môi trường làm việc ổn định",
+   "Lương tháng 13",
+   "Hỗ trợ thi chứng chỉ chuyên môn",
+   "Phụ cấp ca trực",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 3
+   },
+   {
+    "skill": "Windows Server",
+    "min_level": 2
+   },
+   {
+    "skill": "Networking",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Bash",
+    "min_level": 2
+   },
+   {
+    "skill": "Docker",
+    "min_level": 2
+   },
+   {
+    "skill": "Communication",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Linux",
+   "Windows Server",
+   "Networking",
+   "Bash",
+   "Docker",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support",
+   "devops"
+  ],
+  "keywords": [
+   "sysadmin"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-15T15:00:00Z",
+  "deadline": "2026-12-15T15:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "sysadmin",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0271",
+  "title": "Network Engineer",
+  "company_reference": "fsoft",
+  "company_name": "FPT Software Đà Nẵng",
+  "company_logo_path": null,
+  "company_logo_source": "Logo FPT có sẵn trong file Figma của nhóm",
+  "company_website": "https://fptsoftware.com",
+  "industry": "Công nghệ thông tin",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "Network Engineering",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "Đà Nẵng",
+  "work_mode": "Onsite",
+  "salary_min": 17000000,
+  "salary_max": 28000000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "FPT Software Đà Nẵng tuyển Network Engineer cho nhóm Network Engineering, làm việc tại Đà Nẵng.",
+  "description": "FPT Software Đà Nẵng tuyển Network Engineer cho nhóm Network Engineering, làm việc tại Đà Nẵng.\n- Tối ưu định tuyến và băng thông\n- Lập tài liệu sơ đồ mạng\n- Giám sát và xử lý sự cố mạng\n- Thiết kế và triển khai hệ thống mạng doanh nghiệp\n- Cấu hình router, switch và tường lửa\n- Làm việc trực tiếp với khách hàng hoặc các phòng ban để chốt yêu cầu\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: Đà Nẵng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tối ưu định tuyến và băng thông",
+   "Lập tài liệu sơ đồ mạng",
+   "Giám sát và xử lý sự cố mạng",
+   "Thiết kế và triển khai hệ thống mạng doanh nghiệp",
+   "Cấu hình router, switch và tường lửa",
+   "Làm việc trực tiếp với khách hàng hoặc các phòng ban để chốt yêu cầu"
+  ],
+  "requirements": [
+   "Chuyên sâu về Networking (level 4/5)",
+   "Thành thạo Cisco (level 3/5)",
+   "Nắm vững mô hình TCP/IP và định tuyến",
+   "Giao tiếp dễ hiểu với người không chuyên"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ CCNP",
+   "Biết thêm Network Security",
+   "Biết thêm Linux"
+  ],
+  "benefits": [
+   "Xét tăng lương định kỳ",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Hỗ trợ thi chứng chỉ chuyên môn",
+   "Cấp thiết bị làm việc",
+   "Lương tháng 13",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Networking",
+    "min_level": 4
+   },
+   {
+    "skill": "Cisco",
+    "min_level": 3
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Network Security",
+    "min_level": 2
+   },
+   {
+    "skill": "Linux",
+    "min_level": 2
+   },
+   {
+    "skill": "Communication",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Networking",
+   "Cisco",
+   "Network Security",
+   "Linux",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support"
+  ],
+  "keywords": [
+   "network"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-19T18:00:00Z",
+  "deadline": "2026-12-10T18:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "neteng",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0272",
+  "title": "Junior DevOps Engineer",
+  "company_reference": "cmc",
+  "company_name": "CMC Corporation",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://cmc.com.vn",
+  "company_website": "https://cmc.com.vn",
+  "industry": "Công nghệ thông tin",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "DevOps / Cloud",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 15000000,
+  "salary_max": 23000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "CMC Corporation tuyển Junior DevOps Engineer cho nhóm DevOps / Cloud, làm việc tại Hà Nội.",
+  "description": "CMC Corporation tuyển Junior DevOps Engineer cho nhóm DevOps / Cloud, làm việc tại Hà Nội.\n- Thiết lập giám sát và cảnh báo\n- Quản lý hạ tầng bằng mã\n- Vận hành cụm container\n- Xây dựng pipeline CI/CD\n- Hỗ trợ đội phát triển phát hành an toàn\n- Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Thiết lập giám sát và cảnh báo",
+   "Quản lý hạ tầng bằng mã",
+   "Vận hành cụm container",
+   "Xây dựng pipeline CI/CD",
+   "Hỗ trợ đội phát triển phát hành an toàn",
+   "Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Docker (level 2/5)",
+   "Có kinh nghiệm thực tế về CI/CD (level 2/5)",
+   "Có kinh nghiệm thực tế về Linux (level 2/5)",
+   "Biết viết script tự động hóa",
+   "Ham học hỏi công nghệ mới"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ cloud",
+   "Biết thêm Kubernetes",
+   "Biết thêm Terraform"
+  ],
+  "benefits": [
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Xét tăng lương định kỳ",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Docker",
+    "min_level": 2
+   },
+   {
+    "skill": "CI/CD",
+    "min_level": 2
+   },
+   {
+    "skill": "Linux",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Kubernetes",
+    "min_level": 2
+   },
+   {
+    "skill": "Terraform",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Docker",
+   "CI/CD",
+   "Linux",
+   "Kubernetes",
+   "Terraform",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "devops"
+  ],
+  "keywords": [
+   "devops"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-13T06:00:00Z",
+  "deadline": "2026-12-04T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "devops",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0273",
+  "title": "Junior Cloud Engineer",
+  "company_reference": "enclave",
+  "company_name": "Enclave",
+  "company_logo_path": "/logos/enclave.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://enclave.vn",
+  "industry": "Công nghệ thông tin",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "DevOps / Cloud",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Đà Nẵng",
+  "work_mode": "Hybrid",
+  "salary_min": 14000000,
+  "salary_max": 24000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Enclave tuyển Junior Cloud Engineer cho nhóm DevOps / Cloud, làm việc tại Đà Nẵng (hybrid).",
+  "description": "Enclave tuyển Junior Cloud Engineer cho nhóm DevOps / Cloud, làm việc tại Đà Nẵng (hybrid).\n- Thiết lập mạng ảo và bảo mật truy cập\n- Xây dựng kế hoạch sao lưu và khôi phục\n- Di chuyển ứng dụng từ hạ tầng cũ lên cloud\n- Thiết kế hạ tầng trên AWS cho ứng dụng\n- Tối ưu chi phí cloud\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Đà Nẵng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Thiết lập mạng ảo và bảo mật truy cập",
+   "Xây dựng kế hoạch sao lưu và khôi phục",
+   "Di chuyển ứng dụng từ hạ tầng cũ lên cloud",
+   "Thiết kế hạ tầng trên AWS cho ứng dụng",
+   "Tối ưu chi phí cloud",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về AWS (level 2/5)",
+   "Có kinh nghiệm thực tế về Linux (level 2/5)",
+   "Có kinh nghiệm thực tế về Terraform (level 2/5)",
+   "Hiểu mô hình trách nhiệm chung về bảo mật cloud",
+   "Kỹ năng làm việc nhóm và giao tiếp rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ AWS Solutions Architect",
+   "Biết thêm Kubernetes",
+   "Biết thêm Docker"
+  ],
+  "benefits": [
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "AWS",
+    "min_level": 2
+   },
+   {
+    "skill": "Linux",
+    "min_level": 2
+   },
+   {
+    "skill": "Terraform",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Kubernetes",
+    "min_level": 2
+   },
+   {
+    "skill": "Docker",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "AWS",
+   "Linux",
+   "Terraform",
+   "Kubernetes",
+   "Docker",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "devops",
+   "cloud"
+  ],
+  "keywords": [
+   "cloud",
+   "aws"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-20T11:00:00Z",
+  "deadline": "2027-01-19T11:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "cloud",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0274",
+  "title": "Fresher Infrastructure Engineer",
+  "company_reference": "vnpt",
+  "company_name": "VNPT",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://vnpt.com.vn",
+  "company_website": "https://vnpt.com.vn",
+  "industry": "Viễn thông - Công nghệ",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "Infrastructure",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Cần Thơ",
+  "work_mode": "Onsite",
+  "salary_min": 8000000,
+  "salary_max": 10000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 6,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "VNPT tuyển Fresher Infrastructure Engineer cho nhóm Infrastructure, làm việc tại Cần Thơ.",
+  "description": "VNPT tuyển Fresher Infrastructure Engineer cho nhóm Infrastructure, làm việc tại Cần Thơ.\n- Lập kế hoạch nâng cấp phần cứng máy chủ\n- Xử lý sự cố hạ tầng theo ca trực\n- Quản lý lưu trữ và sao lưu\n- Vận hành trung tâm dữ liệu và hạ tầng ảo hóa\n- Lập tài liệu vận hành\n- Tham gia chương trình đào tạo dành cho nhân sự mới\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: Cần Thơ\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Lập kế hoạch nâng cấp phần cứng máy chủ",
+   "Xử lý sự cố hạ tầng theo ca trực",
+   "Quản lý lưu trữ và sao lưu",
+   "Vận hành trung tâm dữ liệu và hạ tầng ảo hóa",
+   "Lập tài liệu vận hành",
+   "Tham gia chương trình đào tạo dành cho nhân sự mới"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Linux (level 1/5)",
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Có kiến thức cơ bản về Windows Server (level 1/5)",
+   "Hiểu ảo hóa VMware hoặc Proxmox",
+   "Thái độ phục vụ chuyên nghiệp"
+  ],
+  "preferred_qualifications": [
+   "Biết Ansible",
+   "Biết thêm Docker",
+   "Biết thêm Communication"
+  ],
+  "benefits": [
+   "Cấp thiết bị làm việc",
+   "Hỗ trợ thi chứng chỉ chuyên môn",
+   "Phụ cấp ca trực",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Môi trường làm việc ổn định",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows Server",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Docker",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Linux",
+   "Networking",
+   "Windows Server",
+   "Docker",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support",
+   "devops"
+  ],
+  "keywords": [
+   "infrastructure"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-13T18:00:00Z",
+  "deadline": "2026-12-04T18:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "infra",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0275",
+  "title": "Junior Database Administrator",
+  "company_reference": "tiki",
+  "company_name": "Tiki",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://tiki.vn",
+  "company_website": "https://tiki.vn",
+  "industry": "Thương mại điện tử",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "Database Administration",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 14000000,
+  "salary_max": 23500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Tiki tuyển Junior Database Administrator cho nhóm Database Administration, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Tiki tuyển Junior Database Administrator cho nhóm Database Administration, làm việc tại TP. Hồ Chí Minh.\n- Tối ưu truy vấn và chỉ mục\n- Sao lưu, khôi phục và kiểm tra định kỳ\n- Quản trị cơ sở dữ liệu MySQL và PostgreSQL\n- Thiết lập nhân bản và chuyển đổi dự phòng\n- Quản lý quyền truy cập dữ liệu\n- Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tối ưu truy vấn và chỉ mục",
+   "Sao lưu, khôi phục và kiểm tra định kỳ",
+   "Quản trị cơ sở dữ liệu MySQL và PostgreSQL",
+   "Thiết lập nhân bản và chuyển đổi dự phòng",
+   "Quản lý quyền truy cập dữ liệu",
+   "Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Database Administration (level 2/5)",
+   "Thành thạo SQL (level 3/5)",
+   "Có kinh nghiệm thực tế về MySQL (level 2/5)",
+   "Hiểu giao dịch và mức cô lập",
+   "Kỹ năng làm việc nhóm và giao tiếp rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ quản trị cơ sở dữ liệu",
+   "Biết thêm PostgreSQL",
+   "Biết thêm Linux"
+  ],
+  "benefits": [
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Xét tăng lương định kỳ",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Database Administration",
+    "min_level": 2
+   },
+   {
+    "skill": "SQL",
+    "min_level": 3
+   },
+   {
+    "skill": "MySQL",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "PostgreSQL",
+    "min_level": 2
+   },
+   {
+    "skill": "Linux",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Database Administration",
+   "SQL",
+   "MySQL",
+   "PostgreSQL",
+   "Linux",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "data",
+   "devops"
+  ],
+  "keywords": [
+   "dba"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-20T12:00:00Z",
+  "deadline": "2027-01-04T12:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "dba",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0276",
+  "title": "Thực tập sinh Technical Support Specialist",
+  "company_reference": "gearvn",
+  "company_name": "GEARVN",
+  "company_logo_path": "/logos/gearvn.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://gearvn.com",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "Technical Support",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Huế",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 4500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 5,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "GEARVN tuyển Thực tập sinh Technical Support Specialist cho nhóm Technical Support, làm việc tại Huế.",
+  "description": "GEARVN tuyển Thực tập sinh Technical Support Specialist cho nhóm Technical Support, làm việc tại Huế.\n- Theo dõi mức độ hài lòng của khách\n- Cập nhật kho kiến thức hỗ trợ\n- Hướng dẫn khách qua điện thoại và chat\n- Hỗ trợ khách hàng sử dụng phần mềm\n- Tái hiện lỗi và chuyển cho đội phát triển\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: Huế\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Theo dõi mức độ hài lòng của khách",
+   "Cập nhật kho kiến thức hỗ trợ",
+   "Hướng dẫn khách qua điện thoại và chat",
+   "Hỗ trợ khách hàng sử dụng phần mềm",
+   "Tái hiện lỗi và chuyển cho đội phát triển",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về Communication (level 1/5)",
+   "Có kiến thức cơ bản về SQL (level 1/5)",
+   "Kiên nhẫn, giải thích dễ hiểu",
+   "Giao tiếp dễ hiểu với người không chuyên"
+  ],
+  "preferred_qualifications": [
+   "Từng làm vận hành phần mềm",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   },
+   {
+    "skill": "SQL",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Communication",
+   "SQL",
+   "English"
+  ],
+  "domain_tags": [
+   "it-support",
+   "customer-facing"
+  ],
+  "keywords": [
+   "technical support"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-22T01:00:00Z",
+  "deadline": "2026-12-13T01:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "techsupport",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0277",
+  "title": "Thực tập sinh IT Operations",
+  "company_reference": "kms",
+  "company_name": "KMS Technology",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://kms-technology.com",
+  "company_website": "https://kms-technology.com",
+  "industry": "Công nghệ thông tin",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "IT Operations",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 2500000,
+  "salary_max": 4500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 2,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "KMS Technology tuyển Thực tập sinh IT Operations cho nhóm IT Operations, làm việc tại TP. Hồ Chí Minh.",
+  "description": "KMS Technology tuyển Thực tập sinh IT Operations cho nhóm IT Operations, làm việc tại TP. Hồ Chí Minh.\n- Hỗ trợ kỹ sư vận hành xử lý sự cố\n- Cập nhật tài liệu vận hành\n- Theo dõi hệ thống giám sát và báo cáo bất thường\n- Kiểm tra sao lưu hằng ngày\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Hỗ trợ kỹ sư vận hành xử lý sự cố",
+   "Cập nhật tài liệu vận hành",
+   "Theo dõi hệ thống giám sát và báo cáo bất thường",
+   "Kiểm tra sao lưu hằng ngày",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Linux (level 1/5)",
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Có kiến thức Linux và mạng cơ bản",
+   "Thái độ phục vụ chuyên nghiệp"
+  ],
+  "preferred_qualifications": [
+   "Đã tự dựng máy chủ thử nghiệm",
+   "Biết thêm Windows",
+   "Biết thêm Communication"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Linux",
+   "Networking",
+   "Windows",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support"
+  ],
+  "keywords": [
+   "thực tập",
+   "vận hành"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-13T06:00:00Z",
+  "deadline": "2026-12-28T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "itops",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0278",
+  "title": "Fresher IT Helpdesk",
+  "company_reference": "tgdd",
+  "company_name": "Thế Giới Di Động",
+  "company_logo_path": "/logos/thegioididong.png",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://www.thegioididong.com",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "IT Helpdesk",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 8000000,
+  "salary_max": 10500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 6,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "Thế Giới Di Động tuyển Fresher IT Helpdesk cho nhóm IT Helpdesk, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Thế Giới Di Động tuyển Fresher IT Helpdesk cho nhóm IT Helpdesk, làm việc tại TP. Hồ Chí Minh.\n- Viết hướng dẫn tự xử lý lỗi\n- Tiếp nhận yêu cầu hỗ trợ qua ticket và điện thoại\n- Xử lý sự cố email, máy in, mạng nội bộ\n- Cài đặt máy tính và phần mềm cho nhân viên\n- Quản lý tài khoản người dùng\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Viết hướng dẫn tự xử lý lỗi",
+   "Tiếp nhận yêu cầu hỗ trợ qua ticket và điện thoại",
+   "Xử lý sự cố email, máy in, mạng nội bộ",
+   "Cài đặt máy tính và phần mềm cho nhân viên",
+   "Quản lý tài khoản người dùng",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Giao tiếp rõ ràng",
+   "Giao tiếp dễ hiểu với người không chuyên"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ ITIL",
+   "Biết thêm Networking",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Môi trường làm việc ổn định",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Hỗ trợ thi chứng chỉ chuyên môn",
+   "Phụ cấp ca trực",
+   "Lương tháng 13",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Windows",
+   "Networking",
+   "English",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support"
+  ],
+  "keywords": [
+   "helpdesk"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-06T14:00:00Z",
+  "deadline": "2026-12-21T14:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "helpdesk",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0279",
+  "title": "Fresher IT Support Specialist",
+  "company_reference": "hacom",
+  "company_name": "HACOM",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://hacom.vn",
+  "company_website": "https://hacom.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "IT Support",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Cần Thơ",
+  "work_mode": "Onsite",
+  "salary_min": 8000000,
+  "salary_max": 10500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 6,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "HACOM tuyển Fresher IT Support Specialist cho nhóm IT Support, làm việc tại Cần Thơ.",
+  "description": "HACOM tuyển Fresher IT Support Specialist cho nhóm IT Support, làm việc tại Cần Thơ.\n- Phối hợp nhà cung cấp dịch vụ mạng\n- Hỗ trợ chi nhánh từ xa\n- Báo cáo tình trạng hệ thống hằng tháng\n- Triển khai chính sách bảo mật cho máy trạm\n- Quản trị hệ thống máy tính văn phòng\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: Cần Thơ\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phối hợp nhà cung cấp dịch vụ mạng",
+   "Hỗ trợ chi nhánh từ xa",
+   "Báo cáo tình trạng hệ thống hằng tháng",
+   "Triển khai chính sách bảo mật cho máy trạm",
+   "Quản trị hệ thống máy tính văn phòng",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Hiểu mạng LAN và Wi-Fi doanh nghiệp",
+   "Giao tiếp dễ hiểu với người không chuyên"
+  ],
+  "preferred_qualifications": [
+   "Biết Microsoft 365 quản trị",
+   "Biết thêm Active Directory",
+   "Biết thêm Communication"
+  ],
+  "benefits": [
+   "Hỗ trợ thi chứng chỉ chuyên môn",
+   "Phụ cấp ca trực",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Lương tháng 13",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Active Directory",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Windows",
+   "Networking",
+   "Active Directory",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support"
+  ],
+  "keywords": [
+   "it support"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-09T16:00:00Z",
+  "deadline": "2027-01-08T16:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "itsupport",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0280",
+  "title": "Junior System Administrator",
+  "company_reference": "fpttelecom",
+  "company_name": "FPT Telecom",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://fpt.vn",
+  "company_website": "https://fpt.vn",
+  "industry": "Viễn thông - Internet",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "System Administration",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Quảng Ninh",
+  "work_mode": "Onsite",
+  "salary_min": 11000000,
+  "salary_max": 17000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "FPT Telecom tuyển Junior System Administrator cho nhóm System Administration, làm việc tại Quảng Ninh.",
+  "description": "FPT Telecom tuyển Junior System Administrator cho nhóm System Administration, làm việc tại Quảng Ninh.\n- Giám sát tài nguyên máy chủ\n- Tự động hóa tác vụ quản trị bằng script\n- Vá lỗi bảo mật hệ điều hành\n- Sao lưu và kiểm tra khả năng khôi phục\n- Quản trị máy chủ Linux và Windows\n- Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Quảng Ninh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Giám sát tài nguyên máy chủ",
+   "Tự động hóa tác vụ quản trị bằng script",
+   "Vá lỗi bảo mật hệ điều hành",
+   "Sao lưu và kiểm tra khả năng khôi phục",
+   "Quản trị máy chủ Linux và Windows",
+   "Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao"
+  ],
+  "requirements": [
+   "Thành thạo Linux (level 3/5)",
+   "Có kinh nghiệm thực tế về Windows Server (level 2/5)",
+   "Có kinh nghiệm thực tế về Networking (level 2/5)",
+   "Hiểu DNS, DHCP và tường lửa",
+   "Giao tiếp dễ hiểu với người không chuyên"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ RHCSA",
+   "Biết thêm Bash",
+   "Biết thêm Docker"
+  ],
+  "benefits": [
+   "Môi trường làm việc ổn định",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Phụ cấp ca trực",
+   "Cấp thiết bị làm việc",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 3
+   },
+   {
+    "skill": "Windows Server",
+    "min_level": 2
+   },
+   {
+    "skill": "Networking",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Bash",
+    "min_level": 2
+   },
+   {
+    "skill": "Docker",
+    "min_level": 2
+   },
+   {
+    "skill": "Communication",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Linux",
+   "Windows Server",
+   "Networking",
+   "Bash",
+   "Docker",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support",
+   "devops"
+  ],
+  "keywords": [
+   "sysadmin"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-07T07:00:00Z",
+  "deadline": "2026-11-28T07:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "sysadmin",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0281",
+  "title": "Network Engineer",
+  "company_reference": "axon",
+  "company_name": "Axon Active Vietnam",
+  "company_logo_path": "/logos/axonactive.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://www.axonactive.com",
+  "industry": "Công nghệ thông tin",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "Network Engineering",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "Đà Nẵng",
+  "work_mode": "Onsite",
+  "salary_min": 17000000,
+  "salary_max": 28000000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Axon Active Vietnam tuyển Network Engineer cho nhóm Network Engineering, làm việc tại Đà Nẵng.",
+  "description": "Axon Active Vietnam tuyển Network Engineer cho nhóm Network Engineering, làm việc tại Đà Nẵng.\n- Tối ưu định tuyến và băng thông\n- Thiết kế và triển khai hệ thống mạng doanh nghiệp\n- Cấu hình router, switch và tường lửa\n- Lập tài liệu sơ đồ mạng\n- Giám sát và xử lý sự cố mạng\n- Dẫn dắt kỹ thuật cho một nhóm nhỏ trong dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Đà Nẵng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tối ưu định tuyến và băng thông",
+   "Thiết kế và triển khai hệ thống mạng doanh nghiệp",
+   "Cấu hình router, switch và tường lửa",
+   "Lập tài liệu sơ đồ mạng",
+   "Giám sát và xử lý sự cố mạng",
+   "Dẫn dắt kỹ thuật cho một nhóm nhỏ trong dự án"
+  ],
+  "requirements": [
+   "Chuyên sâu về Networking (level 4/5)",
+   "Thành thạo Cisco (level 3/5)",
+   "Nắm vững mô hình TCP/IP và định tuyến",
+   "Thái độ phục vụ chuyên nghiệp"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ CCNP",
+   "Biết thêm Network Security",
+   "Biết thêm Linux"
+  ],
+  "benefits": [
+   "Phụ cấp ca trực",
+   "Môi trường làm việc ổn định",
+   "Hỗ trợ thi chứng chỉ chuyên môn",
+   "Lương tháng 13",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Networking",
+    "min_level": 4
+   },
+   {
+    "skill": "Cisco",
+    "min_level": 3
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Network Security",
+    "min_level": 2
+   },
+   {
+    "skill": "Linux",
+    "min_level": 2
+   },
+   {
+    "skill": "Communication",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Networking",
+   "Cisco",
+   "Network Security",
+   "Linux",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support"
+  ],
+  "keywords": [
+   "network"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-24T07:00:00Z",
+  "deadline": "2027-01-23T07:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "neteng",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0282",
+  "title": "Fresher DevOps Engineer",
+  "company_reference": "rikkei",
+  "company_name": "Rikkeisoft",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://rikkeisoft.com",
+  "company_website": "https://rikkeisoft.com",
+  "industry": "Công nghệ thông tin",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "DevOps / Cloud",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 10000000,
+  "salary_max": 13500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 4,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Rikkeisoft tuyển Fresher DevOps Engineer cho nhóm DevOps / Cloud, làm việc tại Hà Nội.",
+  "description": "Rikkeisoft tuyển Fresher DevOps Engineer cho nhóm DevOps / Cloud, làm việc tại Hà Nội.\n- Xây dựng pipeline CI/CD\n- Thiết lập giám sát và cảnh báo\n- Hỗ trợ đội phát triển phát hành an toàn\n- Vận hành cụm container\n- Quản lý hạ tầng bằng mã\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng pipeline CI/CD",
+   "Thiết lập giám sát và cảnh báo",
+   "Hỗ trợ đội phát triển phát hành an toàn",
+   "Vận hành cụm container",
+   "Quản lý hạ tầng bằng mã",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Docker (level 1/5)",
+   "Có kiến thức cơ bản về CI/CD (level 1/5)",
+   "Có kiến thức cơ bản về Linux (level 1/5)",
+   "Biết viết script tự động hóa",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ cloud",
+   "Biết thêm Kubernetes",
+   "Biết thêm Terraform"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Cấp laptop và màn hình làm việc",
+   "Xét tăng lương định kỳ",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Docker",
+    "min_level": 1
+   },
+   {
+    "skill": "CI/CD",
+    "min_level": 1
+   },
+   {
+    "skill": "Linux",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Kubernetes",
+    "min_level": 1
+   },
+   {
+    "skill": "Terraform",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Docker",
+   "CI/CD",
+   "Linux",
+   "Kubernetes",
+   "Terraform",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "devops"
+  ],
+  "keywords": [
+   "devops"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-20T16:00:00Z",
+  "deadline": "2026-12-11T16:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "devops",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0283",
+  "title": "Junior Cloud Engineer",
+  "company_reference": "vng",
+  "company_name": "VNG",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://vng.com.vn",
+  "company_website": "https://vng.com.vn",
+  "industry": "Công nghệ - Internet",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "DevOps / Cloud",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Remote",
+  "salary_min": 14000000,
+  "salary_max": 24000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "VNG tuyển Junior Cloud Engineer cho nhóm DevOps / Cloud, làm việc tại TP. Hồ Chí Minh (từ xa).",
+  "description": "VNG tuyển Junior Cloud Engineer cho nhóm DevOps / Cloud, làm việc tại TP. Hồ Chí Minh (từ xa).\n- Thiết kế hạ tầng trên AWS cho ứng dụng\n- Thiết lập mạng ảo và bảo mật truy cập\n- Tối ưu chi phí cloud\n- Xây dựng kế hoạch sao lưu và khôi phục\n- Di chuyển ứng dụng từ hạ tầng cũ lên cloud\n- Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình\nHình thức làm việc: Remote\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Thiết kế hạ tầng trên AWS cho ứng dụng",
+   "Thiết lập mạng ảo và bảo mật truy cập",
+   "Tối ưu chi phí cloud",
+   "Xây dựng kế hoạch sao lưu và khôi phục",
+   "Di chuyển ứng dụng từ hạ tầng cũ lên cloud",
+   "Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về AWS (level 2/5)",
+   "Có kinh nghiệm thực tế về Linux (level 2/5)",
+   "Có kinh nghiệm thực tế về Terraform (level 2/5)",
+   "Hiểu mô hình trách nhiệm chung về bảo mật cloud",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ AWS Solutions Architect",
+   "Biết thêm Kubernetes",
+   "Biết thêm Docker"
+  ],
+  "benefits": [
+   "Cấp laptop và màn hình làm việc",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "AWS",
+    "min_level": 2
+   },
+   {
+    "skill": "Linux",
+    "min_level": 2
+   },
+   {
+    "skill": "Terraform",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Kubernetes",
+    "min_level": 2
+   },
+   {
+    "skill": "Docker",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "AWS",
+   "Linux",
+   "Terraform",
+   "Kubernetes",
+   "Docker",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "devops",
+   "cloud"
+  ],
+  "keywords": [
+   "cloud",
+   "aws"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-12T08:00:00Z",
+  "deadline": "2027-01-11T08:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "cloud",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0284",
+  "title": "Fresher Infrastructure Engineer",
+  "company_reference": "viettel",
+  "company_name": "Viettel",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://viettel.com.vn",
+  "company_website": "https://viettel.com.vn",
+  "industry": "Viễn thông - Công nghệ",
+  "category": "IT Support & Infrastructure",
+  "subcategory": "Infrastructure",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Nha Trang",
+  "work_mode": "Onsite",
+  "salary_min": 9000000,
+  "salary_max": 10500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Viettel tuyển Fresher Infrastructure Engineer cho nhóm Infrastructure, làm việc tại Nha Trang.",
+  "description": "Viettel tuyển Fresher Infrastructure Engineer cho nhóm Infrastructure, làm việc tại Nha Trang.\n- Lập tài liệu vận hành\n- Vận hành trung tâm dữ liệu và hạ tầng ảo hóa\n- Xử lý sự cố hạ tầng theo ca trực\n- Quản lý lưu trữ và sao lưu\n- Lập kế hoạch nâng cấp phần cứng máy chủ\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Nha Trang\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Lập tài liệu vận hành",
+   "Vận hành trung tâm dữ liệu và hạ tầng ảo hóa",
+   "Xử lý sự cố hạ tầng theo ca trực",
+   "Quản lý lưu trữ và sao lưu",
+   "Lập kế hoạch nâng cấp phần cứng máy chủ",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Linux (level 1/5)",
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Có kiến thức cơ bản về Windows Server (level 1/5)",
+   "Hiểu ảo hóa VMware hoặc Proxmox",
+   "Bình tĩnh khi xử lý sự cố"
+  ],
+  "preferred_qualifications": [
+   "Biết Ansible",
+   "Biết thêm Docker",
+   "Biết thêm Communication"
+  ],
+  "benefits": [
+   "Môi trường làm việc ổn định",
+   "Phụ cấp ca trực",
+   "Cấp thiết bị làm việc",
+   "Lương tháng 13",
+   "Hỗ trợ thi chứng chỉ chuyên môn",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows Server",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Docker",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Linux",
+   "Networking",
+   "Windows Server",
+   "Docker",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support",
+   "devops"
+  ],
+  "keywords": [
+   "infrastructure"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-21T17:00:00Z",
+  "deadline": "2026-12-12T17:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "infra",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0285",
+  "title": "Thực tập sinh Tư vấn bán hàng công nghệ",
+  "company_reference": "cellphones",
+  "company_name": "CellphoneS",
+  "company_logo_path": "/logos/cellphones.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://cellphones.com.vn",
+  "industry": "Bán lẻ và sửa chữa thiết bị di động",
+  "category": "Technology Sales & Product",
+  "subcategory": "Tư vấn bán hàng",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 5000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 5,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "CellphoneS tuyển Thực tập sinh Tư vấn bán hàng công nghệ cho nhóm Tư vấn bán hàng, làm việc tại TP. Hồ Chí Minh.",
+  "description": "CellphoneS tuyển Thực tập sinh Tư vấn bán hàng công nghệ cho nhóm Tư vấn bán hàng, làm việc tại TP. Hồ Chí Minh.\n- Hướng dẫn trả góp và thu cũ đổi mới\n- Trưng bày sản phẩm\n- Chăm sóc khách sau bán hàng\n- Tư vấn sản phẩm công nghệ theo nhu cầu khách\n- So sánh cấu hình và giá giữa các sản phẩm\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Hướng dẫn trả góp và thu cũ đổi mới",
+   "Trưng bày sản phẩm",
+   "Chăm sóc khách sau bán hàng",
+   "Tư vấn sản phẩm công nghệ theo nhu cầu khách",
+   "So sánh cấu hình và giá giữa các sản phẩm",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Sales (level 1/5)",
+   "Có kiến thức cơ bản về Communication (level 1/5)",
+   "Có kiến thức cơ bản về Customer Service (level 1/5)",
+   "Yêu thích công nghệ",
+   "Giao tiếp tự tin"
+  ],
+  "preferred_qualifications": [
+   "Đã bán hàng điện máy",
+   "Biết thêm Computer Hardware",
+   "Biết thêm Presentation"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Sales",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   },
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Sales",
+   "Communication",
+   "Customer Service",
+   "Computer Hardware",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "customer-facing",
+   "tech-sales"
+  ],
+  "keywords": [
+   "bán hàng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-13T21:00:00Z",
+  "deadline": "2026-12-13T21:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "techsales",
+  "field": "Kinh doanh - Bán hàng"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0286",
+  "title": "Thực tập sinh Chuyên viên bán hàng laptop",
+  "company_reference": "hp",
+  "company_name": "HP Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.hp.com/vn-vi",
+  "company_website": "https://www.hp.com/vn-vi",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Technology Sales & Product",
+  "subcategory": "Tư vấn bán hàng",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 4000000,
+  "salary_max": 5000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 6,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "HP Việt Nam tuyển Thực tập sinh Chuyên viên bán hàng laptop cho nhóm Tư vấn bán hàng, làm việc tại TP. Hồ Chí Minh.",
+  "description": "HP Việt Nam tuyển Thực tập sinh Chuyên viên bán hàng laptop cho nhóm Tư vấn bán hàng, làm việc tại TP. Hồ Chí Minh.\n- Tư vấn laptop cho sinh viên, văn phòng và game thủ\n- Báo cáo doanh số tuần\n- Phối hợp kỹ thuật cài đặt máy cho khách\n- Chăm sóc khách hàng doanh nghiệp nhỏ\n- Giới thiệu chương trình khuyến mại\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tư vấn laptop cho sinh viên, văn phòng và game thủ",
+   "Báo cáo doanh số tuần",
+   "Phối hợp kỹ thuật cài đặt máy cho khách",
+   "Chăm sóc khách hàng doanh nghiệp nhỏ",
+   "Giới thiệu chương trình khuyến mại",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Sales (level 1/5)",
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về Communication (level 1/5)",
+   "Hiểu cấu hình laptop",
+   "Giao tiếp tự tin"
+  ],
+  "preferred_qualifications": [
+   "Có kinh nghiệm bán laptop",
+   "Biết thêm Presentation"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Sales",
+    "min_level": 1
+   },
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Presentation",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Sales",
+   "Computer Hardware",
+   "Communication",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "tech-sales"
+  ],
+  "keywords": [
+   "bán laptop"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-23T16:00:00Z",
+  "deadline": "2026-12-23T16:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "laptopsales",
+  "field": "Kinh doanh - Bán hàng"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0287",
+  "title": "Thực tập sinh Chuyên viên bán hàng smartphone",
+  "company_reference": "fptshop",
+  "company_name": "FPT Shop",
+  "company_logo_path": "/logos/fptshop.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://fptshop.com.vn",
+  "industry": "Bán lẻ thiết bị công nghệ",
+  "category": "Technology Sales & Product",
+  "subcategory": "Tư vấn bán hàng",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 4,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "FPT Shop tuyển Thực tập sinh Chuyên viên bán hàng smartphone cho nhóm Tư vấn bán hàng, làm việc tại TP. Hồ Chí Minh.",
+  "description": "FPT Shop tuyển Thực tập sinh Chuyên viên bán hàng smartphone cho nhóm Tư vấn bán hàng, làm việc tại TP. Hồ Chí Minh.\n- Tư vấn điện thoại và phụ kiện\n- Ghi nhận phản hồi khách\n- Giới thiệu gói bảo hành mở rộng\n- Trưng bày điểm bán theo chuẩn hãng\n- Hướng dẫn khách thiết lập máy mới\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tư vấn điện thoại và phụ kiện",
+   "Ghi nhận phản hồi khách",
+   "Giới thiệu gói bảo hành mở rộng",
+   "Trưng bày điểm bán theo chuẩn hãng",
+   "Hướng dẫn khách thiết lập máy mới",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Sales (level 1/5)",
+   "Có kiến thức cơ bản về Communication (level 1/5)",
+   "Có kiến thức cơ bản về Customer Service (level 1/5)",
+   "Giao tiếp tốt",
+   "Chịu được áp lực doanh số"
+  ],
+  "preferred_qualifications": [
+   "Đã làm promoter điện thoại",
+   "Biết thêm Technical Support",
+   "Biết thêm Presentation"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Sales",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   },
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Sales",
+   "Communication",
+   "Customer Service",
+   "Technical Support",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "tech-sales"
+  ],
+  "keywords": [
+   "bán điện thoại"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-07T01:00:00Z",
+  "deadline": "2026-12-07T01:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "phonesales",
+  "field": "Kinh doanh - Bán hàng"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0288",
+  "title": "IT Presales Engineer",
+  "company_reference": "asus",
+  "company_name": "ASUS Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.asus.com/vn",
+  "company_website": "https://www.asus.com/vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Technology Sales & Product",
+  "subcategory": "Presales",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 18500000,
+  "salary_max": 30000000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "ASUS Việt Nam tuyển IT Presales Engineer cho nhóm Presales, làm việc tại TP. Hồ Chí Minh.",
+  "description": "ASUS Việt Nam tuyển IT Presales Engineer cho nhóm Presales, làm việc tại TP. Hồ Chí Minh.\n- Demo giải pháp cho khách\n- Lập hồ sơ kỹ thuật cho gói thầu\n- Khảo sát nhu cầu và thiết kế giải pháp kỹ thuật\n- Hỗ trợ đội bán hàng trả lời câu hỏi kỹ thuật\n- Theo dõi sản phẩm mới của đối tác\n- Dẫn dắt kỹ thuật cho một nhóm nhỏ trong dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Demo giải pháp cho khách",
+   "Lập hồ sơ kỹ thuật cho gói thầu",
+   "Khảo sát nhu cầu và thiết kế giải pháp kỹ thuật",
+   "Hỗ trợ đội bán hàng trả lời câu hỏi kỹ thuật",
+   "Theo dõi sản phẩm mới của đối tác",
+   "Dẫn dắt kỹ thuật cho một nhóm nhỏ trong dự án"
+  ],
+  "requirements": [
+   "Thành thạo Presales (level 3/5)",
+   "Thành thạo Networking (level 3/5)",
+   "Thành thạo Presentation (level 3/5)",
+   "Thuyết trình tốt",
+   "Chịu được áp lực doanh số"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ của hãng",
+   "Biết thêm English",
+   "Biết thêm AWS"
+  ],
+  "benefits": [
+   "Phụ cấp điện thoại và đi lại",
+   "Thưởng thi đua theo quý",
+   "Lộ trình lên quản lý cửa hàng hoặc khu vực",
+   "Lương cứng và hoa hồng theo doanh số",
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Presales",
+    "min_level": 3
+   },
+   {
+    "skill": "Networking",
+    "min_level": 3
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 3
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 2
+   },
+   {
+    "skill": "AWS",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Presales",
+   "Networking",
+   "Presentation",
+   "English",
+   "AWS"
+  ],
+  "domain_tags": [
+   "tech-sales"
+  ],
+  "keywords": [
+   "presales"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-12T08:00:00Z",
+  "deadline": "2026-12-12T08:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "presales",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0289",
+  "title": "Junior Technical Product Specialist",
+  "company_reference": "dell",
+  "company_name": "Dell Technologies Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.dell.com/vi-vn",
+  "company_website": "https://www.dell.com/vi-vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Technology Sales & Product",
+  "subcategory": "Product",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 13000000,
+  "salary_max": 17000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Dell Technologies Việt Nam tuyển Junior Technical Product Specialist cho nhóm Product, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Dell Technologies Việt Nam tuyển Junior Technical Product Specialist cho nhóm Product, làm việc tại TP. Hồ Chí Minh.\n- Viết tài liệu sản phẩm và tài liệu đào tạo\n- Thu thập phản hồi từ khách hàng và đội bán hàng\n- Đại diện sản phẩm trong buổi gặp khách\n- Làm đầu mối thông tin kỹ thuật của sản phẩm\n- Phối hợp đội kỹ thuật ưu tiên cải tiến\n- Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Viết tài liệu sản phẩm và tài liệu đào tạo",
+   "Thu thập phản hồi từ khách hàng và đội bán hàng",
+   "Đại diện sản phẩm trong buổi gặp khách",
+   "Làm đầu mối thông tin kỹ thuật của sản phẩm",
+   "Phối hợp đội kỹ thuật ưu tiên cải tiến",
+   "Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Product Management (level 2/5)",
+   "Có kinh nghiệm thực tế về Communication (level 2/5)",
+   "Có kinh nghiệm thực tế về English (level 2/5)",
+   "Hiểu sản phẩm công nghệ",
+   "Giao tiếp tự tin"
+  ],
+  "preferred_qualifications": [
+   "Có nền tảng kỹ thuật",
+   "Biết thêm Data Analysis",
+   "Biết thêm Presentation"
+  ],
+  "benefits": [
+   "Thưởng thi đua theo quý",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Phụ cấp điện thoại và đi lại",
+   "Lương cứng và hoa hồng theo doanh số",
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Product Management",
+    "min_level": 2
+   },
+   {
+    "skill": "Communication",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Data Analysis",
+    "min_level": 2
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Product Management",
+   "Communication",
+   "English",
+   "Data Analysis",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "product"
+  ],
+  "keywords": [
+   "product specialist"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-11T16:00:00Z",
+  "deadline": "2026-12-11T16:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "techproduct",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0290",
+  "title": "Junior Product Executive",
+  "company_reference": "didongviet",
+  "company_name": "Di Động Việt",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://didongviet.vn",
+  "company_website": "https://didongviet.vn",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "Technology Sales & Product",
+  "subcategory": "Product",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 12500000,
+  "salary_max": 17500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 2,
+  "working_time": "Ca sáng hoặc ca chiều, 8 tiếng mỗi ca",
+  "summary": "Di Động Việt tuyển Junior Product Executive cho nhóm Product, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Di Động Việt tuyển Junior Product Executive cho nhóm Product, làm việc tại TP. Hồ Chí Minh.\n- Chuẩn bị tài liệu ra mắt tính năng\n- Theo dõi chỉ số sản phẩm sau phát hành\n- Viết yêu cầu sản phẩm cho tính năng mới\n- Phối hợp thiết kế và kỹ thuật trong sprint\n- Phỏng vấn người dùng\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Ca sáng hoặc ca chiều, 8 tiếng mỗi ca\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Chuẩn bị tài liệu ra mắt tính năng",
+   "Theo dõi chỉ số sản phẩm sau phát hành",
+   "Viết yêu cầu sản phẩm cho tính năng mới",
+   "Phối hợp thiết kế và kỹ thuật trong sprint",
+   "Phỏng vấn người dùng",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Product Management (level 2/5)",
+   "Có kiến thức cơ bản về Data Analysis (level 1/5)",
+   "Có kinh nghiệm thực tế về Communication (level 2/5)",
+   "Tư duy sản phẩm",
+   "Chịu được áp lực doanh số"
+  ],
+  "preferred_qualifications": [
+   "Đã làm thực tập sản phẩm",
+   "Biết thêm Jira",
+   "Biết thêm Presentation"
+  ],
+  "benefits": [
+   "Thưởng thi đua theo quý",
+   "Lương cứng và hoa hồng theo doanh số",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Phụ cấp điện thoại và đi lại",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Product Management",
+    "min_level": 2
+   },
+   {
+    "skill": "Data Analysis",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Jira",
+    "min_level": 2
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Product Management",
+   "Data Analysis",
+   "Communication",
+   "Jira",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "product"
+  ],
+  "keywords": [
+   "product executive"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-19T12:00:00Z",
+  "deadline": "2027-01-03T12:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "productexec",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0291",
+  "title": "Product Analyst",
+  "company_reference": "momo",
+  "company_name": "MoMo",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://momo.vn",
+  "company_website": "https://momo.vn",
+  "industry": "Công nghệ tài chính",
+  "category": "Technology Sales & Product",
+  "subcategory": "Product Analytics",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 28500000,
+  "salary_max": 44500000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Toán - Tin, Thống kê hoặc tương đương",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "MoMo tuyển Product Analyst cho nhóm Product Analytics, làm việc tại TP. Hồ Chí Minh.",
+  "description": "MoMo tuyển Product Analyst cho nhóm Product Analytics, làm việc tại TP. Hồ Chí Minh.\n- Thiết kế và đọc kết quả thử nghiệm A/B\n- Xây dựng phễu chuyển đổi\n- Phân tích hành vi người dùng trong sản phẩm\n- Đề xuất cải tiến dựa trên dữ liệu\n- Theo dõi chỉ số giữ chân người dùng\n- Review công việc của thành viên junior và đưa phản hồi\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Thiết kế và đọc kết quả thử nghiệm A/B",
+   "Xây dựng phễu chuyển đổi",
+   "Phân tích hành vi người dùng trong sản phẩm",
+   "Đề xuất cải tiến dựa trên dữ liệu",
+   "Theo dõi chỉ số giữ chân người dùng",
+   "Review công việc của thành viên junior và đưa phản hồi"
+  ],
+  "requirements": [
+   "Thành thạo Data Analysis (level 3/5)",
+   "Thành thạo SQL (level 3/5)",
+   "Có kinh nghiệm thực tế về Product Management (level 2/5)",
+   "Thành thạo SQL",
+   "Tư duy phân tích và trình bày kết quả rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Biết công cụ phân tích sản phẩm",
+   "Biết thêm Power BI",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Lương tháng 13 và thưởng hiệu suất",
+   "Ngân sách máy chủ GPU cho thử nghiệm",
+   "Xét tăng lương định kỳ",
+   "Hỗ trợ tham dự hội thảo chuyên ngành",
+   "Bảo hiểm sức khỏe",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Data Analysis",
+    "min_level": 3
+   },
+   {
+    "skill": "SQL",
+    "min_level": 3
+   },
+   {
+    "skill": "Product Management",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Power BI",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Data Analysis",
+   "SQL",
+   "Product Management",
+   "Power BI",
+   "English"
+  ],
+  "domain_tags": [
+   "product",
+   "data"
+  ],
+  "keywords": [
+   "product analyst"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-18T22:00:00Z",
+  "deadline": "2026-12-18T22:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "productanalyst",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0292",
+  "title": "Fresher Customer Success Specialist",
+  "company_reference": "bkav",
+  "company_name": "Bkav",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://bkav.com.vn",
+  "company_website": "https://bkav.com.vn",
+  "industry": "Công nghệ - An ninh mạng",
+  "category": "Technology Sales & Product",
+  "subcategory": "Customer Success",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 8000000,
+  "salary_max": 12000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 5,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "Bkav tuyển Fresher Customer Success Specialist cho nhóm Customer Success, làm việc tại Hà Nội.",
+  "description": "Bkav tuyển Fresher Customer Success Specialist cho nhóm Customer Success, làm việc tại Hà Nội.\n- Hướng dẫn khách hàng doanh nghiệp triển khai phần mềm\n- Thu thập phản hồi cho đội sản phẩm\n- Tổ chức buổi đào tạo cho khách\n- Gia hạn hợp đồng\n- Theo dõi mức sử dụng và rủi ro rời bỏ\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Hướng dẫn khách hàng doanh nghiệp triển khai phần mềm",
+   "Thu thập phản hồi cho đội sản phẩm",
+   "Tổ chức buổi đào tạo cho khách",
+   "Gia hạn hợp đồng",
+   "Theo dõi mức sử dụng và rủi ro rời bỏ",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Customer Success (level 1/5)",
+   "Có kiến thức cơ bản về Communication (level 1/5)",
+   "Giao tiếp chuyên nghiệp",
+   "Chủ động chăm sóc khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết CRM",
+   "Biết thêm CRM",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Thưởng thi đua theo quý",
+   "Lương cứng và hoa hồng theo doanh số",
+   "Phụ cấp điện thoại và đi lại",
+   "Lộ trình lên quản lý cửa hàng hoặc khu vực",
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Customer Success",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "CRM",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Customer Success",
+   "Communication",
+   "CRM",
+   "English",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "customer-facing"
+  ],
+  "keywords": [
+   "customer success"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-21T15:00:00Z",
+  "deadline": "2026-12-12T15:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "cs",
+  "field": "Kinh doanh - Bán hàng"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0293",
+  "title": "Junior Technology Account Executive",
+  "company_reference": "lenovo",
+  "company_name": "Lenovo Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.lenovo.com/vn",
+  "company_website": "https://www.lenovo.com/vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Technology Sales & Product",
+  "subcategory": "Tech Sales B2B",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 13000000,
+  "salary_max": 18000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "Lenovo Việt Nam tuyển Junior Technology Account Executive cho nhóm Tech Sales B2B, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Lenovo Việt Nam tuyển Junior Technology Account Executive cho nhóm Tech Sales B2B, làm việc tại TP. Hồ Chí Minh.\n- Đạt chỉ tiêu doanh số quý\n- Đàm phán hợp đồng và báo giá\n- Phối hợp presales trình bày giải pháp\n- Phát triển khách hàng doanh nghiệp mới\n- Quản lý danh sách cơ hội trên CRM\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Đạt chỉ tiêu doanh số quý",
+   "Đàm phán hợp đồng và báo giá",
+   "Phối hợp presales trình bày giải pháp",
+   "Phát triển khách hàng doanh nghiệp mới",
+   "Quản lý danh sách cơ hội trên CRM",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Thành thạo Sales (level 3/5)",
+   "Thành thạo Communication (level 3/5)",
+   "Có kinh nghiệm thực tế về CRM (level 2/5)",
+   "Kỹ năng đàm phán",
+   "Chủ động chăm sóc khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Có mạng lưới khách hàng doanh nghiệp",
+   "Biết thêm English",
+   "Biết thêm Presales"
+  ],
+  "benefits": [
+   "Thưởng thi đua theo quý",
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Lương cứng và hoa hồng theo doanh số",
+   "Lộ trình lên quản lý cửa hàng hoặc khu vực",
+   "Phụ cấp điện thoại và đi lại",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Sales",
+    "min_level": 3
+   },
+   {
+    "skill": "Communication",
+    "min_level": 3
+   },
+   {
+    "skill": "CRM",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 2
+   },
+   {
+    "skill": "Presales",
+    "min_level": 2
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Sales",
+   "Communication",
+   "CRM",
+   "English",
+   "Presales",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "tech-sales"
+  ],
+  "keywords": [
+   "account executive"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-15T06:00:00Z",
+  "deadline": "2026-12-30T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "accountexec",
+  "field": "Kinh doanh - Bán hàng"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0294",
+  "title": "Junior Technical Sales Engineer",
+  "company_reference": "msi",
+  "company_name": "MSI Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.msi.com",
+  "company_website": "https://www.msi.com",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Technology Sales & Product",
+  "subcategory": "Tech Sales B2B",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 12500000,
+  "salary_max": 17500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "MSI Việt Nam tuyển Junior Technical Sales Engineer cho nhóm Tech Sales B2B, làm việc tại TP. Hồ Chí Minh.",
+  "description": "MSI Việt Nam tuyển Junior Technical Sales Engineer cho nhóm Tech Sales B2B, làm việc tại TP. Hồ Chí Minh.\n- Báo cáo thị trường\n- Tư vấn kỹ thuật cho khách hàng doanh nghiệp\n- Hỗ trợ lắp đặt và nghiệm thu\n- Giải đáp câu hỏi kỹ thuật sau bán hàng\n- Lập cấu hình và báo giá\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Báo cáo thị trường",
+   "Tư vấn kỹ thuật cho khách hàng doanh nghiệp",
+   "Hỗ trợ lắp đặt và nghiệm thu",
+   "Giải đáp câu hỏi kỹ thuật sau bán hàng",
+   "Lập cấu hình và báo giá",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Sales (level 2/5)",
+   "Có kinh nghiệm thực tế về Presales (level 2/5)",
+   "Có kinh nghiệm thực tế về Computer Hardware (level 2/5)",
+   "Hiểu thiết bị CNTT",
+   "Chủ động chăm sóc khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết tiếng Anh giao tiếp",
+   "Biết thêm English",
+   "Biết thêm Presentation"
+  ],
+  "benefits": [
+   "Phụ cấp điện thoại và đi lại",
+   "Lộ trình lên quản lý cửa hàng hoặc khu vực",
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Lương cứng và hoa hồng theo doanh số",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Sales",
+    "min_level": 2
+   },
+   {
+    "skill": "Presales",
+    "min_level": 2
+   },
+   {
+    "skill": "Computer Hardware",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 2
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Sales",
+   "Presales",
+   "Computer Hardware",
+   "English",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "tech-sales"
+  ],
+  "keywords": [
+   "sales engineer"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-13T11:00:00Z",
+  "deadline": "2026-12-13T11:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "salesengineer",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0295",
+  "title": "Tư vấn bán hàng công nghệ - Fresher",
+  "company_reference": "anphat",
+  "company_name": "An Phát Computer",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.anphatpc.com.vn",
+  "company_website": "https://www.anphatpc.com.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Technology Sales & Product",
+  "subcategory": "Tư vấn bán hàng",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 7500000,
+  "salary_max": 11000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 2,
+  "working_time": "Ca sáng hoặc ca chiều, 8 tiếng mỗi ca",
+  "summary": "An Phát Computer tuyển Tư vấn bán hàng công nghệ - Fresher cho nhóm Tư vấn bán hàng, làm việc tại Hà Nội.",
+  "description": "An Phát Computer tuyển Tư vấn bán hàng công nghệ - Fresher cho nhóm Tư vấn bán hàng, làm việc tại Hà Nội.\n- Chăm sóc khách sau bán hàng\n- So sánh cấu hình và giá giữa các sản phẩm\n- Tư vấn sản phẩm công nghệ theo nhu cầu khách\n- Hướng dẫn trả góp và thu cũ đổi mới\n- Trưng bày sản phẩm\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Ca sáng hoặc ca chiều, 8 tiếng mỗi ca\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Chăm sóc khách sau bán hàng",
+   "So sánh cấu hình và giá giữa các sản phẩm",
+   "Tư vấn sản phẩm công nghệ theo nhu cầu khách",
+   "Hướng dẫn trả góp và thu cũ đổi mới",
+   "Trưng bày sản phẩm",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Sales (level 1/5)",
+   "Có kiến thức cơ bản về Communication (level 1/5)",
+   "Có kiến thức cơ bản về Customer Service (level 1/5)",
+   "Yêu thích công nghệ",
+   "Chủ động chăm sóc khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Đã bán hàng điện máy",
+   "Biết thêm Computer Hardware",
+   "Biết thêm Presentation"
+  ],
+  "benefits": [
+   "Lương cứng và hoa hồng theo doanh số",
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Phụ cấp điện thoại và đi lại",
+   "Thưởng thi đua theo quý",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Sales",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   },
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Sales",
+   "Communication",
+   "Customer Service",
+   "Computer Hardware",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "customer-facing",
+   "tech-sales"
+  ],
+  "keywords": [
+   "bán hàng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-24T11:00:00Z",
+  "deadline": "2027-01-23T11:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "techsales",
+  "field": "Kinh doanh - Bán hàng"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0296",
+  "title": "Thực tập sinh Chuyên viên bán hàng laptop",
+  "company_reference": "acer",
+  "company_name": "Acer Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.acer.com",
+  "company_website": "https://www.acer.com",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Technology Sales & Product",
+  "subcategory": "Tư vấn bán hàng",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 4000000,
+  "salary_max": 5000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 5,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "Acer Việt Nam tuyển Thực tập sinh Chuyên viên bán hàng laptop cho nhóm Tư vấn bán hàng, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Acer Việt Nam tuyển Thực tập sinh Chuyên viên bán hàng laptop cho nhóm Tư vấn bán hàng, làm việc tại TP. Hồ Chí Minh.\n- Báo cáo doanh số tuần\n- Phối hợp kỹ thuật cài đặt máy cho khách\n- Chăm sóc khách hàng doanh nghiệp nhỏ\n- Giới thiệu chương trình khuyến mại\n- Tư vấn laptop cho sinh viên, văn phòng và game thủ\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Báo cáo doanh số tuần",
+   "Phối hợp kỹ thuật cài đặt máy cho khách",
+   "Chăm sóc khách hàng doanh nghiệp nhỏ",
+   "Giới thiệu chương trình khuyến mại",
+   "Tư vấn laptop cho sinh viên, văn phòng và game thủ",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Sales (level 1/5)",
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về Communication (level 1/5)",
+   "Hiểu cấu hình laptop",
+   "Giao tiếp tự tin"
+  ],
+  "preferred_qualifications": [
+   "Có kinh nghiệm bán laptop",
+   "Biết thêm Presentation"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Sales",
+    "min_level": 1
+   },
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Presentation",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Sales",
+   "Computer Hardware",
+   "Communication",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "tech-sales"
+  ],
+  "keywords": [
+   "bán laptop"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-16T07:00:00Z",
+  "deadline": "2026-12-16T07:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "laptopsales",
+  "field": "Kinh doanh - Bán hàng"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0297",
+  "title": "Thực tập sinh Chuyên viên bán hàng smartphone",
+  "company_reference": "xiaomi",
+  "company_name": "Xiaomi Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.mi.com/vn",
+  "company_website": "https://www.mi.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Technology Sales & Product",
+  "subcategory": "Tư vấn bán hàng",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 4500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 2,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "Xiaomi Việt Nam tuyển Thực tập sinh Chuyên viên bán hàng smartphone cho nhóm Tư vấn bán hàng, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Xiaomi Việt Nam tuyển Thực tập sinh Chuyên viên bán hàng smartphone cho nhóm Tư vấn bán hàng, làm việc tại TP. Hồ Chí Minh.\n- Ghi nhận phản hồi khách\n- Tư vấn điện thoại và phụ kiện\n- Hướng dẫn khách thiết lập máy mới\n- Trưng bày điểm bán theo chuẩn hãng\n- Giới thiệu gói bảo hành mở rộng\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Ghi nhận phản hồi khách",
+   "Tư vấn điện thoại và phụ kiện",
+   "Hướng dẫn khách thiết lập máy mới",
+   "Trưng bày điểm bán theo chuẩn hãng",
+   "Giới thiệu gói bảo hành mở rộng",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Sales (level 1/5)",
+   "Có kiến thức cơ bản về Communication (level 1/5)",
+   "Có kiến thức cơ bản về Customer Service (level 1/5)",
+   "Giao tiếp tốt",
+   "Chịu được áp lực doanh số"
+  ],
+  "preferred_qualifications": [
+   "Đã làm promoter điện thoại",
+   "Biết thêm Technical Support",
+   "Biết thêm Presentation"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Sales",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   },
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Sales",
+   "Communication",
+   "Customer Service",
+   "Technical Support",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "tech-sales"
+  ],
+  "keywords": [
+   "bán điện thoại"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-16T22:00:00Z",
+  "deadline": "2026-12-31T22:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "phonesales",
+  "field": "Kinh doanh - Bán hàng"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0298",
+  "title": "Junior IT Presales Engineer",
+  "company_reference": "dell",
+  "company_name": "Dell Technologies Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.dell.com/vi-vn",
+  "company_website": "https://www.dell.com/vi-vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Technology Sales & Product",
+  "subcategory": "Presales",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 12500000,
+  "salary_max": 18000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Dell Technologies Việt Nam tuyển Junior IT Presales Engineer cho nhóm Presales, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Dell Technologies Việt Nam tuyển Junior IT Presales Engineer cho nhóm Presales, làm việc tại TP. Hồ Chí Minh.\n- Demo giải pháp cho khách\n- Theo dõi sản phẩm mới của đối tác\n- Lập hồ sơ kỹ thuật cho gói thầu\n- Khảo sát nhu cầu và thiết kế giải pháp kỹ thuật\n- Hỗ trợ đội bán hàng trả lời câu hỏi kỹ thuật\n- Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Demo giải pháp cho khách",
+   "Theo dõi sản phẩm mới của đối tác",
+   "Lập hồ sơ kỹ thuật cho gói thầu",
+   "Khảo sát nhu cầu và thiết kế giải pháp kỹ thuật",
+   "Hỗ trợ đội bán hàng trả lời câu hỏi kỹ thuật",
+   "Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Presales (level 2/5)",
+   "Có kinh nghiệm thực tế về Networking (level 2/5)",
+   "Có kinh nghiệm thực tế về Presentation (level 2/5)",
+   "Thuyết trình tốt",
+   "Chịu được áp lực doanh số"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ của hãng",
+   "Biết thêm English",
+   "Biết thêm AWS"
+  ],
+  "benefits": [
+   "Phụ cấp điện thoại và đi lại",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Thưởng thi đua theo quý",
+   "Lương cứng và hoa hồng theo doanh số",
+   "Lộ trình lên quản lý cửa hàng hoặc khu vực",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Presales",
+    "min_level": 2
+   },
+   {
+    "skill": "Networking",
+    "min_level": 2
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 2
+   },
+   {
+    "skill": "AWS",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Presales",
+   "Networking",
+   "Presentation",
+   "English",
+   "AWS"
+  ],
+  "domain_tags": [
+   "tech-sales"
+  ],
+  "keywords": [
+   "presales"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-06T20:00:00Z",
+  "deadline": "2026-12-21T20:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "presales",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0299",
+  "title": "Junior Technical Product Specialist",
+  "company_reference": "samsung",
+  "company_name": "Samsung Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.samsung.com/vn",
+  "company_website": "https://www.samsung.com/vn",
+  "industry": "Điện tử - Thiết bị di động",
+  "category": "Technology Sales & Product",
+  "subcategory": "Product",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Bắc Ninh",
+  "work_mode": "Onsite",
+  "salary_min": 12500000,
+  "salary_max": 17000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "Samsung Việt Nam tuyển Junior Technical Product Specialist cho nhóm Product, làm việc tại Bắc Ninh.",
+  "description": "Samsung Việt Nam tuyển Junior Technical Product Specialist cho nhóm Product, làm việc tại Bắc Ninh.\n- Thu thập phản hồi từ khách hàng và đội bán hàng\n- Làm đầu mối thông tin kỹ thuật của sản phẩm\n- Viết tài liệu sản phẩm và tài liệu đào tạo\n- Đại diện sản phẩm trong buổi gặp khách\n- Phối hợp đội kỹ thuật ưu tiên cải tiến\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Bắc Ninh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Thu thập phản hồi từ khách hàng và đội bán hàng",
+   "Làm đầu mối thông tin kỹ thuật của sản phẩm",
+   "Viết tài liệu sản phẩm và tài liệu đào tạo",
+   "Đại diện sản phẩm trong buổi gặp khách",
+   "Phối hợp đội kỹ thuật ưu tiên cải tiến",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Product Management (level 2/5)",
+   "Có kinh nghiệm thực tế về Communication (level 2/5)",
+   "Có kinh nghiệm thực tế về English (level 2/5)",
+   "Hiểu sản phẩm công nghệ",
+   "Chịu được áp lực doanh số"
+  ],
+  "preferred_qualifications": [
+   "Có nền tảng kỹ thuật",
+   "Biết thêm Data Analysis",
+   "Biết thêm Presentation"
+  ],
+  "benefits": [
+   "Phụ cấp điện thoại và đi lại",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Lương cứng và hoa hồng theo doanh số",
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Thưởng thi đua theo quý",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Product Management",
+    "min_level": 2
+   },
+   {
+    "skill": "Communication",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Data Analysis",
+    "min_level": 2
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Product Management",
+   "Communication",
+   "English",
+   "Data Analysis",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "product"
+  ],
+  "keywords": [
+   "product specialist"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-24T06:00:00Z",
+  "deadline": "2027-01-08T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "techproduct",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0300",
+  "title": "Junior Product Executive",
+  "company_reference": "gearvn",
+  "company_name": "GEARVN",
+  "company_logo_path": "/logos/gearvn.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://gearvn.com",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Technology Sales & Product",
+  "subcategory": "Product",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 12000000,
+  "salary_max": 17500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 3,
+  "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần",
+  "summary": "GEARVN tuyển Junior Product Executive cho nhóm Product, làm việc tại TP. Hồ Chí Minh.",
+  "description": "GEARVN tuyển Junior Product Executive cho nhóm Product, làm việc tại TP. Hồ Chí Minh.\n- Phối hợp thiết kế và kỹ thuật trong sprint\n- Phỏng vấn người dùng\n- Chuẩn bị tài liệu ra mắt tính năng\n- Viết yêu cầu sản phẩm cho tính năng mới\n- Theo dõi chỉ số sản phẩm sau phát hành\n- Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao\nHình thức làm việc: Onsite\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phối hợp thiết kế và kỹ thuật trong sprint",
+   "Phỏng vấn người dùng",
+   "Chuẩn bị tài liệu ra mắt tính năng",
+   "Viết yêu cầu sản phẩm cho tính năng mới",
+   "Theo dõi chỉ số sản phẩm sau phát hành",
+   "Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Product Management (level 2/5)",
+   "Có kiến thức cơ bản về Data Analysis (level 1/5)",
+   "Có kinh nghiệm thực tế về Communication (level 2/5)",
+   "Tư duy sản phẩm",
+   "Giao tiếp tự tin"
+  ],
+  "preferred_qualifications": [
+   "Đã làm thực tập sản phẩm",
+   "Biết thêm Jira",
+   "Biết thêm Presentation"
+  ],
+  "benefits": [
+   "Lương cứng và hoa hồng theo doanh số",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Lộ trình lên quản lý cửa hàng hoặc khu vực",
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Thưởng thi đua theo quý",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Product Management",
+    "min_level": 2
+   },
+   {
+    "skill": "Data Analysis",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Jira",
+    "min_level": 2
+   },
+   {
+    "skill": "Presentation",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Product Management",
+   "Data Analysis",
+   "Communication",
+   "Jira",
+   "Presentation"
+  ],
+  "domain_tags": [
+   "product"
+  ],
+  "keywords": [
+   "product executive"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-24T10:00:00Z",
+  "deadline": "2026-12-24T10:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "productexec",
+  "field": "Công nghệ thông tin"
+ }
+]

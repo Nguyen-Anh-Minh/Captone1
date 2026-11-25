@@ -4,6 +4,9 @@ export const JOB_TYPE_LABEL: Record<JobType, string> = {
   INTERNSHIP: 'Thực tập',
   FRESHER: 'Fresher',
   PART_TIME: 'Bán thời gian',
+  JUNIOR: 'Junior',
+  MIDDLE: 'Middle',
+  SENIOR: 'Senior',
 };
 
 const VND = new Intl.NumberFormat('vi-VN');

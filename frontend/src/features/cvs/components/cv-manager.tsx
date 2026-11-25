@@ -13,9 +13,9 @@ import { ApiError } from '@/types/api';
 import { useCreateCv, useCvDownloadUrl, useDeleteCv, useGiveConsent, useMyCvs, useRenameCv, useUploadCvVersion } from '../api/cvs-api';
 import type { Cv, ParseStatus } from '../types';
 
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 10 * 1024 * 1024;
 const MAX_NAME = 120;
-const ACCEPT = '.pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const ACCEPT = '.pdf,.docx,.jpg,.jpeg,.png,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png';
 
 const STATUS: Record<ParseStatus, { label: string; kind: 'success' | 'error' | 'match' | 'neutral' }> = {
   UPLOADED: { label: 'Đã tải lên — chờ phân tích', kind: 'neutral' },
@@ -24,10 +24,10 @@ const STATUS: Record<ParseStatus, { label: string; kind: 'success' | 'error' | '
   FAILED: { label: 'Phân tích lỗi — hãy tải lại', kind: 'error' },
 };
 
-/** Client check before upload; Core enforces the same policy (PDF/DOCX ≤ 5 MB). */
+/** Client check before upload; Core enforces the same policy (PDF/DOCX/JPG/PNG ≤ 10 MB, images read by OCR). */
 function fileProblem(file: File): string | null {
-  if (!/\.(pdf|docx)$/i.test(file.name)) return 'Chỉ nhận tệp PDF hoặc DOCX.';
-  if (file.size > MAX_BYTES) return 'Tệp vượt quá 5 MB.';
+  if (!/\.(pdf|docx|jpe?g|png)$/i.test(file.name)) return 'Chỉ nhận tệp PDF, DOCX hoặc ảnh JPG/PNG.';
+  if (file.size > MAX_BYTES) return 'Tệp vượt quá 10 MB.';
   return null;
 }
 
@@ -62,7 +62,7 @@ export function CvManager() {
           if (e instanceof ApiError && e.status === 428) setPendingUpload({ cvId, file });
           else if (e instanceof ApiError && e.status === 415) {
             // Core explains which check failed (wrong type, not a real Word file, too large once unpacked).
-            toast(e.message || 'Không nhận diện được tệp. Hãy chọn file PDF/DOCX hợp lệ; đổi tên file sang .pdf hoặc .docx là chưa đủ.', 'danger');
+            toast(e.message || 'Không nhận diện được tệp. Hãy chọn file PDF, DOCX hoặc ảnh JPG/PNG hợp lệ; chỉ đổi tên đuôi file là chưa đủ.', 'danger');
           }
           else toast(e.message, 'danger');
         },
@@ -123,7 +123,7 @@ export function CvManager() {
   return (
     <ScCard className="p-5 sm:p-6">
       <h2 className="text-[18px] font-bold text-sc-primary">CV đã tải lên</h2>
-      <p className="mt-1 text-xs text-sc-muted">Mỗi tài khoản chỉ có một CV. Bản 1, Bản 2… là lịch sử các lần cập nhật của cùng CV; PDF/DOCX tối đa 5 MB.</p>
+      <p className="mt-1 text-xs text-sc-muted">Mỗi tài khoản chỉ có một CV. Bản 1, Bản 2… là lịch sử các lần cập nhật của cùng CV; PDF/DOCX hoặc ảnh JPG/PNG (đọc bằng OCR) tối đa 10 MB.</p>
 
       {cvs.isSuccess && cvs.data.length === 0 && (
         <form onSubmit={create} className="mt-4 flex flex-col gap-2 sm:flex-row">

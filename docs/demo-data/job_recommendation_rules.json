@@ -1,0 +1,45 @@
+[
+  {
+    "id": "rank_open_jobs_by_okf",
+    "status": "implemented",
+    "applies_to": "GET /match/recommended (Việc phù hợp nhất)",
+    "rule": "Lấy tối đa 100 tin đang mở, chấm OKF với CV hiện tại, xếp theo okfScore giảm dần rồi confidence, trả 10 tin đầu.",
+    "source": "backend/ai/app/api/routes/employer.py (recommend), job_repository.open_job_ids"
+  },
+  {
+    "id": "skill_matched_threshold",
+    "status": "implemented",
+    "rule": "Một kỹ năng của tin được tính là ĐÃ KHỚP khi credit >= 0.5 (MATCHED_AT). Dưới ngưỡng thì vào danh sách thiếu.",
+    "source": "backend/ai/okf/engine.py"
+  },
+  {
+    "id": "evidence_order",
+    "status": "implemented",
+    "rule": "Bằng chứng kỹ năng: direct (1.0) > IMPLIES tối đa 2 bước (tích trọng số) > SIMILAR (hai chiều) > PREREQUISITE. Kỹ năng suy ra bị hạ 1 level so với kỹ năng gốc.",
+    "source": "backend/ai/okf/engine.py (Ontology.strength, match)"
+  },
+  {
+    "id": "weights_and_penalty",
+    "status": "implemented",
+    "rule": "REQUIRED trọng số 1.0, PREFERRED 0.4. Mỗi kỹ năng BẮT BUỘC thiếu trừ 0.12, tối đa 0.36. Điểm = 0.8 × kỹ năng + 0.1 × kinh nghiệm + 0.1 × lĩnh vực − phạt.",
+    "source": "backend/ai/okf/engine.py"
+  },
+  {
+    "id": "confidence",
+    "status": "implemented",
+    "rule": "Độ tin cậy theo nguồn level: ASSESSED 1.0, ASSESSED_UNREVIEWED 0.8, DECLARED 0.6, CV 0.4. Nhân 0.8 nếu kỹ năng suy ra qua quan hệ.",
+    "source": "backend/ai/okf/engine.py"
+  },
+  {
+    "id": "display_tiers",
+    "status": "implemented",
+    "rule": ">= 70%: phù hợp tốt, 40–69%: phù hợp một phần, < 40%: cần bổ sung nhiều.",
+    "source": "frontend/src/utils/tone.ts (scoreTone)"
+  },
+  {
+    "id": "adjacent_domain_suggestion",
+    "status": "implemented (2026-11-25)",
+    "rule": "Gợi ý thêm mục 'Cùng lĩnh vực, cần học thêm': tin có kỹ năng bắt buộc thuộc cùng nhóm với hồ sơ (cùng trỏ IMPLIES tới một kỹ năng ô dù như Mobile Development) và có ít nhất 2 kỹ năng đã khớp, KHÔNG thay đổi điểm OKF. Hiển thị kèm danh sách kỹ năng thiếu và lộ trình học.",
+    "source": "backend/ai/app/services/adjacent.py, docs/demo-data/README.md §5"
+  }
+]

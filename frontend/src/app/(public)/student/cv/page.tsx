@@ -3,6 +3,7 @@ import { ArrowRight, Sparkles, UserRound } from 'lucide-react';
 import { ScCard } from '@/components/sc/card';
 import { ScFab } from '@/components/sc/fab';
 import { CvAccessLog } from '@/features/cvs/components/cv-access-log';
+import { CvInsights } from '@/features/cvs/components/cv-insights';
 import { CvManager } from '@/features/cvs/components/cv-manager';
 
 export const metadata = { title: 'CV của tôi | Smart Career' };
@@ -24,7 +25,10 @@ export default function StudentCvPage() {
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
-        <CvManager />
+        <div className="min-w-0">
+          <CvManager />
+          <CvInsights />
+        </div>
 
         <aside className="space-y-4 lg:sticky lg:top-36 lg:self-start">
           <ScCard className="p-5">

@@ -24,7 +24,7 @@ export interface MyApplication {
   job: {
     id: string;
     title: string;
-    jobType: 'INTERNSHIP' | 'FRESHER' | 'PART_TIME';
+    jobType: 'INTERNSHIP' | 'FRESHER' | 'PART_TIME' | 'JUNIOR' | 'MIDDLE' | 'SENIOR';
     location: string;
     isRemote: boolean;
     salaryMin: number | null;

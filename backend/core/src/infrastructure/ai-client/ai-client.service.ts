@@ -1,4 +1,13 @@
 import { HttpException, Injectable, ServiceUnavailableException } from '@nestjs/common';
+import { currentRequestId } from '../../common/context/request-context';
+
+function headers(json: boolean): Record<string, string> {
+  const h: Record<string, string> = { 'x-internal-token': process.env.INTERNAL_SERVICE_TOKEN ?? '' };
+  if (json) h['content-type'] = 'application/json';
+  const id = currentRequestId();
+  if (id) h['x-request-id'] = id;
+  return h;
+}
 
 /** FastAPI errors carry `detail`; anything else from the AI Service is summarised, never echoed raw. */
 function aiMessage(data: unknown, status: number): string {
@@ -30,7 +39,7 @@ export class AiClient {
     try {
       const res = await fetch(`${process.env.AI_SERVICE_URL ?? 'http://localhost:8000'}${path}`, {
         method: 'GET',
-        headers: { 'x-internal-token': process.env.INTERNAL_SERVICE_TOKEN ?? '' },
+        headers: headers(false),
         signal: AbortSignal.timeout(timeoutMs),
       });
       const data = await res.json().catch(() => ({}));
@@ -52,7 +61,7 @@ export class AiClient {
     try {
       const res = await fetch(`${process.env.AI_SERVICE_URL ?? 'http://localhost:8000'}${path}`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-internal-token': process.env.INTERNAL_SERVICE_TOKEN ?? '' },
+        headers: headers(true),
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(timeoutMs),
       });

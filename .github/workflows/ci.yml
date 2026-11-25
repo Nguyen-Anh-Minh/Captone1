@@ -26,6 +26,11 @@ jobs:
         with: { python-version: '3.11', cache: pip, cache-dependency-path: backend/ai/requirements.txt }
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
+      # OKF quality gate (docs/VERIFIED_HIRING_PLAN.md §4): the lecturer's labels once exported, else the synthetic sample.
+      - name: OKF evaluation
+        run: |
+          if [ -s okf/eval/pairs.jsonl ]; then python -m okf.eval okf/eval/labels.csv okf/eval/pairs.jsonl --split test --min-spearman 0.5
+          else python -m okf.eval okf/eval/sample/labels.csv okf/eval/sample/pairs.jsonl --split all --min-spearman 0.5; fi
 
   web:
     runs-on: ubuntu-latest
@@ -66,9 +71,9 @@ jobs:
       - run: npm run build
       - name: Migrate up
         run: npm run migration:run
-      # Reverts the newest migrations (0015 CV pipeline hardening, 0014 learning progress/plans, 0013 rubric origin, 0012 seed, 0011 assessment tables, 0010 provenance).
+      # Reverts the newest migrations (0016 skill ontology, 0015 CV pipeline hardening, 0014 learning progress/plans, 0013 rubric origin, 0012 seed, 0011 assessment tables, 0010 provenance).
       - name: Migrate down (latest)
-        run: for i in 1 2 3 4 5 6; do npm run migration:revert || exit 1; done
+        run: for i in 1 2 3 4 5 6 7 8; do npm run migration:revert || exit 1; done
       - name: Migrate up again
         run: npm run migration:run
       - run: npm run migration:show

@@ -1,4 +1,6 @@
-import { BadRequestException, ConflictException, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  BadRequestException, ConflictException, ForbiddenException, HttpException, HttpStatus, Injectable, UnauthorizedException,
+} from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcryptjs';
@@ -9,6 +11,7 @@ import { Company } from '../companies/entities/company.entity';
 import { StudentProfile } from '../profile/entities/student-profile.entity';
 import { ROLE_IDS, RoleCode, roleFromId, User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
+import { LoginThrottle } from './domain/login-throttle';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { AuthToken } from './entities/auth-token.entity';
@@ -24,6 +27,8 @@ const verificationRequired = () => process.env.REQUIRE_EMAIL_VERIFICATION === 't
 
 @Injectable()
 export class AuthService {
+  private readonly throttle = new LoginThrottle();
+
   constructor(
     private readonly ds: DataSource,
     private readonly jwt: JwtService,
@@ -62,12 +67,19 @@ export class AuthService {
     return { id: user.id, status: user.status, emailVerified: false };
   }
 
-  async login(dto: LoginDto) {
-    const user = await this.users.findCredentials(dto.email.trim().toLowerCase());
+  async login(dto: LoginDto, ip = '') {
+    const email = dto.email.trim().toLowerCase();
+    const wait = this.throttle.retryAfterMs(email, ip);
+    if (wait > 0) {
+      throw new HttpException(`Bạn đã nhập sai quá nhiều lần. Thử lại sau ${Math.ceil(wait / 60_000)} phút.`, HttpStatus.TOO_MANY_REQUESTS);
+    }
+    const user = await this.users.findCredentials(email);
     // Same message for unknown email and wrong password (no account enumeration).
     if (!user?.passwordHash || !(await bcrypt.compare(dto.password, user.passwordHash))) {
+      this.throttle.recordFailure(email, ip);
       throw new UnauthorizedException('Invalid email or password');
     }
+    this.throttle.recordSuccess(email);
     if (user.status === 'LOCKED') throw new ForbiddenException('Account is locked');
     if (verificationRequired() && !user.emailVerifiedAt) throw new ForbiddenException('Email is not verified');
     if (user.status === 'PENDING') throw new ForbiddenException('Account is waiting for approval');

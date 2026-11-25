@@ -16,6 +16,9 @@ import {
 import { useBookmarkIds, useHomeSummary, useJobs, useSkillGaps, useToggleBookmark } from '../api/jobs-api';
 import type { JobSort, JobSummary, JobType } from '../types';
 import { useSessionRole } from '@/hooks/use-session-role';
+import { RecommendedJobs } from './recommended-jobs';
+import { useRecommendedJobs } from '../api/jobs-api';
+import { scoreTone } from '@/utils/tone';
 import { useToast } from '@/components/feedback/toast';
 import { ScButton } from '@/components/sc/button';
 import { ScChip } from '@/components/sc/chip';
@@ -41,7 +44,7 @@ const SORT_LABEL: Record<JobSort, string> = {
   salary: 'Mức lương',
 };
 
-const JOB_TYPES: JobType[] = ['INTERNSHIP', 'FRESHER', 'PART_TIME'];
+const JOB_TYPES: JobType[] = ['INTERNSHIP', 'FRESHER', 'PART_TIME', 'JUNIOR', 'MIDDLE', 'SENIOR'];
 const asJobType = (v: string | null): JobType | undefined => JOB_TYPES.find((t) => t === v);
 
 const PAGE_SIZE = 6;
@@ -54,6 +57,7 @@ export function JobSearch() {
   const q = searchParams.get('q') ?? '';
   const location = searchParams.get('location') ?? '';
   const field = searchParams.get('field') ?? '';
+  const sector = searchParams.get('sector') ?? '';
   const companyId = searchParams.get('companyId') ?? '';
   const jobType = asJobType(searchParams.get('jobType'));
 
@@ -66,6 +70,7 @@ export function JobSearch() {
     q: q || undefined,
     location: location || undefined,
     field: field || undefined,
+    sector: sector || undefined,
     companyId: companyId || undefined,
     jobType,
     sort,
@@ -76,10 +81,21 @@ export function JobSearch() {
   const toggleBookmark = useToggleBookmark();
   const gaps = useSkillGaps(isStudent);
   const home = useHomeSummary();
+  const rec = useRecommendedJobs(isStudent);
+  const recItems = rec.data?.items ?? [];
+  const best = recItems[0]?.score ?? null;
+  const tiers = {
+    strong: recItems.filter((r) => r.score >= 70).length,
+    partial: recItems.filter((r) => r.score >= 40 && r.score < 70).length,
+    weak: recItems.filter((r) => r.score < 40).length,
+  };
+  /** How many of the best-matching open jobs ask for each missing skill (from the same OKF results). */
+  const demand = new Map<string, number>();
+  for (const r of recItems) for (const m of r.missingSkills) demand.set(m, (demand.get(m) ?? 0) + 1);
 
   useEffect(() => {
     setPage(1);
-  }, [q, location, field, companyId, jobType, sort]);
+  }, [q, location, field, sector, companyId, jobType, sort]);
 
   function toggleFavorite(id: string) {
     if (!isStudent) {
@@ -99,7 +115,7 @@ export function JobSearch() {
   const visible: JobSummary[] = query.data?.items ?? [];
   const serverTotal = query.data?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(serverTotal / PAGE_SIZE));
-  const heading = q ? `Kết quả cho "${q}"` : field ? `Việc làm ngành ${field}` : 'Việc làm tốt nhất';
+  const heading = q ? `Kết quả cho "${q}"` : sector ? `Việc làm ngành ${sector}` : field ? `Việc làm ngành ${field}` : 'Việc làm tốt nhất';
 
   function submitSearch(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -116,7 +132,7 @@ export function JobSearch() {
   return (
     <>
       {/* ===== Thanh tìm kiếm trên nền xanh (Figma 5. Việc làm) ===== */}
-      <div className="bg-sc-primary">
+      <div className="bg-gradient-to-r from-sc-primary via-sc-bar to-sc-primary">
         <form
           key={`${q}|${location}`}
           onSubmit={submitSearch}
@@ -184,15 +200,17 @@ export function JobSearch() {
           </div>
         </div>
 
-        {/* Lọc nhanh theo ngành */}
-        {(home.data?.fields ?? []).length > 0 && (
+        <RecommendedJobs enabled={isStudent} />
+
+        {/* Lọc nhanh theo nhóm ngành (ADR-0008): đủ 10 nhóm, kể cả nhóm chưa có tin */}
+        {(home.data?.sectors ?? []).length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2">
-            {(home.data?.fields ?? []).slice(0, 8).map((f) => (
+            {(home.data?.sectors ?? []).map((f) => (
               <ScChip
-                key={f.field}
-                label={`${f.field} (${f.jobCount})`}
-                selected={field === f.field}
-                onSelect={() => router.push(field === f.field ? '/jobs' : `/jobs?field=${encodeURIComponent(f.field)}`)}
+                key={f.sector}
+                label={`${f.sector} (${f.jobCount})`}
+                selected={sector === f.sector}
+                onSelect={() => router.push(sector === f.sector ? '/jobs' : `/jobs?sector=${encodeURIComponent(f.sector)}`)}
               />
             ))}
           </div>
@@ -240,11 +258,31 @@ export function JobSearch() {
           <section className="flex flex-col rounded-2xl border border-sc-input-line/40 bg-white p-6">
             <h2 className="text-[20px] font-bold text-sc-primary">Độ phù hợp của bạn</h2>
             {/* % phù hợp tính theo CV thật ở trang chi tiết (GET /match); không hiển thị số trung bình giả ở đây */}
-            <p className="mt-4 flex-1 text-[14px] leading-relaxed text-sc-muted">
-              {isStudent
-                ? 'Mở một việc làm để xem % phù hợp được tính từ CV mới nhất của bạn. Cập nhật hồ sơ và kỹ năng để tăng độ phù hợp.'
-                : 'Đăng nhập bằng tài khoản ứng viên và tải CV để xem % phù hợp với từng việc làm.'}
-            </p>
+            {isStudent && best != null ? (
+              <div className="mt-4 flex-1">
+                <div className="flex items-center gap-5">
+                  <div className="relative h-24 w-24 shrink-0 rounded-full" style={{ background: `conic-gradient(#153178 ${best * 3.6}deg, #E0E0E0 0deg)` }}
+                    role="img" aria-label={`Phù hợp nhất ${best}%`}>
+                    <div className="absolute inset-[9px] flex flex-col items-center justify-center rounded-full bg-white">
+                      <span className="text-[22px] font-bold leading-none text-sc-primary">{best}%</span>
+                      <span className="mt-0.5 text-[10px] text-sc-muted">cao nhất</span>
+                    </div>
+                  </div>
+                  <ul className="space-y-1.5 text-[13px]">
+                    <li className="flex items-center gap-2"><span className={`rounded-full px-2 py-0.5 text-[12px] font-bold ${scoreTone(80).pill}`}>{tiers.strong}</span> việc phù hợp tốt (≥ 70%)</li>
+                    <li className="flex items-center gap-2"><span className={`rounded-full px-2 py-0.5 text-[12px] font-bold ${scoreTone(50).pill}`}>{tiers.partial}</span> việc phù hợp một phần (40–69%)</li>
+                    <li className="flex items-center gap-2"><span className={`rounded-full px-2 py-0.5 text-[12px] font-bold ${scoreTone(10).pill}`}>{tiers.weak}</span> việc cần bổ sung nhiều (&lt; 40%)</li>
+                  </ul>
+                </div>
+                <p className="mt-4 text-[12px] text-sc-muted">Tính trên {recItems.length} việc khớp nhất với CV hiện tại (OKF). Xác thực kỹ năng bằng bài đánh giá để độ tin cậy cao hơn.</p>
+              </div>
+            ) : (
+              <p className="mt-4 flex-1 text-[14px] leading-relaxed text-sc-muted">
+                {isStudent
+                  ? 'Tải CV lên để xem % phù hợp được tính từ CV mới nhất của bạn với các việc đang tuyển.'
+                  : 'Đăng nhập bằng tài khoản ứng viên và tải CV để xem % phù hợp với từng việc làm.'}
+              </p>
+            )}
             <ScButton variant="primary" fullWidth href={isStudent ? '/student/profile' : '/login?next=/jobs'} className="mt-5">
               {isStudent ? 'Cập nhật hồ sơ' : 'Đăng nhập'}
             </ScButton>
@@ -262,12 +300,20 @@ export function JobSearch() {
               {isStudent && gaps.isSuccess && gaps.data.length > 0 && (
                 <ul className="space-y-3.5">
                   {gaps.data.map((s) => (
-                    <li key={s.skillName} className="grid grid-cols-[96px_minmax(0,1fr)_44px] items-center gap-4 text-[14px]">
-                      <span className="truncate font-bold text-sc-muted">{s.skillName}</span>
-                      <span className="h-2 overflow-hidden rounded bg-sc-line" aria-hidden="true">
-                        <span className="block h-full rounded bg-sc-bar" style={{ width: `${s.progress}%` }} />
+                    <li key={s.skillName} className="grid grid-cols-[110px_minmax(0,1fr)_76px] items-center gap-4 text-[14px]">
+                      <span className="truncate font-bold text-sc-ink" title={s.skillName}>{s.skillName}</span>
+                      {s.progress > 0 ? (
+                        <span className="h-2 overflow-hidden rounded bg-sc-line" aria-hidden="true">
+                          <span className="block h-full rounded bg-sc-bar" style={{ width: `${s.progress}%` }} />
+                        </span>
+                      ) : (
+                        <span className="text-[12px] text-sc-muted">
+                          {demand.get(s.skillName) ? `Cần ở ${demand.get(s.skillName)} việc phù hợp với bạn` : 'Chưa bắt đầu học'}
+                        </span>
+                      )}
+                      <span className={`justify-self-end rounded-full px-2 py-0.5 text-[12px] font-bold ${s.progress >= 100 ? 'bg-sc-success-bg text-sc-success-text' : s.progress > 0 ? 'bg-sc-info-bg text-sc-title' : 'bg-sc-line/60 text-sc-muted'}`}>
+                        {s.progress > 0 ? `${s.progress}%` : 'Chưa học'}
                       </span>
-                      <span className="text-right font-bold text-sc-muted">{s.progress}%</span>
                     </li>
                   ))}
                 </ul>

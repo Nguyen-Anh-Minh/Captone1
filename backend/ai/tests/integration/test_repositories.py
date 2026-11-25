@@ -94,7 +94,7 @@ def test_save_parsed_then_read_state_and_match_skills():
         await cv_repository.save_parsed(ids["version"], parsed, {ids["python"]: "Python"}, 70)
         await cv_repository.save_parsed(ids["version"], parsed, {ids["python"]: "Python"}, 70)  # re-run replaces skills
         assert await cv_repository.parse_state(ids["version"]) == ("PARSED", parsed)
-        assert await cv_repository.match_skills(ids["version"]) == [{"name": "Python", "proficiency": None}]
+        assert await cv_repository.match_skills(ids["version"]) == [{"name": "Python", "proficiency": None, "level_source": "CV"}]
         assert await cv_repository.parse_state(str(uuid.uuid4())) is None
 
     run(test)

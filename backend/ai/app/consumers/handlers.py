@@ -65,6 +65,8 @@ async def handle_cv_uploaded(event: dict[str, Any], publish: Publish) -> None:
         return  # already processed or in progress (idempotency)
 
     source = await cv_repository.reusable_parse(vid)
+    if source and not await _same_dictionary(source):
+        source = None  # parsed with an older skill dictionary (e.g. before 0028 added sectors): parse again
     if source:  # same student re-uploaded an identical file (P5): reuse parse, masked copy and highlights
         await cv_repository.copy_parsed(vid, source)
         await cache.invalidate_cv(vid)
@@ -103,6 +105,12 @@ async def handle_cv_uploaded(event: dict[str, Any], publish: Publish) -> None:
     await publish("cv.parsed", {"cvVersionId": vid, "status": status})
     if enrich:
         await publish("cv.enrich.requested", {"cvVersionId": vid})
+
+
+async def _same_dictionary(source_version_id: str) -> bool:
+    """True when the earlier parse was made with the current skill dictionary (cv_parser stores its fingerprint)."""
+    state = await cv_repository.parse_state(source_version_id)
+    return bool(state) and state[1].get("dictionary") == (await skill_dictionary()).fingerprint
 
 
 async def give_up_cv_uploaded(event: dict[str, Any], exc: BaseException, publish: Publish) -> None:

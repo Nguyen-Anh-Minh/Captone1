@@ -1,0 +1,1273 @@
+{
+ "relations_total": 179,
+ "relations_0016": 136,
+ "cases": [
+  {
+   "candidate": "cv_only",
+   "job": "Android Developer (Kotlin)",
+   "score": 0.7191,
+   "scale_max": 1.0,
+   "matched_skills": [
+    "Android",
+    "Kotlin",
+    "REST API",
+    "Git",
+    "Debugging",
+    "Firebase"
+   ],
+   "missing_skills": [
+    "Jetpack Compose"
+   ],
+   "factors": [
+    {
+     "type": "skill",
+     "label": "Android: level 2 có trong CV / yêu cầu 3",
+     "value": 0.5443,
+     "skill": "Android",
+     "via": "Android",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 3,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Kotlin: level 2 có trong CV / yêu cầu 3",
+     "value": 0.5443,
+     "skill": "Kotlin",
+     "via": "Kotlin",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 3,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "REST API: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "REST API",
+     "via": "REST API",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Git: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Git",
+     "via": "Git",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Debugging: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Debugging",
+     "via": "Debugging",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Jetpack Compose: thiếu (ưu tiên)",
+     "value": 0,
+     "skill": "Jetpack Compose",
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "skill",
+     "label": "Firebase: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Firebase",
+     "via": "Firebase",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "experience",
+     "label": "Kinh nghiệm 0/12 tháng",
+     "value": 0.0
+    },
+    {
+     "type": "field",
+     "label": "Ngành học/lĩnh vực phù hợp",
+     "value": 1.0
+    }
+   ],
+   "confidence": 0.4,
+   "version": "okf-1.1.0"
+  },
+  {
+   "candidate": "cv_only",
+   "job": "iOS Developer (Swift)",
+   "score": 0.0445,
+   "scale_max": 1.0,
+   "matched_skills": [
+    "REST API",
+    "Git",
+    "Mobile UI",
+    "Teamwork"
+   ],
+   "missing_skills": [
+    "iOS",
+    "Swift",
+    "Xcode",
+    "UIKit"
+   ],
+   "factors": [
+    {
+     "type": "skill",
+     "label": "iOS: level 1 có trong CV / yêu cầu 3 (suy ra từ Android, SIMILAR)",
+     "value": 0.08,
+     "skill": "iOS",
+     "via": "Android",
+     "path": "SIMILAR",
+     "level": 1,
+     "levelSource": "CV",
+     "requiredLevel": 3,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Swift: level 1 có trong CV / yêu cầu 3 (suy ra từ Kotlin, SIMILAR)",
+     "value": 0.08,
+     "skill": "Swift",
+     "via": "Kotlin",
+     "path": "SIMILAR",
+     "level": 1,
+     "levelSource": "CV",
+     "requiredLevel": 3,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Xcode: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Xcode",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "UIKit: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "UIKit",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "REST API: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "REST API",
+     "via": "REST API",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Git: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Git",
+     "via": "Git",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "skill",
+     "label": "Mobile UI: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Mobile UI",
+     "via": "Mobile UI",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "skill",
+     "label": "Teamwork: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Teamwork",
+     "via": "Teamwork",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "experience",
+     "label": "Kinh nghiệm 0/12 tháng",
+     "value": 0.0
+    },
+    {
+     "type": "field",
+     "label": "Ngành học/lĩnh vực phù hợp",
+     "value": 1.0
+    },
+    {
+     "type": "penalty",
+     "label": "Thiếu 4 kỹ năng bắt buộc",
+     "value": -0.36
+    }
+   ],
+   "confidence": 0.362,
+   "version": "okf-1.1.0"
+  },
+  {
+   "candidate": "cv_only",
+   "job": "Flutter Developer",
+   "score": 0.4473,
+   "scale_max": 1.0,
+   "matched_skills": [
+    "REST API",
+    "Git",
+    "Firebase",
+    "Mobile UI"
+   ],
+   "missing_skills": [
+    "Flutter",
+    "Dart"
+   ],
+   "factors": [
+    {
+     "type": "skill",
+     "label": "Flutter: level 1 có trong CV / yêu cầu 2 (suy ra từ Android, SIMILAR)",
+     "value": 0.1237,
+     "skill": "Flutter",
+     "via": "Android",
+     "path": "SIMILAR",
+     "level": 1,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Dart: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Dart",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "REST API: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "REST API",
+     "via": "REST API",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Git: level 2 có trong CV / yêu cầu 1",
+     "value": 1.0,
+     "skill": "Git",
+     "via": "Git",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 1,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Firebase: level 2 có trong CV / yêu cầu 1",
+     "value": 1.0,
+     "skill": "Firebase",
+     "via": "Firebase",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 1,
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "skill",
+     "label": "Mobile UI: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Mobile UI",
+     "via": "Mobile UI",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "experience",
+     "label": "Không yêu cầu kinh nghiệm",
+     "value": 1.0
+    },
+    {
+     "type": "field",
+     "label": "Ngành học/lĩnh vực phù hợp",
+     "value": 1.0
+    },
+    {
+     "type": "penalty",
+     "label": "Thiếu 2 kỹ năng bắt buộc",
+     "value": -0.24
+    }
+   ],
+   "confidence": 0.379,
+   "version": "okf-1.1.0"
+  },
+  {
+   "candidate": "cv_only",
+   "job": "Mobile App Tester",
+   "score": 0.0,
+   "scale_max": 1.0,
+   "matched_skills": [],
+   "missing_skills": [
+    "Mobile Testing",
+    "Manual Testing",
+    "Jira",
+    "English",
+    "Appium",
+    "Postman"
+   ],
+   "factors": [
+    {
+     "type": "skill_missing",
+     "label": "Mobile Testing: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Mobile Testing",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Manual Testing: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Manual Testing",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Jira: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Jira",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "English: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "English",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Appium: thiếu (ưu tiên)",
+     "value": 0,
+     "skill": "Appium",
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Postman: thiếu (ưu tiên)",
+     "value": 0,
+     "skill": "Postman",
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "experience",
+     "label": "Không yêu cầu kinh nghiệm",
+     "value": 1.0
+    },
+    {
+     "type": "field",
+     "label": "Ngành học/lĩnh vực phù hợp",
+     "value": 1.0
+    },
+    {
+     "type": "penalty",
+     "label": "Thiếu 4 kỹ năng bắt buộc",
+     "value": -0.36
+    }
+   ],
+   "confidence": 0.3,
+   "version": "okf-1.1.0"
+  },
+  {
+   "candidate": "cv_only",
+   "job": "Nhân viên hỗ trợ kỹ thuật thiết bị di động",
+   "score": 0.0,
+   "scale_max": 1.0,
+   "matched_skills": [],
+   "missing_skills": [
+    "Technical Support",
+    "Customer Service",
+    "Communication",
+    "Hardware Troubleshooting"
+   ],
+   "factors": [
+    {
+     "type": "skill_missing",
+     "label": "Technical Support: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Technical Support",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Customer Service: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Customer Service",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Communication: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Communication",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Hardware Troubleshooting: thiếu (ưu tiên)",
+     "value": 0,
+     "skill": "Hardware Troubleshooting",
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "experience",
+     "label": "Không yêu cầu kinh nghiệm",
+     "value": 1.0
+    },
+    {
+     "type": "field",
+     "label": "Chưa thấy liên quan tới lĩnh vực Thiết bị di động",
+     "value": 0.5
+    },
+    {
+     "type": "penalty",
+     "label": "Thiếu 3 kỹ năng bắt buộc",
+     "value": -0.36
+    }
+   ],
+   "confidence": 0.3,
+   "version": "okf-1.1.0"
+  },
+  {
+   "candidate": "cv_only",
+   "job": "Bài toán: iOS (iOS, Swift, Xcode, Cocoa Touch/UIKit, REST API, Git, Mobile UI — đều bắt buộc)",
+   "score": 0.2152,
+   "scale_max": 1.0,
+   "matched_skills": [
+    "REST API",
+    "Git",
+    "Mobile UI"
+   ],
+   "missing_skills": [
+    "iOS",
+    "Swift",
+    "Xcode",
+    "UIKit"
+   ],
+   "factors": [
+    {
+     "type": "skill",
+     "label": "iOS: level 1 có trong CV / yêu cầu 2 (suy ra từ Android, SIMILAR)",
+     "value": 0.1414,
+     "skill": "iOS",
+     "via": "Android",
+     "path": "SIMILAR",
+     "level": 1,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Swift: level 1 có trong CV / yêu cầu 2 (suy ra từ Kotlin, SIMILAR)",
+     "value": 0.1414,
+     "skill": "Swift",
+     "via": "Kotlin",
+     "path": "SIMILAR",
+     "level": 1,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Xcode: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Xcode",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "UIKit: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "UIKit",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "REST API: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "REST API",
+     "via": "REST API",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Git: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Git",
+     "via": "Git",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Mobile UI: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Mobile UI",
+     "via": "Mobile UI",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "experience",
+     "label": "Không yêu cầu kinh nghiệm",
+     "value": 1.0
+    },
+    {
+     "type": "field",
+     "label": "Ngành học/lĩnh vực phù hợp",
+     "value": 1.0
+    },
+    {
+     "type": "penalty",
+     "label": "Thiếu 4 kỹ năng bắt buộc",
+     "value": -0.36
+    }
+   ],
+   "confidence": 0.368,
+   "version": "okf-1.1.0"
+  },
+  {
+   "candidate": "declared_3",
+   "job": "Android Developer (Kotlin)",
+   "score": 0.8448,
+   "scale_max": 1.0,
+   "matched_skills": [
+    "Android",
+    "Kotlin",
+    "REST API",
+    "Git",
+    "Debugging",
+    "Firebase"
+   ],
+   "missing_skills": [
+    "Jetpack Compose"
+   ],
+   "factors": [
+    {
+     "type": "skill",
+     "label": "Android: level 3 tự khai / yêu cầu 3",
+     "value": 1.0,
+     "skill": "Android",
+     "via": "Android",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 3,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Kotlin: level 3 tự khai / yêu cầu 3",
+     "value": 1.0,
+     "skill": "Kotlin",
+     "via": "Kotlin",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 3,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "REST API: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "REST API",
+     "via": "REST API",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Git: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Git",
+     "via": "Git",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Debugging: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Debugging",
+     "via": "Debugging",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Jetpack Compose: thiếu (ưu tiên)",
+     "value": 0,
+     "skill": "Jetpack Compose",
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "skill",
+     "label": "Firebase: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Firebase",
+     "via": "Firebase",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "experience",
+     "label": "Kinh nghiệm 0/12 tháng",
+     "value": 0.0
+    },
+    {
+     "type": "field",
+     "label": "Ngành học/lĩnh vực phù hợp",
+     "value": 1.0
+    }
+   ],
+   "confidence": 0.6,
+   "version": "okf-1.1.0"
+  },
+  {
+   "candidate": "declared_3",
+   "job": "iOS Developer (Swift)",
+   "score": 0.0801,
+   "scale_max": 1.0,
+   "matched_skills": [
+    "REST API",
+    "Git",
+    "Mobile UI",
+    "Teamwork"
+   ],
+   "missing_skills": [
+    "iOS",
+    "Swift",
+    "Xcode",
+    "UIKit"
+   ],
+   "factors": [
+    {
+     "type": "skill",
+     "label": "iOS: level 2 tự khai / yêu cầu 3 (suy ra từ Android, SIMILAR)",
+     "value": 0.2177,
+     "skill": "iOS",
+     "via": "Android",
+     "path": "SIMILAR",
+     "level": 2,
+     "levelSource": "DECLARED",
+     "requiredLevel": 3,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Swift: level 2 tự khai / yêu cầu 3 (suy ra từ Kotlin, SIMILAR)",
+     "value": 0.2177,
+     "skill": "Swift",
+     "via": "Kotlin",
+     "path": "SIMILAR",
+     "level": 2,
+     "levelSource": "DECLARED",
+     "requiredLevel": 3,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Xcode: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Xcode",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "UIKit: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "UIKit",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "REST API: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "REST API",
+     "via": "REST API",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Git: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Git",
+     "via": "Git",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "skill",
+     "label": "Mobile UI: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Mobile UI",
+     "via": "Mobile UI",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "skill",
+     "label": "Teamwork: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Teamwork",
+     "via": "Teamwork",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "experience",
+     "label": "Kinh nghiệm 0/12 tháng",
+     "value": 0.0
+    },
+    {
+     "type": "field",
+     "label": "Ngành học/lĩnh vực phù hợp",
+     "value": 1.0
+    },
+    {
+     "type": "penalty",
+     "label": "Thiếu 4 kỹ năng bắt buộc",
+     "value": -0.36
+    }
+   ],
+   "confidence": 0.543,
+   "version": "okf-1.1.0"
+  },
+  {
+   "candidate": "declared_3",
+   "job": "Flutter Developer",
+   "score": 0.485,
+   "scale_max": 1.0,
+   "matched_skills": [
+    "REST API",
+    "Git",
+    "Firebase",
+    "Mobile UI"
+   ],
+   "missing_skills": [
+    "Flutter",
+    "Dart"
+   ],
+   "factors": [
+    {
+     "type": "skill",
+     "label": "Flutter: level 2 tự khai / yêu cầu 2 (suy ra từ Android, SIMILAR)",
+     "value": 0.35,
+     "skill": "Flutter",
+     "via": "Android",
+     "path": "SIMILAR",
+     "level": 2,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Dart: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Dart",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "REST API: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "REST API",
+     "via": "REST API",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Git: level 3 tự khai / yêu cầu 1",
+     "value": 1.0,
+     "skill": "Git",
+     "via": "Git",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 1,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Firebase: level 3 tự khai / yêu cầu 1",
+     "value": 1.0,
+     "skill": "Firebase",
+     "via": "Firebase",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 1,
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "skill",
+     "label": "Mobile UI: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Mobile UI",
+     "via": "Mobile UI",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "experience",
+     "label": "Không yêu cầu kinh nghiệm",
+     "value": 1.0
+    },
+    {
+     "type": "field",
+     "label": "Ngành học/lĩnh vực phù hợp",
+     "value": 1.0
+    },
+    {
+     "type": "penalty",
+     "label": "Thiếu 2 kỹ năng bắt buộc",
+     "value": -0.24
+    }
+   ],
+   "confidence": 0.568,
+   "version": "okf-1.1.0"
+  },
+  {
+   "candidate": "declared_3",
+   "job": "Mobile App Tester",
+   "score": 0.0,
+   "scale_max": 1.0,
+   "matched_skills": [],
+   "missing_skills": [
+    "Mobile Testing",
+    "Manual Testing",
+    "Jira",
+    "English",
+    "Appium",
+    "Postman"
+   ],
+   "factors": [
+    {
+     "type": "skill_missing",
+     "label": "Mobile Testing: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Mobile Testing",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Manual Testing: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Manual Testing",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Jira: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Jira",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "English: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "English",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Appium: thiếu (ưu tiên)",
+     "value": 0,
+     "skill": "Appium",
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Postman: thiếu (ưu tiên)",
+     "value": 0,
+     "skill": "Postman",
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "experience",
+     "label": "Không yêu cầu kinh nghiệm",
+     "value": 1.0
+    },
+    {
+     "type": "field",
+     "label": "Ngành học/lĩnh vực phù hợp",
+     "value": 1.0
+    },
+    {
+     "type": "penalty",
+     "label": "Thiếu 4 kỹ năng bắt buộc",
+     "value": -0.36
+    }
+   ],
+   "confidence": 0.3,
+   "version": "okf-1.1.0"
+  },
+  {
+   "candidate": "declared_3",
+   "job": "Nhân viên hỗ trợ kỹ thuật thiết bị di động",
+   "score": 0.0,
+   "scale_max": 1.0,
+   "matched_skills": [],
+   "missing_skills": [
+    "Technical Support",
+    "Customer Service",
+    "Communication",
+    "Hardware Troubleshooting"
+   ],
+   "factors": [
+    {
+     "type": "skill_missing",
+     "label": "Technical Support: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Technical Support",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Customer Service: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Customer Service",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Communication: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Communication",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Hardware Troubleshooting: thiếu (ưu tiên)",
+     "value": 0,
+     "skill": "Hardware Troubleshooting",
+     "requirement": "PREFERRED"
+    },
+    {
+     "type": "experience",
+     "label": "Không yêu cầu kinh nghiệm",
+     "value": 1.0
+    },
+    {
+     "type": "field",
+     "label": "Chưa thấy liên quan tới lĩnh vực Thiết bị di động",
+     "value": 0.5
+    },
+    {
+     "type": "penalty",
+     "label": "Thiếu 3 kỹ năng bắt buộc",
+     "value": -0.36
+    }
+   ],
+   "confidence": 0.3,
+   "version": "okf-1.1.0"
+  },
+  {
+   "candidate": "declared_3",
+   "job": "Bài toán: iOS (iOS, Swift, Xcode, Cocoa Touch/UIKit, REST API, Git, Mobile UI — đều bắt buộc)",
+   "score": 0.2743,
+   "scale_max": 1.0,
+   "matched_skills": [
+    "REST API",
+    "Git",
+    "Mobile UI"
+   ],
+   "missing_skills": [
+    "iOS",
+    "Swift",
+    "Xcode",
+    "UIKit"
+   ],
+   "factors": [
+    {
+     "type": "skill",
+     "label": "iOS: level 2 tự khai / yêu cầu 2 (suy ra từ Android, SIMILAR)",
+     "value": 0.4,
+     "skill": "iOS",
+     "via": "Android",
+     "path": "SIMILAR",
+     "level": 2,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Swift: level 2 tự khai / yêu cầu 2 (suy ra từ Kotlin, SIMILAR)",
+     "value": 0.4,
+     "skill": "Swift",
+     "via": "Kotlin",
+     "path": "SIMILAR",
+     "level": 2,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Xcode: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Xcode",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "UIKit: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "UIKit",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "REST API: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "REST API",
+     "via": "REST API",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Git: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Git",
+     "via": "Git",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Mobile UI: level 3 tự khai / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Mobile UI",
+     "via": "Mobile UI",
+     "path": "direct",
+     "level": 3,
+     "levelSource": "DECLARED",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "experience",
+     "label": "Không yêu cầu kinh nghiệm",
+     "value": 1.0
+    },
+    {
+     "type": "field",
+     "label": "Ngành học/lĩnh vực phù hợp",
+     "value": 1.0
+    },
+    {
+     "type": "penalty",
+     "label": "Thiếu 4 kỹ năng bắt buộc",
+     "value": -0.36
+    }
+   ],
+   "confidence": 0.552,
+   "version": "okf-1.1.0"
+  },
+  {
+   "candidate": "cv_only",
+   "job": "Bài toán iOS — CHỈ ontology 0016 (trước bổ sung)",
+   "score": 0.199,
+   "scale_max": 1.0,
+   "matched_skills": [
+    "REST API",
+    "Git",
+    "Mobile UI"
+   ],
+   "missing_skills": [
+    "iOS",
+    "Swift",
+    "Xcode",
+    "UIKit"
+   ],
+   "factors": [
+    {
+     "type": "skill_missing",
+     "label": "iOS: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "iOS",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Swift: level 1 có trong CV / yêu cầu 2 (suy ra từ Kotlin, SIMILAR)",
+     "value": 0.1414,
+     "skill": "Swift",
+     "via": "Kotlin",
+     "path": "SIMILAR",
+     "level": 1,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "Xcode: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "Xcode",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill_missing",
+     "label": "UIKit: thiếu (bắt buộc)",
+     "value": 0,
+     "skill": "UIKit",
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "REST API: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "REST API",
+     "via": "REST API",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Git: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Git",
+     "via": "Git",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "skill",
+     "label": "Mobile UI: level 2 có trong CV / yêu cầu 2",
+     "value": 1.0,
+     "skill": "Mobile UI",
+     "via": "Mobile UI",
+     "path": "direct",
+     "level": 2,
+     "levelSource": "CV",
+     "requiredLevel": 2,
+     "requirement": "REQUIRED"
+    },
+    {
+     "type": "experience",
+     "label": "Không yêu cầu kinh nghiệm",
+     "value": 1.0
+    },
+    {
+     "type": "field",
+     "label": "Ngành học/lĩnh vực phù hợp",
+     "value": 1.0
+    },
+    {
+     "type": "penalty",
+     "label": "Thiếu 4 kỹ năng bắt buộc",
+     "value": -0.36
+    }
+   ],
+   "confidence": 0.38,
+   "version": "okf-1.1.0"
+  }
+ ]
+}

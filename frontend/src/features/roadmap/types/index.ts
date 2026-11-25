@@ -30,6 +30,8 @@ export interface RoadmapItem {
 
 export interface Roadmap {
   title: string;
+  /** Ngành của CV mà lộ trình lấy mục tiêu khi chưa chọn việc cụ thể (ADR-0008); rỗng = chưa xác định được ngành. */
+  sectors?: string[];
   jobId: string | null;
   hasCv: boolean;
   cvVersionId: string | null;

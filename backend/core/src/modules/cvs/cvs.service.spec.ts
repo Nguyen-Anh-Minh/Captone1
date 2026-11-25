@@ -77,6 +77,13 @@ describe('CvsService.upload', () => {
     expect(enqueue).toHaveBeenCalledWith(expect.anything(), 'cv.uploaded',
       { cvVersionId: 'v3', storageKey: key, mimeType: 'application/pdf' });
   });
+
+  it('accepts a PNG photo of a CV (OCR, ADR-0007): it is not checked as a Word file', async () => {
+    const png = { ...pdf(), originalname: 'cv.png', mimetype: 'image/png',
+      buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0]) } as Express.Multer.File;
+    await service.upload('s1', 'cv1', png);
+    expect(enqueue).toHaveBeenCalledWith(expect.anything(), 'cv.uploaded', expect.objectContaining({ mimeType: 'image/png' }));
+  });
 });
 
 describe('CvsService reads never expose the storage key', () => {

@@ -2,6 +2,7 @@ import { Type } from 'class-transformer';
 import {
   ArrayMaxSize, IsArray, IsBoolean, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min, ValidateNested,
 } from 'class-validator';
+import { JOB_TYPES, type JobType } from '../domain/job-rules';
 
 export class JobSkillDto {
   @IsInt() skillId: number;
@@ -11,7 +12,7 @@ export class JobSkillDto {
 
 export class JobDto {
   @IsString() @IsNotEmpty() @MaxLength(200) title: string;
-  @IsIn(['INTERNSHIP', 'FRESHER', 'PART_TIME']) jobType: 'INTERNSHIP' | 'FRESHER' | 'PART_TIME';
+  @IsIn(JOB_TYPES) jobType: JobType;
   @IsString() @IsNotEmpty() field: string;
   @IsString() @IsNotEmpty() location: string;
   @IsOptional() @IsBoolean() isRemote?: boolean;

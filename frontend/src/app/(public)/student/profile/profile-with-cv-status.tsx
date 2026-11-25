@@ -9,13 +9,16 @@ import { useSkillLevels } from '@/features/assessments/api/assessments-api';
 import { assessmentKeys } from '@/features/assessments/api/keys';
 import { useMyCvs } from '@/features/cvs/api/cvs-api';
 import { ProfilePage } from '@/features/profile/components/profile-page';
-import { profileKeys } from '@/features/profile/api/profile-api';
+import { profileKeys, useMyProfile } from '@/features/profile/api/profile-api';
+import { DiscoverableToggle } from '@/features/talent/components/discoverable-toggle';
+import { PublicProfileToggle } from '@/features/public-profile/components/public-profile-toggle';
 
 /** App-level composition keeps the profile and CV features independent. */
 export function ProfileWithCvStatus() {
   const cvs = useMyCvs();
   const levels = useSkillLevels();
   const me = useCurrentUser();
+  const profile = useMyProfile();
   const levelBySkill = new Map((levels.data?.skills ?? []).map((s) => [s.skillId, s]));
   const queryClient = useQueryClient();
   const latestParsedVersionId = cvs.data
@@ -40,6 +43,7 @@ export function ProfileWithCvStatus() {
   const total = levels.data?.skills.length ?? 0;
 
   return (
+    <>
     <ProfilePage
       hasParsedCv={hasParsedCv}
       sourceVersionId={latestParsedVersionId}
@@ -65,5 +69,15 @@ export function ProfileWithCvStatus() {
         );
       }}
     />
+    {/* Sharing settings: below the profile instead of above the hero, where they pushed the page down. */}
+    <section className="mx-auto mt-2 max-w-[1200px] px-4 pb-20 sm:px-6" aria-label="Chia sẻ hồ sơ">
+      <h2 className="text-[20px] font-bold text-sc-primary">Chia sẻ hồ sơ với nhà tuyển dụng</h2>
+      <p className="mt-1 text-[13px] text-sc-muted">Bạn quyết định ai được thấy gì; tắt bất cứ lúc nào.</p>
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <DiscoverableToggle value={profile.data?.discoverable ?? false} hasParsedCv={hasParsedCv} />
+        <PublicProfileToggle />
+      </div>
+    </section>
+    </>
   );
 }

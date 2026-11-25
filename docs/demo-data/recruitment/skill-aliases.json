@@ -1,0 +1,170 @@
+[
+ {
+  "skill": "Unity",
+  "alias": "unity3d"
+ },
+ {
+  "skill": "Unity",
+  "alias": "unity engine"
+ },
+ {
+  "skill": "Business Analysis",
+  "alias": "phân tích nghiệp vụ"
+ },
+ {
+  "skill": "Business Analysis",
+  "alias": "business analyst"
+ },
+ {
+  "skill": "Embedded Systems",
+  "alias": "hệ thống nhúng"
+ },
+ {
+  "skill": "Embedded Systems",
+  "alias": "lập trình nhúng"
+ },
+ {
+  "skill": "Embedded Systems",
+  "alias": "embedded c"
+ },
+ {
+  "skill": "Motherboard Repair",
+  "alias": "sửa mainboard"
+ },
+ {
+  "skill": "Motherboard Repair",
+  "alias": "sửa bo mạch"
+ },
+ {
+  "skill": "Motherboard Repair",
+  "alias": "motherboard diagnostics"
+ },
+ {
+  "skill": "Quality Control",
+  "alias": "kiểm soát chất lượng"
+ },
+ {
+  "skill": "Quality Control",
+  "alias": "qc sản phẩm"
+ },
+ {
+  "skill": "Hardware Testing",
+  "alias": "kiểm thử phần cứng"
+ },
+ {
+  "skill": "Hardware Testing",
+  "alias": "hardware validation"
+ },
+ {
+  "skill": "NLP",
+  "alias": "natural language processing"
+ },
+ {
+  "skill": "NLP",
+  "alias": "xử lý ngôn ngữ tự nhiên"
+ },
+ {
+  "skill": "Computer Vision",
+  "alias": "thị giác máy tính"
+ },
+ {
+  "skill": "Computer Vision",
+  "alias": "xử lý ảnh"
+ },
+ {
+  "skill": "ETL",
+  "alias": "data pipeline"
+ },
+ {
+  "skill": "Apache Spark",
+  "alias": "spark"
+ },
+ {
+  "skill": "Apache Spark",
+  "alias": "pyspark"
+ },
+ {
+  "skill": "Airflow",
+  "alias": "apache airflow"
+ },
+ {
+  "skill": "Network Security",
+  "alias": "an ninh mạng"
+ },
+ {
+  "skill": "Network Security",
+  "alias": "bảo mật mạng"
+ },
+ {
+  "skill": "Network Security",
+  "alias": "cybersecurity"
+ },
+ {
+  "skill": "Penetration Testing",
+  "alias": "pentest"
+ },
+ {
+  "skill": "Penetration Testing",
+  "alias": "kiểm thử xâm nhập"
+ },
+ {
+  "skill": "SIEM",
+  "alias": "splunk"
+ },
+ {
+  "skill": "SIEM",
+  "alias": "wazuh"
+ },
+ {
+  "skill": "Cisco",
+  "alias": "ccna"
+ },
+ {
+  "skill": "Cisco",
+  "alias": "ccnp"
+ },
+ {
+  "skill": "Terraform",
+  "alias": "infrastructure as code"
+ },
+ {
+  "skill": "Database Administration",
+  "alias": "quản trị cơ sở dữ liệu"
+ },
+ {
+  "skill": "Database Administration",
+  "alias": "dba"
+ },
+ {
+  "skill": "Product Management",
+  "alias": "quản lý sản phẩm"
+ },
+ {
+  "skill": "CRM",
+  "alias": "salesforce"
+ },
+ {
+  "skill": "CRM",
+  "alias": "hubspot"
+ },
+ {
+  "skill": "Android",
+  "alias": "android sdk"
+ },
+ {
+  "skill": "Android",
+  "alias": "android app development"
+ },
+ {
+  "skill": "Mobile Development",
+  "alias": "lập trình ứng dụng di động"
+ },
+ {
+  "skill": "Debugging",
+  "alias": "mobile app debugging"
+ },
+ {
+  "skill": "OOP",
+  "alias": "object-oriented programming"
+ }
+]

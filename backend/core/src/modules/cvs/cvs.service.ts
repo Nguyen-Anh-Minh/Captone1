@@ -10,7 +10,7 @@ import { enqueueEvent } from '../../infrastructure/messaging/outbox';
 import { StorageService } from '../../infrastructure/storage/storage.service';
 import { ProfileService } from '../profile/profile.service';
 import { User } from '../users/entities/user.entity';
-import { cvFileProblem, detectCvMimeType } from './domain/cv-file-policy';
+import { cvFileProblem, detectCvMimeType, explainCvFileRejection } from './domain/cv-file-policy';
 import { docxProblem } from './domain/docx-inspection';
 import { CvAccessLog, CvAccessPurpose } from './entities/cv-access-log.entity';
 import { Cv, CvVersion } from './entities/cv.entity';
@@ -45,6 +45,8 @@ export interface CvHighlights {
 
 /** READY: AI result; PENDING: being built in the background; FAILED / SKIPPED: rule-based view only. */
 export type HighlightsStatus = 'READY' | 'PENDING' | 'FAILED' | 'SKIPPED';
+
+const DOCX_MIME_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
 const DOCX_MESSAGES: Record<string, string> = {
   NOT_A_DOCX: 'Tệp không phải tài liệu Word (.docx) hợp lệ. Vui lòng xuất lại CV từ Word hoặc Google Docs.',
@@ -157,12 +159,14 @@ export class CvsService {
     if (!(await this.profiles.hasAiConsent(studentId))) throw new HttpException('Accept the AI processing notice first', 428);
     await this.owned(studentId, cvId);
     const problem = cvFileProblem(file);
-    if (problem === 'TOO_LARGE') throw new PayloadTooLargeException('Max 5 MB');
+    if (problem === 'TOO_LARGE') throw new PayloadTooLargeException('Tệp vượt quá 10 MB. Hãy nén PDF hoặc giảm độ phân giải ảnh rồi tải lại.');
     if (problem === 'UNSUPPORTED_TYPE') {
-      throw new UnsupportedMediaTypeException('Không nhận diện được tệp. Vui lòng chọn PDF hoặc DOCX hợp lệ, không chỉ đổi tên phần mở rộng.');
+      throw new UnsupportedMediaTypeException(explainCvFileRejection(file)
+        ?? 'Không nhận diện được tệp. Vui lòng chọn PDF, DOCX hoặc ảnh JPG/PNG hợp lệ, không chỉ đổi tên phần mở rộng.');
     }
     const mimeType = detectCvMimeType(file)!;
-    const docx = mimeType === 'application/pdf' ? null : docxProblem(file.buffer);
+    // Only a Word file is checked as a Word file (images and PDFs are not ZIP containers).
+    const docx = mimeType === DOCX_MIME_TYPE ? docxProblem(file.buffer) : null;
     if (docx) throw new UnsupportedMediaTypeException(DOCX_MESSAGES[docx]);
 
     const storageKey = `cv/${studentId}/${randomUUID()}`; // never derived from the user's file name
@@ -181,6 +185,14 @@ export class CvsService {
   }
 
   /** A CV version with its owner; activeOnly is for new matches/applications, not historical reads. */
+  /** Newest PARSED version of the student's active CV, or null. Used when the profile sync has not caught up yet. */
+  async latestParsedVersionId(studentId: string): Promise<string | null> {
+    const v = await this.versions.findOne({
+      where: { parseStatus: 'PARSED', cv: { studentId, deletedAt: IsNull() } }, relations: { cv: true }, order: { versionNo: 'DESC' },
+    });
+    return v?.id ?? null;
+  }
+
   async findVersionWithOwner(versionId: string, activeOnly = false): Promise<{ version: CvVersion; studentId: string } | null> {
     const version = await this.versions.findOne({ where: { id: versionId }, relations: { cv: true } });
     if (!version || (activeOnly && version.cv.deletedAt !== null)) return null;
@@ -268,15 +280,18 @@ export class CvsService {
    * `status: PENDING` means the AI version is still coming (the rule-based one is returned meanwhile).
    * The owner's name is sent only to mask it.
    */
-  async currentHighlights(studentId: string): Promise<{ cvVersionId: string | null; status: HighlightsStatus | null; highlights: CvHighlights | null }> {
+  async currentHighlights(studentId: string): Promise<{
+    cvVersionId: string | null; status: HighlightsStatus | null; highlights: CvHighlights | null; otherSkills: string[];
+  }> {
     const profile = await this.profiles.get(studentId);
     const versionId = profile.cvSourceVersionId;
-    if (!versionId) return { cvVersionId: null, status: null, highlights: null };
+    if (!versionId) return { cvVersionId: null, status: null, highlights: null, otherSkills: [] };
     const owner = await this.ds.getRepository(User).findOne({ where: { id: studentId }, select: ['id', 'fullName'] });
-    const res = await this.ai.post<{ highlights: CvHighlights | null; highlightsStatus: HighlightsStatus | null }>(
+    const res = await this.ai.post<{ highlights: CvHighlights | null; highlightsStatus: HighlightsStatus | null; otherSkills?: string[] }>(
       `/internal/ai/cv-versions/${encodeURIComponent(versionId)}/highlights`, { fullName: owner?.fullName ?? null }, 15_000,
     );
-    return { cvVersionId: versionId, status: res.highlightsStatus ?? null, highlights: res.highlights };
+    // Skills the CV lists that the dictionary does not know (ADR-0008): shown as written, not used for matching.
+    return { cvVersionId: versionId, status: res.highlightsStatus ?? null, highlights: res.highlights, otherSkills: res.otherSkills ?? [] };
   }
 
   async applyExtractedSkills(

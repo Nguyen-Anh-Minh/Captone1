@@ -11,7 +11,7 @@ export class JobPosting {
   @Column({ name: 'company_id', type: 'uuid' }) companyId: string;
   @ManyToOne(() => Company) @JoinColumn({ name: 'company_id' }) company: Company;
   @Column() title: string;
-  @Column({ name: 'job_type' }) jobType: 'INTERNSHIP' | 'FRESHER' | 'PART_TIME';
+  @Column({ name: 'job_type' }) jobType: 'INTERNSHIP' | 'FRESHER' | 'PART_TIME' | 'JUNIOR' | 'MIDDLE' | 'SENIOR';
   @Column() field: string;
   @Column() location: string;
   @Column({ name: 'is_remote' }) isRemote: boolean;

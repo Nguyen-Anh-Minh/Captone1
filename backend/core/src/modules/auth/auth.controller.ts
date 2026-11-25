@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Ip, Post } from '@nestjs/common';
 import { AuthUser, CurrentUser, Public } from '../../common/auth';
 import { UsersService } from '../users/users.service';
 import { AuthService } from './auth.service';
@@ -15,7 +15,7 @@ export class AuthController {
   register(@Body() dto: RegisterDto) { return this.auth.register(dto); }
 
   @Public() @Post('login') @HttpCode(200)
-  login(@Body() dto: LoginDto) { return this.auth.login(dto); }
+  login(@Body() dto: LoginDto, @Ip() ip: string) { return this.auth.login(dto, ip); }
 
   /** ST-22: token from the e-mailed link. */
   @Public() @Post('verify-email') @HttpCode(204)
