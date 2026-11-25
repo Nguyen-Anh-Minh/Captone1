@@ -98,6 +98,27 @@ export class AssessmentService {
     return out;
   }
 
+  /**
+   * Levels shown as verified on the public profile: the latest graded attempt per skill, kept only when it reached
+   * Level 1+ and its bank was written by people (CURATED) or reviewed by an admin (VERIFIED_HIRING_PLAN §6).
+   */
+  async verifiedSkills(studentId: string): Promise<{ skillId: number; name: string; level: number; verifiedAt: Date }[]> {
+    const rows: { skillId: number; name: string; level: number; gradedAt: Date; trusted: number }[] = await this.ds.query(
+      `SELECT a.skill_id AS skillId, s.canonical_name AS name, a.assessed_level AS level, a.graded_at AS gradedAt,
+              (r.origin = 'CURATED' OR r.reviewed_at IS NOT NULL) AS trusted
+         FROM skill_assessment_attempts a
+         JOIN skill_rubrics r ON r.id = a.rubric_id
+         JOIN skills s ON s.id = a.skill_id
+        WHERE a.student_id = ? AND a.status = 'GRADED' AND a.result = 'ASSESSED' AND a.graded_at IS NOT NULL
+        ORDER BY a.graded_at DESC`, [studentId]);
+    const latest = new Map<number, (typeof rows)[number]>();
+    for (const r of rows) if (!latest.has(r.skillId)) latest.set(r.skillId, r);
+    return [...latest.values()]
+      .filter((r) => Number(r.trusted) === 1 && Number(r.level) >= 1)
+      .map((r) => ({ skillId: Number(r.skillId), name: r.name, level: Number(r.level), verifiedAt: r.gradedAt }))
+      .sort((a, b) => b.level - a.level || a.name.localeCompare(b.name));
+  }
+
   /** GET /students/me/skill-levels: only the skills of the current CV, with declared and assessed facts kept apart. */
   async skillLevels(studentId: string) {
     const scope = await this.scope.current(studentId);

@@ -68,8 +68,7 @@ async def set_highlights_status(version_id: str, status: str) -> None:
 async def owner_name(version_id: str) -> str | None:
     """The CV owner's name, read only to mask it (CV_PIPELINE_PLAN D6); it is never sent or stored elsewhere."""
     row = await fetchrow(
-        """SELECT u.full_name FROM cv_versions v JOIN cvs c ON c.id = v.cv_id JOIN users u ON u.id = c.student_id
-            WHERE v.id = %s""", version_id)
+        "SELECT full_name FROM v_ai_cv_owner WHERE cv_version_id = %s", version_id)
     return row["full_name"] if row else None
 
 
@@ -78,9 +77,9 @@ async def reusable_parse(version_id: str) -> str | None:
     Never matched across students."""
     row = await fetchrow(
         """SELECT o.id FROM cv_versions v
-             JOIN cvs c ON c.id = v.cv_id
-             JOIN cvs oc ON oc.student_id = c.student_id
-             JOIN cv_versions o ON o.cv_id = oc.id
+             JOIN v_ai_cv_owner me ON me.cv_version_id = v.id
+             JOIN v_ai_cv_owner other ON other.student_id = me.student_id
+             JOIN cv_versions o ON o.id = other.cv_version_id
             WHERE v.id = %s AND o.id <> v.id AND o.checksum = v.checksum
               AND o.parse_status = 'PARSED' AND o.purged_at IS NULL AND o.parsed_data IS NOT NULL
             ORDER BY o.parsed_at DESC LIMIT 1""", version_id)
@@ -113,12 +112,11 @@ async def clear_parsed(version_id: str) -> None:
 async def extracted_skills(version_id: str) -> list[dict[str, Any]]:
     """Return normalized CV skills and whether each is already in the student's profile."""
     return await fetch(
-        """SELECT s.id, s.canonical_name AS name, cs.confidence, cs.evidence, ss.proficiency
+        """SELECT s.id, s.canonical_name AS name, cs.confidence, cs.evidence, d.level AS proficiency
              FROM cv_skills cs
-             JOIN skills s ON s.id = cs.skill_id
-             JOIN cv_versions v ON v.id = cs.cv_version_id
-             JOIN cvs c ON c.id = v.cv_id
-             LEFT JOIN student_skills ss ON ss.student_id = c.student_id AND ss.skill_id = cs.skill_id
+             JOIN v_ai_skills s ON s.id = cs.skill_id
+             JOIN v_ai_cv_owner o ON o.cv_version_id = cs.cv_version_id
+             LEFT JOIN v_ai_declared_levels d ON d.student_id = o.student_id AND d.skill_id = cs.skill_id
             WHERE cs.cv_version_id = %s
             ORDER BY s.canonical_name""",
         version_id,
@@ -129,18 +127,15 @@ async def match_skills(version_id: str) -> list[dict[str, Any]]:
     """CV skills with the best known level for OKF: the latest graded assessment taken since the student's
     current CV was created (ASSESSED), else the student's own level (DECLARED), else none (CV)."""
     rows = await fetch(
-        """SELECT s.canonical_name AS name, ss.proficiency AS declared,
-                  (SELECT CONCAT(a.assessed_level, ':',
-                                 IF(r.origin = 'AI_GENERATED' AND r.reviewed_at IS NULL, 'U', 'R'))
-                     FROM skill_assessment_attempts a JOIN skill_rubrics r ON r.id = a.rubric_id
-                    WHERE a.student_id = c.student_id AND a.skill_id = cs.skill_id AND a.status = 'GRADED'
-                      AND a.result = 'ASSESSED' AND a.graded_at >= c.created_at
+        """SELECT s.canonical_name AS name, d.level AS declared,
+                  (SELECT CONCAT(a.level, ':', IF(a.unreviewed, 'U', 'R'))
+                     FROM v_ai_assessed_levels a
+                    WHERE a.student_id = o.student_id AND a.skill_id = cs.skill_id AND a.graded_at >= o.cv_created_at
                     ORDER BY a.graded_at DESC LIMIT 1) AS assessed
              FROM cv_skills cs
-             JOIN skills s ON s.id = cs.skill_id
-             JOIN cv_versions v ON v.id = cs.cv_version_id
-             JOIN cvs c ON c.id = v.cv_id
-             LEFT JOIN student_skills ss ON ss.student_id = c.student_id AND ss.skill_id = cs.skill_id
+             JOIN v_ai_skills s ON s.id = cs.skill_id
+             JOIN v_ai_cv_owner o ON o.cv_version_id = cs.cv_version_id
+             LEFT JOIN v_ai_declared_levels d ON d.student_id = o.student_id AND d.skill_id = cs.skill_id
             WHERE cs.cv_version_id = %s AND (cs.confirmed_by_user OR COALESCE(cs.confidence, 1) >= %s)""",
         version_id, MIN_SKILL_CONFIDENCE)
     return [with_level(r) for r in rows]

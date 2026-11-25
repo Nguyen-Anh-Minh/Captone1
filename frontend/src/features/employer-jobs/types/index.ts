@@ -1,6 +1,6 @@
 /** Shapes of the employer job endpoints (Core jobs/employer-jobs.controller, dto/job.dto). */
 
-export type JobType = 'INTERNSHIP' | 'FRESHER' | 'PART_TIME';
+export type JobType = 'INTERNSHIP' | 'FRESHER' | 'PART_TIME' | 'JUNIOR' | 'MIDDLE' | 'SENIOR';
 export type JobStatus = 'DRAFT' | 'PENDING' | 'PUBLISHED' | 'REJECTED' | 'CLOSED';
 export type SkillRequirement = 'REQUIRED' | 'PREFERRED';
 
@@ -63,6 +63,9 @@ export const JOB_TYPE_LABEL: Record<JobType, string> = {
   INTERNSHIP: 'Thực tập sinh',
   FRESHER: 'Fresher',
   PART_TIME: 'Bán thời gian',
+  JUNIOR: 'Junior',
+  MIDDLE: 'Middle',
+  SENIOR: 'Senior',
 };
 
 /** Limit from JobDto (@ArrayMaxSize(30)). */

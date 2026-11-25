@@ -52,7 +52,7 @@ def wired(monkeypatch):
     monkeypatch.setattr(handlers, "extract_text", lambda data, mime: "x" * 300)
     monkeypatch.setattr(handlers, "parse_cv", lambda text, d: ({"sections": dict(SECTIONS)}, {1: "NestJS"}))
     monkeypatch.setattr(handlers, "ats_score", lambda s, t: 70)
-    monkeypatch.setattr(handlers, "skill_dictionary", lambda: asyncio.sleep(0, None))
+    monkeypatch.setattr(handlers, "skill_dictionary", lambda: asyncio.sleep(0, SimpleNamespace(fingerprint="fp-now")))
     monkeypatch.setattr(handlers, "may_send_cv_content", lambda: True)
     return publish, published
 
@@ -74,11 +74,21 @@ def test_parse_stores_masked_copy_and_queues_highlights(monkeypatch, wired):
 
 def test_identical_reupload_reuses_previous_parse(monkeypatch, wired):
     publish, published = wired
-    repo = Repo(reusable="v0", parsed={"highlightsStatus": "READY"})
+    repo = Repo(reusable="v0", parsed={"highlightsStatus": "READY", "dictionary": "fp-now"})
     monkeypatch.setattr(handlers, "cv_repository", repo)
     asyncio.run(handlers.handle_cv_uploaded({"cvVersionId": "v1", "storageKey": "k", "mimeType": "application/pdf"}, publish))
     assert repo.calls == [("copy", "v1", "v0")]
     assert published == [("cv.parsed", {"cvVersionId": "v1", "status": "PARSED"})]
+
+
+def test_identical_reupload_parsed_with_an_older_dictionary_is_parsed_again(monkeypatch, wired):
+    # ADR-0008: a doctor's CV parsed before the medical skills existed must not keep its IT-only result.
+    publish, published = wired
+    repo = Repo(reusable="v0", parsed={"highlightsStatus": "READY", "dictionary": "fp-old"})
+    monkeypatch.setattr(handlers, "cv_repository", repo)
+    asyncio.run(handlers.handle_cv_uploaded({"cvVersionId": "v1", "storageKey": "k", "mimeType": "application/pdf"}, publish))
+    assert not any(c[0] == "copy" for c in repo.calls)
+    assert any(c[0] == "save" for c in repo.calls)
 
 
 def test_transient_storage_failure_releases_the_version_for_retry(monkeypatch, wired):

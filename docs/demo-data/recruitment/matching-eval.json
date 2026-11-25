@@ -1,0 +1,897 @@
+{
+ "okf_version": "okf-1.1.0",
+ "relations": {
+  "0016": 136,
+  "total": 212
+ },
+ "personas": {
+  "android_dev": {
+   "skills_resolved": [
+    "Android",
+    "Kotlin",
+    "Java",
+    "Android Studio",
+    "Firebase",
+    "REST API",
+    "Git",
+    "Mobile UI",
+    "Debugging",
+    "OOP"
+   ],
+   "skills_unresolved": [],
+   "p_at_5": 1.0,
+   "r_at_5": 1.0,
+   "ndcg_at_10": 0.727,
+   "relevant_in_dataset": 17,
+   "top5": [
+    {
+     "job": "Thực tập sinh Android Developer",
+     "company": "OPPO Việt Nam",
+     "family": "android",
+     "score": 0.877,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Junior Android Developer",
+     "company": "Samsung Việt Nam",
+     "family": "android",
+     "score": 0.777,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Fresher Kotlin Developer",
+     "company": "TMA Solutions",
+     "family": "kotlin",
+     "score": 0.771,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Fresher Kotlin Developer",
+     "company": "Viettel",
+     "family": "kotlin",
+     "score": 0.771,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Android Developer (Kotlin)",
+     "company": "Thế Giới Di Động",
+     "family": "android",
+     "score": 0.719,
+     "type": "DIRECT_MATCH"
+    }
+   ]
+  },
+  "ios_dev": {
+   "skills_resolved": [
+    "iOS",
+    "Swift",
+    "Xcode",
+    "UIKit",
+    "SwiftUI",
+    "REST API",
+    "Git"
+   ],
+   "skills_unresolved": [],
+   "p_at_5": 1.0,
+   "r_at_5": 1.0,
+   "ndcg_at_10": 0.797,
+   "relevant_in_dataset": 17,
+   "top5": [
+    {
+     "job": "Fresher iOS Developer",
+     "company": "Samsung Việt Nam",
+     "family": "ios",
+     "score": 0.939,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Swift Developer",
+     "company": "Bkav",
+     "family": "swiftdev",
+     "score": 0.848,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Fresher Swift Developer",
+     "company": "Enclave",
+     "family": "swiftdev",
+     "score": 0.848,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "iOS Developer (Swift)",
+     "company": "Thế Giới Di Động",
+     "family": "ios",
+     "score": 0.688,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "iOS Developer",
+     "company": "Xiaomi Việt Nam",
+     "family": "ios",
+     "score": 0.628,
+     "type": "DIRECT_MATCH"
+    }
+   ]
+  },
+  "react_fe": {
+   "skills_resolved": [
+    "React",
+    "JavaScript",
+    "TypeScript",
+    "HTML",
+    "CSS",
+    "Git",
+    "Figma"
+   ],
+   "skills_unresolved": [],
+   "p_at_5": 1.0,
+   "r_at_5": 1.0,
+   "ndcg_at_10": 1.0,
+   "relevant_in_dataset": 31,
+   "top5": [
+    {
+     "job": "Thực tập sinh Frontend Developer (ReactJS)",
+     "company": "FPT Software Đà Nẵng",
+     "family": "frontend",
+     "score": 1.0,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Frontend Developer (ReactJS)",
+     "company": "Viettel",
+     "family": "frontend",
+     "score": 0.948,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Fresher Frontend Developer (VueJS)",
+     "company": "CMC Corporation",
+     "family": "frontend",
+     "score": 0.884,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Frontend Developer (VueJS)",
+     "company": "Viettel",
+     "family": "frontend",
+     "score": 0.884,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh React Developer",
+     "company": "NashTech",
+     "family": "react",
+     "score": 0.815,
+     "type": "DIRECT_MATCH"
+    }
+   ]
+  },
+  "java_be": {
+   "skills_resolved": [
+    "Java",
+    "Spring Boot",
+    "SQL",
+    "MySQL",
+    "REST API",
+    "Git",
+    "OOP",
+    "Docker"
+   ],
+   "skills_unresolved": [],
+   "p_at_5": 1.0,
+   "r_at_5": 1.0,
+   "ndcg_at_10": 0.727,
+   "relevant_in_dataset": 27,
+   "top5": [
+    {
+     "job": "Thực tập sinh Backend Developer (Java Spring Boot)",
+     "company": "Enclave",
+     "family": "backend",
+     "score": 0.897,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Fresher Backend Developer (Java Spring Boot)",
+     "company": "Axon Active Vietnam",
+     "family": "backend",
+     "score": 0.897,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Java Developer",
+     "company": "MISA",
+     "family": "java",
+     "score": 0.877,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Java Developer",
+     "company": "LG Electronics Việt Nam",
+     "family": "java",
+     "score": 0.877,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Java Developer",
+     "company": "Bkav",
+     "family": "java",
+     "score": 0.877,
+     "type": "DIRECT_MATCH"
+    }
+   ]
+  },
+  "data_analyst": {
+   "skills_resolved": [
+    "SQL",
+    "Excel",
+    "Power BI",
+    "Python",
+    "Data Analysis"
+   ],
+   "skills_unresolved": [],
+   "p_at_5": 1.0,
+   "r_at_5": 1.0,
+   "ndcg_at_10": 0.83,
+   "relevant_in_dataset": 8,
+   "top5": [
+    {
+     "job": "Fresher Data Analyst",
+     "company": "HACOM",
+     "family": "da",
+     "score": 0.924,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Fresher Data Analyst",
+     "company": "Nguyễn Kim",
+     "family": "da",
+     "score": 0.924,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Data Analyst",
+     "company": "Hoàng Hà Mobile",
+     "family": "daintern",
+     "score": 0.9,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Data Analyst",
+     "company": "An Phát Computer",
+     "family": "daintern",
+     "score": 0.9,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Data Analyst",
+     "company": "Thế Giới Di Động",
+     "family": "da",
+     "score": 0.857,
+     "type": "DIRECT_MATCH"
+    }
+   ]
+  },
+  "ml_student": {
+   "skills_resolved": [
+    "Python",
+    "Machine Learning",
+    "Deep Learning",
+    "PyTorch",
+    "NumPy",
+    "Pandas"
+   ],
+   "skills_unresolved": [],
+   "p_at_5": 1.0,
+   "r_at_5": 1.0,
+   "ndcg_at_10": 1.0,
+   "relevant_in_dataset": 13,
+   "top5": [
+    {
+     "job": "Thực tập sinh AI",
+     "company": "Tiki",
+     "family": "aiintern",
+     "score": 0.886,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh AI",
+     "company": "Bkav",
+     "family": "aiintern",
+     "score": 0.886,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Junior AI Engineer",
+     "company": "NashTech",
+     "family": "aieng",
+     "score": 0.748,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "AI Engineer",
+     "company": "VNPT",
+     "family": "aieng",
+     "score": 0.487,
+     "type": "RELATED_OPPORTUNITY"
+    },
+    {
+     "job": "Junior NLP Engineer",
+     "company": "DEK Technologies",
+     "family": "nlp",
+     "score": 0.485,
+     "type": "RELATED_OPPORTUNITY"
+    }
+   ]
+  },
+  "laptop_tech": {
+   "skills_resolved": [
+    "Laptop Repair",
+    "Computer Hardware",
+    "Windows",
+    "Hardware Troubleshooting",
+    "Soldering"
+   ],
+   "skills_unresolved": [],
+   "p_at_5": 1.0,
+   "r_at_5": 1.0,
+   "ndcg_at_10": 1.0,
+   "relevant_in_dataset": 28,
+   "top5": [
+    {
+     "job": "Thực tập sinh Kỹ thuật viên sửa chữa laptop",
+     "company": "Thế Giới Di Động",
+     "family": "laptoprepair",
+     "score": 0.916,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Kỹ thuật viên phần cứng máy tính (lắp ráp PC)",
+     "company": "GEARVN",
+     "family": "pcassembly",
+     "score": 0.906,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Chuyên viên chẩn đoán máy tính",
+     "company": "MSI Việt Nam",
+     "family": "pcdiag",
+     "score": 0.886,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Chuyên viên chẩn đoán máy tính - Fresher",
+     "company": "ASUS Việt Nam",
+     "family": "pcdiag",
+     "score": 0.886,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Chuyên viên chẩn đoán máy tính",
+     "company": "Di Động Việt",
+     "family": "pcdiag",
+     "score": 0.886,
+     "type": "DIRECT_MATCH"
+    }
+   ]
+  },
+  "phone_tech": {
+   "skills_resolved": [
+    "Smartphone Repair",
+    "Soldering",
+    "Hardware Troubleshooting",
+    "Customer Service"
+   ],
+   "skills_unresolved": [],
+   "p_at_5": 1.0,
+   "r_at_5": 1.0,
+   "ndcg_at_10": 0.791,
+   "relevant_in_dataset": 11,
+   "top5": [
+    {
+     "job": "Kỹ thuật viên sửa chữa smartphone",
+     "company": "CellphoneS",
+     "family": "phonerepair",
+     "score": 1.0,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Kỹ thuật viên sửa chữa smartphone - Fresher",
+     "company": "Xiaomi Việt Nam",
+     "family": "phonerepair",
+     "score": 0.916,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Kỹ thuật viên sửa chữa smartphone",
+     "company": "Thế Giới Di Động",
+     "family": "phonerepair",
+     "score": 0.916,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Kỹ thuật viên sửa chữa smartphone",
+     "company": "An Phát Computer",
+     "family": "phonerepair",
+     "score": 0.916,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Chuyên viên chẩn đoán thiết bị di động - Fresher",
+     "company": "CellphoneS",
+     "family": "diag",
+     "score": 0.771,
+     "type": "DIRECT_MATCH"
+    }
+   ]
+  },
+  "helpdesk": {
+   "skills_resolved": [
+    "Technical Support",
+    "Windows",
+    "Networking",
+    "Communication",
+    "Customer Service"
+   ],
+   "skills_unresolved": [],
+   "p_at_5": 0.8,
+   "r_at_5": 0.8,
+   "ndcg_at_10": 0.63,
+   "relevant_in_dataset": 11,
+   "top5": [
+    {
+     "job": "Fresher IT Support Specialist",
+     "company": "MSI Việt Nam",
+     "family": "itsupport",
+     "score": 0.916,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Fresher IT Support Specialist",
+     "company": "HACOM",
+     "family": "itsupport",
+     "score": 0.916,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh IT Helpdesk",
+     "company": "Phong Vũ",
+     "family": "helpdesk",
+     "score": 0.9,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Fresher IT Helpdesk",
+     "company": "Thế Giới Di Động",
+     "family": "helpdesk",
+     "score": 0.9,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Nhân viên hỗ trợ kỹ thuật thiết bị di động",
+     "company": "Thế Giới Di Động",
+     "family": "androidsupport",
+     "score": 0.856,
+     "type": "DIRECT_MATCH"
+    }
+   ]
+  },
+  "devops": {
+   "skills_resolved": [
+    "Linux",
+    "Docker",
+    "Kubernetes",
+    "CI/CD",
+    "AWS",
+    "Bash",
+    "Git"
+   ],
+   "skills_unresolved": [],
+   "p_at_5": 1.0,
+   "r_at_5": 1.0,
+   "ndcg_at_10": 0.832,
+   "relevant_in_dataset": 9,
+   "top5": [
+    {
+     "job": "Fresher DevOps Engineer",
+     "company": "Rikkeisoft",
+     "family": "devops",
+     "score": 0.871,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Junior DevOps Engineer",
+     "company": "CMC Corporation",
+     "family": "devops",
+     "score": 0.756,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "DevOps Engineer",
+     "company": "FPT Software Đà Nẵng",
+     "family": "devops",
+     "score": 0.699,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Junior Cloud Engineer",
+     "company": "Enclave",
+     "family": "cloud",
+     "score": 0.533,
+     "type": "RELATED_OPPORTUNITY"
+    },
+    {
+     "job": "Junior Cloud Engineer",
+     "company": "VNG",
+     "family": "cloud",
+     "score": 0.533,
+     "type": "RELATED_OPPORTUNITY"
+    }
+   ]
+  },
+  "security": {
+   "skills_resolved": [
+    "Networking",
+    "Linux",
+    "Penetration Testing",
+    "Network Security",
+    "Python"
+   ],
+   "skills_unresolved": [],
+   "p_at_5": 0.8,
+   "r_at_5": 0.8,
+   "ndcg_at_10": 0.978,
+   "relevant_in_dataset": 8,
+   "top5": [
+    {
+     "job": "Thực tập sinh Information Security",
+     "company": "MoMo",
+     "family": "secintern",
+     "score": 0.886,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Information Security",
+     "company": "NashTech",
+     "family": "secintern",
+     "score": 0.886,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Fresher Cybersecurity Analyst",
+     "company": "MISA",
+     "family": "secanalyst",
+     "score": 0.832,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Fresher Cybersecurity Analyst",
+     "company": "Enclave",
+     "family": "secanalyst",
+     "score": 0.832,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh IT Operations",
+     "company": "KMS Technology",
+     "family": "itops",
+     "score": 0.771,
+     "type": "DIRECT_MATCH"
+    }
+   ]
+  },
+  "tech_sales": {
+   "skills_resolved": [
+    "Sales",
+    "Communication",
+    "Customer Service",
+    "Presentation",
+    "Computer Hardware"
+   ],
+   "skills_unresolved": [],
+   "p_at_5": 1.0,
+   "r_at_5": 1.0,
+   "ndcg_at_10": 0.801,
+   "relevant_in_dataset": 13,
+   "top5": [
+    {
+     "job": "Thực tập sinh Tư vấn bán hàng công nghệ",
+     "company": "CellphoneS",
+     "family": "techsales",
+     "score": 1.0,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Chuyên viên bán hàng laptop",
+     "company": "HP Việt Nam",
+     "family": "laptopsales",
+     "score": 1.0,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Tư vấn bán hàng công nghệ - Fresher",
+     "company": "An Phát Computer",
+     "family": "techsales",
+     "score": 1.0,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Chuyên viên bán hàng laptop",
+     "company": "Acer Việt Nam",
+     "family": "laptopsales",
+     "score": 1.0,
+     "type": "DIRECT_MATCH"
+    },
+    {
+     "job": "Thực tập sinh Chuyên viên bán hàng smartphone",
+     "company": "FPT Shop",
+     "family": "phonesales",
+     "score": 0.916,
+     "type": "DIRECT_MATCH"
+    }
+   ]
+  }
+ },
+ "android_case": [
+  {
+   "target": "Android Developer",
+   "posting": "Android Developer (Kotlin) — Thế Giới Di Động (SSCIP-DEMO-0022)",
+   "score": 0.7191,
+   "confidence": 0.4,
+   "exact": [
+    "Android",
+    "Kotlin",
+    "REST API",
+    "Git",
+    "Debugging",
+    "Firebase"
+   ],
+   "related": [],
+   "missing_required": [],
+   "missing_preferred": [
+    "Jetpack Compose"
+   ],
+   "shared_domains": [
+    "Git",
+    "Mobile Development"
+   ],
+   "experience": "Kinh nghiệm 0/12 tháng",
+   "type": "DIRECT_MATCH"
+  },
+  {
+   "target": "iOS Developer",
+   "posting": "iOS Developer (Swift) — Thế Giới Di Động (SSCIP-DEMO-0023)",
+   "score": 0.0111,
+   "confidence": 0.35,
+   "exact": [
+    "REST API",
+    "Git",
+    "Mobile UI"
+   ],
+   "related": [
+    "iOS ← Android (SIMILAR, credit 0.08)",
+    "Swift ← Kotlin (SIMILAR, credit 0.08)",
+    "Xcode ← Android Studio (SIMILAR, credit 0.1414)"
+   ],
+   "missing_required": [
+    "iOS",
+    "Swift",
+    "Xcode",
+    "UIKit"
+   ],
+   "missing_preferred": [
+    "Teamwork"
+   ],
+   "shared_domains": [
+    "Mobile Development"
+   ],
+   "experience": "Kinh nghiệm 0/12 tháng",
+   "type": "RELATED_OPPORTUNITY"
+  },
+  {
+   "target": "Flutter Developer",
+   "posting": "Junior Flutter Developer — CellphoneS (SSCIP-DEMO-0185)",
+   "score": 0.3098,
+   "confidence": 0.379,
+   "exact": [
+    "REST API",
+    "Git",
+    "Firebase",
+    "Mobile UI"
+   ],
+   "related": [
+    "Flutter ← Android (SIMILAR, credit 0.1237)"
+   ],
+   "missing_required": [
+    "Flutter",
+    "Dart"
+   ],
+   "missing_preferred": [
+    "Teamwork"
+   ],
+   "shared_domains": [
+    "Git",
+    "Mobile Development"
+   ],
+   "experience": "Kinh nghiệm 0/12 tháng",
+   "type": "RELATED_OPPORTUNITY"
+  },
+  {
+   "target": "React Native Developer",
+   "posting": "Fresher React Native Developer — CMC Corporation (SSCIP-DEMO-0148)",
+   "score": 0.2677,
+   "confidence": 0.4,
+   "exact": [
+    "REST API",
+    "Git"
+   ],
+   "related": [],
+   "missing_required": [
+    "React Native",
+    "JavaScript"
+   ],
+   "missing_preferred": [
+    "TypeScript",
+    "Redux",
+    "Teamwork"
+   ],
+   "shared_domains": [
+    "Git",
+    "Mobile Development"
+   ],
+   "experience": "Không yêu cầu kinh nghiệm",
+   "type": "RELATED_OPPORTUNITY"
+  },
+  {
+   "target": "Mobile App Tester",
+   "posting": "Mobile App Tester — Enclave (SSCIP-DEMO-0025)",
+   "score": 0.0,
+   "confidence": 0.3,
+   "exact": [],
+   "related": [],
+   "missing_required": [
+    "Mobile Testing",
+    "Manual Testing",
+    "Jira",
+    "English"
+   ],
+   "missing_preferred": [
+    "Appium",
+    "Postman"
+   ],
+   "shared_domains": [],
+   "experience": "Không yêu cầu kinh nghiệm",
+   "type": "NOT_RECOMMENDED"
+  },
+  {
+   "target": "Mobile Technical Support",
+   "posting": "Nhân viên hỗ trợ kỹ thuật thiết bị di động — Thế Giới Di Động (SSCIP-DEMO-0028)",
+   "score": 0.0,
+   "confidence": 0.3,
+   "exact": [],
+   "related": [],
+   "missing_required": [
+    "Technical Support",
+    "Customer Service",
+    "Communication"
+   ],
+   "missing_preferred": [
+    "Hardware Troubleshooting"
+   ],
+   "shared_domains": [],
+   "experience": "Không yêu cầu kinh nghiệm",
+   "type": "NOT_RECOMMENDED"
+  },
+  {
+   "target": "Smartphone Repair Technician",
+   "posting": "Kỹ thuật viên sửa chữa smartphone — CellphoneS (SSCIP-DEMO-0026)",
+   "score": 0.0,
+   "confidence": 0.3,
+   "exact": [],
+   "related": [],
+   "missing_required": [
+    "Smartphone Repair",
+    "Soldering",
+    "Hardware Troubleshooting"
+   ],
+   "missing_preferred": [
+    "Customer Service"
+   ],
+   "shared_domains": [],
+   "experience": "Không yêu cầu kinh nghiệm",
+   "type": "NOT_RECOMMENDED"
+  },
+  {
+   "target": "Laptop Repair Technician",
+   "posting": "Kỹ thuật viên sửa chữa laptop — HP Việt Nam (SSCIP-DEMO-0210)",
+   "score": 0.0,
+   "confidence": 0.3,
+   "exact": [],
+   "related": [],
+   "missing_required": [
+    "Laptop Repair",
+    "Hardware Troubleshooting",
+    "Windows"
+   ],
+   "missing_preferred": [
+    "Soldering",
+    "Teamwork"
+   ],
+   "shared_domains": [],
+   "experience": "Kinh nghiệm 0/12 tháng",
+   "type": "NOT_RECOMMENDED"
+  }
+ ],
+ "summary": {
+  "coverage_top10": 0.35333333333333333,
+  "required_skill_violation_rate_top5": 0.05,
+  "mean_p_at_5": 0.9666666666666667,
+  "mean_ndcg_at_10": 0.84275,
+  "false_positive_rate_top5": 0.033333333333333326,
+  "latency_ms_p50": 0.542,
+  "latency_ms_p95": 0.816,
+  "calls": 3600
+ },
+ "tests": [
+  {
+   "case": "Alias: JS = JavaScript, TS = TypeScript, ReactJS = React, NodeJS = Node.js, Postgres = PostgreSQL",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "case": "Tiếng Việt: \"Lập trình Android\" = Android, \"Lập trình ứng dụng di động\" = Mobile Development",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "case": "Tiếng Việt: \"Sửa chữa laptop\" = Laptop Repair, \"Sửa chữa điện thoại\" = Smartphone Repair",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "case": "Android và iOS không phải alias của nhau",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "case": "Android → Android Developer là DIRECT_MATCH hoặc điểm cao nhất trong 8 vị trí",
+   "pass": true,
+   "detail": "0.7191"
+  },
+  {
+   "case": "Android → iOS: Swift/Xcode không được tính là đã có",
+   "pass": true,
+   "detail": "['iOS', 'Swift', 'Xcode', 'UIKit']"
+  },
+  {
+   "case": "Android → Smartphone Repair: NOT_RECOMMENDED (phần mềm ≠ sửa chữa phần cứng)",
+   "pass": true,
+   "detail": "NOT_RECOMMENDED"
+  },
+  {
+   "case": "Kỹ thuật viên sửa điện thoại không được gợi ý việc lập trình di động trong top 5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "case": "Laptop Repair → nghề phần cứng PC/laptop trong top 5",
+   "pass": true,
+   "detail": "['laptoprepair', 'pcassembly', 'pcdiag']"
+  },
+  {
+   "case": "Tin hết hạn: dataset không chứa tin có deadline trước ngày đăng",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "case": "Tin không có kỹ năng: engine không lỗi, chỉ chấm kinh nghiệm + lĩnh vực",
+   "pass": true,
+   "detail": "0.2"
+  },
+  {
+   "case": "Việc không liên quan (Sales → Firmware) điểm thấp < 0.2",
+   "pass": true,
+   "detail": "0.0"
+  }
+ ]
+}

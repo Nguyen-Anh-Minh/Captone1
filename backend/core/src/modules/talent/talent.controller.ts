@@ -1,7 +1,9 @@
 import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Put } from '@nestjs/common';
+import { Public } from '../../common/auth/decorators';
 import { AuthUser, CurrentUser, Roles } from '../../common/auth';
 import { RoleCode } from '../users/entities/user.entity';
-import { AnalyzeJobDto, DiscoverableDto, InviteDto, RespondDto } from './dto/talent.dto';
+import { AnalyzeJobDto, DiscoverableDto, InviteDto, PublicProfileDto, RespondDto } from './dto/talent.dto';
+import { PublicProfileService } from './public-profile.service';
 import { TalentService } from './talent.service';
 
 @Roles(RoleCode.BUSINESS)
@@ -34,4 +36,22 @@ export class StudentTalentController {
 
   @Put('discoverable')
   discoverable(@CurrentUser() u: AuthUser, @Body() dto: DiscoverableDto) { return this.svc.setDiscoverable(u.id, dto.discoverable); }
+}
+
+@Roles(RoleCode.STUDENT)
+@Controller('students/me/public-profile')
+export class StudentPublicProfileController {
+  constructor(private readonly svc: PublicProfileService) {}
+
+  @Get() setting(@CurrentUser() u: AuthUser) { return this.svc.setting(u.id); }
+  @Put() set(@CurrentUser() u: AuthUser, @Body() dto: PublicProfileDto) { return this.svc.set(u.id, dto.enabled); }
+}
+
+/** Anyone with the link: no sign-in. The slug is random and dies when the student turns the profile off. */
+@Public()
+@Controller('public/profiles')
+export class PublicProfileController {
+  constructor(private readonly svc: PublicProfileService) {}
+
+  @Get(':slug') view(@Param('slug') slug: string) { return this.svc.view(slug.slice(0, 32)); }
 }

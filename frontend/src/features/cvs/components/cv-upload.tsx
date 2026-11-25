@@ -13,10 +13,12 @@ interface CvUploadProps {
 
 type StepStatus = 'idle' | 'reading' | 'extracting' | 'matching' | 'completed' | 'error';
 
-const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
+const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
 const ACCEPTED_TYPES = [
   'application/pdf',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'image/jpeg',
+  'image/png',
 ];
 
 const SAMPLE_PRESETS = [
@@ -49,12 +51,12 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
 
   function validateFile(file: File): boolean {
     setErrorMessage(null);
-    if (!ACCEPTED_TYPES.includes(file.type) && !file.name.endsWith('.pdf') && !file.name.endsWith('.docx')) {
-      setErrorMessage('Định dạng tệp không được hỗ trợ. Vui lòng chỉ tải lên tệp .PDF hoặc .DOCX.');
+    if (!ACCEPTED_TYPES.includes(file.type) && !/\.(pdf|docx|jpe?g|png)$/i.test(file.name)) {
+      setErrorMessage('Định dạng tệp không được hỗ trợ. Vui lòng tải lên tệp PDF, DOCX hoặc ảnh JPG/PNG.');
       return false;
     }
     if (file.size > MAX_BYTES) {
-      setErrorMessage('Dung lượng tệp vượt quá 5MB. Vui lòng nén hoặc chọn tệp nhỏ hơn.');
+      setErrorMessage('Dung lượng tệp vượt quá 10MB. Vui lòng nén hoặc chọn tệp nhỏ hơn.');
       return false;
     }
     return true;
@@ -155,7 +157,7 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
             <input
               ref={inputRef}
               type="file"
-              accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              accept=".pdf,.docx,.jpg,.jpeg,.png,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png"
               onChange={onChange}
               className="hidden"
             />
@@ -166,7 +168,7 @@ export function CvUpload({ onAnalysisComplete, className }: CvUploadProps) {
               Kéo và thả tệp CV của bạn vào đây, hoặc <span className="text-primary underline">chọn từ máy tính</span>
             </p>
             <p className="mt-1.5 text-xs text-muted">
-              Định dạng hỗ trợ: <strong className="text-sc-ink">PDF, DOCX</strong> · Dung lượng tối đa: <strong className="text-sc-ink">5 MB</strong>
+              Định dạng hỗ trợ: <strong className="text-sc-ink">PDF, DOCX</strong> · Dung lượng tối đa: <strong className="text-sc-ink">10 MB</strong>
             </p>
           </div>
 

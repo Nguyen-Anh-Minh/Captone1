@@ -81,6 +81,17 @@ File CV trên MinIO mặc định không mã hoá khi lưu. Để bật:
 
 Giữ nguyên khoá sau khi đã có file được mã hoá; đổi hoặc mất khoá thì không đọc lại được các file đó. Nếu triển khai trên AWS S3, chỉ cần bước 2.
 
+### Sao lưu và khôi phục dữ liệu
+
+Dữ liệu (tài khoản, CV) nằm trong volume Docker; reset máy hoặc Docker là mất. Sao lưu định kỳ:
+
+```powershell
+.\scripts\backup.ps1                                   # tạo backups\<thời điểm>\db.sql + minio\
+.\scripts\restore.ps1 -From backups\20261124-210000    # khôi phục (ghi đè dữ liệu hiện tại, hỏi xác nhận)
+```
+
+`backups\` chứa dữ liệu cá nhân, không commit. Đặt `NODE_ENV=production` trong `.env` để không nạp tài khoản và tin demo.
+
 ### Cập nhật sau khi kéo code mới
 
 ```bash
@@ -124,7 +135,7 @@ npm run test:e2e                 # cần MySQL (DATABASE_URL)
 
 # Web
 cd frontend && npm ci
-npm run lint && npm run build
+npm run lint && npm test && npm run build
 
 # AI
 cd backend/ai && pip install -r requirements.txt
@@ -161,6 +172,7 @@ OKF (Ontology-based Knowledge Framework) do nhóm tự xây, nằm ở `backend/
 | `docs/CODE_CONVENTIONS.md`, `docs/TESTING_AND_QUALITY.md` | Quy ước code, kiểm thử |
 | `docs/OPEN_DECISIONS.md` | Câu hỏi còn mở |
 | `docs/CV_PIPELINE_PLAN.md` | Xử lý CV chạy nền, bảo vệ dữ liệu ứng viên |
+| `docs/adr/` | Các quyết định kiến trúc (ADR 0001–0006) |
 | `PHAN_CONG.md` | Phân công công việc trong nhóm |
 
 ## Phân công (Team Plan)

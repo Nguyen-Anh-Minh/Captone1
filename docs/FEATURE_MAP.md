@@ -7,7 +7,7 @@
 | Route | Web feature | Core module | Endpoint |
 |---|---|---|---|
 | `/` | jobs (featured) | jobs | `GET /home/summary` (có), `GET /jobs` (có) |
-| `/jobs` | jobs | jobs | `GET /jobs?q&field&location&jobType&salaryMin&salaryMax&companyId&sort&page&size` (có) |
+| `/jobs` | jobs | jobs | `GET /jobs?q&field&sector&location&jobType&salaryMin&salaryMax&companyId&sort&page&size` (có) |
 | `/jobs/[id]` | jobs (+ match, bookmarks ghép ở page) | jobs | `GET /jobs/:id` (có) |
 | `/login` | auth | auth | `POST /auth/login` (có) |
 | `/register` | auth | auth | `POST /auth/register` (có) — body thêm `companyName?` cho BUSINESS; BUSINESS → `PENDING` |
@@ -124,12 +124,15 @@ Lỗi luôn là `{ code, message }`. Tiền tố `/api/v1`. Dữ liệu mẫu: m
 ```json
 { "totalJobs": 20,
   "fields": [{ "field": "Công nghệ thông tin", "jobCount": 8 }],
+  "sectors": [{ "sector": "Công nghệ thông tin", "jobCount": 302 }, { "sector": "Luật - Pháp lý", "jobCount": 10 }],
   "topCompanies": [{ "id": "uuid", "name": "Sao Việt Software", "logoUrl": "https://...", "industry": "...", "location": "Đà Nẵng", "openJobs": 5 }] }
 ```
 Chỉ đếm tin `PUBLISHED` chưa hết hạn; TOP = công ty `VERIFIED`, nhiều tin đang mở nhất (8 công ty).
 
 ### Việc làm (public)
-`GET /jobs` — tham số (tất cả tuỳ chọn): `q` (FULLTEXT tiêu đề/mô tả/yêu cầu), `field` (ngành, khớp đúng), `location` (chứa), `jobType` (`INTERNSHIP|FRESHER|PART_TIME`), `salaryMin` (tin có `salaryMax ≥ salaryMin`; tin không ghi lương bị loại), `salaryMax` (tin có `salaryMin ≤ salaryMax`), `companyId`, `sort` (`newest` mặc định | `salary`), `page` (1), `size` (20, ≤ 50) → `{ items: Job[] (kèm company), total, page, size }`.
+`GET /match/recommended` chỉ xếp hạng tin **cùng ngành với CV** (ADR-0008) và trả thêm `sectors[]`, `sectorSource` (`CV` | `PROFILE` | null; rỗng = chưa xác định ngành, không gợi ý). Trả thêm `adjacent[]` ("Cùng lĩnh vực, cần học thêm": tin cùng lĩnh vực ngoài top 10, điểm OKF giữ nguyên, kèm `sharedDomains`, `missingRequired`; quy tắc ở `backend/ai/app/services/adjacent.py`, docs/demo-data/README.md §5).
+
+`GET /jobs` — tham số (tất cả tuỳ chọn): `q` (FULLTEXT tiêu đề/mô tả/yêu cầu), `field` (ngành, khớp đúng), `sector` (nhóm ngành ADR-0008: mọi ngành thuộc nhóm qua `job_field_sectors`), `location` (chứa), `jobType` (`INTERNSHIP|FRESHER|PART_TIME|JUNIOR|MIDDLE|SENIOR`, migration 0022), `salaryMin` (tin có `salaryMax ≥ salaryMin`; tin không ghi lương bị loại), `salaryMax` (tin có `salaryMin ≤ salaryMax`), `companyId`, `sort` (`newest` mặc định | `salary`), `page` (1), `size` (20, ≤ 50) → `{ items: Job[] (kèm company), total, page, size }`.
 `GET /jobs/:id` → job + `company` + `skills[{ skillId, requirement, minProficiency, skill{ canonicalName } }]`; tin không mở → 404.
 
 ### Ứng tuyển (STUDENT)
@@ -174,7 +177,7 @@ Chỉ đếm tin `PUBLISHED` chưa hết hạn; TOP = công ty `VERIFIED`, nhi�
 Route FE thật mà link thông báo trỏ tới: `/applications` (đơn + lịch phỏng vấn của ứng viên), `/student/cv`, `/employer/applicants?jobId=` (ứng viên mới).
 | Màn | Endpoint đã gắn |
 |---|---|
-| Trang chủ | `GET /home/summary` (ngành → `/jobs?field=`, công ty → `/jobs?companyId=`) |
+| Trang chủ | `GET /home/summary` (10 nhóm ngành `sectors[]` → `/jobs?sector=`, công ty → `/jobs?companyId=`) |
 | Việc làm | `GET /jobs?q&location&field&companyId&jobType&sort&page&size=6`, bookmark `GET /students/me/bookmarks`, `POST/DELETE /jobs/:id/bookmark`, kỹ năng thiếu `GET /students/me/roadmap` |
 | Chi tiết việc làm | `GET /jobs/:id`, việc tương tự `GET /jobs?field`, `GET /cvs` + `GET /match` (% phù hợp, kỹ năng khớp/thiếu), `POST /applications` |
 | CV của tôi | `GET/POST /cvs`, `POST /cvs/:id/versions` (428 → `POST /cvs/consent` → gửi lại), tự làm mới khi đang phân tích, `GET /cvs/:id/versions/:vid` (link tải 5 phút) |
@@ -194,3 +197,11 @@ Chưa gắn được: đăng nhập Google/Facebook, xu hướng kỹ năng (`/s
 | `/student/profile` (công tắc) | `PUT /students/me/discoverable` | talent → profile |
 | `/applications` (Lời mời ứng tuyển) | `GET /students/me/invitations`, `POST /students/me/invitations/:id/respond` | talent |
 | `/admin/assessment-banks` | `GET /admin/assessment-banks[/:id]`, `POST …/:id/approve|retire` | competency |
+
+## Cập nhật 2026-11-24
+| Route | API | Module |
+|---|---|---|
+| `/jobs` (khung "Việc phù hợp với bạn", chỉ sinh viên) | `GET /match/recommended` → AI `/internal/ai/recommend` | match |
+| `/student/profile` (công tắc "Hồ sơ năng lực công khai") | `GET`/`PUT /students/me/public-profile` | talent → profile |
+| `/p/[slug]` (công khai, không đăng nhập) | `GET /public/profiles/:slug` | talent → competency, profile, users |
+| `/admin` (thẻ "Hàng đợi xử lý nền") | `GET /admin/queues` | admin → messaging |

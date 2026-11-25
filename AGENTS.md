@@ -37,7 +37,7 @@ Bỏ qua: `node_modules`, `.next`, `dist`, `__pycache__`, `*.docx`, `*.pdf`, `*.
 ## 4. Stack cố định (không được đổi khi chưa có ADR)
 - **Web** `frontend`: Next.js 14 App Router, React 18, TypeScript strict, Tailwind CSS, TanStack React Query, Recharts. Student Portal + Employer Portal + Admin Panel trong 1 app.
 - **Core** `backend/core`: NestJS 10 modular monolith, TypeORM (migrations sở hữu schema), MySQL 8.4, @nestjs/jwt, bcryptjs, class-validator, amqplib (RabbitMQ), AWS SDK S3 (MinIO local).
-- **AI** `backend/ai`: Python 3.11 FastAPI, Pydantic v2, aiomysql, aio-pika, redis, boto3, pdfplumber, python-docx, rapidfuzz, httpx. LLM chỉ qua `LLM Gateway Adapter`, matching chỉ qua `OKF Adapter`.
+- **AI** `backend/ai`: Python 3.11 FastAPI, Pydantic v2, aiomysql, aio-pika, redis, boto3, pdfplumber, python-docx, rapidfuzz, httpx; OCR bằng Tesseract (`tesseract-ocr`, `tesseract-ocr-vie`, ADR-0007). LLM chỉ qua `LLM Gateway Adapter`, matching chỉ qua `OKF Adapter`.
 - **Infra**: Redis 7, RabbitMQ 3.13 (topic exchange, durable queue, DLQ), Docker Compose, GitHub Actions.
 - Không thêm thư viện mới (Zustand, Redux, Prisma, Axios thứ 2, shadcn...) nếu chưa ghi vào memo và được user đồng ý.
 

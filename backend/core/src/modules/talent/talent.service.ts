@@ -47,19 +47,22 @@ export class TalentService {
       this.invitations.findBy({ jobId, studentId: In(ids) }),
     ]);
     const inviteOf = new Map<string, InvitationStatus>(invites.map((i) => [i.studentId, i.status]));
-    const items = await Promise.all(res.results.map(async (r) => {
+    const known = res.results.filter((r) => byRef.has(r.ref));
+    const revealed = known.map((r) => byRef.get(r.ref) as string)
+      .filter((id) => canRevealIdentity(inviteOf.get(id) ?? null, applied.has(id)));
+    const userOf = new Map((await this.users.findSummaries(revealed)).map((u) => [u.id, u]));
+    const items = known.map((r) => {
       const studentId = byRef.get(r.ref) as string;
       const invitation = inviteOf.get(studentId) ?? null;
       const isApplicant = applied.has(studentId);
-      const reveal = canRevealIdentity(invitation, isApplicant);
-      const user = reveal ? await this.users.findSummary(studentId) : null;
+      const user = userOf.get(studentId);
       return {
         ref: r.ref, alias: talentAlias(r.ref), score: r.displayScore ?? Math.round(r.okfScore * 100), confidence: r.confidence,
         matchedSkills: r.matchedSkills, missingSkills: r.missingSkills, factors: r.factors, okfVersion: r.okfVersion,
         invitation, applied: isApplicant,
         identity: user ? { fullName: user.fullName, email: user.email } : null,
       };
-    }));
+    });
     return { jobId, items };
   }
 
@@ -81,10 +84,8 @@ export class TalentService {
 
   async myInvitations(studentId: string) {
     const rows = await this.invitations.find({ where: { studentId }, order: { createdAt: 'DESC' }, take: 50 });
-    return Promise.all(rows.map(async (i) => {
-      const job = await this.jobs.findPublicSummary(i.jobId);
-      return { id: i.id, status: i.status, message: i.message, createdAt: i.createdAt, job };
-    }));
+    const jobs = await this.jobs.findPublicSummaries([...new Set(rows.map((i) => i.jobId))]);
+    return rows.map((i) => ({ id: i.id, status: i.status, message: i.message, createdAt: i.createdAt, job: jobs.get(i.jobId) ?? null }));
   }
 
   async respond(studentId: string, id: string, decision: 'ACCEPTED' | 'DECLINED') {

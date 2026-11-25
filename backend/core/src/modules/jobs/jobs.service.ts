@@ -1,9 +1,10 @@
 import { ForbiddenException, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, In, Repository } from 'typeorm';
 import { enqueueEvent } from '../../infrastructure/messaging/outbox';
 import { CompaniesService } from '../companies/companies.service';
 import { contentHash, isJobOpen, isSalaryRangeValid, needsUpdateEvent } from './domain/job-rules';
+import { pickSectors, SECTORS, StudentSectors } from './domain/sectors';
 import { JobQuery } from './dto/job-query.dto';
 import { JobDto } from './dto/job.dto';
 import { Bookmark } from './entities/bookmark.entity';
@@ -11,9 +12,17 @@ import { JobPosting, JobSkill } from './entities/job-posting.entity';
 
 /** SQL predicate of isJobOpen() for query builders aliased `j` (BUSINESS_RULES §9). */
 const OPEN_JOB_SQL = `(j.status = 'PUBLISHED' AND (j.expires_at IS NULL OR j.expires_at > UTC_TIMESTAMP(3)))`;
+/** Sector of a job aliased `j` (ADR-0008, migration 0028): its field's sector group; an unmapped field is its own sector. */
+const JOB_SECTOR_SQL = 'COALESCE((SELECT fs.sector FROM job_field_sectors fs WHERE fs.field = j.field), j.field)';
 
 export interface TopCompany { id: string; name: string; logoUrl: string | null; industry: string | null; location: string | null; openJobs: number; }
-export interface HomeSummary { totalJobs: number; fields: { field: string; jobCount: number }[]; topCompanies: TopCompany[]; }
+export interface HomeSummary {
+  totalJobs: number;
+  fields: { field: string; jobCount: number }[];
+  /** The 10 sector groups (ADR-0008) with their open jobs, then any other employer-typed sector; busiest first. */
+  sectors: { sector: string; jobCount: number }[];
+  topCompanies: TopCompany[];
+}
 export interface ApplicationCounts { applicationCount: number; newApplicationCount: number; }
 
 export interface JobSkillRequirement {
@@ -24,6 +33,8 @@ export interface JobSkillRequirement {
   requirement: 'REQUIRED' | 'PREFERRED';
   minProficiency: number | null;
 }
+
+export interface JobPublicSummary { id: string; title: string; companyName: string; status: string }
 
 @Injectable()
 export class JobsService {
@@ -42,6 +53,9 @@ export class JobsService {
     const qb = this.jobs.createQueryBuilder('j').innerJoinAndSelect('j.company', 'c').where(OPEN_JOB_SQL);
     if (q.q) qb.andWhere('MATCH (j.title, j.description, j.requirements) AGAINST (:q IN BOOLEAN MODE)', { q: q.q });
     if (q.field) qb.andWhere('j.field = :field', { field: q.field });
+    if (q.sector) {
+      qb.andWhere(`${JOB_SECTOR_SQL} = :sector`, { sector: q.sector });
+    }
     if (q.location) qb.andWhere('j.location LIKE :loc', { loc: `%${q.location}%` });
     if (q.jobType) qb.andWhere('j.job_type = :t', { t: q.jobType });
     if (q.salaryMin != null) qb.andWhere('j.salary_max >= :smin', { smin: q.salaryMin });
@@ -67,9 +81,19 @@ export class JobsService {
       .groupBy('c.id').orderBy('COUNT(*)', 'DESC').addOrderBy('c.name', 'ASC').limit(topLimit)
       .getRawMany<Omit<TopCompany, 'openJobs'> & { openJobs: string }>();
     const fields = byField.map((f) => ({ field: f.field, jobCount: Number(f.jobCount) }));
+    const bySector: { sector: string; jobCount: string }[] = await this.ds.query(
+      `SELECT x.sector AS sector, COUNT(*) AS jobCount
+         FROM (SELECT ${JOB_SECTOR_SQL} AS sector FROM job_postings j WHERE ${OPEN_JOB_SQL}) x
+        GROUP BY x.sector`);
+    const counts = new Map(bySector.map((r) => [r.sector, Number(r.jobCount)]));
+    const sectors = [...new Set<string>([...SECTORS, ...counts.keys()])]
+      .map((sector) => ({ sector, jobCount: counts.get(sector) ?? 0 }))
+      .filter((r) => r.jobCount > 0 || (SECTORS as readonly string[]).includes(r.sector))
+      .sort((a, b) => b.jobCount - a.jobCount || a.sector.localeCompare(b.sector));
     return {
       totalJobs: fields.reduce((sum, f) => sum + f.jobCount, 0),
       fields,
+      sectors,
       topCompanies: top.map((c) => ({ ...c, openJobs: Number(c.openJobs) })),
     };
   }
@@ -138,14 +162,21 @@ export class JobsService {
     return this.jobs.find({ where: { status: 'PENDING' }, relations: { company: true, skills: { skill: true } }, order: { createdAt: 'ASC' } });
   }
 
-  /** Skill requirements of open jobs, for the learning roadmap (ST-12): one job, or all when jobId is omitted. */
-  async openJobSkillRequirements(jobId?: string): Promise<JobSkillRequirement[]> {
+  /**
+   * Skill requirements of open jobs, for the learning roadmap (ST-12): one job, or all when jobId is omitted.
+   * `sectors` (ADR-0008) keeps only jobs of those sectors; an empty list means none.
+   */
+  async openJobSkillRequirements(jobId?: string, sectors?: string[]): Promise<JobSkillRequirement[]> {
+    if (sectors && sectors.length === 0) return [];
     const qb = this.jobs.manager.getRepository(JobSkill).createQueryBuilder('js')
       .innerJoin('js.job', 'j').innerJoin('js.skill', 's')
       .select(['js.job_id AS jobId', 'j.title AS jobTitle', 'js.skill_id AS skillId', 's.canonical_name AS skillName'])
       .addSelect(['js.requirement AS requirement', 'js.min_proficiency AS minProficiency'])
       .where(OPEN_JOB_SQL);
     if (jobId) qb.andWhere('js.job_id = :jobId', { jobId });
+    if (sectors?.length) {
+      qb.andWhere(`${JOB_SECTOR_SQL} IN (:...sectors)`, { sectors });
+    }
     const rows = await qb.getRawMany<JobSkillRequirement>();
     return rows.map((r) => ({
       ...r,
@@ -154,15 +185,38 @@ export class JobsService {
     }));
   }
 
+  /**
+   * Sectors of a student's CV (ADR-0008): from the sectors of the CV version's skills, else the sector of the
+   * profile's "Lĩnh vực". Used to keep recommendations and the roadmap inside the CV's sector.
+   */
+  async studentSectors(cvVersionId: string | null, profileField: string | null): Promise<StudentSectors> {
+    const rows: { sector: string | null }[] = cvVersionId
+      ? await this.ds.query(
+        `SELECT s.sector AS sector FROM cv_skills cs JOIN skills s ON s.id = cs.skill_id WHERE cs.cv_version_id = ?`, [cvVersionId])
+      : [];
+    return pickSectors(rows.map((r) => r.sector), await this.sectorOfField(profileField));
+  }
+
+  /** Sector of a job/profile field: its mapping (0028), the field itself when it is a sector, else null. */
+  async sectorOfField(field: string | null): Promise<string | null> {
+    const value = field?.trim();
+    if (!value) return null;
+    const [row]: { sector: string }[] = await this.ds.query(`SELECT sector FROM job_field_sectors WHERE field = ?`, [value]);
+    if (row) return row.sector;
+    return (SECTORS as readonly string[]).includes(value) ? value : null;
+  }
+
   /** Job with its company, any status; null when it does not exist. */
   findWithCompany(id: string): Promise<JobPosting | null> {
     return this.jobs.findOne({ where: { id }, relations: { company: true } });
   }
 
   /** Title and company of any job (used to show invitations to students). */
-  async findPublicSummary(id: string): Promise<{ id: string; title: string; companyName: string; status: string } | null> {
-    const job = await this.jobs.findOne({ where: { id }, relations: { company: true } });
-    return job ? { id: job.id, title: job.title, companyName: job.company?.name ?? '', status: job.status } : null;
+  /** Title and company of several jobs in one query (student invitations list). */
+  async findPublicSummaries(ids: string[]): Promise<Map<string, JobPublicSummary>> {
+    if (!ids.length) return new Map();
+    const jobs = await this.jobs.find({ where: { id: In(ids) }, relations: { company: true } });
+    return new Map(jobs.map((j) => [j.id, { id: j.id, title: j.title, companyName: j.company?.name ?? '', status: j.status }]));
   }
 
   /** A job of the employer's own company: 404 if missing, 403 if another company's. */

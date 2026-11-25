@@ -19,6 +19,22 @@ Sạch, đáng tin, thân thiện sinh viên; dữ liệu rõ ràng cho HR/Admin
 | Shadow | `shadow-sm` card, `shadow-lg` dialog | |
 Màu khai báo bằng CSS variable trong `globals.css` để hỗ trợ dark mode sau này.
 
+### 2.1 Tông nhận diện (`sc.tone-*`, thêm 2026-11-25)
+Dùng để tô ô chữ viết tắt / avatar của công ty, kỹ năng, ô thống kê, để danh sách dễ phân biệt. **Chỉ để trang trí**: không dùng cho trạng thái (trạng thái theo §4 và `sc-success-*`, `sc-error-*`, `sc-match-*`). Gán bằng `toneOf(tên)` trong `src/utils/tone.ts` (cùng tên luôn cùng màu). Mọi cặp nền/chữ đạt tương phản WCAG AA (≥ 4.5:1) cho chữ 13–15 px đậm.
+
+| Tông | Nền | Chữ | Tương phản |
+|---|---|---|---|
+| blue | `#D0E7FF` | `#153178` | 9.5 |
+| indigo | `#E3EBFF` | `#31318A` | 9.1 |
+| teal | `#D5F2EE` | `#1F6B62` | 5.3 |
+| violet | `#EBE3FA` | `#4E2A84` | 8.5 |
+| amber | `#FAF4C8` | `#7A6A0E` | 4.8 |
+| rose | `#FBE4EC` | `#9B2C55` | 6.0 |
+| green | `#DDF1DA` | `#2F6B36` | 5.4 |
+| orange | `#FDE9D7` | `#8A4513` | 6.1 |
+
+blue, indigo, amber trùng giá trị với `sc-surface`/`sc-primary`, `sc-info-bg`/`sc-title`, `sc-match-*` để giữ tông Figma; 5 tông còn lại là mở rộng cùng độ sáng.
+
 ## 3. Component shared (`src/components`)
 Button (`primary | secondary | ghost | danger`, `sm | md`, `loading`), IconButton, Input, Textarea, Select, Checkbox, FileDrop (CV), Dialog/ConfirmDialog, Drawer, Tabs, DataTable + Pagination, Badge, StatusBadge, ScoreRing (match score), Avatar, Toast, PageHeader, EmptyState, ErrorState, LoadingSkeleton.
 Icon: một bộ duy nhất (đề xuất `lucide-react` — *cần duyệt*). Không dùng emoji làm icon.

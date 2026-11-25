@@ -1,5 +1,6 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus, Logger } from '@nestjs/common';
 import { Response } from 'express';
+import { currentRequestId } from '../context/request-context';
 
 export interface ApiErrorBody { code: string; message: string; }
 
@@ -11,8 +12,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
   catch(exception: unknown, host: ArgumentsHost) {
     const res = host.switchToHttp().getResponse<Response>();
     const status = exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
-    if (status >= 500) this.log.error(exception instanceof Error ? exception.stack : String(exception));
-    res.status(status).json(toBody(exception, status));
+    const requestId = currentRequestId();
+    if (status >= 500) this.log.error(`[req ${requestId ?? '-'}] ${exception instanceof Error ? exception.stack : String(exception)}`);
+    res.status(status).json({ ...toBody(exception, status), ...(requestId ? { requestId } : {}) });
   }
 }
 

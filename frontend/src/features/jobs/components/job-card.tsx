@@ -4,8 +4,19 @@ import Link from 'next/link';
 import { Heart, MapPin } from 'lucide-react';
 import { FigmaImage } from '@/components/ui/figma-image';
 import { companyLogo, fitScale } from '@/config/figma-assets';
+import { toneOf } from '@/utils/tone';
+import { CompanyLogoImg } from '@/components/sc/logo';
 import type { JobSummary } from '../types';
 import { JOB_TYPE_LABEL, formatSalary } from '../utils/format';
+
+const JOB_TYPE_TONE: Record<JobSummary['jobType'], string> = {
+  INTERNSHIP: 'bg-sc-info-bg text-sc-title',
+  FRESHER: 'bg-sc-success-bg text-sc-success-text',
+  PART_TIME: 'bg-sc-match-bg text-sc-match-text',
+  JUNIOR: 'bg-sc-tone-teal-bg text-sc-tone-teal-text',
+  MIDDLE: 'bg-sc-tone-violet-bg text-sc-tone-violet-text',
+  SENIOR: 'bg-sc-tone-rose-bg text-sc-tone-rose-text',
+};
 
 /**
  * Job card as in Figma "5. Việc làm": company logo on the left, title, company, salary and place,
@@ -23,24 +34,24 @@ export function ScJobCard({
   /** Real match score (GET /match) when known; no pill otherwise — never a made-up number. */
   matchScore?: number | null;
 }) {
-  const figmaLogo = companyLogo(job.company.name);
+  const figmaLogo = job.company.logoUrl ? null : companyLogo(job.company.name);
   const abbr = job.company.name
     .split(' ')
     .slice(0, 2)
     .map((w) => w[0])
     .join('')
     .toUpperCase();
+  const isNew = job.publishedAt ? Date.now() - new Date(job.publishedAt).getTime() < 3 * 86_400_000 : false;
 
   return (
-    <div className="group relative flex h-full items-stretch gap-4 rounded-2xl border border-sc-input-line/40 bg-white p-4 transition-all hover:border-sc-input-line hover:shadow-[0_8px_24px_rgba(21,49,120,0.10)]">
-      <Link href={`/jobs/${job.id}`} className="flex w-16 shrink-0 items-center justify-center" tabIndex={-1} aria-hidden="true">
+    <div className="group relative flex h-full items-stretch gap-4 rounded-2xl border border-sc-input-line/40 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-sc-input-line hover:shadow-[0_8px_24px_rgba(21,49,120,0.10)]">
+      <Link href={`/jobs/${job.id}`} className="flex w-[88px] shrink-0 items-center justify-center" tabIndex={-1} aria-hidden="true">
         {figmaLogo ? (
           <FigmaImage image={figmaLogo} scale={fitScale(figmaLogo, 64, 44)} />
         ) : job.company.logoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element -- external company logo URL (companies.logo_url)
-          <img src={job.company.logoUrl} alt="" className="h-12 w-12 rounded-xl object-cover" />
+          <CompanyLogoImg src={job.company.logoUrl} alt="" className="h-[60px] w-[88px]" />
         ) : (
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-sc-surface text-[13px] font-bold text-sc-primary">
+          <span className={`flex h-12 w-12 items-center justify-center rounded-xl text-[13px] font-bold ${toneOf(job.company.name)}`}>
             {abbr || 'SC'}
           </span>
         )}
@@ -49,7 +60,10 @@ export function ScJobCard({
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-3">
           <Link href={`/jobs/${job.id}`} className="min-w-0">
-            <span className="block truncate text-[16px] font-bold text-sc-title group-hover:underline">{job.title}</span>
+            <span className="flex items-center gap-2">
+              <span className="truncate text-[16px] font-bold text-sc-title group-hover:underline">{job.title}</span>
+              {isNew && <span className="shrink-0 rounded-full bg-sc-success-bg px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sc-success-text">Mới</span>}
+            </span>
             <span className="mt-0.5 block truncate text-[12px] text-sc-muted">{job.company.name}</span>
           </Link>
           {matchScore != null && (
@@ -67,7 +81,7 @@ export function ScJobCard({
               <MapPin className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
               {job.isRemote ? 'Remote' : job.location || 'Việt Nam'}
             </span>
-            <span className="text-[12px] text-sc-muted">{JOB_TYPE_LABEL[job.jobType]}</span>
+            <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${JOB_TYPE_TONE[job.jobType]}`}>{JOB_TYPE_LABEL[job.jobType]}</span>
           </div>
           {onToggleFavorite && (
             <button

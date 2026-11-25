@@ -11,6 +11,7 @@ export const jobKeys = {
   bookmarks: ['jobs', 'bookmarks'] as const,
   cvOptions: ['jobs', 'cv-options'] as const,
   match: (cvVersionId: string, jobId: string) => ['jobs', 'match', cvVersionId, jobId] as const,
+  recommended: ['jobs', 'recommended'] as const,
   /** Same cache entry as the roadmap page (features/roadmap roadmapKeys.mine(null)), so both refresh together. */
   gaps: ['roadmap', 'me', 'ALL'] as const,
   applications: ['applications', 'me'] as const,
@@ -140,5 +141,40 @@ export function useSkillGaps(enabled: boolean, limit = 4) {
       .filter((i) => i.state === 'TO_LEARN')
       .slice(0, limit)
       .map((i) => ({ skillName: i.skillName, progress: GAP_PROGRESS[i.progress] })),
+  });
+}
+
+/** Item of GET /match/recommended: an open job ranked by OKF for the student's current CV. */
+export interface RecommendedJob {
+  job: { id: string; title: string; companyName: string; status: string };
+  score: number;
+  confidence: number | null;
+  matchedSkills: string[];
+  missingSkills: string[];
+  okfVersion: string;
+}
+
+/** Same-domain job outside the top list ("Cùng lĩnh vực, cần học thêm"); score is its normal OKF score. */
+export interface AdjacentJob extends RecommendedJob {
+  sharedDomains: string[];
+  missingRequired: string[];
+}
+
+/** GET /match/recommended. `sectors` = ngành của CV (ADR-0008); rỗng = CV chưa cho thấy ngành nào. */
+export interface RecommendedResponse {
+  cvVersionId: string | null;
+  items: RecommendedJob[];
+  adjacent?: AdjacentJob[];
+  sectors?: string[];
+  /** CV = suy ra từ kỹ năng trong CV; PROFILE = CV không có kỹ năng chuyên ngành nên dùng "Lĩnh vực" trong hồ sơ. */
+  sectorSource?: 'CV' | 'PROFILE' | null;
+}
+
+export function useRecommendedJobs(enabled: boolean) {
+  return useQuery({
+    queryKey: jobKeys.recommended,
+    queryFn: () => apiClient<RecommendedResponse>('/match/recommended'),
+    enabled,
+    staleTime: 5 * 60_000,
   });
 }

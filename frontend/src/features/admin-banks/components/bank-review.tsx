@@ -5,6 +5,7 @@ import { ClipboardCheck } from 'lucide-react';
 import { EmptyState, ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { useToast } from '@/components/feedback/toast';
 import { Button } from '@/components/ui/button';
+import { toneOf } from '@/utils/tone';
 import { useBank, usePendingBanks, useReviewBank } from '../api/banks-api';
 
 /** Admin review of AI-generated question banks: until approved, levels from them count as "chưa duyệt" in OKF. */
@@ -19,13 +20,18 @@ export function BankReview() {
       description="Bộ câu AI soạn cho kỹ năng mới sẽ xuất hiện tại đây." />;
   }
   return (
+    <div className="space-y-3">
+    <p className="text-sm text-slate-600"><b className="text-sc-primary">{query.data.length}</b> bộ câu AI soạn đang chờ duyệt. Điểm làm trên bộ câu chưa duyệt chưa được tính là kỹ năng đã xác minh.</p>
     <ul className="space-y-3">
       {query.data.map((b) => (
-        <li key={b.id} className="rounded-xl border border-slate-200 bg-white p-4">
+        <li key={b.id} className="rounded-xl border border-slate-200 bg-white p-4 transition-shadow hover:shadow-[0_6px_18px_rgba(21,49,120,0.08)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="font-semibold text-slate-900">{b.skill}</p>
+            <div className="flex items-center gap-3">
+              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[13px] font-bold ${toneOf(b.skill)}`}>{b.skill.slice(0, 2).toUpperCase()}</span>
+              <div>
+              <p className="flex items-center gap-2 font-semibold text-slate-900">{b.skill}<span className="rounded-full bg-sc-match-bg px-2 py-0.5 text-[11px] font-semibold text-sc-match-text">Chờ duyệt</span></p>
               <p className="text-xs text-slate-500">{b.code} · v{b.version} · {b.generatedBy ?? 'AI'}</p>
+              </div>
             </div>
             <Button size="sm" variant="outline" onClick={() => setOpen(open === b.id ? null : b.id)}>
               {open === b.id ? 'Thu gọn' : 'Xem câu hỏi'}
@@ -35,6 +41,7 @@ export function BankReview() {
         </li>
       ))}
     </ul>
+    </div>
   );
 }
 

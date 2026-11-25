@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { CheckCircle2, ChevronDown, ClipboardCheck, FileUp, Target } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ClipboardCheck, Compass, FileUp, Target } from 'lucide-react';
 import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { useToast } from '@/components/feedback/toast';
 import { ScBadge } from '@/components/sc/badge';
@@ -86,10 +86,21 @@ function RoadmapBody({ data, targetSelect }: { data: NonNullable<ReturnType<type
         </ScCard>
       )}
 
-      {data.items.length === 0 && (
+      {data.items.length === 0 && !data.jobId && data.sectors?.length === 0 ? (
+        <ScCard className="p-8 text-center">
+          <Compass className="mx-auto h-8 w-8 text-sc-primary" strokeWidth={1.6} />
+          <p className="mt-2 text-[15px] font-bold text-sc-ink">Chưa xác định được ngành của bạn</p>
+          <p className="mt-1 text-[13px] text-sc-muted">
+            CV chưa nêu kỹ năng chuyên môn nào hệ thống nhận ra. Chọn Lĩnh vực trong hồ sơ hoặc chọn một vị trí mục tiêu ở trên.
+          </p>
+          <ScButton href="/student/profile" className="mt-3">Chọn Lĩnh vực</ScButton>
+        </ScCard>
+      ) : data.items.length === 0 && (
         <ScCard className="p-8 text-center">
           <CheckCircle2 className="mx-auto h-8 w-8 text-sc-success-text" strokeWidth={1.6} />
-          <p className="mt-2 text-[15px] font-bold text-sc-ink">Các tin đã chọn chưa khai báo kỹ năng yêu cầu</p>
+          <p className="mt-2 text-[15px] font-bold text-sc-ink">
+            {data.jobId ? 'Tin đã chọn chưa khai báo kỹ năng yêu cầu' : `Chưa có việc làm đang mở thuộc ngành ${data.sectors?.join(', ') ?? 'của bạn'}`}
+          </p>
           <p className="mt-1 text-[13px] text-sc-muted">Chọn vị trí mục tiêu khác.</p>
         </ScCard>
       )}

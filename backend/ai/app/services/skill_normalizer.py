@@ -54,6 +54,12 @@ class SkillDictionary:
             d.by_key.setdefault(clean(alias), sid)
         return d
 
+    @property
+    def fingerprint(self) -> str:
+        """Changes whenever a skill or alias is added or removed. Stored with each parse so an identical re-upload
+        reuses the old parse only if it was made with the same dictionary (ADR-0008: new sectors must be picked up)."""
+        return f"{len(self.names)}:{len(self.by_key)}:{max(self.names, default=0)}"
+
     def normalize(self, raw: str) -> int | None:
         """Return canonical skill_id, or None (UNRESOLVED). Never merges an ambiguous match."""
         key = clean(raw)

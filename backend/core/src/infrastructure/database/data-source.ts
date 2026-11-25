@@ -42,6 +42,18 @@ import { LearningProgressAndPlans1794000000014 } from '../../migrations/0014-lea
 import { CvPipelineHardening1794000000015 } from '../../migrations/0015-cv-pipeline-hardening';
 import { SkillOntology1794000000016 } from '../../migrations/0016-skill-ontology';
 import { TalentSearch1794000000017 } from '../../migrations/0017-talent-search';
+import { AiReadContract1794000000018 } from '../../migrations/0018-ai-read-contract';
+import { AiReadContractV21794000000019 } from '../../migrations/0019-ai-read-contract-v2';
+import { PublicProfile1794000000020 } from '../../migrations/0020-public-profile';
+import { DemoLogosLocal1794000000021 } from '../../migrations/0021-demo-logos-local';
+import { JobLevels1794000000022 } from '../../migrations/0022-job-levels';
+import { DemoTechJobs1794000000023 } from '../../migrations/0023-demo-tech-jobs';
+import { DemoCompanyLogos1794000000024 } from '../../migrations/0024-demo-company-logos';
+import { LogoPlates1794000000025 } from '../../migrations/0025-logo-plates';
+import { DemoJobs3001794000000026 } from '../../migrations/0026-demo-jobs-300';
+import { DemoLogos3001794000000027 } from '../../migrations/0027-demo-logos-300';
+import { MultiSector1794000000028 } from '../../migrations/0028-multi-sector';
+import { DemoJobsSectors1794000000029 } from '../../migrations/0029-demo-jobs-sectors';
 
 /** Single source of DB options for the Nest app and the TypeORM CLI (ADR-05, ADR-10). */
 /** Every entity lives in the module that owns its table (ARCHITECTURE §4.2). */
@@ -62,7 +74,7 @@ export const dataSourceOptions: DataSourceOptions = {
     Be2Schema1793232000004, DemoData1793232000005, CvSkillProvenance1794000000006, CvProfileAutoSync1794000000007,
     SkillDictionaryExpansion1794000000009, SkillLevelProvenance1794000000010, SkillAssessments1794000000011,
     CsharpAssessmentSeed1794000000012, AiGeneratedRubrics1794000000013,
-    LearningProgressAndPlans1794000000014, CvPipelineHardening1794000000015, SkillOntology1794000000016, TalentSearch1794000000017],
+    LearningProgressAndPlans1794000000014, CvPipelineHardening1794000000015, SkillOntology1794000000016, TalentSearch1794000000017, AiReadContract1794000000018, AiReadContractV21794000000019, PublicProfile1794000000020, DemoLogosLocal1794000000021, JobLevels1794000000022, DemoTechJobs1794000000023, DemoCompanyLogos1794000000024, LogoPlates1794000000025, DemoJobs3001794000000026, DemoLogos3001794000000027, MultiSector1794000000028, DemoJobsSectors1794000000029],
   migrationsTableName: 'migrations',
   synchronize: false,
 };

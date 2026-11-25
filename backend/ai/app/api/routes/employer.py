@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field
 
 from ...adapters.llm_gateway import JD_ANALYSIS, LlmDisabled, build_gateway, describe_failure
 from ...schemas.jd_analysis import JdAnalysis, JdAnalysisRequest
+from ...repositories import cv_repository, job_repository, ontology_repository
+from ...services import adjacent
 from ...services.matching import MatchingService
 from ...services.skill_normalizer import skill_dictionary
 from ..deps import internal_only
@@ -50,6 +52,56 @@ async def talent(req: TalentRequest):
         })
     ranked.sort(key=lambda r: (-(r["okfScore"] or 0), -(r["confidence"] or 0), r["ref"]))
     return {"jobId": req.jobId, "results": ranked}
+
+
+class RecommendRequest(BaseModel):
+    cvVersionId: str = Field(min_length=1, max_length=36)
+    limit: int = Field(default=10, ge=1, le=30)
+    # ADR-0008: the CV's sectors, decided by Core (jobs/domain/sectors.ts). None = no filter (older Core).
+    sectors: list[str] | None = Field(default=None, max_length=10)
+
+
+MAX_RECOMMEND_JOBS = 100
+
+
+@router.post("/recommend")
+async def recommend(req: RecommendRequest):
+    """Open jobs ranked by OKF for one student's current CV (student "Việc phù hợp"). Same cached match as the job
+    detail page, so the score on both pages is the same. Only jobs of the CV's sectors are considered (ADR-0008):
+    a doctor's CV is never ranked against IT jobs, and the 100-job cap applies inside those sectors."""
+    ranked = []
+    for job_id in await job_repository.open_job_ids(MAX_RECOMMEND_JOBS, req.sectors):
+        try:
+            res = await matching.get(req.cvVersionId, job_id)
+        except Exception as exc:  # one broken job must not hide the others
+            log.warning("recommend: one job skipped (%s)", type(exc).__name__)
+            continue
+        if res.get("status") != "SUCCESS":
+            continue
+        ranked.append({
+            "jobId": job_id, "displayScore": res.get("displayScore"), "okfScore": res.get("okfScore"),
+            "confidence": res.get("confidence"), "matchedSkills": res.get("matchedSkills", []),
+            "missingSkills": res.get("missingSkills", []), "okfVersion": res.get("okfVersion"),
+        })
+    ranked.sort(key=lambda r: (-(r["okfScore"] or 0), -(r["confidence"] or 0), r["jobId"]))
+    return {"cvVersionId": req.cvVersionId, "results": ranked[: req.limit],
+            "adjacent": await _adjacent(req.cvVersionId, ranked[req.limit:])}
+
+
+async def _adjacent(cv_version_id: str, rest: list[dict]) -> list[dict]:
+    """Same-domain jobs outside the top list ("Cùng lĩnh vực, cần học thêm", app/services/adjacent.py).
+    Optional extra: a failure here must never hide the main recommendations."""
+    candidates = [r for r in rest if len(r["matchedSkills"]) >= adjacent.MIN_MATCHED and r["missingSkills"]]
+    if not candidates:
+        return []
+    try:
+        skills = [s["name"] for s in await cv_repository.match_skills(cv_version_id)]
+        relations, _ = await ontology_repository.relations()
+        job_skills = {r["jobId"]: await job_repository.skills(r["jobId"]) for r in candidates}
+        return adjacent.pick(skills, candidates, job_skills, relations)
+    except Exception as exc:
+        log.warning("recommend: adjacent skipped (%s)", type(exc).__name__)
+        return []
 
 
 @router.post("/jd-analysis")

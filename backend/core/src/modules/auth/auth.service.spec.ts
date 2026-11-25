@@ -134,6 +134,15 @@ describe('AuthService', () => {
         .rejects.toThrow(new ForbiddenException('Email is not verified'));
     });
 
+    it('refuses with 429 after too many wrong passwords for one email', async () => {
+      users.findCredentials.mockResolvedValue(user('ACTIVE'));
+      for (let i = 0; i < 5; i++) {
+        await expect(service.login({ email: 'a@x.com', password: 'wrong' }, '9.9.9.9')).rejects.toThrow('Invalid email or password');
+      }
+      await expect(service.login({ email: 'a@x.com', password: 'Correct#123' }, '9.9.9.9')).rejects.toThrow('nhập sai quá nhiều lần');
+      await expect(service.login({ email: 'b@x.com', password: 'Correct#123' }, '8.8.8.8')).resolves.toHaveProperty('accessToken');
+    });
+
     it('issues tokens and stores only the refresh token hash', async () => {
       users.findCredentials.mockResolvedValue(user('ACTIVE'));
       const out = await service.login({ email: 'a@x.com', password: 'Correct#123' });

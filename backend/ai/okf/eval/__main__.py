@@ -52,9 +52,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--split", default="test", choices=["test", "tune", "all"])
     p.add_argument("--min-spearman", type=float, default=None)
     args = p.parse_args(argv)
-    with open(args.labels, encoding="utf-8") as f:
+    with open(args.labels, encoding="utf-8-sig") as f:
         labels = list(csv.DictReader(f))
-    with open(args.pairs, encoding="utf-8") as f:
+    with open(args.pairs, encoding="utf-8-sig") as f:
         pairs = {(d := json.loads(line))["pair_id"]: d["input"] for line in f if line.strip()}
     report = evaluate(labels, pairs, args.split)
     print(json.dumps(report, ensure_ascii=False, indent=2))

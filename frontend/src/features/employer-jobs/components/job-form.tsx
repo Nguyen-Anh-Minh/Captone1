@@ -12,6 +12,8 @@ import { cn } from '@/utils/cn';
 import { useAnalyzeJob, useSaveJob, useSkillCatalog, type JdAnalysis } from '../api/employer-jobs-api';
 import { JOB_TYPE_LABEL, MAX_JOB_SKILLS, type JobType, type SkillRequirement } from '../types';
 import { EMPTY_JOB_FORM, toJobInput, validateJob, type JobFormErrors, type JobFormValues } from '../utils/job-form';
+import { SectorOptions } from '@/components/sc/sector-options';
+import { SECTOR_LIST_ID } from '@/config/sectors';
 
 interface Props {
   /** Present when editing an existing job. */
@@ -81,7 +83,8 @@ export function JobForm({ jobId, initial = EMPTY_JOB_FORM }: Props) {
               </ScSelect>
             </Labeled>
             <Labeled label="Ngành nghề" id="field" error={errors.field}>
-              <ScInput id="field" value={values.field} placeholder="VD: Công nghệ thông tin" onChange={(e) => set('field', e.target.value)} />
+              <ScInput id="field" list={SECTOR_LIST_ID} value={values.field} placeholder="Chọn nhóm ngành, VD: Y tế - Dược" onChange={(e) => set('field', e.target.value)} />
+              <SectorOptions />
             </Labeled>
             <Labeled label="Địa điểm làm việc" id="location" error={errors.location}>
               <ScInput id="location" value={values.location} placeholder="VD: Đà Nẵng" onChange={(e) => set('location', e.target.value)} />

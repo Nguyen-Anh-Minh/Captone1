@@ -18,7 +18,7 @@ const cvSkill = (skillName: string, proficiency: number | null = null) =>
   ({ skillName, proficiency, proficiencySource: proficiency === null ? null : 'LEGACY' as const, fromCv: true });
 
 describe('CompetencyService (roadmap v2)', () => {
-  let jobs: jest.Mocked<Pick<JobsService, 'detail' | 'openJobSkillRequirements'>>;
+  let jobs: jest.Mocked<Pick<JobsService, 'detail' | 'openJobSkillRequirements' | 'studentSectors'>>;
   let scope: CvScope;
   let assessments: jest.Mocked<Pick<AssessmentService, 'currentAssessed' | 'availability'>>;
   let progress: { findBy: jest.Mock; findOneBy: jest.Mock; create: jest.Mock; save: jest.Mock };
@@ -28,7 +28,10 @@ describe('CompetencyService (roadmap v2)', () => {
   let service: CompetencyService;
 
   beforeEach(() => {
-    jobs = { detail: jest.fn(), openJobSkillRequirements: jest.fn().mockResolvedValue([]) };
+    jobs = {
+      detail: jest.fn(), openJobSkillRequirements: jest.fn().mockResolvedValue([]),
+      studentSectors: jest.fn().mockResolvedValue({ sectors: ['Công nghệ thông tin'], source: 'CV' }),
+    };
     scope = { cvVersionId: 'v2', since, skills: new Map() };
     assessments = { currentAssessed: jest.fn().mockResolvedValue(new Map()), availability: jest.fn().mockResolvedValue(() => true) };
     progress = { findBy: jest.fn().mockResolvedValue([]), findOneBy: jest.fn(), create: jest.fn((v) => v), save: jest.fn() };
@@ -91,6 +94,15 @@ describe('CompetencyService (roadmap v2)', () => {
     const out = await service.roadmap('s1', 'job-1');
     expect(out).toMatchObject({ title: 'Lộ trình cho IT Support', jobId: 'job-1' });
     expect(jobs.openJobSkillRequirements).toHaveBeenCalledWith('job-1');
+  });
+
+  it('without a job, targets come from open jobs of the CV sector only (ADR-0008)', async () => {
+    jobs.studentSectors.mockResolvedValue({ sectors: ['Y tế - Dược'], source: 'CV' });
+    scope = { ...scope, profileField: 'Công nghệ thông tin' };
+    const out = await service.roadmap('s1');
+    expect(jobs.studentSectors).toHaveBeenCalledWith('v2', 'Công nghệ thông tin');
+    expect(jobs.openJobSkillRequirements).toHaveBeenCalledWith(undefined, ['Y tế - Dược']);
+    expect(out).toMatchObject({ title: 'Lộ trình theo việc làm ngành Y tế - Dược', sectors: ['Y tế - Dược'] });
   });
 
   it('refuses progress on an unknown skill', async () => {

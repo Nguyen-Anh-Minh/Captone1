@@ -17,6 +17,9 @@ const JOB_TYPE_LABEL: Record<PendingJob['jobType'], string> = {
   INTERNSHIP: 'Thực tập',
   FRESHER: 'Fresher',
   PART_TIME: 'Bán thời gian',
+  JUNIOR: 'Junior',
+  MIDDLE: 'Middle',
+  SENIOR: 'Senior',
 };
 const MAX_REASON = 500;
 

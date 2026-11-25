@@ -57,7 +57,7 @@ export function EmployerJobsPage() {
         <ul className="mt-4 space-y-3">
           {query.data.map((j) => (
             <li key={j.id}>
-              <ScCard className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <ScCard hoverable className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-[16px] font-bold text-sc-title">{j.title}</h3>

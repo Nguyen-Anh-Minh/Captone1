@@ -5,7 +5,7 @@ import { apiClient } from '@/lib/api-client';
 export interface PendingJob {
   id: string;
   title: string;
-  jobType: 'INTERNSHIP' | 'FRESHER' | 'PART_TIME';
+  jobType: 'INTERNSHIP' | 'FRESHER' | 'PART_TIME' | 'JUNIOR' | 'MIDDLE' | 'SENIOR';
   field: string;
   location: string;
   isRemote: boolean;

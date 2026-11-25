@@ -18,9 +18,7 @@ async def relations() -> tuple[list[dict[str, Any]], str]:
     if _cache and time.monotonic() - _cache[0] < TTL_SECONDS:
         return _cache[1], _cache[2]
     rows = await fetch(
-        """SELECT a.canonical_name AS `from`, b.canonical_name AS `to`, r.relation, r.weight
-             FROM skill_relations r JOIN skills a ON a.id = r.skill_id JOIN skills b ON b.id = r.related_skill_id
-            WHERE a.is_active AND b.is_active ORDER BY r.id""")
+        "SELECT from_skill AS `from`, to_skill AS `to`, relation, weight FROM v_ai_skill_relations ORDER BY id")
     rels = [{"from": r["from"], "to": r["to"], "relation": r["relation"], "weight": float(r["weight"])} for r in rows]
     digest = hashlib.sha1(json.dumps(rels, sort_keys=True).encode()).hexdigest()[:8]
     _cache = (time.monotonic(), rels, digest)

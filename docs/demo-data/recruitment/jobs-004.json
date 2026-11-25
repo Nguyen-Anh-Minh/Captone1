@@ -1,0 +1,5267 @@
+[
+ {
+  "external_id": "SSCIP-DEMO-0151",
+  "title": "Mobile QA Engineer",
+  "company_reference": "samsung",
+  "company_name": "Samsung Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.samsung.com/vn",
+  "company_website": "https://www.samsung.com/vn",
+  "industry": "Điện tử - Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Mobile Testing",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "Bắc Ninh",
+  "work_mode": "Hybrid",
+  "salary_min": 24500000,
+  "salary_max": 39000000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Samsung Việt Nam tuyển Mobile QA Engineer cho nhóm Mobile Testing, làm việc tại Bắc Ninh (hybrid).",
+  "description": "Samsung Việt Nam tuyển Mobile QA Engineer cho nhóm Mobile Testing, làm việc tại Bắc Ninh (hybrid).\n- Tích hợp kiểm thử vào pipeline phát hành\n- Chạy kiểm thử trên thiết bị thật và cloud device farm\n- Phân tích lỗi không ổn định\n- Đo hiệu năng và mức dùng pin của ứng dụng\n- Xây dựng bộ kiểm thử tự động cho ứng dụng di động\n- Dẫn dắt kỹ thuật cho một nhóm nhỏ trong dự án\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Bắc Ninh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tích hợp kiểm thử vào pipeline phát hành",
+   "Chạy kiểm thử trên thiết bị thật và cloud device farm",
+   "Phân tích lỗi không ổn định",
+   "Đo hiệu năng và mức dùng pin của ứng dụng",
+   "Xây dựng bộ kiểm thử tự động cho ứng dụng di động",
+   "Dẫn dắt kỹ thuật cho một nhóm nhỏ trong dự án"
+  ],
+  "requirements": [
+   "Thành thạo Mobile Testing (level 3/5)",
+   "Thành thạo Appium (level 3/5)",
+   "Có kinh nghiệm thực tế về Git (level 2/5)",
+   "Biết lập trình script kiểm thử",
+   "Hiểu khác biệt giữa Android và iOS khi kiểm thử",
+   "Ham học hỏi công nghệ mới"
+  ],
+  "preferred_qualifications": [
+   "Biết XCUITest hoặc Espresso",
+   "Biết thêm CI/CD",
+   "Biết thêm Python"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Mobile Testing",
+    "min_level": 3
+   },
+   {
+    "skill": "Appium",
+    "min_level": 3
+   },
+   {
+    "skill": "Git",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "CI/CD",
+    "min_level": 2
+   },
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Mobile Testing",
+   "Appium",
+   "Git",
+   "CI/CD",
+   "Python",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "quality-assurance",
+   "mobile-development"
+  ],
+  "keywords": [
+   "mobile qa",
+   "appium"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-08T18:00:00Z",
+  "deadline": "2026-12-08T18:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobileqa",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0152",
+  "title": "Fresher Mobile UI/UX Designer",
+  "company_reference": "vivo",
+  "company_name": "vivo Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.vivo.com/vn",
+  "company_website": "https://www.vivo.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Product Design",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 10000000,
+  "salary_max": 14000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 5,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "vivo Việt Nam tuyển Fresher Mobile UI/UX Designer cho nhóm Product Design, làm việc tại TP. Hồ Chí Minh.",
+  "description": "vivo Việt Nam tuyển Fresher Mobile UI/UX Designer cho nhóm Product Design, làm việc tại TP. Hồ Chí Minh.\n- Thiết kế trạng thái rỗng, lỗi và tải dữ liệu\n- Bàn giao thiết kế cho đội mobile\n- Nghiên cứu thói quen dùng điện thoại của người dùng\n- Thiết kế giao diện ứng dụng theo hướng dẫn Material và Human Interface\n- Làm prototype tương tác trên Figma\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Thiết kế trạng thái rỗng, lỗi và tải dữ liệu",
+   "Bàn giao thiết kế cho đội mobile",
+   "Nghiên cứu thói quen dùng điện thoại của người dùng",
+   "Thiết kế giao diện ứng dụng theo hướng dẫn Material và Human Interface",
+   "Làm prototype tương tác trên Figma",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Figma (level 1/5)",
+   "Có kiến thức cơ bản về Mobile UI (level 1/5)",
+   "Có kiến thức cơ bản về UI/UX Design (level 1/5)",
+   "Có portfolio ứng dụng di động",
+   "Ham học hỏi công nghệ mới"
+  ],
+  "preferred_qualifications": [
+   "Biết thiết kế chuyển động",
+   "Biết thêm Communication",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Xét tăng lương định kỳ",
+   "Cấp laptop và màn hình làm việc",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Figma",
+    "min_level": 1
+   },
+   {
+    "skill": "Mobile UI",
+    "min_level": 1
+   },
+   {
+    "skill": "UI/UX Design",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Communication",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Figma",
+   "Mobile UI",
+   "UI/UX Design",
+   "Communication",
+   "English",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "design",
+   "mobile-development"
+  ],
+  "keywords": [
+   "mobile ui",
+   "ux"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-24T14:00:00Z",
+  "deadline": "2027-01-23T14:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobileux",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0153",
+  "title": "Kỹ thuật viên sửa chữa smartphone - Fresher",
+  "company_reference": "xiaomi",
+  "company_name": "Xiaomi Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.mi.com/vn",
+  "company_website": "https://www.mi.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Sửa chữa điện thoại",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 8000000,
+  "salary_max": 9000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 5,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Xiaomi Việt Nam tuyển Kỹ thuật viên sửa chữa smartphone - Fresher cho nhóm Sửa chữa điện thoại, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Xiaomi Việt Nam tuyển Kỹ thuật viên sửa chữa smartphone - Fresher cho nhóm Sửa chữa điện thoại, làm việc tại TP. Hồ Chí Minh.\n- Vệ sinh và xử lý máy bị vào nước\n- Thay màn hình, pin, camera, loa theo quy trình\n- Ghi lịch sử sửa chữa vào hệ thống\n- Chẩn đoán lỗi phần cứng điện thoại và báo giá\n- Tư vấn khách bảo quản máy\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Vệ sinh và xử lý máy bị vào nước",
+   "Thay màn hình, pin, camera, loa theo quy trình",
+   "Ghi lịch sử sửa chữa vào hệ thống",
+   "Chẩn đoán lỗi phần cứng điện thoại và báo giá",
+   "Tư vấn khách bảo quản máy",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Smartphone Repair (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Soldering (level 1/5)",
+   "Trung thực, cẩn thận",
+   "Biết sử dụng đồng hồ đo, máy hàn khò",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Biết sửa lỗi bo mạch",
+   "Biết thêm Customer Service",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Cấp đồ nghề sửa chữa",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Phụ cấp ăn trưa và đồng phục",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Smartphone Repair",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Soldering",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Smartphone Repair",
+   "Hardware Troubleshooting",
+   "Soldering",
+   "Customer Service",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support"
+  ],
+  "keywords": [
+   "sửa điện thoại"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-12T08:00:00Z",
+  "deadline": "2027-01-11T08:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "phonerepair",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0154",
+  "title": "Kỹ thuật viên phần cứng di động",
+  "company_reference": "tgdd",
+  "company_name": "Thế Giới Di Động",
+  "company_logo_path": "/logos/thegioididong.png",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://www.thegioididong.com",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Sửa chữa điện thoại",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 11000000,
+  "salary_max": 15000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 3,
+  "working_time": "Ca sáng hoặc ca chiều, 8 tiếng mỗi ca",
+  "summary": "Thế Giới Di Động tuyển Kỹ thuật viên phần cứng di động cho nhóm Sửa chữa điện thoại, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Thế Giới Di Động tuyển Kỹ thuật viên phần cứng di động cho nhóm Sửa chữa điện thoại, làm việc tại TP. Hồ Chí Minh.\n- Đo kiểm mạch bằng máy hiện sóng\n- Đánh giá linh kiện thay thế từ nhà cung cấp\n- Hướng dẫn kỹ thuật viên mới\n- Thay IC nguồn, IC sạc và cổng kết nối\n- Sửa lỗi bo mạch điện thoại ở mức linh kiện\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Ca sáng hoặc ca chiều, 8 tiếng mỗi ca\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Đo kiểm mạch bằng máy hiện sóng",
+   "Đánh giá linh kiện thay thế từ nhà cung cấp",
+   "Hướng dẫn kỹ thuật viên mới",
+   "Thay IC nguồn, IC sạc và cổng kết nối",
+   "Sửa lỗi bo mạch điện thoại ở mức linh kiện",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Smartphone Repair (level 2/5)",
+   "Có kinh nghiệm thực tế về Motherboard Repair (level 2/5)",
+   "Có kinh nghiệm thực tế về Soldering (level 2/5)",
+   "Đọc được sơ đồ mạch điện thoại",
+   "Thành thạo hàn linh kiện dán",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Có kinh nghiệm sửa iPhone",
+   "Biết thêm Electronics",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Xét tăng lương định kỳ",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Smartphone Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Motherboard Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Soldering",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Electronics",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Smartphone Repair",
+   "Motherboard Repair",
+   "Soldering",
+   "Electronics",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support",
+   "hardware-support"
+  ],
+  "keywords": [
+   "bo mạch",
+   "phần cứng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-20T10:00:00Z",
+  "deadline": "2026-12-20T10:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobilehw",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0155",
+  "title": "Chuyên viên chẩn đoán thiết bị di động - Middle",
+  "company_reference": "fptshop",
+  "company_name": "FPT Shop",
+  "company_logo_path": "/logos/fptshop.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://fptshop.com.vn",
+  "industry": "Bán lẻ thiết bị công nghệ",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Chẩn đoán thiết bị",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "Hải Phòng",
+  "work_mode": "Onsite",
+  "salary_min": 15500000,
+  "salary_max": 21000000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 3,
+  "working_time": "Ca sáng hoặc ca chiều, 8 tiếng mỗi ca",
+  "summary": "FPT Shop tuyển Chuyên viên chẩn đoán thiết bị di động - Middle cho nhóm Chẩn đoán thiết bị, làm việc tại Hải Phòng.",
+  "description": "FPT Shop tuyển Chuyên viên chẩn đoán thiết bị di động - Middle cho nhóm Chẩn đoán thiết bị, làm việc tại Hải Phòng.\n- Cập nhật công cụ chẩn đoán\n- Kiểm tra máy thu cũ trước khi định giá\n- Phân loại lỗi phần cứng và phần mềm\n- Chẩn đoán lỗi máy bằng phần mềm và quy trình chuẩn của hãng\n- Lập báo cáo chẩn đoán cho bộ phận bảo hành\n- Review công việc của thành viên junior và đưa phản hồi\nHình thức làm việc: Onsite\nThời gian làm việc: Ca sáng hoặc ca chiều, 8 tiếng mỗi ca\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Hải Phòng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Cập nhật công cụ chẩn đoán",
+   "Kiểm tra máy thu cũ trước khi định giá",
+   "Phân loại lỗi phần cứng và phần mềm",
+   "Chẩn đoán lỗi máy bằng phần mềm và quy trình chuẩn của hãng",
+   "Lập báo cáo chẩn đoán cho bộ phận bảo hành",
+   "Review công việc của thành viên junior và đưa phản hồi"
+  ],
+  "requirements": [
+   "Thành thạo Hardware Troubleshooting (level 3/5)",
+   "Có kinh nghiệm thực tế về Smartphone Repair (level 2/5)",
+   "Hiểu cấu tạo smartphone",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Biết công cụ chẩn đoán của hãng",
+   "Biết thêm Technical Support",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Phụ cấp ăn trưa và đồng phục",
+   "Xét tăng lương định kỳ",
+   "Cấp đồ nghề sửa chữa",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 3
+   },
+   {
+    "skill": "Smartphone Repair",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Hardware Troubleshooting",
+   "Smartphone Repair",
+   "Technical Support",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support"
+  ],
+  "keywords": [
+   "chẩn đoán",
+   "thiết bị di động"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-10T05:00:00Z",
+  "deadline": "2027-01-09T05:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "diag",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0156",
+  "title": "Thực tập sinh Hỗ trợ kỹ thuật Android",
+  "company_reference": "hacom",
+  "company_name": "HACOM",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://hacom.vn",
+  "company_website": "https://hacom.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Hỗ trợ kỹ thuật di động",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Cần Thơ",
+  "work_mode": "Onsite",
+  "salary_min": 2500000,
+  "salary_max": 3500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 4,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "HACOM tuyển Thực tập sinh Hỗ trợ kỹ thuật Android cho nhóm Hỗ trợ kỹ thuật di động, làm việc tại Cần Thơ.",
+  "description": "HACOM tuyển Thực tập sinh Hỗ trợ kỹ thuật Android cho nhóm Hỗ trợ kỹ thuật di động, làm việc tại Cần Thơ.\n- Tiếp nhận máy bảo hành\n- Hướng dẫn khách thiết lập và chuyển dữ liệu trên điện thoại Android\n- Ghi nhận phản hồi sản phẩm\n- Xử lý lỗi phần mềm thường gặp như treo máy, hao pin\n- Cập nhật phần mềm và khôi phục cài đặt gốc\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: Cần Thơ\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tiếp nhận máy bảo hành",
+   "Hướng dẫn khách thiết lập và chuyển dữ liệu trên điện thoại Android",
+   "Ghi nhận phản hồi sản phẩm",
+   "Xử lý lỗi phần mềm thường gặp như treo máy, hao pin",
+   "Cập nhật phần mềm và khôi phục cài đặt gốc",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về Customer Service (level 1/5)",
+   "Sử dụng thành thạo điện thoại Android",
+   "Kiên nhẫn với khách hàng",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Từng làm tổng đài kỹ thuật",
+   "Biết thêm Communication",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Communication",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Customer Service",
+   "Communication",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support",
+   "customer-facing"
+  ],
+  "keywords": [
+   "android",
+   "hỗ trợ kỹ thuật"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-12T10:00:00Z",
+  "deadline": "2026-12-27T10:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "androidsupport",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0157",
+  "title": "Hỗ trợ kỹ thuật iPhone - Fresher",
+  "company_reference": "phongvu",
+  "company_name": "Phong Vũ",
+  "company_logo_path": "/logos/phongvu.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://phongvu.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Hỗ trợ kỹ thuật di động",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 7500000,
+  "salary_max": 9500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 3,
+  "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần",
+  "summary": "Phong Vũ tuyển Hỗ trợ kỹ thuật iPhone - Fresher cho nhóm Hỗ trợ kỹ thuật di động, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Phong Vũ tuyển Hỗ trợ kỹ thuật iPhone - Fresher cho nhóm Hỗ trợ kỹ thuật di động, làm việc tại TP. Hồ Chí Minh.\n- Chuyển dữ liệu giữa thiết bị\n- Hướng dẫn khách kích hoạt iPhone và iCloud\n- Giải thích chính sách bảo hành\n- Xử lý lỗi phần mềm iOS thường gặp\n- Hỗ trợ khách dùng các thiết bị cùng hệ sinh thái\n- Tham gia chương trình đào tạo dành cho nhân sự mới\nHình thức làm việc: Onsite\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Chuyển dữ liệu giữa thiết bị",
+   "Hướng dẫn khách kích hoạt iPhone và iCloud",
+   "Giải thích chính sách bảo hành",
+   "Xử lý lỗi phần mềm iOS thường gặp",
+   "Hỗ trợ khách dùng các thiết bị cùng hệ sinh thái",
+   "Tham gia chương trình đào tạo dành cho nhân sự mới"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về Customer Service (level 1/5)",
+   "Có kiến thức cơ bản về macOS (level 1/5)",
+   "Sử dụng thành thạo iPhone và hệ sinh thái liên quan",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ kỹ thuật của hãng",
+   "Biết thêm Communication",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Thưởng theo hiệu suất hằng tháng",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Cấp đồ nghề sửa chữa",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   },
+   {
+    "skill": "macOS",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Communication",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Customer Service",
+   "macOS",
+   "Communication",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support",
+   "customer-facing"
+  ],
+  "keywords": [
+   "iphone",
+   "hỗ trợ kỹ thuật"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-11T22:00:00Z",
+  "deadline": "2026-12-11T22:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "iphonesupport",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0158",
+  "title": "Chuyên viên sản phẩm smartphone - Fresher",
+  "company_reference": "cellphones",
+  "company_name": "CellphoneS",
+  "company_logo_path": "/logos/cellphones.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://cellphones.com.vn",
+  "industry": "Bán lẻ và sửa chữa thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Product / Category",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 8000000,
+  "salary_max": 11000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 6,
+  "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần",
+  "summary": "CellphoneS tuyển Chuyên viên sản phẩm smartphone - Fresher cho nhóm Product / Category, làm việc tại TP. Hồ Chí Minh.",
+  "description": "CellphoneS tuyển Chuyên viên sản phẩm smartphone - Fresher cho nhóm Product / Category, làm việc tại TP. Hồ Chí Minh.\n- Phân tích doanh số theo dòng máy\n- Viết thông tin sản phẩm cho website\n- Đào tạo sản phẩm cho nhân viên bán hàng\n- Lên kế hoạch ra mắt sản phẩm cùng hãng\n- Theo dõi sản phẩm mới và giá thị trường\n- Tham gia chương trình đào tạo dành cho nhân sự mới\nHình thức làm việc: Onsite\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phân tích doanh số theo dòng máy",
+   "Viết thông tin sản phẩm cho website",
+   "Đào tạo sản phẩm cho nhân viên bán hàng",
+   "Lên kế hoạch ra mắt sản phẩm cùng hãng",
+   "Theo dõi sản phẩm mới và giá thị trường",
+   "Tham gia chương trình đào tạo dành cho nhân sự mới"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Presentation (level 1/5)",
+   "Có kiến thức cơ bản về Excel (level 1/5)",
+   "Có kiến thức cơ bản về Communication (level 1/5)",
+   "Am hiểu cấu hình và phân khúc điện thoại",
+   "Giao tiếp tự tin"
+  ],
+  "preferred_qualifications": [
+   "Đọc hiểu tài liệu tiếng Anh",
+   "Biết thêm English",
+   "Biết thêm Data Analysis"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Lộ trình lên quản lý cửa hàng hoặc khu vực",
+   "Lương cứng và hoa hồng theo doanh số",
+   "Thưởng thi đua theo quý",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Presentation",
+    "min_level": 1
+   },
+   {
+    "skill": "Excel",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Data Analysis",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Presentation",
+   "Excel",
+   "Communication",
+   "English",
+   "Data Analysis"
+  ],
+  "domain_tags": [
+   "tech-sales",
+   "mobile-device-support"
+  ],
+  "keywords": [
+   "product specialist"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-17T23:00:00Z",
+  "deadline": "2026-12-08T23:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "phoneproduct",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0159",
+  "title": "Kiểm soát chất lượng thiết bị di động - Middle",
+  "company_reference": "oppo",
+  "company_name": "OPPO Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.oppo.com/vn",
+  "company_website": "https://www.oppo.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Quality Control",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 15000000,
+  "salary_max": 22000000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "OPPO Việt Nam tuyển Kiểm soát chất lượng thiết bị di động - Middle cho nhóm Quality Control, làm việc tại TP. Hồ Chí Minh.",
+  "description": "OPPO Việt Nam tuyển Kiểm soát chất lượng thiết bị di động - Middle cho nhóm Quality Control, làm việc tại TP. Hồ Chí Minh.\n- Ghi nhận và phân loại lỗi sản phẩm\n- Kiểm tra chất lượng thiết bị trên dây chuyền theo tiêu chuẩn\n- Phối hợp với kỹ thuật tìm nguyên nhân lỗi\n- Lập báo cáo chất lượng theo ca\n- Đề xuất cải tiến quy trình kiểm tra\n- Review công việc của thành viên junior và đưa phản hồi\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Ghi nhận và phân loại lỗi sản phẩm",
+   "Kiểm tra chất lượng thiết bị trên dây chuyền theo tiêu chuẩn",
+   "Phối hợp với kỹ thuật tìm nguyên nhân lỗi",
+   "Lập báo cáo chất lượng theo ca",
+   "Đề xuất cải tiến quy trình kiểm tra",
+   "Review công việc của thành viên junior và đưa phản hồi"
+  ],
+  "requirements": [
+   "Thành thạo Quality Control (level 3/5)",
+   "Có kinh nghiệm thực tế về Hardware Troubleshooting (level 2/5)",
+   "Cẩn thận, chịu được làm ca",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết công cụ thống kê chất lượng",
+   "Biết thêm English",
+   "Biết thêm Excel"
+  ],
+  "benefits": [
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Xét tăng lương định kỳ",
+   "Phụ cấp ăn trưa và đồng phục",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Quality Control",
+    "min_level": 3
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 2
+   },
+   {
+    "skill": "Excel",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Quality Control",
+   "Hardware Troubleshooting",
+   "English",
+   "Excel",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support"
+  ],
+  "keywords": [
+   "qc",
+   "chất lượng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-12T00:00:00Z",
+  "deadline": "2027-01-11T00:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobileqc",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0160",
+  "title": "Junior Mobile Firmware Engineer",
+  "company_reference": "samsung",
+  "company_name": "Samsung Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.samsung.com/vn",
+  "company_website": "https://www.samsung.com/vn",
+  "industry": "Điện tử - Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Firmware",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Bắc Ninh",
+  "work_mode": "Onsite",
+  "salary_min": 14000000,
+  "salary_max": 23000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Samsung Việt Nam tuyển Junior Mobile Firmware Engineer cho nhóm Firmware, làm việc tại Bắc Ninh.",
+  "description": "Samsung Việt Nam tuyển Junior Mobile Firmware Engineer cho nhóm Firmware, làm việc tại Bắc Ninh.\n- Tối ưu tiêu thụ năng lượng\n- Viết driver cho cảm biến và ngoại vi\n- Debug lỗi ở mức phần cứng và hệ điều hành\n- Phát triển và tối ưu firmware cho thiết bị di động\n- Phối hợp với đội phần cứng kiểm thử bo mạch\n- Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Bắc Ninh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tối ưu tiêu thụ năng lượng",
+   "Viết driver cho cảm biến và ngoại vi",
+   "Debug lỗi ở mức phần cứng và hệ điều hành",
+   "Phát triển và tối ưu firmware cho thiết bị di động",
+   "Phối hợp với đội phần cứng kiểm thử bo mạch",
+   "Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Embedded Systems (level 2/5)",
+   "Có kinh nghiệm thực tế về C (level 2/5)",
+   "Có kinh nghiệm thực tế về Linux (level 2/5)",
+   "Nắm vững C và cấu trúc vi điều khiển",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Biết Android BSP",
+   "Biết thêm C++",
+   "Biết thêm Git"
+  ],
+  "benefits": [
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Cấp laptop và màn hình làm việc",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Embedded Systems",
+    "min_level": 2
+   },
+   {
+    "skill": "C",
+    "min_level": 2
+   },
+   {
+    "skill": "Linux",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "C++",
+    "min_level": 2
+   },
+   {
+    "skill": "Git",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Embedded Systems",
+   "C",
+   "Linux",
+   "C++",
+   "Git",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "embedded",
+   "mobile-development"
+  ],
+  "keywords": [
+   "firmware",
+   "embedded"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-19T14:00:00Z",
+  "deadline": "2026-12-19T14:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "firmware",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0161",
+  "title": "Thực tập sinh Mobile Application Support",
+  "company_reference": "fptshop",
+  "company_name": "FPT Shop",
+  "company_logo_path": "/logos/fptshop.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://fptshop.com.vn",
+  "industry": "Bán lẻ thiết bị công nghệ",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Application Support",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Cần Thơ",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 4500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 6,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "FPT Shop tuyển Thực tập sinh Mobile Application Support cho nhóm Application Support, làm việc tại Cần Thơ.",
+  "description": "FPT Shop tuyển Thực tập sinh Mobile Application Support cho nhóm Application Support, làm việc tại Cần Thơ.\n- Tiếp nhận và phân loại sự cố của ứng dụng di động\n- Tra cứu dữ liệu để hỗ trợ khách\n- Tái hiện lỗi và chuyển cho đội phát triển\n- Theo dõi chỉ số crash sau mỗi bản phát hành\n- Cập nhật kho câu hỏi thường gặp\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: Cần Thơ\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tiếp nhận và phân loại sự cố của ứng dụng di động",
+   "Tra cứu dữ liệu để hỗ trợ khách",
+   "Tái hiện lỗi và chuyển cho đội phát triển",
+   "Theo dõi chỉ số crash sau mỗi bản phát hành",
+   "Cập nhật kho câu hỏi thường gặp",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về SQL (level 1/5)",
+   "Có kiến thức cơ bản về Mobile Testing (level 1/5)",
+   "Hiểu cách hoạt động của ứng dụng di động",
+   "Giao tiếp dễ hiểu với người không chuyên"
+  ],
+  "preferred_qualifications": [
+   "Từng làm vận hành sản phẩm",
+   "Biết thêm Jira",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "SQL",
+    "min_level": 1
+   },
+   {
+    "skill": "Mobile Testing",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Jira",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "SQL",
+   "Mobile Testing",
+   "Jira",
+   "English",
+   "Communication"
+  ],
+  "domain_tags": [
+   "mobile-device-support",
+   "it-support"
+  ],
+  "keywords": [
+   "app support"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-19T13:00:00Z",
+  "deadline": "2026-12-19T13:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "appsupport",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0162",
+  "title": "Android Developer",
+  "company_reference": "vivo",
+  "company_name": "vivo Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.vivo.com/vn",
+  "company_website": "https://www.vivo.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Android Development",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 24000000,
+  "salary_max": 40000000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "vivo Việt Nam tuyển Android Developer cho nhóm Android Development, làm việc tại TP. Hồ Chí Minh.",
+  "description": "vivo Việt Nam tuyển Android Developer cho nhóm Android Development, làm việc tại TP. Hồ Chí Minh.\n- Phát triển tính năng ứng dụng Android\n- Viết unit test cho ViewModel\n- Phát hành bản cập nhật lên Google Play\n- Kết nối API và lưu dữ liệu ngoại tuyến\n- Theo dõi crash và tối ưu hiệu năng\n- Xây dựng giao diện với Jetpack Compose\n- Làm việc trực tiếp với khách hàng hoặc các phòng ban để chốt yêu cầu\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phát triển tính năng ứng dụng Android",
+   "Viết unit test cho ViewModel",
+   "Phát hành bản cập nhật lên Google Play",
+   "Kết nối API và lưu dữ liệu ngoại tuyến",
+   "Theo dõi crash và tối ưu hiệu năng",
+   "Xây dựng giao diện với Jetpack Compose",
+   "Làm việc trực tiếp với khách hàng hoặc các phòng ban để chốt yêu cầu"
+  ],
+  "requirements": [
+   "Thành thạo Android (level 3/5)",
+   "Thành thạo Kotlin (level 3/5)",
+   "Thành thạo REST API (level 3/5)",
+   "Có kinh nghiệm thực tế về Git (level 2/5)",
+   "Biết đọc crash log",
+   "Hiểu vòng đời Activity và kiến trúc MVVM",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Có ứng dụng trên Google Play",
+   "Biết thêm Jetpack Compose",
+   "Biết thêm Firebase"
+  ],
+  "benefits": [
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Xét tăng lương định kỳ",
+   "Cấp laptop và màn hình làm việc",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Android",
+    "min_level": 3
+   },
+   {
+    "skill": "Kotlin",
+    "min_level": 3
+   },
+   {
+    "skill": "REST API",
+    "min_level": 3
+   },
+   {
+    "skill": "Git",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Jetpack Compose",
+    "min_level": 2
+   },
+   {
+    "skill": "Firebase",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Android",
+   "Kotlin",
+   "REST API",
+   "Git",
+   "Jetpack Compose",
+   "Firebase",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "android",
+   "kotlin"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-23T20:00:00Z",
+  "deadline": "2026-12-14T20:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "android",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0163",
+  "title": "Senior iOS Developer",
+  "company_reference": "xiaomi",
+  "company_name": "Xiaomi Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.mi.com/vn",
+  "company_website": "https://www.mi.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "iOS Development",
+  "employment_type": "Toàn thời gian",
+  "job_level": "SENIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 40500000,
+  "salary_max": 65000000,
+  "salary_currency": "VND",
+  "experience_min": 5,
+  "experience_max": 8,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Xiaomi Việt Nam tuyển Senior iOS Developer cho nhóm iOS Development, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Xiaomi Việt Nam tuyển Senior iOS Developer cho nhóm iOS Development, làm việc tại TP. Hồ Chí Minh.\n- Phát triển tính năng ứng dụng iOS bằng Swift\n- Viết unit test với XCTest\n- Kết nối API và xử lý dữ liệu JSON\n- Xây dựng giao diện với UIKit và SwiftUI\n- Phát hành ứng dụng lên App Store\n- Tối ưu bộ nhớ và thời gian khởi động\n- Mentor và đánh giá năng lực thành viên trong nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phát triển tính năng ứng dụng iOS bằng Swift",
+   "Viết unit test với XCTest",
+   "Kết nối API và xử lý dữ liệu JSON",
+   "Xây dựng giao diện với UIKit và SwiftUI",
+   "Phát hành ứng dụng lên App Store",
+   "Tối ưu bộ nhớ và thời gian khởi động",
+   "Mentor và đánh giá năng lực thành viên trong nhóm"
+  ],
+  "requirements": [
+   "Chuyên sâu về iOS (level 4/5)",
+   "Chuyên sâu về Swift (level 4/5)",
+   "Chuyên sâu về Xcode (level 4/5)",
+   "Thành thạo UIKit (level 3/5)",
+   "Hiểu vòng đời ứng dụng iOS và Auto Layout",
+   "Biết quản lý bộ nhớ ARC",
+   "Ham học hỏi công nghệ mới"
+  ],
+  "preferred_qualifications": [
+   "Từng phát hành ứng dụng App Store",
+   "Biết thêm SwiftUI",
+   "Biết thêm Git"
+  ],
+  "benefits": [
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "iOS",
+    "min_level": 4
+   },
+   {
+    "skill": "Swift",
+    "min_level": 4
+   },
+   {
+    "skill": "Xcode",
+    "min_level": 4
+   },
+   {
+    "skill": "UIKit",
+    "min_level": 3
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "SwiftUI",
+    "min_level": 2
+   },
+   {
+    "skill": "Git",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "iOS",
+   "Swift",
+   "Xcode",
+   "UIKit",
+   "SwiftUI",
+   "Git",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "ios",
+   "swift"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-08T05:00:00Z",
+  "deadline": "2026-12-08T05:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "ios",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0164",
+  "title": "Fresher Kotlin Developer",
+  "company_reference": "tma",
+  "company_name": "TMA Solutions",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://tma.vn",
+  "company_website": "https://tma.vn",
+  "industry": "Công nghệ thông tin",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Android Development",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Hybrid",
+  "salary_min": 9000000,
+  "salary_max": 13000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 6,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "TMA Solutions tuyển Fresher Kotlin Developer cho nhóm Android Development, làm việc tại TP. Hồ Chí Minh (hybrid).",
+  "description": "TMA Solutions tuyển Fresher Kotlin Developer cho nhóm Android Development, làm việc tại TP. Hồ Chí Minh (hybrid).\n- Áp dụng coroutines cho xử lý bất đồng bộ\n- Cải thiện chất lượng mã bằng công cụ phân tích tĩnh\n- Xây dựng module dùng chung giữa các ứng dụng\n- Viết mới và chuyển mã Java sang Kotlin cho ứng dụng Android\n- Viết test cho logic nghiệp vụ\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Áp dụng coroutines cho xử lý bất đồng bộ",
+   "Cải thiện chất lượng mã bằng công cụ phân tích tĩnh",
+   "Xây dựng module dùng chung giữa các ứng dụng",
+   "Viết mới và chuyển mã Java sang Kotlin cho ứng dụng Android",
+   "Viết test cho logic nghiệp vụ",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Kotlin (level 1/5)",
+   "Có kiến thức cơ bản về Android (level 1/5)",
+   "Có kiến thức cơ bản về Git (level 1/5)",
+   "Nắm vững Kotlin coroutines và Flow",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Biết Kotlin Multiplatform",
+   "Biết thêm Jetpack Compose",
+   "Biết thêm Unit Testing"
+  ],
+  "benefits": [
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Cấp laptop và màn hình làm việc",
+   "Xét tăng lương định kỳ",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Kotlin",
+    "min_level": 1
+   },
+   {
+    "skill": "Android",
+    "min_level": 1
+   },
+   {
+    "skill": "Git",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Jetpack Compose",
+    "min_level": 1
+   },
+   {
+    "skill": "Unit Testing",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Kotlin",
+   "Android",
+   "Git",
+   "Jetpack Compose",
+   "Unit Testing",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "kotlin",
+   "android"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-08T06:00:00Z",
+  "deadline": "2027-01-07T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "kotlin",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0165",
+  "title": "Fresher Swift Developer",
+  "company_reference": "enclave",
+  "company_name": "Enclave",
+  "company_logo_path": "/logos/enclave.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://enclave.vn",
+  "industry": "Công nghệ thông tin",
+  "category": "Mobile & Smartphone",
+  "subcategory": "iOS Development",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Đà Nẵng",
+  "work_mode": "Onsite",
+  "salary_min": 9000000,
+  "salary_max": 14000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 4,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Enclave tuyển Fresher Swift Developer cho nhóm iOS Development, làm việc tại Đà Nẵng.",
+  "description": "Enclave tuyển Fresher Swift Developer cho nhóm iOS Development, làm việc tại Đà Nẵng.\n- Viết module dùng chung bằng Swift Package\n- Cải thiện khả năng truy cập của ứng dụng\n- Viết test cho logic nghiệp vụ\n- Phát triển màn hình mới bằng SwiftUI\n- Áp dụng async/await cho tác vụ mạng\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: Đà Nẵng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Viết module dùng chung bằng Swift Package",
+   "Cải thiện khả năng truy cập của ứng dụng",
+   "Viết test cho logic nghiệp vụ",
+   "Phát triển màn hình mới bằng SwiftUI",
+   "Áp dụng async/await cho tác vụ mạng",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Swift (level 1/5)",
+   "Có kiến thức cơ bản về iOS (level 1/5)",
+   "Có kiến thức cơ bản về Xcode (level 1/5)",
+   "Nắm vững Swift và protocol-oriented programming",
+   "Kỹ năng làm việc nhóm và giao tiếp rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Biết Combine",
+   "Biết thêm SwiftUI",
+   "Biết thêm Unit Testing"
+  ],
+  "benefits": [
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Swift",
+    "min_level": 1
+   },
+   {
+    "skill": "iOS",
+    "min_level": 1
+   },
+   {
+    "skill": "Xcode",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "SwiftUI",
+    "min_level": 1
+   },
+   {
+    "skill": "Unit Testing",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Swift",
+   "iOS",
+   "Xcode",
+   "SwiftUI",
+   "Unit Testing",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "swift",
+   "ios"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-07T19:00:00Z",
+  "deadline": "2026-12-07T19:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "swiftdev",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0166",
+  "title": "Senior Flutter Developer",
+  "company_reference": "nguyenkim",
+  "company_name": "Nguyễn Kim",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.nguyenkim.com",
+  "company_website": "https://www.nguyenkim.com",
+  "industry": "Bán lẻ điện máy",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Cross-platform Development",
+  "employment_type": "Toàn thời gian",
+  "job_level": "SENIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Hybrid",
+  "salary_min": 40500000,
+  "salary_max": 65000000,
+  "salary_currency": "VND",
+  "experience_min": 5,
+  "experience_max": 8,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Nguyễn Kim tuyển Senior Flutter Developer cho nhóm Cross-platform Development, làm việc tại TP. Hồ Chí Minh (hybrid).",
+  "description": "Nguyễn Kim tuyển Senior Flutter Developer cho nhóm Cross-platform Development, làm việc tại TP. Hồ Chí Minh (hybrid).\n- Phát triển ứng dụng đa nền tảng bằng Flutter\n- Quản lý trạng thái bằng Bloc hoặc Provider\n- Kiểm thử trên cả Android và iOS\n- Kết nối API và Firebase\n- Tối ưu hiệu năng cuộn danh sách và hình ảnh\n- Phát hành ứng dụng lên hai cửa hàng\n- Mentor và đánh giá năng lực thành viên trong nhóm\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phát triển ứng dụng đa nền tảng bằng Flutter",
+   "Quản lý trạng thái bằng Bloc hoặc Provider",
+   "Kiểm thử trên cả Android và iOS",
+   "Kết nối API và Firebase",
+   "Tối ưu hiệu năng cuộn danh sách và hình ảnh",
+   "Phát hành ứng dụng lên hai cửa hàng",
+   "Mentor và đánh giá năng lực thành viên trong nhóm"
+  ],
+  "requirements": [
+   "Chuyên sâu về Flutter (level 4/5)",
+   "Chuyên sâu về Dart (level 4/5)",
+   "Thành thạo REST API (level 3/5)",
+   "Thành thạo Git (level 3/5)",
+   "Hiểu widget tree và vòng đời widget",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Từng viết plugin native",
+   "Biết thêm Firebase",
+   "Biết thêm Mobile UI"
+  ],
+  "benefits": [
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Cấp laptop và màn hình làm việc",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Flutter",
+    "min_level": 4
+   },
+   {
+    "skill": "Dart",
+    "min_level": 4
+   },
+   {
+    "skill": "REST API",
+    "min_level": 3
+   },
+   {
+    "skill": "Git",
+    "min_level": 3
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Firebase",
+    "min_level": 2
+   },
+   {
+    "skill": "Mobile UI",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Flutter",
+   "Dart",
+   "REST API",
+   "Git",
+   "Firebase",
+   "Mobile UI",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "flutter",
+   "dart"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-10T01:00:00Z",
+  "deadline": "2027-01-09T01:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "flutter",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0167",
+  "title": "Thực tập sinh React Native Developer",
+  "company_reference": "fpttelecom",
+  "company_name": "FPT Telecom",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://fpt.vn",
+  "company_website": "https://fpt.vn",
+  "industry": "Viễn thông - Internet",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Cross-platform Development",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 5500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 5,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "FPT Telecom tuyển Thực tập sinh React Native Developer cho nhóm Cross-platform Development, làm việc tại Hà Nội.",
+  "description": "FPT Telecom tuyển Thực tập sinh React Native Developer cho nhóm Cross-platform Development, làm việc tại Hà Nội.\n- Tích hợp module native khi cần\n- Kết nối API và quản lý trạng thái\n- Viết test cho component\n- Tối ưu thời gian khởi động ứng dụng\n- Phát hành bản cập nhật qua kênh OTA\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tích hợp module native khi cần",
+   "Kết nối API và quản lý trạng thái",
+   "Viết test cho component",
+   "Tối ưu thời gian khởi động ứng dụng",
+   "Phát hành bản cập nhật qua kênh OTA",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về React Native (level 1/5)",
+   "Có kiến thức cơ bản về JavaScript (level 1/5)",
+   "Có kiến thức cơ bản về REST API (level 1/5)",
+   "Có kiến thức cơ bản về Git (level 1/5)",
+   "Hiểu React và cầu nối native",
+   "Ham học hỏi công nghệ mới"
+  ],
+  "preferred_qualifications": [
+   "Biết Expo",
+   "Biết thêm TypeScript",
+   "Biết thêm Redux"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "React Native",
+    "min_level": 1
+   },
+   {
+    "skill": "JavaScript",
+    "min_level": 1
+   },
+   {
+    "skill": "REST API",
+    "min_level": 1
+   },
+   {
+    "skill": "Git",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "TypeScript",
+    "min_level": 1
+   },
+   {
+    "skill": "Redux",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "React Native",
+   "JavaScript",
+   "REST API",
+   "Git",
+   "TypeScript",
+   "Redux",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "react native",
+   "mobile"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-14T01:00:00Z",
+  "deadline": "2026-12-29T01:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "rn",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0168",
+  "title": "Junior Mobile Software Engineer",
+  "company_reference": "oppo",
+  "company_name": "OPPO Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.oppo.com/vn",
+  "company_website": "https://www.oppo.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Mobile Development",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 15000000,
+  "salary_max": 23500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "OPPO Việt Nam tuyển Junior Mobile Software Engineer cho nhóm Mobile Development, làm việc tại TP. Hồ Chí Minh.",
+  "description": "OPPO Việt Nam tuyển Junior Mobile Software Engineer cho nhóm Mobile Development, làm việc tại TP. Hồ Chí Minh.\n- Đo và tối ưu hiệu năng, mức dùng pin\n- Thiết kế kiến trúc ứng dụng di động có thể mở rộng\n- Hướng dẫn kỹ sư mới trong nhóm\n- Xây dựng bộ công cụ build và phát hành tự động\n- Phát triển tính năng trên một hoặc hai nền tảng\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Đo và tối ưu hiệu năng, mức dùng pin",
+   "Thiết kế kiến trúc ứng dụng di động có thể mở rộng",
+   "Hướng dẫn kỹ sư mới trong nhóm",
+   "Xây dựng bộ công cụ build và phát hành tự động",
+   "Phát triển tính năng trên một hoặc hai nền tảng",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Mobile Development (level 2/5)",
+   "Có kinh nghiệm thực tế về Data Structures and Algorithms (level 2/5)",
+   "Có kinh nghiệm thực tế về Git (level 2/5)",
+   "Có kinh nghiệm phát triển ít nhất một nền tảng di động",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Biết cả Android và iOS",
+   "Biết thêm Kotlin",
+   "Biết thêm Swift"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Xét tăng lương định kỳ",
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Mobile Development",
+    "min_level": 2
+   },
+   {
+    "skill": "Data Structures and Algorithms",
+    "min_level": 2
+   },
+   {
+    "skill": "Git",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Kotlin",
+    "min_level": 2
+   },
+   {
+    "skill": "Swift",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Mobile Development",
+   "Data Structures and Algorithms",
+   "Git",
+   "Kotlin",
+   "Swift",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "mobile engineer"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-06T19:00:00Z",
+  "deadline": "2026-12-06T19:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobileswe",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0169",
+  "title": "Thực tập sinh Mobile App Tester",
+  "company_reference": "xiaomi",
+  "company_name": "Xiaomi Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.mi.com/vn",
+  "company_website": "https://www.mi.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Mobile Testing",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 4000000,
+  "salary_max": 6000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "Xiaomi Việt Nam tuyển Thực tập sinh Mobile App Tester cho nhóm Mobile Testing, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Xiaomi Việt Nam tuyển Thực tập sinh Mobile App Tester cho nhóm Mobile Testing, làm việc tại TP. Hồ Chí Minh.\n- Kiểm thử ứng dụng trên nhiều dòng máy Android và iOS\n- Ghi nhận lỗi kèm log và video màn hình\n- Kiểm thử cài đặt, cập nhật và gỡ ứng dụng\n- Kiểm thử trong điều kiện mạng yếu\n- Viết test case cho luồng chính của ứng dụng\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Kiểm thử ứng dụng trên nhiều dòng máy Android và iOS",
+   "Ghi nhận lỗi kèm log và video màn hình",
+   "Kiểm thử cài đặt, cập nhật và gỡ ứng dụng",
+   "Kiểm thử trong điều kiện mạng yếu",
+   "Viết test case cho luồng chính của ứng dụng",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Mobile Testing (level 1/5)",
+   "Có kiến thức cơ bản về Manual Testing (level 1/5)",
+   "Có kiến thức cơ bản về Jira (level 1/5)",
+   "Sử dụng thành thạo cả Android và iPhone",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Biết Appium",
+   "Biết thêm Appium",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Mobile Testing",
+    "min_level": 1
+   },
+   {
+    "skill": "Manual Testing",
+    "min_level": 1
+   },
+   {
+    "skill": "Jira",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Appium",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Mobile Testing",
+   "Manual Testing",
+   "Jira",
+   "Appium",
+   "English",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "quality-assurance",
+   "mobile-development"
+  ],
+  "keywords": [
+   "mobile tester"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-18T16:00:00Z",
+  "deadline": "2026-12-18T16:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobiletest",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0170",
+  "title": "Junior Mobile QA Engineer",
+  "company_reference": "samsung",
+  "company_name": "Samsung Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.samsung.com/vn",
+  "company_website": "https://www.samsung.com/vn",
+  "industry": "Điện tử - Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Mobile Testing",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Bắc Ninh",
+  "work_mode": "Onsite",
+  "salary_min": 15000000,
+  "salary_max": 24000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 3,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Samsung Việt Nam tuyển Junior Mobile QA Engineer cho nhóm Mobile Testing, làm việc tại Bắc Ninh.",
+  "description": "Samsung Việt Nam tuyển Junior Mobile QA Engineer cho nhóm Mobile Testing, làm việc tại Bắc Ninh.\n- Chạy kiểm thử trên thiết bị thật và cloud device farm\n- Đo hiệu năng và mức dùng pin của ứng dụng\n- Phân tích lỗi không ổn định\n- Tích hợp kiểm thử vào pipeline phát hành\n- Xây dựng bộ kiểm thử tự động cho ứng dụng di động\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Bắc Ninh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Chạy kiểm thử trên thiết bị thật và cloud device farm",
+   "Đo hiệu năng và mức dùng pin của ứng dụng",
+   "Phân tích lỗi không ổn định",
+   "Tích hợp kiểm thử vào pipeline phát hành",
+   "Xây dựng bộ kiểm thử tự động cho ứng dụng di động",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Mobile Testing (level 2/5)",
+   "Có kinh nghiệm thực tế về Appium (level 2/5)",
+   "Có kiến thức cơ bản về Git (level 1/5)",
+   "Hiểu khác biệt giữa Android và iOS khi kiểm thử",
+   "Biết lập trình script kiểm thử",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Biết XCUITest hoặc Espresso",
+   "Biết thêm CI/CD",
+   "Biết thêm Python"
+  ],
+  "benefits": [
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Cấp laptop và màn hình làm việc",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Mobile Testing",
+    "min_level": 2
+   },
+   {
+    "skill": "Appium",
+    "min_level": 2
+   },
+   {
+    "skill": "Git",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "CI/CD",
+    "min_level": 2
+   },
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Mobile Testing",
+   "Appium",
+   "Git",
+   "CI/CD",
+   "Python",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "quality-assurance",
+   "mobile-development"
+  ],
+  "keywords": [
+   "mobile qa",
+   "appium"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-10T06:00:00Z",
+  "deadline": "2026-12-01T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobileqa",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0171",
+  "title": "Mobile UI/UX Designer",
+  "company_reference": "gearvn",
+  "company_name": "GEARVN",
+  "company_logo_path": "/logos/gearvn.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://gearvn.com",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Product Design",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 24000000,
+  "salary_max": 40000000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "GEARVN tuyển Mobile UI/UX Designer cho nhóm Product Design, làm việc tại TP. Hồ Chí Minh.",
+  "description": "GEARVN tuyển Mobile UI/UX Designer cho nhóm Product Design, làm việc tại TP. Hồ Chí Minh.\n- Làm prototype tương tác trên Figma\n- Bàn giao thiết kế cho đội mobile\n- Nghiên cứu thói quen dùng điện thoại của người dùng\n- Thiết kế giao diện ứng dụng theo hướng dẫn Material và Human Interface\n- Thiết kế trạng thái rỗng, lỗi và tải dữ liệu\n- Review công việc của thành viên junior và đưa phản hồi\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Làm prototype tương tác trên Figma",
+   "Bàn giao thiết kế cho đội mobile",
+   "Nghiên cứu thói quen dùng điện thoại của người dùng",
+   "Thiết kế giao diện ứng dụng theo hướng dẫn Material và Human Interface",
+   "Thiết kế trạng thái rỗng, lỗi và tải dữ liệu",
+   "Review công việc của thành viên junior và đưa phản hồi"
+  ],
+  "requirements": [
+   "Thành thạo Figma (level 3/5)",
+   "Thành thạo Mobile UI (level 3/5)",
+   "Thành thạo UI/UX Design (level 3/5)",
+   "Có portfolio ứng dụng di động",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Biết thiết kế chuyển động",
+   "Biết thêm Communication",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Cấp laptop và màn hình làm việc",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Figma",
+    "min_level": 3
+   },
+   {
+    "skill": "Mobile UI",
+    "min_level": 3
+   },
+   {
+    "skill": "UI/UX Design",
+    "min_level": 3
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Communication",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Figma",
+   "Mobile UI",
+   "UI/UX Design",
+   "Communication",
+   "English",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "design",
+   "mobile-development"
+  ],
+  "keywords": [
+   "mobile ui",
+   "ux"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-05T06:00:00Z",
+  "deadline": "2026-12-20T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobileux",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0172",
+  "title": "Thực tập sinh Kỹ thuật viên sửa chữa smartphone",
+  "company_reference": "tgdd",
+  "company_name": "Thế Giới Di Động",
+  "company_logo_path": "/logos/thegioididong.png",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://www.thegioididong.com",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Sửa chữa điện thoại",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Đồng Nai",
+  "work_mode": "Onsite",
+  "salary_min": 2500000,
+  "salary_max": 3500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 5,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "Thế Giới Di Động tuyển Thực tập sinh Kỹ thuật viên sửa chữa smartphone cho nhóm Sửa chữa điện thoại, làm việc tại Đồng Nai.",
+  "description": "Thế Giới Di Động tuyển Thực tập sinh Kỹ thuật viên sửa chữa smartphone cho nhóm Sửa chữa điện thoại, làm việc tại Đồng Nai.\n- Vệ sinh và xử lý máy bị vào nước\n- Kiểm tra máy sau sửa chữa\n- Chẩn đoán lỗi phần cứng điện thoại và báo giá\n- Thay màn hình, pin, camera, loa theo quy trình\n- Ghi lịch sử sửa chữa vào hệ thống\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: Đồng Nai\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Vệ sinh và xử lý máy bị vào nước",
+   "Kiểm tra máy sau sửa chữa",
+   "Chẩn đoán lỗi phần cứng điện thoại và báo giá",
+   "Thay màn hình, pin, camera, loa theo quy trình",
+   "Ghi lịch sử sửa chữa vào hệ thống",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Smartphone Repair (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Soldering (level 1/5)",
+   "Trung thực, cẩn thận",
+   "Biết sử dụng đồng hồ đo, máy hàn khò",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Biết sửa lỗi bo mạch",
+   "Biết thêm Customer Service",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Smartphone Repair",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Soldering",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Smartphone Repair",
+   "Hardware Troubleshooting",
+   "Soldering",
+   "Customer Service",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support"
+  ],
+  "keywords": [
+   "sửa điện thoại"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-07T12:00:00Z",
+  "deadline": "2026-11-28T12:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "phonerepair",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0173",
+  "title": "Kỹ thuật viên phần cứng di động",
+  "company_reference": "hoangha",
+  "company_name": "Hoàng Hà Mobile",
+  "company_logo_path": "/logos/hoanghamobile.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://hoanghamobile.com",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Sửa chữa điện thoại",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 11000000,
+  "salary_max": 15000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 1,
+  "working_time": "Ca sáng hoặc ca chiều, 8 tiếng mỗi ca",
+  "summary": "Hoàng Hà Mobile tuyển Kỹ thuật viên phần cứng di động cho nhóm Sửa chữa điện thoại, làm việc tại Hà Nội.",
+  "description": "Hoàng Hà Mobile tuyển Kỹ thuật viên phần cứng di động cho nhóm Sửa chữa điện thoại, làm việc tại Hà Nội.\n- Đo kiểm mạch bằng máy hiện sóng\n- Sửa lỗi bo mạch điện thoại ở mức linh kiện\n- Đánh giá linh kiện thay thế từ nhà cung cấp\n- Thay IC nguồn, IC sạc và cổng kết nối\n- Hướng dẫn kỹ thuật viên mới\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Ca sáng hoặc ca chiều, 8 tiếng mỗi ca\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Đo kiểm mạch bằng máy hiện sóng",
+   "Sửa lỗi bo mạch điện thoại ở mức linh kiện",
+   "Đánh giá linh kiện thay thế từ nhà cung cấp",
+   "Thay IC nguồn, IC sạc và cổng kết nối",
+   "Hướng dẫn kỹ thuật viên mới",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Smartphone Repair (level 2/5)",
+   "Có kinh nghiệm thực tế về Motherboard Repair (level 2/5)",
+   "Có kinh nghiệm thực tế về Soldering (level 2/5)",
+   "Đọc được sơ đồ mạch điện thoại",
+   "Thành thạo hàn linh kiện dán",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Có kinh nghiệm sửa iPhone",
+   "Biết thêm Electronics",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Cấp đồ nghề sửa chữa",
+   "Xét tăng lương định kỳ",
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Smartphone Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Motherboard Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Soldering",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Electronics",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Smartphone Repair",
+   "Motherboard Repair",
+   "Soldering",
+   "Electronics",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support",
+   "hardware-support"
+  ],
+  "keywords": [
+   "bo mạch",
+   "phần cứng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-23T17:00:00Z",
+  "deadline": "2027-01-22T17:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobilehw",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0174",
+  "title": "Chuyên viên chẩn đoán thiết bị di động - Fresher",
+  "company_reference": "cellphones",
+  "company_name": "CellphoneS",
+  "company_logo_path": "/logos/cellphones.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://cellphones.com.vn",
+  "industry": "Bán lẻ và sửa chữa thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Chẩn đoán thiết bị",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 7000000,
+  "salary_max": 10000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 2,
+  "working_time": "Ca sáng hoặc ca chiều, 8 tiếng mỗi ca",
+  "summary": "CellphoneS tuyển Chuyên viên chẩn đoán thiết bị di động - Fresher cho nhóm Chẩn đoán thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "CellphoneS tuyển Chuyên viên chẩn đoán thiết bị di động - Fresher cho nhóm Chẩn đoán thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Phân loại lỗi phần cứng và phần mềm\n- Kiểm tra máy thu cũ trước khi định giá\n- Lập báo cáo chẩn đoán cho bộ phận bảo hành\n- Cập nhật công cụ chẩn đoán\n- Chẩn đoán lỗi máy bằng phần mềm và quy trình chuẩn của hãng\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Ca sáng hoặc ca chiều, 8 tiếng mỗi ca\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phân loại lỗi phần cứng và phần mềm",
+   "Kiểm tra máy thu cũ trước khi định giá",
+   "Lập báo cáo chẩn đoán cho bộ phận bảo hành",
+   "Cập nhật công cụ chẩn đoán",
+   "Chẩn đoán lỗi máy bằng phần mềm và quy trình chuẩn của hãng",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Smartphone Repair (level 1/5)",
+   "Hiểu cấu tạo smartphone",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Biết công cụ chẩn đoán của hãng",
+   "Biết thêm Technical Support",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Phụ cấp ăn trưa và đồng phục",
+   "Xét tăng lương định kỳ",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Smartphone Repair",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Hardware Troubleshooting",
+   "Smartphone Repair",
+   "Technical Support",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support"
+  ],
+  "keywords": [
+   "chẩn đoán",
+   "thiết bị di động"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-09T21:00:00Z",
+  "deadline": "2026-11-30T21:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "diag",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0175",
+  "title": "Thực tập sinh Hỗ trợ kỹ thuật Android",
+  "company_reference": "phongvu",
+  "company_name": "Phong Vũ",
+  "company_logo_path": "/logos/phongvu.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://phongvu.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Hỗ trợ kỹ thuật di động",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 2500000,
+  "salary_max": 3500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 2,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "Phong Vũ tuyển Thực tập sinh Hỗ trợ kỹ thuật Android cho nhóm Hỗ trợ kỹ thuật di động, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Phong Vũ tuyển Thực tập sinh Hỗ trợ kỹ thuật Android cho nhóm Hỗ trợ kỹ thuật di động, làm việc tại TP. Hồ Chí Minh.\n- Xử lý lỗi phần mềm thường gặp như treo máy, hao pin\n- Tiếp nhận máy bảo hành\n- Ghi nhận phản hồi sản phẩm\n- Cập nhật phần mềm và khôi phục cài đặt gốc\n- Hướng dẫn khách thiết lập và chuyển dữ liệu trên điện thoại Android\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xử lý lỗi phần mềm thường gặp như treo máy, hao pin",
+   "Tiếp nhận máy bảo hành",
+   "Ghi nhận phản hồi sản phẩm",
+   "Cập nhật phần mềm và khôi phục cài đặt gốc",
+   "Hướng dẫn khách thiết lập và chuyển dữ liệu trên điện thoại Android",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về Customer Service (level 1/5)",
+   "Kiên nhẫn với khách hàng",
+   "Sử dụng thành thạo điện thoại Android",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Từng làm tổng đài kỹ thuật",
+   "Biết thêm Communication",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Communication",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Customer Service",
+   "Communication",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support",
+   "customer-facing"
+  ],
+  "keywords": [
+   "android",
+   "hỗ trợ kỹ thuật"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-07T19:00:00Z",
+  "deadline": "2026-12-07T19:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "androidsupport",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0176",
+  "title": "Thực tập sinh Hỗ trợ kỹ thuật iPhone",
+  "company_reference": "hacom",
+  "company_name": "HACOM",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://hacom.vn",
+  "company_website": "https://hacom.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Hỗ trợ kỹ thuật di động",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Đồng Nai",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 3,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "HACOM tuyển Thực tập sinh Hỗ trợ kỹ thuật iPhone cho nhóm Hỗ trợ kỹ thuật di động, làm việc tại Đồng Nai.",
+  "description": "HACOM tuyển Thực tập sinh Hỗ trợ kỹ thuật iPhone cho nhóm Hỗ trợ kỹ thuật di động, làm việc tại Đồng Nai.\n- Hướng dẫn khách kích hoạt iPhone và iCloud\n- Xử lý lỗi phần mềm iOS thường gặp\n- Hỗ trợ khách dùng các thiết bị cùng hệ sinh thái\n- Chuyển dữ liệu giữa thiết bị\n- Giải thích chính sách bảo hành\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Đồng Nai\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Hướng dẫn khách kích hoạt iPhone và iCloud",
+   "Xử lý lỗi phần mềm iOS thường gặp",
+   "Hỗ trợ khách dùng các thiết bị cùng hệ sinh thái",
+   "Chuyển dữ liệu giữa thiết bị",
+   "Giải thích chính sách bảo hành",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về Customer Service (level 1/5)",
+   "Có kiến thức cơ bản về macOS (level 1/5)",
+   "Sử dụng thành thạo iPhone và hệ sinh thái liên quan",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ kỹ thuật của hãng",
+   "Biết thêm Communication",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   },
+   {
+    "skill": "macOS",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Communication",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Customer Service",
+   "macOS",
+   "Communication",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support",
+   "customer-facing"
+  ],
+  "keywords": [
+   "iphone",
+   "hỗ trợ kỹ thuật"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-24T23:00:00Z",
+  "deadline": "2027-01-23T23:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "iphonesupport",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0177",
+  "title": "Chuyên viên sản phẩm smartphone - Fresher",
+  "company_reference": "didongviet",
+  "company_name": "Di Động Việt",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://didongviet.vn",
+  "company_website": "https://didongviet.vn",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Product / Category",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 7500000,
+  "salary_max": 11500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên, ưu tiên ngành Kinh tế, Marketing hoặc Kỹ thuật",
+  "vacancies": 2,
+  "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần",
+  "summary": "Di Động Việt tuyển Chuyên viên sản phẩm smartphone - Fresher cho nhóm Product / Category, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Di Động Việt tuyển Chuyên viên sản phẩm smartphone - Fresher cho nhóm Product / Category, làm việc tại TP. Hồ Chí Minh.\n- Viết thông tin sản phẩm cho website\n- Lên kế hoạch ra mắt sản phẩm cùng hãng\n- Đào tạo sản phẩm cho nhân viên bán hàng\n- Theo dõi sản phẩm mới và giá thị trường\n- Phân tích doanh số theo dòng máy\n- Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Viết thông tin sản phẩm cho website",
+   "Lên kế hoạch ra mắt sản phẩm cùng hãng",
+   "Đào tạo sản phẩm cho nhân viên bán hàng",
+   "Theo dõi sản phẩm mới và giá thị trường",
+   "Phân tích doanh số theo dòng máy",
+   "Chủ động hỏi và ghi chép kiến thức để dùng lại cho nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Presentation (level 1/5)",
+   "Có kiến thức cơ bản về Excel (level 1/5)",
+   "Có kiến thức cơ bản về Communication (level 1/5)",
+   "Am hiểu cấu hình và phân khúc điện thoại",
+   "Chủ động chăm sóc khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Đọc hiểu tài liệu tiếng Anh",
+   "Biết thêm English",
+   "Biết thêm Data Analysis"
+  ],
+  "benefits": [
+   "Đào tạo sản phẩm và kỹ năng bán hàng",
+   "Lộ trình lên quản lý cửa hàng hoặc khu vực",
+   "Lương cứng và hoa hồng theo doanh số",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Thưởng thi đua theo quý",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Presentation",
+    "min_level": 1
+   },
+   {
+    "skill": "Excel",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Data Analysis",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Presentation",
+   "Excel",
+   "Communication",
+   "English",
+   "Data Analysis"
+  ],
+  "domain_tags": [
+   "tech-sales",
+   "mobile-device-support"
+  ],
+  "keywords": [
+   "product specialist"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-20T23:00:00Z",
+  "deadline": "2026-12-20T23:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "phoneproduct",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0178",
+  "title": "Kiểm soát chất lượng thiết bị di động - Middle",
+  "company_reference": "vivo",
+  "company_name": "vivo Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.vivo.com/vn",
+  "company_website": "https://www.vivo.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Quality Control",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 15500000,
+  "salary_max": 22000000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "vivo Việt Nam tuyển Kiểm soát chất lượng thiết bị di động - Middle cho nhóm Quality Control, làm việc tại TP. Hồ Chí Minh.",
+  "description": "vivo Việt Nam tuyển Kiểm soát chất lượng thiết bị di động - Middle cho nhóm Quality Control, làm việc tại TP. Hồ Chí Minh.\n- Lập báo cáo chất lượng theo ca\n- Kiểm tra chất lượng thiết bị trên dây chuyền theo tiêu chuẩn\n- Phối hợp với kỹ thuật tìm nguyên nhân lỗi\n- Đề xuất cải tiến quy trình kiểm tra\n- Ghi nhận và phân loại lỗi sản phẩm\n- Dẫn dắt kỹ thuật cho một nhóm nhỏ trong dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Lập báo cáo chất lượng theo ca",
+   "Kiểm tra chất lượng thiết bị trên dây chuyền theo tiêu chuẩn",
+   "Phối hợp với kỹ thuật tìm nguyên nhân lỗi",
+   "Đề xuất cải tiến quy trình kiểm tra",
+   "Ghi nhận và phân loại lỗi sản phẩm",
+   "Dẫn dắt kỹ thuật cho một nhóm nhỏ trong dự án"
+  ],
+  "requirements": [
+   "Thành thạo Quality Control (level 3/5)",
+   "Có kinh nghiệm thực tế về Hardware Troubleshooting (level 2/5)",
+   "Cẩn thận, chịu được làm ca",
+   "Chịu khó, khéo tay"
+  ],
+  "preferred_qualifications": [
+   "Biết công cụ thống kê chất lượng",
+   "Biết thêm English",
+   "Biết thêm Excel"
+  ],
+  "benefits": [
+   "Xét tăng lương định kỳ",
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Phụ cấp ăn trưa và đồng phục",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Quality Control",
+    "min_level": 3
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 2
+   },
+   {
+    "skill": "Excel",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Quality Control",
+   "Hardware Troubleshooting",
+   "English",
+   "Excel",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support"
+  ],
+  "keywords": [
+   "qc",
+   "chất lượng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-23T11:00:00Z",
+  "deadline": "2026-12-23T11:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobileqc",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0179",
+  "title": "Thực tập sinh Mobile Firmware Engineer",
+  "company_reference": "oppo",
+  "company_name": "OPPO Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.oppo.com/vn",
+  "company_website": "https://www.oppo.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Firmware",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 5500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 6,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "OPPO Việt Nam tuyển Thực tập sinh Mobile Firmware Engineer cho nhóm Firmware, làm việc tại TP. Hồ Chí Minh.",
+  "description": "OPPO Việt Nam tuyển Thực tập sinh Mobile Firmware Engineer cho nhóm Firmware, làm việc tại TP. Hồ Chí Minh.\n- Phát triển và tối ưu firmware cho thiết bị di động\n- Tối ưu tiêu thụ năng lượng\n- Phối hợp với đội phần cứng kiểm thử bo mạch\n- Viết driver cho cảm biến và ngoại vi\n- Debug lỗi ở mức phần cứng và hệ điều hành\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phát triển và tối ưu firmware cho thiết bị di động",
+   "Tối ưu tiêu thụ năng lượng",
+   "Phối hợp với đội phần cứng kiểm thử bo mạch",
+   "Viết driver cho cảm biến và ngoại vi",
+   "Debug lỗi ở mức phần cứng và hệ điều hành",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Embedded Systems (level 1/5)",
+   "Có kiến thức cơ bản về C (level 1/5)",
+   "Có kiến thức cơ bản về Linux (level 1/5)",
+   "Nắm vững C và cấu trúc vi điều khiển",
+   "Kỹ năng làm việc nhóm và giao tiếp rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Biết Android BSP",
+   "Biết thêm C++",
+   "Biết thêm Git"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Embedded Systems",
+    "min_level": 1
+   },
+   {
+    "skill": "C",
+    "min_level": 1
+   },
+   {
+    "skill": "Linux",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "C++",
+    "min_level": 1
+   },
+   {
+    "skill": "Git",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Embedded Systems",
+   "C",
+   "Linux",
+   "C++",
+   "Git",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "embedded",
+   "mobile-development"
+  ],
+  "keywords": [
+   "firmware",
+   "embedded"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-05T17:00:00Z",
+  "deadline": "2026-12-05T17:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "firmware",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0180",
+  "title": "Thực tập sinh Mobile Application Support",
+  "company_reference": "anphat",
+  "company_name": "An Phát Computer",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.anphatpc.com.vn",
+  "company_website": "https://www.anphatpc.com.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Application Support",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 2,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "An Phát Computer tuyển Thực tập sinh Mobile Application Support cho nhóm Application Support, làm việc tại Hà Nội.",
+  "description": "An Phát Computer tuyển Thực tập sinh Mobile Application Support cho nhóm Application Support, làm việc tại Hà Nội.\n- Tra cứu dữ liệu để hỗ trợ khách\n- Tiếp nhận và phân loại sự cố của ứng dụng di động\n- Tái hiện lỗi và chuyển cho đội phát triển\n- Cập nhật kho câu hỏi thường gặp\n- Theo dõi chỉ số crash sau mỗi bản phát hành\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Tra cứu dữ liệu để hỗ trợ khách",
+   "Tiếp nhận và phân loại sự cố của ứng dụng di động",
+   "Tái hiện lỗi và chuyển cho đội phát triển",
+   "Cập nhật kho câu hỏi thường gặp",
+   "Theo dõi chỉ số crash sau mỗi bản phát hành",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về SQL (level 1/5)",
+   "Có kiến thức cơ bản về Mobile Testing (level 1/5)",
+   "Hiểu cách hoạt động của ứng dụng di động",
+   "Thái độ phục vụ chuyên nghiệp"
+  ],
+  "preferred_qualifications": [
+   "Từng làm vận hành sản phẩm",
+   "Biết thêm Jira",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "SQL",
+    "min_level": 1
+   },
+   {
+    "skill": "Mobile Testing",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Jira",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "SQL",
+   "Mobile Testing",
+   "Jira",
+   "English",
+   "Communication"
+  ],
+  "domain_tags": [
+   "mobile-device-support",
+   "it-support"
+  ],
+  "keywords": [
+   "app support"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-06T00:00:00Z",
+  "deadline": "2027-01-05T00:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "appsupport",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0181",
+  "title": "Thực tập sinh Android Developer",
+  "company_reference": "oppo",
+  "company_name": "OPPO Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.oppo.com/vn",
+  "company_website": "https://www.oppo.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Android Development",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 4000000,
+  "salary_max": 5000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "OPPO Việt Nam tuyển Thực tập sinh Android Developer cho nhóm Android Development, làm việc tại TP. Hồ Chí Minh.",
+  "description": "OPPO Việt Nam tuyển Thực tập sinh Android Developer cho nhóm Android Development, làm việc tại TP. Hồ Chí Minh.\n- Xây dựng giao diện với Jetpack Compose\n- Theo dõi crash và tối ưu hiệu năng\n- Viết unit test cho ViewModel\n- Phát hành bản cập nhật lên Google Play\n- Kết nối API và lưu dữ liệu ngoại tuyến\n- Phát triển tính năng ứng dụng Android\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng giao diện với Jetpack Compose",
+   "Theo dõi crash và tối ưu hiệu năng",
+   "Viết unit test cho ViewModel",
+   "Phát hành bản cập nhật lên Google Play",
+   "Kết nối API và lưu dữ liệu ngoại tuyến",
+   "Phát triển tính năng ứng dụng Android",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Android (level 1/5)",
+   "Có kiến thức cơ bản về Kotlin (level 1/5)",
+   "Có kiến thức cơ bản về REST API (level 1/5)",
+   "Có kiến thức cơ bản về Git (level 1/5)",
+   "Biết đọc crash log",
+   "Hiểu vòng đời Activity và kiến trúc MVVM",
+   "Kỹ năng làm việc nhóm và giao tiếp rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Có ứng dụng trên Google Play",
+   "Biết thêm Jetpack Compose",
+   "Biết thêm Firebase"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Android",
+    "min_level": 1
+   },
+   {
+    "skill": "Kotlin",
+    "min_level": 1
+   },
+   {
+    "skill": "REST API",
+    "min_level": 1
+   },
+   {
+    "skill": "Git",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Jetpack Compose",
+    "min_level": 1
+   },
+   {
+    "skill": "Firebase",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Android",
+   "Kotlin",
+   "REST API",
+   "Git",
+   "Jetpack Compose",
+   "Firebase",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "android",
+   "kotlin"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-21T07:00:00Z",
+  "deadline": "2027-01-05T07:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "android",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0182",
+  "title": "Fresher iOS Developer",
+  "company_reference": "samsung",
+  "company_name": "Samsung Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.samsung.com/vn",
+  "company_website": "https://www.samsung.com/vn",
+  "industry": "Điện tử - Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "iOS Development",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Bắc Ninh",
+  "work_mode": "Onsite",
+  "salary_min": 10000000,
+  "salary_max": 13000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 4,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Samsung Việt Nam tuyển Fresher iOS Developer cho nhóm iOS Development, làm việc tại Bắc Ninh.",
+  "description": "Samsung Việt Nam tuyển Fresher iOS Developer cho nhóm iOS Development, làm việc tại Bắc Ninh.\n- Xây dựng giao diện với UIKit và SwiftUI\n- Phát hành ứng dụng lên App Store\n- Kết nối API và xử lý dữ liệu JSON\n- Viết unit test với XCTest\n- Phát triển tính năng ứng dụng iOS bằng Swift\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: Bắc Ninh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng giao diện với UIKit và SwiftUI",
+   "Phát hành ứng dụng lên App Store",
+   "Kết nối API và xử lý dữ liệu JSON",
+   "Viết unit test với XCTest",
+   "Phát triển tính năng ứng dụng iOS bằng Swift",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về iOS (level 1/5)",
+   "Có kiến thức cơ bản về Swift (level 1/5)",
+   "Có kiến thức cơ bản về Xcode (level 1/5)",
+   "Có kiến thức cơ bản về UIKit (level 1/5)",
+   "Hiểu vòng đời ứng dụng iOS và Auto Layout",
+   "Biết quản lý bộ nhớ ARC",
+   "Ham học hỏi công nghệ mới"
+  ],
+  "preferred_qualifications": [
+   "Từng phát hành ứng dụng App Store",
+   "Biết thêm SwiftUI",
+   "Biết thêm Git"
+  ],
+  "benefits": [
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Xét tăng lương định kỳ",
+   "Cấp laptop và màn hình làm việc",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "iOS",
+    "min_level": 1
+   },
+   {
+    "skill": "Swift",
+    "min_level": 1
+   },
+   {
+    "skill": "Xcode",
+    "min_level": 1
+   },
+   {
+    "skill": "UIKit",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "SwiftUI",
+    "min_level": 1
+   },
+   {
+    "skill": "Git",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "iOS",
+   "Swift",
+   "Xcode",
+   "UIKit",
+   "SwiftUI",
+   "Git",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "ios",
+   "swift"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-11T18:00:00Z",
+  "deadline": "2026-12-26T18:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "ios",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0183",
+  "title": "Fresher Kotlin Developer",
+  "company_reference": "viettel",
+  "company_name": "Viettel",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://viettel.com.vn",
+  "company_website": "https://viettel.com.vn",
+  "industry": "Viễn thông - Công nghệ",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Android Development",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Quảng Ninh",
+  "work_mode": "Onsite",
+  "salary_min": 9000000,
+  "salary_max": 14000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 4,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "Viettel tuyển Fresher Kotlin Developer cho nhóm Android Development, làm việc tại Quảng Ninh.",
+  "description": "Viettel tuyển Fresher Kotlin Developer cho nhóm Android Development, làm việc tại Quảng Ninh.\n- Xây dựng module dùng chung giữa các ứng dụng\n- Viết mới và chuyển mã Java sang Kotlin cho ứng dụng Android\n- Cải thiện chất lượng mã bằng công cụ phân tích tĩnh\n- Viết test cho logic nghiệp vụ\n- Áp dụng coroutines cho xử lý bất đồng bộ\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: Quảng Ninh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng module dùng chung giữa các ứng dụng",
+   "Viết mới và chuyển mã Java sang Kotlin cho ứng dụng Android",
+   "Cải thiện chất lượng mã bằng công cụ phân tích tĩnh",
+   "Viết test cho logic nghiệp vụ",
+   "Áp dụng coroutines cho xử lý bất đồng bộ",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Kotlin (level 1/5)",
+   "Có kiến thức cơ bản về Android (level 1/5)",
+   "Có kiến thức cơ bản về Git (level 1/5)",
+   "Nắm vững Kotlin coroutines và Flow",
+   "Ham học hỏi công nghệ mới"
+  ],
+  "preferred_qualifications": [
+   "Biết Kotlin Multiplatform",
+   "Biết thêm Jetpack Compose",
+   "Biết thêm Unit Testing"
+  ],
+  "benefits": [
+   "Xét tăng lương định kỳ",
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Kotlin",
+    "min_level": 1
+   },
+   {
+    "skill": "Android",
+    "min_level": 1
+   },
+   {
+    "skill": "Git",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Jetpack Compose",
+    "min_level": 1
+   },
+   {
+    "skill": "Unit Testing",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Kotlin",
+   "Android",
+   "Git",
+   "Jetpack Compose",
+   "Unit Testing",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "kotlin",
+   "android"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-06T13:00:00Z",
+  "deadline": "2026-12-21T13:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "kotlin",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0184",
+  "title": "Swift Developer",
+  "company_reference": "vng",
+  "company_name": "VNG",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://vng.com.vn",
+  "company_website": "https://vng.com.vn",
+  "industry": "Công nghệ - Internet",
+  "category": "Mobile & Smartphone",
+  "subcategory": "iOS Development",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 25000000,
+  "salary_max": 39500000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "VNG tuyển Swift Developer cho nhóm iOS Development, làm việc tại TP. Hồ Chí Minh.",
+  "description": "VNG tuyển Swift Developer cho nhóm iOS Development, làm việc tại TP. Hồ Chí Minh.\n- Áp dụng async/await cho tác vụ mạng\n- Phát triển màn hình mới bằng SwiftUI\n- Viết module dùng chung bằng Swift Package\n- Cải thiện khả năng truy cập của ứng dụng\n- Viết test cho logic nghiệp vụ\n- Review công việc của thành viên junior và đưa phản hồi\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Áp dụng async/await cho tác vụ mạng",
+   "Phát triển màn hình mới bằng SwiftUI",
+   "Viết module dùng chung bằng Swift Package",
+   "Cải thiện khả năng truy cập của ứng dụng",
+   "Viết test cho logic nghiệp vụ",
+   "Review công việc của thành viên junior và đưa phản hồi"
+  ],
+  "requirements": [
+   "Thành thạo Swift (level 3/5)",
+   "Thành thạo iOS (level 3/5)",
+   "Có kinh nghiệm thực tế về Xcode (level 2/5)",
+   "Nắm vững Swift và protocol-oriented programming",
+   "Kỹ năng làm việc nhóm và giao tiếp rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Biết Combine",
+   "Biết thêm SwiftUI",
+   "Biết thêm Unit Testing"
+  ],
+  "benefits": [
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Xét tăng lương định kỳ",
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Swift",
+    "min_level": 3
+   },
+   {
+    "skill": "iOS",
+    "min_level": 3
+   },
+   {
+    "skill": "Xcode",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "SwiftUI",
+    "min_level": 2
+   },
+   {
+    "skill": "Unit Testing",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Swift",
+   "iOS",
+   "Xcode",
+   "SwiftUI",
+   "Unit Testing",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "swift",
+   "ios"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-09T08:00:00Z",
+  "deadline": "2026-12-09T08:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "swiftdev",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0185",
+  "title": "Junior Flutter Developer",
+  "company_reference": "cellphones",
+  "company_name": "CellphoneS",
+  "company_logo_path": "/logos/cellphones.webp",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://cellphones.com.vn",
+  "industry": "Bán lẻ và sửa chữa thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Cross-platform Development",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Bình Dương",
+  "work_mode": "Onsite",
+  "salary_min": 14000000,
+  "salary_max": 23500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "CellphoneS tuyển Junior Flutter Developer cho nhóm Cross-platform Development, làm việc tại Bình Dương.",
+  "description": "CellphoneS tuyển Junior Flutter Developer cho nhóm Cross-platform Development, làm việc tại Bình Dương.\n- Kiểm thử trên cả Android và iOS\n- Tối ưu hiệu năng cuộn danh sách và hình ảnh\n- Phát hành ứng dụng lên hai cửa hàng\n- Kết nối API và Firebase\n- Phát triển ứng dụng đa nền tảng bằng Flutter\n- Quản lý trạng thái bằng Bloc hoặc Provider\n- Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: Bình Dương\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Kiểm thử trên cả Android và iOS",
+   "Tối ưu hiệu năng cuộn danh sách và hình ảnh",
+   "Phát hành ứng dụng lên hai cửa hàng",
+   "Kết nối API và Firebase",
+   "Phát triển ứng dụng đa nền tảng bằng Flutter",
+   "Quản lý trạng thái bằng Bloc hoặc Provider",
+   "Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Flutter (level 2/5)",
+   "Có kinh nghiệm thực tế về Dart (level 2/5)",
+   "Có kiến thức cơ bản về REST API (level 1/5)",
+   "Có kiến thức cơ bản về Git (level 1/5)",
+   "Hiểu widget tree và vòng đời widget",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Từng viết plugin native",
+   "Biết thêm Firebase",
+   "Biết thêm Mobile UI"
+  ],
+  "benefits": [
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Cấp laptop và màn hình làm việc",
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Xét tăng lương định kỳ",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Flutter",
+    "min_level": 2
+   },
+   {
+    "skill": "Dart",
+    "min_level": 2
+   },
+   {
+    "skill": "REST API",
+    "min_level": 1
+   },
+   {
+    "skill": "Git",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Firebase",
+    "min_level": 2
+   },
+   {
+    "skill": "Mobile UI",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Flutter",
+   "Dart",
+   "REST API",
+   "Git",
+   "Firebase",
+   "Mobile UI",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "flutter",
+   "dart"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-21T12:00:00Z",
+  "deadline": "2027-01-05T12:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "flutter",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0186",
+  "title": "Fresher React Native Developer",
+  "company_reference": "fsoft",
+  "company_name": "FPT Software Đà Nẵng",
+  "company_logo_path": null,
+  "company_logo_source": "Logo FPT có sẵn trong file Figma của nhóm",
+  "company_website": "https://fptsoftware.com",
+  "industry": "Công nghệ thông tin",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Cross-platform Development",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "Đà Nẵng",
+  "work_mode": "Onsite",
+  "salary_min": 9500000,
+  "salary_max": 13000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 5,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "FPT Software Đà Nẵng tuyển Fresher React Native Developer cho nhóm Cross-platform Development, làm việc tại Đà Nẵng.",
+  "description": "FPT Software Đà Nẵng tuyển Fresher React Native Developer cho nhóm Cross-platform Development, làm việc tại Đà Nẵng.\n- Phát triển ứng dụng di động bằng React Native\n- Tối ưu thời gian khởi động ứng dụng\n- Phát hành bản cập nhật qua kênh OTA\n- Tích hợp module native khi cần\n- Viết test cho component\n- Kết nối API và quản lý trạng thái\n- Tham gia chương trình đào tạo dành cho nhân sự mới\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: Đà Nẵng\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phát triển ứng dụng di động bằng React Native",
+   "Tối ưu thời gian khởi động ứng dụng",
+   "Phát hành bản cập nhật qua kênh OTA",
+   "Tích hợp module native khi cần",
+   "Viết test cho component",
+   "Kết nối API và quản lý trạng thái",
+   "Tham gia chương trình đào tạo dành cho nhân sự mới"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về React Native (level 1/5)",
+   "Có kiến thức cơ bản về JavaScript (level 1/5)",
+   "Có kiến thức cơ bản về REST API (level 1/5)",
+   "Có kiến thức cơ bản về Git (level 1/5)",
+   "Hiểu React và cầu nối native",
+   "Ham học hỏi công nghệ mới"
+  ],
+  "preferred_qualifications": [
+   "Biết Expo",
+   "Biết thêm TypeScript",
+   "Biết thêm Redux"
+  ],
+  "benefits": [
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Cấp laptop và màn hình làm việc",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "React Native",
+    "min_level": 1
+   },
+   {
+    "skill": "JavaScript",
+    "min_level": 1
+   },
+   {
+    "skill": "REST API",
+    "min_level": 1
+   },
+   {
+    "skill": "Git",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "TypeScript",
+    "min_level": 1
+   },
+   {
+    "skill": "Redux",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "React Native",
+   "JavaScript",
+   "REST API",
+   "Git",
+   "TypeScript",
+   "Redux",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "react native",
+   "mobile"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-08T13:00:00Z",
+  "deadline": "2026-11-29T13:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "rn",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0187",
+  "title": "Junior Mobile Software Engineer",
+  "company_reference": "xiaomi",
+  "company_name": "Xiaomi Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.mi.com/vn",
+  "company_website": "https://www.mi.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Mobile Development",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 14500000,
+  "salary_max": 23000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "Xiaomi Việt Nam tuyển Junior Mobile Software Engineer cho nhóm Mobile Development, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Xiaomi Việt Nam tuyển Junior Mobile Software Engineer cho nhóm Mobile Development, làm việc tại TP. Hồ Chí Minh.\n- Xây dựng bộ công cụ build và phát hành tự động\n- Hướng dẫn kỹ sư mới trong nhóm\n- Đo và tối ưu hiệu năng, mức dùng pin\n- Thiết kế kiến trúc ứng dụng di động có thể mở rộng\n- Phát triển tính năng trên một hoặc hai nền tảng\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xây dựng bộ công cụ build và phát hành tự động",
+   "Hướng dẫn kỹ sư mới trong nhóm",
+   "Đo và tối ưu hiệu năng, mức dùng pin",
+   "Thiết kế kiến trúc ứng dụng di động có thể mở rộng",
+   "Phát triển tính năng trên một hoặc hai nền tảng",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Mobile Development (level 2/5)",
+   "Có kinh nghiệm thực tế về Data Structures and Algorithms (level 2/5)",
+   "Có kinh nghiệm thực tế về Git (level 2/5)",
+   "Có kinh nghiệm phát triển ít nhất một nền tảng di động",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Biết cả Android và iOS",
+   "Biết thêm Kotlin",
+   "Biết thêm Swift"
+  ],
+  "benefits": [
+   "Xét tăng lương định kỳ",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Mobile Development",
+    "min_level": 2
+   },
+   {
+    "skill": "Data Structures and Algorithms",
+    "min_level": 2
+   },
+   {
+    "skill": "Git",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Kotlin",
+    "min_level": 2
+   },
+   {
+    "skill": "Swift",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Mobile Development",
+   "Data Structures and Algorithms",
+   "Git",
+   "Kotlin",
+   "Swift",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-development"
+  ],
+  "keywords": [
+   "mobile engineer"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-13T17:00:00Z",
+  "deadline": "2027-01-12T17:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobileswe",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0188",
+  "title": "Thực tập sinh Mobile App Tester",
+  "company_reference": "vivo",
+  "company_name": "vivo Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.vivo.com/vn",
+  "company_website": "https://www.vivo.com/vn",
+  "industry": "Thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Mobile Testing",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 5500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 3,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "vivo Việt Nam tuyển Thực tập sinh Mobile App Tester cho nhóm Mobile Testing, làm việc tại TP. Hồ Chí Minh.",
+  "description": "vivo Việt Nam tuyển Thực tập sinh Mobile App Tester cho nhóm Mobile Testing, làm việc tại TP. Hồ Chí Minh.\n- Kiểm thử ứng dụng trên nhiều dòng máy Android và iOS\n- Ghi nhận lỗi kèm log và video màn hình\n- Viết test case cho luồng chính của ứng dụng\n- Kiểm thử cài đặt, cập nhật và gỡ ứng dụng\n- Kiểm thử trong điều kiện mạng yếu\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Kiểm thử ứng dụng trên nhiều dòng máy Android và iOS",
+   "Ghi nhận lỗi kèm log và video màn hình",
+   "Viết test case cho luồng chính của ứng dụng",
+   "Kiểm thử cài đặt, cập nhật và gỡ ứng dụng",
+   "Kiểm thử trong điều kiện mạng yếu",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Mobile Testing (level 1/5)",
+   "Có kiến thức cơ bản về Manual Testing (level 1/5)",
+   "Có kiến thức cơ bản về Jira (level 1/5)",
+   "Sử dụng thành thạo cả Android và iPhone",
+   "Ham học hỏi công nghệ mới"
+  ],
+  "preferred_qualifications": [
+   "Biết Appium",
+   "Biết thêm Appium",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Mobile Testing",
+    "min_level": 1
+   },
+   {
+    "skill": "Manual Testing",
+    "min_level": 1
+   },
+   {
+    "skill": "Jira",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Appium",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Mobile Testing",
+   "Manual Testing",
+   "Jira",
+   "Appium",
+   "English",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "quality-assurance",
+   "mobile-development"
+  ],
+  "keywords": [
+   "mobile tester"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-14T12:00:00Z",
+  "deadline": "2026-12-14T12:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobiletest",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0189",
+  "title": "Junior Mobile QA Engineer",
+  "company_reference": "rikkei",
+  "company_name": "Rikkeisoft",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://rikkeisoft.com",
+  "company_website": "https://rikkeisoft.com",
+  "industry": "Công nghệ thông tin",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Mobile Testing",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Hà Nội",
+  "work_mode": "Onsite",
+  "salary_min": 14000000,
+  "salary_max": 23500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Rikkeisoft tuyển Junior Mobile QA Engineer cho nhóm Mobile Testing, làm việc tại Hà Nội.",
+  "description": "Rikkeisoft tuyển Junior Mobile QA Engineer cho nhóm Mobile Testing, làm việc tại Hà Nội.\n- Chạy kiểm thử trên thiết bị thật và cloud device farm\n- Tích hợp kiểm thử vào pipeline phát hành\n- Phân tích lỗi không ổn định\n- Xây dựng bộ kiểm thử tự động cho ứng dụng di động\n- Đo hiệu năng và mức dùng pin của ứng dụng\n- Hỗ trợ thành viên mới làm quen dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: Hà Nội\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Chạy kiểm thử trên thiết bị thật và cloud device farm",
+   "Tích hợp kiểm thử vào pipeline phát hành",
+   "Phân tích lỗi không ổn định",
+   "Xây dựng bộ kiểm thử tự động cho ứng dụng di động",
+   "Đo hiệu năng và mức dùng pin của ứng dụng",
+   "Hỗ trợ thành viên mới làm quen dự án"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Mobile Testing (level 2/5)",
+   "Có kinh nghiệm thực tế về Appium (level 2/5)",
+   "Có kiến thức cơ bản về Git (level 1/5)",
+   "Hiểu khác biệt giữa Android và iOS khi kiểm thử",
+   "Biết lập trình script kiểm thử",
+   "Kỹ năng làm việc nhóm và giao tiếp rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Biết XCUITest hoặc Espresso",
+   "Biết thêm CI/CD",
+   "Biết thêm Python"
+  ],
+  "benefits": [
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Mobile Testing",
+    "min_level": 2
+   },
+   {
+    "skill": "Appium",
+    "min_level": 2
+   },
+   {
+    "skill": "Git",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "CI/CD",
+    "min_level": 2
+   },
+   {
+    "skill": "Python",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Mobile Testing",
+   "Appium",
+   "Git",
+   "CI/CD",
+   "Python",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "quality-assurance",
+   "mobile-development"
+  ],
+  "keywords": [
+   "mobile qa",
+   "appium"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-19T09:00:00Z",
+  "deadline": "2026-12-19T09:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobileqa",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0190",
+  "title": "Junior Mobile UI/UX Designer",
+  "company_reference": "hacom",
+  "company_name": "HACOM",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://hacom.vn",
+  "company_website": "https://hacom.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Product Design",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "Nha Trang",
+  "work_mode": "Hybrid",
+  "salary_min": 14500000,
+  "salary_max": 23500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "HACOM tuyển Junior Mobile UI/UX Designer cho nhóm Product Design, làm việc tại Nha Trang (hybrid).",
+  "description": "HACOM tuyển Junior Mobile UI/UX Designer cho nhóm Product Design, làm việc tại Nha Trang (hybrid).\n- Làm prototype tương tác trên Figma\n- Nghiên cứu thói quen dùng điện thoại của người dùng\n- Thiết kế trạng thái rỗng, lỗi và tải dữ liệu\n- Bàn giao thiết kế cho đội mobile\n- Thiết kế giao diện ứng dụng theo hướng dẫn Material và Human Interface\n- Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao\nHình thức làm việc: Hybrid\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: Nha Trang\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Làm prototype tương tác trên Figma",
+   "Nghiên cứu thói quen dùng điện thoại của người dùng",
+   "Thiết kế trạng thái rỗng, lỗi và tải dữ liệu",
+   "Bàn giao thiết kế cho đội mobile",
+   "Thiết kế giao diện ứng dụng theo hướng dẫn Material và Human Interface",
+   "Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Figma (level 2/5)",
+   "Có kinh nghiệm thực tế về Mobile UI (level 2/5)",
+   "Có kinh nghiệm thực tế về UI/UX Design (level 2/5)",
+   "Có portfolio ứng dụng di động",
+   "Kỹ năng làm việc nhóm và giao tiếp rõ ràng"
+  ],
+  "preferred_qualifications": [
+   "Biết thiết kế chuyển động",
+   "Biết thêm Communication",
+   "Biết thêm English"
+  ],
+  "benefits": [
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Bảo hiểm sức khỏe cho nhân viên",
+   "Xét tăng lương định kỳ",
+   "Hoạt động teambuilding và câu lạc bộ thể thao",
+   "Cấp laptop và màn hình làm việc",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Figma",
+    "min_level": 2
+   },
+   {
+    "skill": "Mobile UI",
+    "min_level": 2
+   },
+   {
+    "skill": "UI/UX Design",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Communication",
+    "min_level": 2
+   },
+   {
+    "skill": "English",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Figma",
+   "Mobile UI",
+   "UI/UX Design",
+   "Communication",
+   "English",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "design",
+   "mobile-development"
+  ],
+  "keywords": [
+   "mobile ui",
+   "ux"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-11T14:00:00Z",
+  "deadline": "2026-12-11T14:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobileux",
+  "field": "Công nghệ thông tin"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0191",
+  "title": "Thực tập sinh Kỹ thuật viên sửa chữa smartphone",
+  "company_reference": "anphat",
+  "company_name": "An Phát Computer",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.anphatpc.com.vn",
+  "company_website": "https://www.anphatpc.com.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Sửa chữa điện thoại",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "Cần Thơ",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 3,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "An Phát Computer tuyển Thực tập sinh Kỹ thuật viên sửa chữa smartphone cho nhóm Sửa chữa điện thoại, làm việc tại Cần Thơ.",
+  "description": "An Phát Computer tuyển Thực tập sinh Kỹ thuật viên sửa chữa smartphone cho nhóm Sửa chữa điện thoại, làm việc tại Cần Thơ.\n- Ghi lịch sử sửa chữa vào hệ thống\n- Vệ sinh và xử lý máy bị vào nước\n- Chẩn đoán lỗi phần cứng điện thoại và báo giá\n- Kiểm tra máy sau sửa chữa\n- Thay màn hình, pin, camera, loa theo quy trình\n- Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 3 người\nĐịa điểm làm việc: Cần Thơ\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Ghi lịch sử sửa chữa vào hệ thống",
+   "Vệ sinh và xử lý máy bị vào nước",
+   "Chẩn đoán lỗi phần cứng điện thoại và báo giá",
+   "Kiểm tra máy sau sửa chữa",
+   "Thay màn hình, pin, camera, loa theo quy trình",
+   "Tham gia buổi đào tạo nội bộ và hoàn thành bài tập cuối khóa"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Smartphone Repair (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Soldering (level 1/5)",
+   "Trung thực, cẩn thận",
+   "Biết sử dụng đồng hồ đo, máy hàn khò",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết sửa lỗi bo mạch",
+   "Biết thêm Customer Service",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Smartphone Repair",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Soldering",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Smartphone Repair",
+   "Hardware Troubleshooting",
+   "Soldering",
+   "Customer Service",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support"
+  ],
+  "keywords": [
+   "sửa điện thoại"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-18T14:00:00Z",
+  "deadline": "2027-01-02T14:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "phonerepair",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0192",
+  "title": "Kỹ thuật viên phần cứng di động",
+  "company_reference": "phongvu",
+  "company_name": "Phong Vũ",
+  "company_logo_path": "/logos/phongvu.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://phongvu.vn",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Sửa chữa điện thoại",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 10500000,
+  "salary_max": 14500000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 2,
+  "working_time": "Ca sáng hoặc ca chiều, 8 tiếng mỗi ca",
+  "summary": "Phong Vũ tuyển Kỹ thuật viên phần cứng di động cho nhóm Sửa chữa điện thoại, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Phong Vũ tuyển Kỹ thuật viên phần cứng di động cho nhóm Sửa chữa điện thoại, làm việc tại TP. Hồ Chí Minh.\n- Thay IC nguồn, IC sạc và cổng kết nối\n- Sửa lỗi bo mạch điện thoại ở mức linh kiện\n- Đo kiểm mạch bằng máy hiện sóng\n- Hướng dẫn kỹ thuật viên mới\n- Đánh giá linh kiện thay thế từ nhà cung cấp\n- Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao\nHình thức làm việc: Onsite\nThời gian làm việc: Ca sáng hoặc ca chiều, 8 tiếng mỗi ca\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Thay IC nguồn, IC sạc và cổng kết nối",
+   "Sửa lỗi bo mạch điện thoại ở mức linh kiện",
+   "Đo kiểm mạch bằng máy hiện sóng",
+   "Hướng dẫn kỹ thuật viên mới",
+   "Đánh giá linh kiện thay thế từ nhà cung cấp",
+   "Tự chịu trách nhiệm phần việc được giao từ phân tích đến bàn giao"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Smartphone Repair (level 2/5)",
+   "Có kinh nghiệm thực tế về Motherboard Repair (level 2/5)",
+   "Có kinh nghiệm thực tế về Soldering (level 2/5)",
+   "Đọc được sơ đồ mạch điện thoại",
+   "Thành thạo hàn linh kiện dán",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Có kinh nghiệm sửa iPhone",
+   "Biết thêm Electronics",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Xét tăng lương định kỳ",
+   "Lộ trình lên trưởng nhóm kỹ thuật",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Smartphone Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Motherboard Repair",
+    "min_level": 2
+   },
+   {
+    "skill": "Soldering",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Electronics",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Smartphone Repair",
+   "Motherboard Repair",
+   "Soldering",
+   "Electronics",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support",
+   "hardware-support"
+  ],
+  "keywords": [
+   "bo mạch",
+   "phần cứng"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-12T06:00:00Z",
+  "deadline": "2026-12-03T06:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "mobilehw",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0193",
+  "title": "Chuyên viên chẩn đoán thiết bị di động",
+  "company_reference": "gearvn",
+  "company_name": "GEARVN",
+  "company_logo_path": "/logos/gearvn.svg",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://gearvn.com",
+  "industry": "Bán lẻ máy tính, laptop",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Chẩn đoán thiết bị",
+  "employment_type": "Toàn thời gian",
+  "job_level": "JUNIOR",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 10000000,
+  "salary_max": 15000000,
+  "salary_currency": "VND",
+  "experience_min": 1,
+  "experience_max": 2,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 1,
+  "working_time": "Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần",
+  "summary": "GEARVN tuyển Chuyên viên chẩn đoán thiết bị di động cho nhóm Chẩn đoán thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "GEARVN tuyển Chuyên viên chẩn đoán thiết bị di động cho nhóm Chẩn đoán thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Lập báo cáo chẩn đoán cho bộ phận bảo hành\n- Kiểm tra máy thu cũ trước khi định giá\n- Cập nhật công cụ chẩn đoán\n- Phân loại lỗi phần cứng và phần mềm\n- Chẩn đoán lỗi máy bằng phần mềm và quy trình chuẩn của hãng\n- Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình\nHình thức làm việc: Onsite\nThời gian làm việc: Xoay ca trong khung 8:00 - 22:00, nghỉ 1 ngày mỗi tuần\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Lập báo cáo chẩn đoán cho bộ phận bảo hành",
+   "Kiểm tra máy thu cũ trước khi định giá",
+   "Cập nhật công cụ chẩn đoán",
+   "Phân loại lỗi phần cứng và phần mềm",
+   "Chẩn đoán lỗi máy bằng phần mềm và quy trình chuẩn của hãng",
+   "Tham gia ước lượng công việc và đề xuất giải pháp cho task của mình"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Hardware Troubleshooting (level 2/5)",
+   "Có kiến thức cơ bản về Smartphone Repair (level 1/5)",
+   "Hiểu cấu tạo smartphone",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Biết công cụ chẩn đoán của hãng",
+   "Biết thêm Technical Support",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Đào tạo kỹ thuật bởi hãng",
+   "Cấp đồ nghề sửa chữa",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Xét tăng lương định kỳ",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 2
+   },
+   {
+    "skill": "Smartphone Repair",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Hardware Troubleshooting",
+   "Smartphone Repair",
+   "Technical Support",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support"
+  ],
+  "keywords": [
+   "chẩn đoán",
+   "thiết bị di động"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-18T20:00:00Z",
+  "deadline": "2027-01-17T20:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "diag",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0194",
+  "title": "Thực tập sinh Hỗ trợ kỹ thuật Android",
+  "company_reference": "tgdd",
+  "company_name": "Thế Giới Di Động",
+  "company_logo_path": "/logos/thegioididong.png",
+  "company_logo_source": "Logo chính thức do người dùng lưu từ website công ty (migration 0024/0025)",
+  "company_website": "https://www.thegioididong.com",
+  "industry": "Bán lẻ thiết bị di động",
+  "category": "Mobile & Smartphone",
+  "subcategory": "Hỗ trợ kỹ thuật di động",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3000000,
+  "salary_max": 4000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 5,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "Thế Giới Di Động tuyển Thực tập sinh Hỗ trợ kỹ thuật Android cho nhóm Hỗ trợ kỹ thuật di động, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Thế Giới Di Động tuyển Thực tập sinh Hỗ trợ kỹ thuật Android cho nhóm Hỗ trợ kỹ thuật di động, làm việc tại TP. Hồ Chí Minh.\n- Xử lý lỗi phần mềm thường gặp như treo máy, hao pin\n- Tiếp nhận máy bảo hành\n- Cập nhật phần mềm và khôi phục cài đặt gốc\n- Ghi nhận phản hồi sản phẩm\n- Hướng dẫn khách thiết lập và chuyển dữ liệu trên điện thoại Android\n- Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Xử lý lỗi phần mềm thường gặp như treo máy, hao pin",
+   "Tiếp nhận máy bảo hành",
+   "Cập nhật phần mềm và khôi phục cài đặt gốc",
+   "Ghi nhận phản hồi sản phẩm",
+   "Hướng dẫn khách thiết lập và chuyển dữ liệu trên điện thoại Android",
+   "Làm task nhỏ dưới sự hướng dẫn của mentor và báo cáo tiến độ mỗi tuần"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về Customer Service (level 1/5)",
+   "Sử dụng thành thạo điện thoại Android",
+   "Kiên nhẫn với khách hàng",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Từng làm tổng đài kỹ thuật",
+   "Biết thêm Communication",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Customer Service",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Communication",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Customer Service",
+   "Communication",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "mobile-device-support",
+   "customer-facing"
+  ],
+  "keywords": [
+   "android",
+   "hỗ trợ kỹ thuật"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-24T13:00:00Z",
+  "deadline": "2026-12-15T13:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "androidsupport",
+  "field": "Thiết bị di động"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0195",
+  "title": "Kỹ thuật viên sửa chữa laptop - Middle",
+  "company_reference": "lenovo",
+  "company_name": "Lenovo Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.lenovo.com/vn",
+  "company_website": "https://www.lenovo.com/vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Sửa chữa laptop",
+  "employment_type": "Toàn thời gian",
+  "job_level": "MIDDLE",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 16000000,
+  "salary_max": 21000000,
+  "salary_currency": "VND",
+  "experience_min": 3,
+  "experience_max": 5,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 1,
+  "working_time": "Thứ 2 - Thứ 6, 8:30 - 18:00",
+  "summary": "Lenovo Việt Nam tuyển Kỹ thuật viên sửa chữa laptop - Middle cho nhóm Sửa chữa laptop, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Lenovo Việt Nam tuyển Kỹ thuật viên sửa chữa laptop - Middle cho nhóm Sửa chữa laptop, làm việc tại TP. Hồ Chí Minh.\n- Cài đặt hệ điều hành và driver\n- Tiếp nhận và kiểm tra tình trạng laptop\n- Thay màn hình, bàn phím, pin, ổ cứng\n- Vệ sinh và tra keo tản nhiệt\n- Bàn giao máy và hướng dẫn khách\n- Dẫn dắt kỹ thuật cho một nhóm nhỏ trong dự án\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:30 - 18:00\nSố lượng tuyển: 1 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Cài đặt hệ điều hành và driver",
+   "Tiếp nhận và kiểm tra tình trạng laptop",
+   "Thay màn hình, bàn phím, pin, ổ cứng",
+   "Vệ sinh và tra keo tản nhiệt",
+   "Bàn giao máy và hướng dẫn khách",
+   "Dẫn dắt kỹ thuật cho một nhóm nhỏ trong dự án"
+  ],
+  "requirements": [
+   "Thành thạo Laptop Repair (level 3/5)",
+   "Thành thạo Hardware Troubleshooting (level 3/5)",
+   "Có kinh nghiệm thực tế về Windows (level 2/5)",
+   "Hiểu cấu tạo laptop",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Biết hàn linh kiện dán",
+   "Biết thêm Soldering",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Phụ cấp ăn trưa và đồng phục",
+   "Đóng BHXH, BHYT, BHTN sau thử việc",
+   "Đào tạo kỹ thuật bởi hãng",
+   "Xét tăng lương định kỳ",
+   "Thưởng theo hiệu suất hằng tháng",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Laptop Repair",
+    "min_level": 3
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 3
+   },
+   {
+    "skill": "Windows",
+    "min_level": 2
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Soldering",
+    "min_level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 2
+   }
+  ],
+  "normalized_skills": [
+   "Laptop Repair",
+   "Hardware Troubleshooting",
+   "Windows",
+   "Soldering",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "sửa laptop"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-09T23:00:00Z",
+  "deadline": "2026-12-24T23:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "laptoprepair",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0196",
+  "title": "Thực tập sinh Kỹ thuật viên sửa chữa PC",
+  "company_reference": "asus",
+  "company_name": "ASUS Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.asus.com/vn",
+  "company_website": "https://www.asus.com/vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Sửa chữa PC",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 4500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 5,
+  "working_time": "Toàn thời gian trong 3 tháng thực tập",
+  "summary": "ASUS Việt Nam tuyển Thực tập sinh Kỹ thuật viên sửa chữa PC cho nhóm Sửa chữa PC, làm việc tại TP. Hồ Chí Minh.",
+  "description": "ASUS Việt Nam tuyển Thực tập sinh Kỹ thuật viên sửa chữa PC cho nhóm Sửa chữa PC, làm việc tại TP. Hồ Chí Minh.\n- Cài đặt phần mềm và sao lưu dữ liệu\n- Bảo trì máy tính định kỳ cho khách doanh nghiệp\n- Thay thế nguồn, RAM, ổ cứng, card đồ họa\n- Chẩn đoán lỗi máy tính để bàn\n- Nâng cấp cấu hình theo yêu cầu khách\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Toàn thời gian trong 3 tháng thực tập\nSố lượng tuyển: 5 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Cài đặt phần mềm và sao lưu dữ liệu",
+   "Bảo trì máy tính định kỳ cho khách doanh nghiệp",
+   "Thay thế nguồn, RAM, ổ cứng, card đồ họa",
+   "Chẩn đoán lỗi máy tính để bàn",
+   "Nâng cấp cấu hình theo yêu cầu khách",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Hiểu tương thích linh kiện PC",
+   "Trung thực, cẩn thận"
+  ],
+  "preferred_qualifications": [
+   "Biết sửa nguồn máy tính",
+   "Biết thêm Networking",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Hardware Troubleshooting",
+   "Windows",
+   "Networking",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "sửa pc"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-04T11:00:00Z",
+  "deadline": "2026-11-25T11:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "pcrepair",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0197",
+  "title": "Fresher Computer Hardware Engineer",
+  "company_reference": "dell",
+  "company_name": "Dell Technologies Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.dell.com/vi-vn",
+  "company_website": "https://www.dell.com/vi-vn",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Hardware Engineering",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 9500000,
+  "salary_max": 13000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Đại học ngành CNTT, Khoa học máy tính hoặc tương đương",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào",
+  "summary": "Dell Technologies Việt Nam tuyển Fresher Computer Hardware Engineer cho nhóm Hardware Engineering, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Dell Technologies Việt Nam tuyển Fresher Computer Hardware Engineer cho nhóm Hardware Engineering, làm việc tại TP. Hồ Chí Minh.\n- Phân tích lỗi phần cứng ở mức mạch\n- Lập kế hoạch và thực hiện kiểm thử phần cứng\n- Làm việc với nhà cung cấp linh kiện\n- Viết báo cáo kỹ thuật bằng tiếng Anh\n- Đánh giá thiết kế phần cứng máy tính mới\n- Tham gia chương trình đào tạo dành cho nhân sự mới\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 9:00 - 18:00, linh hoạt giờ vào\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Phân tích lỗi phần cứng ở mức mạch",
+   "Lập kế hoạch và thực hiện kiểm thử phần cứng",
+   "Làm việc với nhà cung cấp linh kiện",
+   "Viết báo cáo kỹ thuật bằng tiếng Anh",
+   "Đánh giá thiết kế phần cứng máy tính mới",
+   "Tham gia chương trình đào tạo dành cho nhân sự mới"
+  ],
+  "requirements": [
+   "Có kinh nghiệm thực tế về Computer Hardware (level 2/5)",
+   "Có kiến thức cơ bản về Electronics (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Testing (level 1/5)",
+   "Tốt nghiệp ngành Điện tử hoặc Kỹ thuật máy tính",
+   "Chủ động, có trách nhiệm với công việc"
+  ],
+  "preferred_qualifications": [
+   "Biết đọc schematic",
+   "Biết thêm English",
+   "Biết thêm C"
+  ],
+  "benefits": [
+   "Ngân sách đào tạo và thi chứng chỉ",
+   "Cấp laptop và màn hình làm việc",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Lương tháng 13 và thưởng theo kết quả dự án",
+   "Làm việc linh hoạt theo chính sách nhóm",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 2
+   },
+   {
+    "skill": "Electronics",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Testing",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "English",
+    "min_level": 1
+   },
+   {
+    "skill": "C",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Electronics",
+   "Hardware Testing",
+   "English",
+   "C",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "hardware engineer"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-19T18:00:00Z",
+  "deadline": "2027-01-18T18:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "hweng",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0198",
+  "title": "Thực tập sinh Kỹ thuật viên bảo trì laptop",
+  "company_reference": "hp",
+  "company_name": "HP Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.hp.com/vn-vi",
+  "company_website": "https://www.hp.com/vn-vi",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Bảo trì thiết bị",
+  "employment_type": "Thực tập",
+  "job_level": "INTERNSHIP",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 3500000,
+  "salary_max": 4500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 0,
+  "education_required": "Tốt nghiệp Trung cấp trở lên ngành Điện tử, Kỹ thuật máy tính",
+  "vacancies": 6,
+  "working_time": "Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học",
+  "summary": "HP Việt Nam tuyển Thực tập sinh Kỹ thuật viên bảo trì laptop cho nhóm Bảo trì thiết bị, làm việc tại TP. Hồ Chí Minh.",
+  "description": "HP Việt Nam tuyển Thực tập sinh Kỹ thuật viên bảo trì laptop cho nhóm Bảo trì thiết bị, làm việc tại TP. Hồ Chí Minh.\n- Lập biên bản bảo trì\n- Cập nhật hệ điều hành và phần mềm bảo mật\n- Đề xuất thay thế linh kiện xuống cấp\n- Bảo trì định kỳ laptop cho khách hàng doanh nghiệp\n- Kiểm tra pin, nhiệt độ và tình trạng ổ cứng\n- Học quy trình làm việc của nhóm qua dự án thực tế\nHình thức làm việc: Onsite\nThời gian làm việc: Tối thiểu 4 buổi mỗi tuần, linh hoạt theo lịch học\nSố lượng tuyển: 6 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Lập biên bản bảo trì",
+   "Cập nhật hệ điều hành và phần mềm bảo mật",
+   "Đề xuất thay thế linh kiện xuống cấp",
+   "Bảo trì định kỳ laptop cho khách hàng doanh nghiệp",
+   "Kiểm tra pin, nhiệt độ và tình trạng ổ cứng",
+   "Học quy trình làm việc của nhóm qua dự án thực tế"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Laptop Repair (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Có kiến thức cơ bản về Hardware Troubleshooting (level 1/5)",
+   "Cẩn thận, đúng giờ",
+   "Lịch sự với khách hàng"
+  ],
+  "preferred_qualifications": [
+   "Có xe máy để đi bảo trì tại văn phòng khách",
+   "Biết thêm macOS",
+   "Biết thêm Teamwork"
+  ],
+  "benefits": [
+   "Trợ cấp thực tập hằng tháng",
+   "Mentor hướng dẫn 1 kèm 1",
+   "Xác nhận thực tập cho nhà trường",
+   "Cơ hội trở thành nhân viên chính thức sau kỳ thực tập",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Laptop Repair",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Hardware Troubleshooting",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "macOS",
+    "min_level": 1
+   },
+   {
+    "skill": "Teamwork",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Laptop Repair",
+   "Windows",
+   "Hardware Troubleshooting",
+   "macOS",
+   "Teamwork"
+  ],
+  "domain_tags": [
+   "hardware-support"
+  ],
+  "keywords": [
+   "bảo trì laptop"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-15T16:00:00Z",
+  "deadline": "2027-01-14T16:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "laptopmaint",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0199",
+  "title": "Fresher IT Hardware Specialist",
+  "company_reference": "kms",
+  "company_name": "KMS Technology",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://kms-technology.com",
+  "company_website": "https://kms-technology.com",
+  "industry": "Công nghệ thông tin",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "IT Hardware",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 9000000,
+  "salary_max": 10500000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 4,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "KMS Technology tuyển Fresher IT Hardware Specialist cho nhóm IT Hardware, làm việc tại TP. Hồ Chí Minh.",
+  "description": "KMS Technology tuyển Fresher IT Hardware Specialist cho nhóm IT Hardware, làm việc tại TP. Hồ Chí Minh.\n- Sửa chữa và thay thế linh kiện thiết bị nội bộ\n- Chuẩn bị máy cho nhân viên mới\n- Kiểm kê tài sản CNTT định kỳ\n- Làm việc với nhà cung cấp về bảo hành\n- Quản lý vòng đời thiết bị CNTT của công ty\n- Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 4 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Sửa chữa và thay thế linh kiện thiết bị nội bộ",
+   "Chuẩn bị máy cho nhân viên mới",
+   "Kiểm kê tài sản CNTT định kỳ",
+   "Làm việc với nhà cung cấp về bảo hành",
+   "Quản lý vòng đời thiết bị CNTT của công ty",
+   "Hoàn thành task được giao trong sprint với sự hỗ trợ của trưởng nhóm"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về Windows (level 1/5)",
+   "Có kiến thức cơ bản về Networking (level 1/5)",
+   "Hiểu phần cứng máy tính và máy in văn phòng",
+   "Thái độ phục vụ chuyên nghiệp"
+  ],
+  "preferred_qualifications": [
+   "Biết phần mềm quản lý tài sản",
+   "Biết thêm Linux",
+   "Biết thêm Communication"
+  ],
+  "benefits": [
+   "Phụ cấp ca trực",
+   "Môi trường làm việc ổn định",
+   "Xét tăng lương định kỳ",
+   "Cấp thiết bị làm việc",
+   "Lương tháng 13",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "Windows",
+    "min_level": 1
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Computer Hardware",
+   "Windows",
+   "Networking",
+   "Linux",
+   "Communication"
+  ],
+  "domain_tags": [
+   "hardware-support",
+   "it-support"
+  ],
+  "keywords": [
+   "phần cứng",
+   "tài sản cntt"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-15T11:00:00Z",
+  "deadline": "2026-12-30T11:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "ithw",
+  "field": "Phần cứng - Thiết bị CNTT"
+ },
+ {
+  "external_id": "SSCIP-DEMO-0200",
+  "title": "Fresher Technical Support Engineer",
+  "company_reference": "acer",
+  "company_name": "Acer Việt Nam",
+  "company_logo_path": null,
+  "company_logo_source": "Chưa có logo: cần tải từ website chính thức https://www.acer.com",
+  "company_website": "https://www.acer.com",
+  "industry": "Máy tính - Thiết bị CNTT",
+  "category": "Laptop, PC & Hardware",
+  "subcategory": "Technical Support",
+  "employment_type": "Toàn thời gian",
+  "job_level": "FRESHER",
+  "location": "TP. Hồ Chí Minh",
+  "work_mode": "Onsite",
+  "salary_min": 8000000,
+  "salary_max": 10000000,
+  "salary_currency": "VND",
+  "experience_min": 0,
+  "experience_max": 1,
+  "education_required": "Tốt nghiệp Cao đẳng trở lên ngành CNTT, Mạng máy tính",
+  "vacancies": 2,
+  "working_time": "Thứ 2 - Thứ 6, 8:00 - 17:30",
+  "summary": "Acer Việt Nam tuyển Fresher Technical Support Engineer cho nhóm Technical Support, làm việc tại TP. Hồ Chí Minh.",
+  "description": "Acer Việt Nam tuyển Fresher Technical Support Engineer cho nhóm Technical Support, làm việc tại TP. Hồ Chí Minh.\n- Chẩn đoán từ xa và điều phối kỹ thuật viên\n- Hỗ trợ kỹ thuật cho khách hàng doanh nghiệp về máy tính và máy chủ\n- Báo lỗi sản phẩm cho hãng\n- Theo dõi cam kết thời gian xử lý\n- Viết bài hướng dẫn xử lý sự cố\n- Tham gia chương trình đào tạo dành cho nhân sự mới\nHình thức làm việc: Onsite\nThời gian làm việc: Thứ 2 - Thứ 6, 8:00 - 17:30\nSố lượng tuyển: 2 người\nĐịa điểm làm việc: TP. Hồ Chí Minh\nCách ứng tuyển: bấm Ứng tuyển trên SS-CIP và chọn CV (PDF hoặc DOCX). Hồ sơ cần có CV và portfolio nếu có.\nQuy trình: sàng lọc hồ sơ, phỏng vấn chuyên môn, phỏng vấn với quản lý, nhận kết quả qua thông báo trên SS-CIP.\nDữ liệu mô phỏng phục vụ đồ án – không phải thông báo tuyển dụng chính thức.",
+  "responsibilities": [
+   "Chẩn đoán từ xa và điều phối kỹ thuật viên",
+   "Hỗ trợ kỹ thuật cho khách hàng doanh nghiệp về máy tính và máy chủ",
+   "Báo lỗi sản phẩm cho hãng",
+   "Theo dõi cam kết thời gian xử lý",
+   "Viết bài hướng dẫn xử lý sự cố",
+   "Tham gia chương trình đào tạo dành cho nhân sự mới"
+  ],
+  "requirements": [
+   "Có kiến thức cơ bản về Technical Support (level 1/5)",
+   "Có kiến thức cơ bản về Computer Hardware (level 1/5)",
+   "Có kiến thức cơ bản về English (level 1/5)",
+   "Giao tiếp tiếng Anh với hãng",
+   "Giao tiếp dễ hiểu với người không chuyên"
+  ],
+  "preferred_qualifications": [
+   "Có chứng chỉ của hãng máy tính",
+   "Biết thêm Linux",
+   "Biết thêm Networking"
+  ],
+  "benefits": [
+   "Cấp thiết bị làm việc",
+   "Hỗ trợ thi chứng chỉ chuyên môn",
+   "Môi trường làm việc ổn định",
+   "Đóng BHXH, BHYT, BHTN theo quy định",
+   "Xét tăng lương định kỳ",
+   "Quyền lợi trên là giả lập cho bản demo, không phải cam kết của doanh nghiệp."
+  ],
+  "required_skills": [
+   {
+    "skill": "Technical Support",
+    "min_level": 1
+   },
+   {
+    "skill": "Computer Hardware",
+    "min_level": 1
+   },
+   {
+    "skill": "English",
+    "min_level": 1
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Linux",
+    "min_level": 1
+   },
+   {
+    "skill": "Networking",
+    "min_level": 1
+   },
+   {
+    "skill": "Communication",
+    "min_level": 1
+   }
+  ],
+  "normalized_skills": [
+   "Technical Support",
+   "Computer Hardware",
+   "English",
+   "Linux",
+   "Networking",
+   "Communication"
+  ],
+  "domain_tags": [
+   "it-support",
+   "hardware-support"
+  ],
+  "keywords": [
+   "technical support"
+  ],
+  "source_type": "SYNTHETIC_DEMO",
+  "source_url": null,
+  "collected_at": null,
+  "published_at": "2026-11-18T12:00:00Z",
+  "deadline": "2027-01-17T12:00:00Z",
+  "status": "active",
+  "is_demo": true,
+  "db_migration": "0026-demo-jobs-300",
+  "role_family": "techsupporteng",
+  "field": "Phần cứng - Thiết bị CNTT"
+ }
+]

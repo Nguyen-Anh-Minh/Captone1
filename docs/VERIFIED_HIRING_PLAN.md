@@ -131,3 +131,8 @@ Tổng khoảng 24 ngày công, tức khoảng 1 tuần rưỡi khi 5 người l
 - **So sánh:** tối đa 4 ứng viên, bảng theo từng kỹ năng của tin (lấy từ factors OKF).
 - **Phân tích JD:** `POST /companies/me/jobs/analyze` → AI `/internal/ai/jd-analysis` (chỉ đọc nội dung tin, không có dữ liệu ứng viên); gợi ý kỹ năng + level tối thiểu, HR xem lại trước khi lưu.
 - **Duyệt bộ câu AI:** `/admin/assessment-banks` (xem câu + đáp án, duyệt → `reviewed_at`, ngừng dùng → RETIRED). OKF okf-1.1.0: level từ bộ câu chưa duyệt = `ASSESSED_UNREVIEWED` (tin cậy 0.8).
+
+### 11.2 Trụ 4 (2026-11-24)
+- Hồ sơ năng lực công khai: migration 0020 (`student_profiles.public_slug`, `public_since`). Bật → link `/p/<mã ngẫu nhiên 16 ký tự>`; tắt → xoá mã, link cũ 404 ngay.
+- Nội dung: tên, headline/ngành/nơi ở/giới thiệu do sinh viên tự viết, kỹ năng đã xác thực (lần làm bài gần nhất, Level ≥ 1, bộ câu `CURATED` hoặc đã duyệt), kỹ năng có trong CV (ghi "chưa kiểm tra"). Không có email, SĐT, file CV, nội dung CV.
+- Ghi chú phạm vi: User Story v1.0 xếp "Competency Profile" (FR-STU-11) vào nhóm hoãn; tính năng này là phần mở rộng của kế hoạch Verified Hiring.

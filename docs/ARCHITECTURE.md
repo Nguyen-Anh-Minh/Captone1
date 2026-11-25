@@ -9,7 +9,7 @@ flowchart LR
   S[Student] & E[Employer/HR] & A[Admin] -->|HTTPS| WEB[Web - Next.js]
   WEB -->|REST /api/v1 + JWT| CORE[Core Service - NestJS]
   CORE --> DB[(MySQL 8.4)]
-  CORE --> R[(Redis)]
+  AI --> R[(Redis - cache match/CV của AI)]
   CORE --> S3[(S3 / MinIO - private)]
   CORE -->|outbox relay| MQ[[RabbitMQ]]
   MQ --> AI[AI Service - FastAPI]
@@ -144,7 +144,6 @@ backend/core/src/
 │   ├── database/               # TypeORM DataSource (mysql2), transaction helper
 │   ├── messaging/              # outbox.entity, enqueueEvent(em,...), outbox-relay (cron), rabbitmq.publisher
 │   ├── storage/                # StoragePort + S3StorageAdapter (signed URL 5')
-│   ├── cache/                  # RedisService
 │   └── ai-client/              # AiClientPort + HttpAiClient
 ├── migrations/                 # 0001-..., nguồn chuẩn của schema
 └── modules/
@@ -205,7 +204,7 @@ Quy tắc: feature trong cùng module gọi nhau qua service (đã inject), khô
 | companies | companies, members | OWNER/RECRUITER, xác minh |
 | jobs | job_postings, job_skills, bookmarks | search FULLTEXT, auto-close theo `expires_at` |
 | applications | applications, application_status_history | status machine, optimistic update |
-| match | match_results | facade gọi AI, cache Redis (ADR-06) |
+| match | (đọc `match_results` của AI, ngoại lệ ghi ở ADR-0003) | facade gọi AI (match, gợi ý việc); cache Redis nằm ở AI (ADR-06) |
 | interviews | interviews | Google Calendar (TODO) |
 | competency | skill_rubrics, skill_competencies, assessment_questions, skill_assessment_attempts/answers, learning_progress, skill_learning_plans, ai_jobs | roadmap, đánh giá kỹ năng, duyệt bộ câu AI, việc AI nền (xem §4.2b) |
 | assistant | assistant_conversations, assistant_messages | chat trợ lý AI, gọi AI Service qua ai-client |
@@ -287,3 +286,9 @@ sequenceDiagram
 | 09 | Tuân thủ Luật 91/2025/QH15: consent, tối thiểu hóa, xóa theo yêu cầu |
 | 10 | MySQL 8 InnoDB utf8mb4_0900_ai_ci, embedding JSON, DATETIME(3) UTC |
 | 11 | Giữ modular monolith; module lớn (`competency`) tổ chức thư mục theo feature bên trong một NestJS module. Context: `competency` gom roadmap, đánh giá, duyệt bộ câu, việc AI nền. Alternatives: tách module Nest riêng (đổi DI/exports), tách service (trái ADR-02). Hệ quả: chỉ đổi vị trí file + đường dẫn import, không đổi API/DB/AI. Rủi ro: import chéo feature — kiểm soát bằng quy tắc §4.2b. Phạm vi: chỉ `competency` (2026-11-24) |
+
+## Cập nhật 2026-11-24 (theo audit `docs/audit/`)
+- Core không dùng Redis; chỉ AI Service dùng Redis làm cache.
+- AI đọc dữ liệu Core chỉ qua view `v_ai_*` (migration 0018, ADR-0003); test `backend/ai/tests/test_read_contract.py` chặn truy vấn thẳng bảng Core.
+- Correlation id (`x-request-id`/`traceId`), security headers, chống dò mật khẩu, `GET /admin/queues`: xem `docs/adr/0006`.
+- Hướng triển khai Vercel/Railway ở §1 là kế hoạch, repo chưa có cấu hình triển khai.

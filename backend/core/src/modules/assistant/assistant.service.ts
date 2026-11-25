@@ -81,7 +81,7 @@ export class AssistantService {
   private async studentContext(userId: string): Promise<string> {
     const [levels, requirements, highlights] = await Promise.all([
       this.levels.skillLevels(userId),
-      this.jobs.openJobSkillRequirements(),
+      this.sectorRequirements(userId),
       // LLM_ALLOW_CV_CONTENT=false (CV_PIPELINE_PLAN S3): CV text stays out of the prompt; skills and jobs remain.
       !cvContentAllowed() ? Promise.resolve(null) : this.cvs.currentHighlights(userId).then((r) => r.highlights).catch((): CvHighlights | null => {
         this.logger.warn('CV highlights unavailable for the assistant context');
@@ -100,5 +100,13 @@ export class AssistantService {
       skills,
       jobs: rankJobs(requirements, new Set(skills.map((s) => s.skillId))),
     });
+  }
+
+  /** Open-job requirements of the student's sector only (ADR-0008), so the assistant suggests jobs of the CV's sector. */
+  private async sectorRequirements(userId: string) {
+    const [profile]: { cvVersionId: string | null; field: string | null }[] = await this.ds.query(
+      'SELECT cv_source_version_id AS cvVersionId, field FROM student_profiles WHERE user_id = ?', [userId]);
+    const { sectors } = await this.jobs.studentSectors(profile?.cvVersionId ?? null, profile?.field ?? null);
+    return this.jobs.openJobSkillRequirements(undefined, sectors);
   }
 }

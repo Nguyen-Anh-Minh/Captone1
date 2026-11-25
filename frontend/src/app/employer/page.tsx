@@ -3,6 +3,7 @@ import { Building2 } from 'lucide-react';
 import { ScFab } from '@/components/sc/fab';
 import { EmployerJobsPage } from '@/features/employer-jobs/components/employer-jobs-page';
 import { JobForm } from '@/features/employer-jobs/components/job-form';
+import { EmployerGreeting } from './greeting';
 
 export const metadata = { title: 'Đăng tin tuyển dụng | Smart Career' };
 
@@ -15,7 +16,7 @@ export default function Page() {
     <div className="mx-auto max-w-[1200px] px-4 pb-24 pt-8 sm:px-6">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-[26px] font-bold text-sc-primary">Xin chào,</h1>
+          <EmployerGreeting />
           <p className="mt-1 text-sm text-sc-muted">
             Cho hệ thống biết nhu cầu tuyển dụng của bạn để nhận gợi ý ứng viên phù hợp nhất.
           </p>

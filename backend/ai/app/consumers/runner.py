@@ -17,6 +17,7 @@ from ..adapters import bus
 from ..config import settings
 from .handlers import SUBSCRIPTIONS, Subscription
 from .retry import RETRY_DELAYS_MS, RETRY_HEADER, next_attempt, retry_queue
+from ..core.logging import request_id, use_request_id
 
 log = logging.getLogger("consumer")
 EXCHANGE = "sscip.events"
@@ -31,6 +32,7 @@ async def run_consumers() -> None:
             ex = await publish_channel.declare_exchange(EXCHANGE, aio_pika.ExchangeType.TOPIC, durable=True)
 
             async def publish(routing_key: str, payload: dict) -> None:
+                payload = {"traceId": request_id.get(), **payload} if request_id.get() != "-" else payload
                 await ex.publish(aio_pika.Message(json.dumps(payload).encode(), delivery_mode=aio_pika.DeliveryMode.PERSISTENT),
                                  routing_key=routing_key)
 
@@ -65,6 +67,7 @@ async def _consume(ch: aio_pika.abc.AbstractChannel, sub: Subscription, publish)
     async def on_message(msg: aio_pika.abc.AbstractIncomingMessage) -> None:
         async with msg.process(requeue=False):  # an exception here -> reject -> DLQ
             event = json.loads(msg.body)
+            use_request_id(event.get("traceId"))
             try:
                 await sub.handler(event, publish)
             except Exception as exc:

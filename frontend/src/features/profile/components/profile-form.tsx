@@ -6,6 +6,8 @@ import { ScButton } from '@/components/sc/button';
 import { Field, Input, Textarea } from '@/components/ui/field';
 import { useUpdateProfile } from '../api/profile-api';
 import type { ProfileInput, StudentProfile } from '../types';
+import { SectorOptions } from '@/components/sc/sector-options';
+import { SECTOR_LIST_ID } from '@/config/sectors';
 
 const SUMMARY_MAX = 4000;
 
@@ -49,10 +51,12 @@ export function ProfileForm({ profile, onDone }: { profile: StudentProfile; onDo
           <Input
             id="field"
             name="field"
+            list={SECTOR_LIST_ID}
             defaultValue={profile.field ?? ''}
             maxLength={120}
-            placeholder="VD: Phát triển phần mềm Web"
+            placeholder="Chọn nhóm ngành, VD: Công nghệ thông tin"
           />
+          <SectorOptions />
         </Field>
         <Field label="Địa điểm" id="location">
           <Input

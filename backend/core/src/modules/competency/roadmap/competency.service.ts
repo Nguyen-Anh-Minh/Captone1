@@ -34,8 +34,10 @@ export class CompetencyService {
   async roadmap(studentId: string, jobId?: string) {
     const job = jobId ? await this.jobs.detail(jobId) : null; // 404 unless the job is open
     const scope = await this.scope.current(studentId);
+    // ADR-0008: without a target job, learn what open jobs OF THE CV'S SECTOR ask for (a doctor gets medical skills).
+    const { sectors } = await this.jobs.studentSectors(scope.cvVersionId, scope.profileField ?? null);
     const [requirements, assessed, canAssess, progress] = await Promise.all([
-      this.jobs.openJobSkillRequirements(jobId),
+      jobId ? this.jobs.openJobSkillRequirements(jobId) : this.jobs.openJobSkillRequirements(undefined, sectors),
       this.assessments.currentAssessed(studentId, scope.since),
       this.assessments.availability(),
       this.currentProgress(studentId, scope.since),
@@ -52,8 +54,11 @@ export class CompetencyService {
     const count = (pick: (i: RoadmapItem) => boolean) => items.filter(pick).length;
     const learning = items.filter((i) => i.weekTo !== null);
     return {
-      title: job ? `Lộ trình cho ${job.title}` : 'Lộ trình theo các việc làm đang mở',
+      title: job ? `Lộ trình cho ${job.title}` : sectors.length
+        ? `Lộ trình theo việc làm ngành ${sectors.join(', ')}` : 'Lộ trình theo các việc làm đang mở',
       jobId: job ? jobId : null,
+      /** Sector(s) the targets are drawn from when no job is chosen (ADR-0008); empty = the CV shows no sector yet. */
+      sectors: job ? [] : sectors,
       hasCv: scope.cvVersionId !== null,
       cvVersionId: scope.cvVersionId,
       /** How many open jobs the targets are drawn from. */

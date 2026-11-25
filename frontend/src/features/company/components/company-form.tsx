@@ -8,6 +8,7 @@ import { ScBadge, type ScBadgeKind } from '@/components/sc/badge';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
 import { ScField, ScInput, ScSelect, ScTextarea } from '@/components/sc/field';
+import { toneOf } from '@/utils/tone';
 import { useMyCompany, useUpdateCompany } from '../api/company-api';
 import { SIZE_RANGES, type Company, type CompanyInput, type CompanyVerification } from '../types';
 
@@ -61,7 +62,8 @@ function CompanyEditor({ company }: { company: Company }) {
   }
 
   return (
-    <ScCard className="max-w-3xl p-5 sm:p-6">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+    <ScCard className="p-5 sm:p-6">
       <form onSubmit={onSubmit} noValidate className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-[18px] font-bold text-sc-primary">Hồ sơ công ty</h2>
@@ -110,6 +112,33 @@ function CompanyEditor({ company }: { company: Company }) {
           {update.isPending ? 'Đang lưu…' : 'Lưu thông tin'}
         </ScButton>
       </form>
+    </ScCard>
+    <CompanyPreview values={values} />
+    </div>
+  );
+}
+
+/** Live preview of how students see the company on job pages, updated as HR types (nothing is saved here). */
+function CompanyPreview({ values }: { values: Required<CompanyInput> }) {
+  const name = values.name.trim() || 'Tên công ty';
+  const abbr = name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  return (
+    <ScCard className="sticky top-28 overflow-hidden">
+      <div className="h-16 bg-gradient-to-r from-sc-primary via-sc-bar to-sc-primary" />
+      <div className="-mt-8 px-5 pb-5">
+        <span className={`flex h-16 w-16 items-center justify-center rounded-2xl border-4 border-white text-[18px] font-bold shadow-subtle ${toneOf(name)}`}>{abbr}</span>
+        <p className="mt-3 text-[18px] font-bold text-sc-title">{name}</p>
+        <div className="mt-2 flex flex-wrap gap-1.5 text-[12px]">
+          {values.industry && <span className="rounded-full bg-sc-info-bg px-2.5 py-0.5 text-sc-title">{values.industry}</span>}
+          {values.sizeRange && <span className="rounded-full bg-sc-surface px-2.5 py-0.5 text-sc-primary">{values.sizeRange} nhân sự</span>}
+          {values.location && <span className="rounded-full bg-sc-success-bg px-2.5 py-0.5 text-sc-success-text">{values.location}</span>}
+        </div>
+        {values.website && <p className="mt-3 truncate text-[13px] font-semibold text-sc-primary">{values.website}</p>}
+        <p className="mt-3 line-clamp-6 whitespace-pre-line text-[13px] leading-relaxed text-sc-muted">
+          {values.description.trim() || 'Thêm vài câu giới thiệu: sinh viên đọc phần này trước khi ứng tuyển.'}
+        </p>
+        <p className="mt-4 border-t border-sc-line pt-3 text-[11px] text-sc-muted">Xem trước — sinh viên thấy thông tin này ở trang chi tiết việc làm.</p>
+      </div>
     </ScCard>
   );
 }

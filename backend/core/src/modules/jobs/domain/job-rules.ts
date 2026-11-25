@@ -12,6 +12,10 @@ export interface JobContent {
 }
 
 /** Changes whenever JD text or skills change -> invalidates cached OKF results (Design §3.4). */
+/** Job levels (job_postings.job_type, migration 0022). */
+export const JOB_TYPES = ['INTERNSHIP', 'FRESHER', 'PART_TIME', 'JUNIOR', 'MIDDLE', 'SENIOR'] as const;
+export type JobType = (typeof JOB_TYPES)[number];
+
 export function contentHash(job: JobContent): string {
   const skills = [...job.skills].sort((a, b) => a.skillId - b.skillId).map((s) => `${s.skillId}:${s.requirement}`);
   return createHash('sha256')

@@ -68,3 +68,14 @@ export function useAiLogs() {
     },
   });
 }
+
+/** Item of GET /admin/queues: messages waiting and dead-lettered (null = queue not created yet). */
+export interface QueueDepth { queue: string; ready: number | null; dead: number | null }
+
+export function useQueueDepths() {
+  return useQuery({
+    queryKey: ['admin', 'queues'] as const,
+    queryFn: () => apiClient<QueueDepth[]>('/admin/queues'),
+    refetchInterval: 30_000,
+  });
+}

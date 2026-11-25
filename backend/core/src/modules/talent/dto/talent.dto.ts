@@ -12,6 +12,10 @@ export class DiscoverableDto {
   @IsBoolean() discoverable: boolean;
 }
 
+export class PublicProfileDto {
+  @IsBoolean() enabled: boolean;
+}
+
 export class AnalyzeJobDto {
   @IsString() @MaxLength(200) title: string;
   @IsString() @MaxLength(20000) description: string;

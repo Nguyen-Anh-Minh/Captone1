@@ -19,8 +19,9 @@ export type HighlightsStatus = 'READY' | 'PENDING' | 'FAILED' | 'SKIPPED';
 export function useCvHighlights(cvVersionId: string | null) {
   return useQuery({
     queryKey: profileKeys.highlights(cvVersionId),
-    queryFn: () => apiClient<{ cvVersionId: string | null; status: HighlightsStatus | null; highlights: CvHighlights | null }>(
-      '/students/me/cv-highlights'),
+    // otherSkills (ADR-0008): skills the CV lists that the dictionary does not know, as written; not used for matching.
+    queryFn: () => apiClient<{ cvVersionId: string | null; status: HighlightsStatus | null; highlights: CvHighlights | null;
+      otherSkills?: string[] }>('/students/me/cv-highlights'),
     enabled: cvVersionId !== null,
     staleTime: Infinity,
     retry: false,

@@ -58,7 +58,7 @@ export function ScMatchBadge({ score, suffix = 'Match', className }: { score: nu
 }
 
 /** Trạng thái đơn ứng tuyển / ứng viên → kind badge tương ứng. */
-export type ApplicationStatus = 'SUBMITTED' | 'UNDER_REVIEW' | 'INTERVIEW' | 'ACCEPTED' | 'REJECTED';
+export type ApplicationStatus = 'SUBMITTED' | 'UNDER_REVIEW' | 'INTERVIEW' | 'ACCEPTED' | 'REJECTED' | 'WITHDRAWN';
 
 export const APPLICATION_STATUS_LABEL: Record<ApplicationStatus, string> = {
   SUBMITTED: 'Đã nộp',
@@ -66,11 +66,12 @@ export const APPLICATION_STATUS_LABEL: Record<ApplicationStatus, string> = {
   INTERVIEW: 'Mời phỏng vấn',
   ACCEPTED: 'Đã nhận',
   REJECTED: 'Từ chối',
+  WITHDRAWN: 'Đã rút',
 };
 
 export function ScStatusBadge({ status }: { status: ApplicationStatus }) {
   const kind: ScBadgeKind =
-    status === 'ACCEPTED' || status === 'INTERVIEW' ? 'success' : status === 'REJECTED' ? 'error' : 'info';
+    status === 'ACCEPTED' || status === 'INTERVIEW' ? 'success' : status === 'REJECTED' ? 'error' : status === 'WITHDRAWN' ? 'neutral' : 'info';
   return (
     <ScBadge kind={kind} icon={null}>
       {APPLICATION_STATUS_LABEL[status]}
