@@ -26,7 +26,9 @@ services:
 
   rabbitmq:
     image: rabbitmq:3.13-management-alpine
+    hostname: rabbitmq
     ports: ["5672:5672", "15672:15672"]
+    volumes: [rabbitmqdata:/var/lib/rabbitmq]
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
@@ -76,6 +78,7 @@ services:
       RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672/"
       REDIS_URL: "redis://redis:6379/0"
       S3_ENDPOINT: "http://minio:9000"
+      OLLAMA_BASE_URL: "http://host.docker.internal:11434"
     expose: ["8000"]
     depends_on:
       mysql: { condition: service_healthy }
@@ -92,3 +95,4 @@ services:
 volumes:
   mysqldata:
   miniodata:
+  rabbitmqdata:
