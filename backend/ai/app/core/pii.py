@@ -171,7 +171,8 @@ def _replace_phrase(text: str, phrase: str, token: str, keep_if: Callable[[str],
         for f in fold(ch):
             folded.append(f)
             owner.append(i)
-    pattern = re.compile(rf"(?<!\w){r'\s+'.join(re.escape(w) for w in words)}(?!\w)")
+    body = r"\s+".join(re.escape(w) for w in words)  # built outside the f-string: Python 3.11 forbids "\" there
+    pattern = re.compile(rf"(?<!\w){body}(?!\w)")
     spans = []
     for m in pattern.finditer("".join(folded)):
         start, end = owner[m.start()], owner[m.end() - 1] + 1
