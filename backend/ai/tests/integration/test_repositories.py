@@ -107,7 +107,9 @@ def test_job_reads_only_published():
     async def test(ids):
         job = await job_repository.published(ids["job"])
         assert job["content_hash"] == "h" * 64
-        assert await job_repository.skills(ids["job"]) == [{"name": "Python", "requirement": "REQUIRED"}]
+        # v_ai_job_requirements (0018) also returns min_level (job_skills.min_proficiency, read by OKF); the
+        # fixture sets none, so it is NULL.
+        assert await job_repository.skills(ids["job"]) == [{"name": "Python", "requirement": "REQUIRED", "min_level": None}]
         await execute("UPDATE job_postings SET status = 'CLOSED' WHERE id = %s", ids["job"])
         assert await job_repository.published(ids["job"]) is None
 

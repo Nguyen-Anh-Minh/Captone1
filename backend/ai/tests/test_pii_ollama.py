@@ -318,7 +318,8 @@ def test_long_text_is_split_so_a_name_at_the_start_reaches_the_model(monkeypatch
         seen.append(text)
         return {"names": ["Kim Ngan Ha"] if "Kim Ngan Ha" in text else [], "addresses": []}
     monkeypatch.setattr(pii, "_ollama_find", fake)
-    text = "Kim Ngan Ha\n" + "Java Spring Boot MySQL project line.\n" * 400
+    # distinct lines: identical consecutive lines would be compacted before chunking
+    text = "Kim Ngan Ha\n" + "".join(f"Java Spring Boot MySQL project line {i}.\n" for i in range(400))
     out = _mask(text)
     assert len(seen) > 1 and all(len(c) <= pii.settings.ollama_chunk_chars for c in seen)
     assert out.startswith("[NAME]\n")
@@ -440,3 +441,114 @@ def test_place_and_organisation_exceptions_are_per_occurrence(monkeypatch, text,
 def test_organisation_exception_stops_at_connectives(monkeypatch, text, proposal, expected):
     _ollama_returns(monkeypatch, {"names": [proposal], "addresses": []})
     assert _mask(text) == expected
+
+
+# --- Model input compaction (only consecutive, identical, non-sensitive lines) ---
+
+def test_consecutive_identical_plain_lines_are_sent_once():
+    text = "Dự án\n" + "Java, Spring Boot và MySQL.\n" * 50 + "Kết thúc"
+    assert pii._compact_for_model(text) == "Dự án\nJava, Spring Boot và MySQL.\nKết thúc"
+
+
+@pytest.mark.parametrize("line", [
+    "Người hướng dẫn: Lê Quý Đôn",         # person label
+    "Mentor Võ Thành Đạt hỗ trợ dự án",     # family-name match
+    "Địa chỉ nhà riêng gần chợ Cồn",        # personal address label
+    "KINH NGHIỆM LÀM VIỆC",                 # heading
+    "Kỹ năng:",                             # section label
+    "Liên hệ [EMAIL]",                      # masking token
+])
+def test_sensitive_or_structural_lines_are_never_compacted(line):
+    text = f"{line}\n{line}\n{line}"
+    assert pii._compact_for_model(text) == text
+
+
+def test_repeated_lines_with_other_lines_between_are_kept():
+    text = "Java\nPython\nJava\nPython"
+    assert pii._compact_for_model(text) == text
+
+
+def test_same_name_in_different_contexts_reaches_the_model_and_is_judged_per_occurrence(monkeypatch):
+    seen: list[str] = []
+
+    async def fake(text: str) -> dict:
+        seen.append(text)
+        return {"names": ["Lê Quý Đôn"], "addresses": []}
+    monkeypatch.setattr(pii, "_ollama_find", fake)
+    # no ":" after the label, so main's regex layer leaves the name for the model layer to judge
+    text = ("Học tại THPT Lê Quý Đôn.\n" * 3 + "Báo cáo với người hướng dẫn Lê Quý Đôn.\n" * 2
+            + "Học tại THPT Lê Quý Đôn.\n")
+    out = _mask(text)
+    assert "người hướng dẫn Lê Quý Đôn." in "".join(seen)  # the person context is not compacted away
+    assert out.count("THPT Lê Quý Đôn") == 4                  # every school occurrence kept
+    assert out.count("người hướng dẫn [NAME].") == 2         # every person occurrence masked
+
+
+def test_masking_runs_on_the_whole_text_not_on_the_compacted_copy(monkeypatch):
+    _ollama_returns(monkeypatch, {"names": ["Đinh Thị Thu"], "addresses": []})
+    text = "Java, SQL.\n" * 20 + "Báo cáo cùng Đinh Thị Thu.\n" + "Java, SQL.\n" * 20
+    out = _mask(text)
+    assert out.count("Java, SQL.") == 40 and "Đinh Thị Thu" not in out
+
+
+# --- Output cap and truncated answers ---
+
+def test_truncated_answer_is_retried_on_two_halves(monkeypatch):
+    calls: list[str] = []
+
+    async def fake(text: str) -> dict:
+        calls.append(text)
+        if len(calls) == 1:
+            raise pii.OllamaAnswerTruncated("cut")
+        return {"names": ["Hồ Văn Tư"] if "Hồ Văn Tư" in text else [], "addresses": []}
+    monkeypatch.setattr(pii, "_ollama_find", fake)
+    out = _mask("Kỹ năng Java\nBáo cáo cho Hồ Văn Tư\nSQL\nDocker")
+    assert len(calls) == 3 and "Hồ Văn Tư" not in out
+
+
+def test_still_truncated_after_one_split_fails_closed_and_gemini_is_not_called(monkeypatch):
+    async def fake(text: str) -> dict:
+        raise pii.OllamaAnswerTruncated("cut")
+    monkeypatch.setattr(pii, "_ollama_find", fake)
+    provider = FakeProvider()
+    with pytest.raises(PiiMaskingUnavailable):
+        asyncio.run(LlmGateway(provider, LogSpy()).complete(CV_EXTRACTION, {"cv_text": "Java\nSQL\nDocker\nGit"},
+                                                            CvExtraction, request_type="CV_EXTRACT"))
+    assert provider.prompts == []
+
+
+def test_real_client_reports_an_answer_cut_at_the_output_limit(monkeypatch):
+    _use_transport(monkeypatch, lambda request: httpx.Response(
+        200, json={"response": '{"names": ["Người", "Người"', "done_reason": "length"}))
+    with pytest.raises(pii.OllamaAnswerTruncated):
+        asyncio.run(_REAL_FIND("text"))
+
+
+def test_real_client_sends_output_cap_and_keep_alive(monkeypatch):
+    sent: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={"response": '{"names": [], "addresses": []}', "done_reason": "stop"})
+    _use_transport(monkeypatch, handler)
+    asyncio.run(_REAL_FIND("text"))
+    assert sent[0]["options"]["num_predict"] == pii.settings.ollama_max_output_tokens
+    assert sent[0]["keep_alive"] == pii.settings.ollama_keep_alive
+
+
+def test_requests_to_ollama_are_limited_to_the_configured_concurrency(monkeypatch):
+    running, peak = 0, 0
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal running, peak
+        running += 1
+        peak = max(peak, running)
+        await asyncio.sleep(0.02)
+        running -= 1
+        return httpx.Response(200, json={"response": '{"names": [], "addresses": []}', "done_reason": "stop"})
+    _use_transport(monkeypatch, handler)
+
+    async def many():
+        await asyncio.gather(*(_REAL_FIND(f"text {i}") for i in range(5)))
+    asyncio.run(many())
+    assert peak == pii.settings.ollama_concurrency == 1

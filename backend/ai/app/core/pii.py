@@ -7,11 +7,13 @@ If the Ollama layer fails, the LLM call is stopped instead of sending text maske
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import logging
 import re
 import unicodedata
+import weakref
 from collections import OrderedDict
 from typing import Callable
 
@@ -121,24 +123,49 @@ async def _ollama_find(text: str) -> object:
     """Asks the local Ollama model for the names and addresses in `text` (parsed JSON, not yet checked).
     Raises PiiMaskingUnavailable on any HTTP, timeout, connection or JSON failure."""
     try:
-        async with httpx.AsyncClient(timeout=settings.ollama_timeout) as client:
-            response = await client.post(
-                f"{settings.ollama_base_url}/api/generate",
-                json={
-                    "model": settings.ollama_model,
-                    "prompt": _OLLAMA_PROMPT.format(text=text),
-                    "stream": False,
-                    "format": "json",
-                    "options": {"temperature": 0, "num_ctx": 8192},
-                },
-            )
-            response.raise_for_status()
-            return json.loads(response.json()["response"])
+        async with _ollama_slot():
+            async with httpx.AsyncClient(timeout=settings.ollama_timeout) as client:
+                response = await client.post(
+                    f"{settings.ollama_base_url}/api/generate",
+                    json={
+                        "model": settings.ollama_model,
+                        "prompt": _OLLAMA_PROMPT.format(text=text),
+                        "stream": False,
+                        "format": "json",
+                        "keep_alive": settings.ollama_keep_alive,  # no reload (seconds on CPU) between CVs
+                        # A small model can loop on repetitive text ("Người", "Người", ...): the cap bounds the time.
+                        "options": {"temperature": 0, "num_ctx": 8192, "num_predict": settings.ollama_max_output_tokens},
+                    },
+                )
+                response.raise_for_status()
+                body = response.json()
+        truncated = body.get("done_reason") == "length"
+        answer = None if truncated else json.loads(body["response"])
     except Exception as exc:  # never log the text or the model answer: both may contain personal data
         log.error("Ollama PII detection failed: %s", type(exc).__name__)
         raise PiiMaskingUnavailable(
             "Không che được thông tin cá nhân (Ollama không phản hồi); dừng để không gửi dữ liệu gốc ra ngoài."
         ) from exc
+    if truncated:
+        log.warning("Ollama PII answer hit the output limit")
+        raise OllamaAnswerTruncated("Ollama answer cut at the output limit; it cannot be trusted as complete.")
+    return answer
+
+
+class OllamaAnswerTruncated(PiiMaskingUnavailable):
+    """The model reached the output-token limit: its list may be incomplete, so it is never used as is."""
+
+
+_slots: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore]" = weakref.WeakKeyDictionary()
+
+
+def _ollama_slot() -> asyncio.Semaphore:
+    """At most OLLAMA_CONCURRENCY requests at once: parallel requests on a CPU only make every one of them slower
+    and push them past the timeout. One semaphore per event loop (asyncio primitives are bound to their loop)."""
+    loop = asyncio.get_running_loop()
+    if loop not in _slots:
+        _slots[loop] = asyncio.Semaphore(settings.ollama_concurrency)
+    return _slots[loop]
 
 
 _FOUND_KEYS = ("names", "addresses")
@@ -191,6 +218,8 @@ def _replace_phrase(text: str, phrase: str, token: str, keep_if: Callable[[str],
 _HEADINGS = sorted((tuple(h.split()) for h in (
     "ho va ten", "ho ten", "ten", "ho so nang luc", "ho so", "pham vi cong viec", "pham vi", "ly lich",
     "thong tin ca nhan", "thong tin", "ca nhan", "full name", "name", "curriculum vitae",
+    # role labels the model copies from the prompt ("Người hướng dẫn Lê Quý Đôn" must keep its label)
+    "nguoi huong dan", "nguoi tham chieu", "nguoi ung vien", "ung vien", "nguoi dong nghiep", "dong nghiep",
 )), key=len, reverse=True)
 
 
@@ -441,13 +470,23 @@ def _chunks(text: str) -> list[str]:
     return pieces
 
 
-async def _found_in_chunk(chunk: str) -> dict[str, list[str]]:
+async def _found_in_chunk(chunk: str, split_left: int = 1) -> dict[str, list[str]]:
     key = hashlib.sha256(f"{settings.ollama_model}|{chunk}".encode()).hexdigest()
     if key in _cache:
         _cache.move_to_end(key)
         return _cache[key]
     prepared = _caps_to_title(chunk)
-    answer = await _ollama_find(prepared)
+    try:
+        answer = await _ollama_find(prepared)
+    except OllamaAnswerTruncated:
+        lines = chunk.splitlines(keepends=True)
+        if split_left <= 0 or len(lines) < 2:
+            raise
+        # A shorter text usually gets a complete answer; still truncated after one split -> stop (fail closed).
+        half = len(lines) // 2
+        left = await _found_in_chunk("".join(lines[:half]), split_left - 1)
+        right = await _found_in_chunk("".join(lines[half:]), split_left - 1)
+        return {k: [*left[k], *right[k]] for k in _FOUND_KEYS}
     try:
         found = _validated(answer)
     except Exception as exc:
@@ -462,6 +501,33 @@ async def _found_in_chunk(chunk: str) -> dict[str, list[str]]:
     return found
 
 
+_PERSON_LABEL = re.compile(rf"(?i)(?:{_LABELS_PERSON}|{_LABELS_PERSONAL}|ho va ten|ho ten|full name|name)")
+
+
+def _is_sensitive_line(line: str) -> bool:
+    """A line that may hold or announce personal data: a person/personal label, a personal address label, a
+    masking token, a family-name match, or a section heading (kept to preserve the CV structure)."""
+    folded = fold(line)
+    stripped = line.strip()
+    return bool(
+        _PERSON_LABEL.search(line) or _PERSON_LABEL.search(folded) or _PERSONAL_ADDRESS.search(folded)
+        or "[" in line or _surname_names(_caps_to_title(line))
+        or stripped.isupper() or stripped.endswith(":")
+    )
+
+
+def _compact_for_model(text: str) -> str:
+    """The text the model reads: runs of identical, consecutive, non-sensitive lines are sent once (repetitive
+    input makes the small model loop until the timeout). Nothing else changes: lines that differ, lines repeated
+    with other lines between them, headings and lines with personal labels or names keep their place and order."""
+    out: list[str] = []
+    for line in text.split("\n"):
+        if out and line == out[-1] and line.strip() and not _is_sensitive_line(line):
+            continue
+        out.append(line)
+    return "\n".join(out)
+
+
 async def mask_pii_for_llm(text: str, full_name: str | None = None) -> str:
     """Masking for text about to leave the service to an external LLM: the regex layer (`mask_pii`), then the
     local Ollama layer when enabled (plus a family-name rule for what the model misses). Raises
@@ -473,7 +539,8 @@ async def mask_pii_for_llm(text: str, full_name: str | None = None) -> str:
         return masked
     names: list[str] = []
     addresses: list[str] = []
-    for chunk in _chunks(masked):
+    # Masking below always runs on the whole text; only the copy read by the model is compacted.
+    for chunk in _chunks(_compact_for_model(masked)):
         found = await _found_in_chunk(chunk)
         names += found["names"]
         addresses += found["addresses"]
