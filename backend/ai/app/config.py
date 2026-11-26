@@ -34,6 +34,12 @@ class Settings:
     ollama_timeout: float = float(os.getenv("OLLAMA_TIMEOUT_SECONDS", "60"))
     # Characters per Ollama request: long CVs are split so nothing falls outside the model context (num_ctx 8192).
     ollama_chunk_chars: int = max(500, int(os.getenv("OLLAMA_CHUNK_CHARS", "3000")))
+    # Output cap per request: a normal answer is < 100 tokens; a looping model is stopped instead of timing out.
+    ollama_max_output_tokens: int = max(64, int(os.getenv("OLLAMA_MAX_OUTPUT_TOKENS", "256")))
+    # Requests sent to Ollama at the same time (CPU inference: more in parallel = each one slower).
+    ollama_concurrency: int = max(1, int(os.getenv("OLLAMA_CONCURRENCY", "1")))
+    # How long Ollama keeps the model in RAM after a request (avoids reloading it for every CV).
+    ollama_keep_alive: str = os.getenv("OLLAMA_KEEP_ALIVE", "30m")
     # Background LLM jobs (CV highlights, question banks, learning plans) handled at the same time.
     llm_background_concurrency: int = max(1, int(os.getenv("LLM_BACKGROUND_CONCURRENCY", "2")))
     # Only the first pages of a PDF are read: a CV is 1-3 pages, anything longer is not worth parsing whole.

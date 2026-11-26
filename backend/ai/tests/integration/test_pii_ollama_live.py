@@ -47,3 +47,12 @@ def test_real_ollama_masks_people_and_keeps_cv_terms(text, personal, useful):
     out = asyncio.run(mask_pii_for_llm(text))
     assert [p for p in personal if fold(p) in fold(out)] == []
     assert [u for u in useful if u not in out] == []
+
+
+def test_real_ollama_long_repetitive_cv_finishes_and_masks():
+    """Regression: 80 identical lines used to make the model loop until the 60 s timeout."""
+    text = ("Dự án: hệ thống quản lý thư viện bằng Java, Spring Boot và MySQL.\n" * 80
+            + "Giảng viên chấm: Bùi Văn Hiếu. Ở 9 Lý Thường Kiệt, quận 1.")
+    out = asyncio.run(mask_pii_for_llm(text))
+    assert "Bùi Văn Hiếu" not in out and "9 Lý Thường Kiệt" not in out
+    assert out.count("Spring Boot") == 80
