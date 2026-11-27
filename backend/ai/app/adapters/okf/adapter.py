@@ -35,18 +35,28 @@ class OkfAdapter:
         return OkfInput(
             relations=[OkfRelation.model_validate(r) for r in relations or []],
             candidate=OkfCandidate(
-                skills=[OkfSkill(name=s["name"], proficiency=s.get("proficiency"), level_source=s.get("level_source"))
+                skills=[OkfSkill(name=s["name"], proficiency=s.get("proficiency"), level_source=s.get("level_source"),
+                                 sector=s.get("sector"), alias=bool(s.get("alias")))
                         for s in cv["skills"]],
                 experience_months=cv.get("experience_months") or 0,
+                experience_state=cv.get("experience_state") or "UNKNOWN",
+                experience_entries=cv.get("experience_entries") or [],
+                cv_readable=cv.get("cv_readable", True),
                 education=cv.get("education") or [],
+                education_text=cv.get("education_text") or "",
+                certification_text=cv.get("certification_text") or "",
                 text=cv.get("text") or "",
             ),
             job=OkfJob(
-                skills=[OkfSkill(name=s["name"], requirement=s["requirement"], min_level=s.get("min_level"))
+                skills=[OkfSkill(name=s["name"], requirement=s["requirement"], min_level=s.get("min_level"),
+                                 sector=s.get("sector"))
                         for s in job["skills"]],
                 experience_months=job.get("experience_months") or 0,
                 field=job.get("field") or "",
+                sector=job.get("sector") or "",
+                title=job.get("title") or "",
                 text=job.get("text") or "",
+                qualifications=job.get("qualifications"),
             ),
         )
 

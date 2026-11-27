@@ -111,6 +111,24 @@ stateDiagram-v2
 - API trả `allowedTransitions` (HR) và `canWithdraw` (student) sinh từ status machine — FE không tự định nghĩa lại.
 - Sang trạng thái cuối (`ACCEPTED | REJECTED | WITHDRAWN`) → huỷ các phỏng vấn `SCHEDULED | RESCHEDULED` của đơn trong cùng transaction.
 
+## 5c. Dashboard & bảng ATS của HR (2026-11-27)
+- Mọi số trên Dashboard tính từ dữ liệu của công ty HR (`companies.findMine`), không tính đơn `WITHDRAWN`; kỳ 7/30/90 ngày, mặc định 30.
+- "Hồ sơ phù hợp" = đơn có `match_score ≥ GOOD_FIT_SCORE` = **70** (`jobs/domain/fit.ts`, trùng ngưỡng xanh `scoreTone`) — **[CẦN XÁC NHẬN]** với OPEN_DECISIONS §1.
+- Phễu: applied = mọi đơn; reviewed/interviewed/hired = đơn đã từng ở bước đó hoặc sau; rejected tách riêng.
+- Bảng ATS/Kanban chỉ dùng 5 trạng thái của §5; chỉ đổi theo `allowedTransitions`; điểm AI không bao giờ tự đổi trạng thái hay tự loại.
+- Xếp hạng AI theo tin: chỉ đơn chưa rút; ứng viên dữ liệu `INSUFFICIENT` tách nhóm riêng, không xếp thứ hạng.
+- Nháp tin tuyển dụng hiện chỉ lưu trên trình duyệt (chưa có trạng thái `DRAFT` qua API).
+
+## 5d. Tri thức đa ngành (2026-11-27, `docs/UNIVERSAL_CAREER_TAXONOMY.md`)
+- Ngành là dữ liệu (`industries`); Admin thêm/tắt ngành, không sửa code. Danh sách trong code chỉ là dự phòng khi chưa đọc được bảng.
+- Tên gọi khác = **cùng một kỹ năng**. Hai thuật ngữ cùng lĩnh vực nhưng khác nghĩa phải là quan hệ (IMPLIES/SIMILAR), không phải tên gọi khác.
+- Quan hệ và cây chuyên môn không bao giờ làm một kỹ năng "phù hợp". PREREQUISITE chỉ dùng cho lộ trình. Cùng lĩnh vực chỉ dùng để mở rộng tìm kiếm.
+- Kỹ năng dùng chung (`sector` NULL) không xếp một người vào nghề khác.
+- Thuật ngữ chưa biết → đề xuất cho Admin. Không tự tạo kỹ năng hay quan hệ.
+- Ngành có `requires_content_review` (mặc định Y tế - Dược, Luật - Pháp lý, Kế toán - Tài chính): bộ câu hỏi AI sinh lưu DRAFT, không phục vụ trước khi Admin duyệt. Kết quả trắc nghiệm không phải chứng chỉ nghề nghiệp.
+- Giao diện (sinh viên và HR): một điểm + 3 nhóm kỹ năng màu; không hiện level 1–5, khoảng điểm, độ bao phủ (`UI_UX_DESIGN_SYSTEM.md` §8). Engine vẫn tính như cũ.
+- Mọi thay đổi tri thức qua Admin ghi `knowledge_audit_logs`.
+
 ## 5b. Interview (HR-09)
 ```mermaid
 stateDiagram-v2

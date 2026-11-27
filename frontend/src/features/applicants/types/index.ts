@@ -1,3 +1,5 @@
+import type { MatchCriterion, MatchExplanation } from '@/types/match';
+
 /** Shapes of GET /companies/me/jobs/:jobId/applications and PATCH /applications/:id/status (Core applications). */
 
 export type ApplicationStatus = 'SUBMITTED' | 'UNDER_REVIEW' | 'INTERVIEW' | 'ACCEPTED' | 'REJECTED' | 'WITHDRAWN';
@@ -87,3 +89,62 @@ export interface ChangeStatusInput {
 
 /** ChangeStatusDto: note @MaxLength(500). */
 export const MAX_NOTE_LENGTH = 500;
+
+/** GET /companies/me/applications — every applicant of the company (ATS board / table). */
+export interface HrApplication {
+  id: string;
+  status: Exclude<ApplicationStatus, 'WITHDRAWN'>;
+  matchScore: number | null;
+  appliedAt: string;
+  updatedAt: string;
+  studentId: string;
+  fullName: string | null;
+  email: string | null;
+  jobId: string;
+  jobTitle: string;
+  jobField: string;
+  allowedTransitions: HrTargetStatus[];
+  scoreLabel: string;
+}
+
+export interface HrApplicationQuery {
+  jobId?: string;
+  status?: Exclude<ApplicationStatus, 'WITHDRAWN'>;
+  q?: string;
+  sort?: ApplicantSort;
+  page?: number;
+  size?: number;
+}
+
+export interface Paged<T> { items: T[]; total: number; page: number; size: number }
+
+/** GET /companies/me/jobs/:id/ranking — applicants ranked by OKF with the match explanation (decision support). */
+export interface RankedApplicant extends MatchExplanation {
+  applicationId: string;
+  status: ApplicationStatus;
+  appliedAt: string;
+  allowedTransitions: HrTargetStatus[];
+  fullName: string | null;
+  email: string | null;
+  score: number;
+  confidence: number | null;
+  matchedSkills: string[];
+  missingSkills: string[];
+  criteria: MatchCriterion[];
+  limitations: string[];
+  okfVersion: string;
+}
+
+export interface ApplicantRanking {
+  jobId: string;
+  items: RankedApplicant[];
+  insufficientData: RankedApplicant[];
+  unscored: { applicationId: string; status: ApplicationStatus; appliedAt: string; fullName: string | null; email: string | null }[];
+  label: string;
+}
+
+/** GET /companies/me/interviews — interview entity with its application and job (InterviewsService.listForCompany). */
+export interface CompanyInterview extends Interview {
+  candidateName: string | null;
+  application: { id: string; status: ApplicationStatus; jobId: string; job: { id: string; title: string } };
+}

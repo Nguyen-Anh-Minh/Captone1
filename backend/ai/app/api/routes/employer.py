@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 from ...adapters.llm_gateway import JD_ANALYSIS, LlmDisabled, build_gateway, describe_failure
 from ...schemas.jd_analysis import JdAnalysis, JdAnalysisRequest
-from ...repositories import cv_repository, job_repository, ontology_repository
+from ...repositories import cv_repository, job_repository, ontology_repository, taxonomy_repository
 from ...services import adjacent
 from ...services.matching import MatchingService
 from ...services.skill_normalizer import skill_dictionary
@@ -44,14 +44,54 @@ async def talent(req: TalentRequest):
             continue
         if res.get("status") != "SUCCESS":
             continue
-        ranked.append({
-            "ref": c.ref, "displayScore": res.get("displayScore"), "okfScore": res.get("okfScore"),
-            "confidence": res.get("confidence"), "matchedSkills": res.get("matchedSkills", []),
-            "missingSkills": res.get("missingSkills", []), "factors": res.get("factors", []),
-            "okfVersion": res.get("okfVersion"),
-        })
-    ranked.sort(key=lambda r: (-(r["okfScore"] or 0), -(r["confidence"] or 0), r["ref"]))
-    return {"jobId": req.jobId, "results": ranked}
+        ranked.append({"ref": c.ref, **_summary(res), "factors": res.get("factors", []),
+                       "criteria": res.get("criteria", []), "limitations": res.get("limitations", [])})
+    # Candidates whose CV gives too little evidence are listed apart and never ranked by score (nor dropped):
+    # a reading gap must not push a candidate down a list or out of it.
+    unranked = sorted((r for r in ranked if r["dataSufficiency"] == "INSUFFICIENT"), key=lambda r: r["ref"])
+    ranked = [r for r in ranked if r["dataSufficiency"] != "INSUFFICIENT"]
+    ranked.sort(key=lambda r: (-(r["okfScore"] or 0), -(r["evidenceCoverage"] or 0), r["ref"]))
+    return {"jobId": req.jobId, "results": ranked, "insufficientData": unranked}
+
+
+class KeywordSearchRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=120)
+    candidates: list[TalentCandidate] = Field(max_length=MAX_CANDIDATES)
+
+
+@router.post("/talent/search")
+async def talent_keyword_search(req: KeywordSearchRequest):
+    """HR keyword search across industries (MASTER PROMPT ADDENDUM §10): candidates grouped DIRECT / RELATED /
+    TRANSFERABLE / INSUFFICIENT through the career taxonomy and ontology. A group is not a verdict on any job."""
+    idx = await taxonomy_repository.index()
+    exp = idx.expand(req.query)
+    groups: dict[str, list[dict]] = {g: [] for g in ("DIRECT", "RELATED", "TRANSFERABLE", "INSUFFICIENT")}
+    recognised = bool(exp["skills"] or exp["nodes"])
+    for c in req.candidates if recognised else []:
+        try:
+            status, skill_ids = await taxonomy_repository.candidate_skills(c.cvVersionId)
+        except Exception as exc:  # one broken CV must not hide everyone else
+            log.warning("talent search: one candidate skipped (%s)", type(exc).__name__)
+            continue
+        hit = idx.classify(exp, skill_ids if status == "PARSED" else None)
+        if hit:
+            group, detail = hit
+            groups[group].append({"ref": c.ref, **detail})
+    for g in ("DIRECT", "RELATED", "TRANSFERABLE"):
+        groups[g].sort(key=lambda r: (-len(r["matched"]), -len(r["related"]), -len(r["transferable"]), r["ref"]))
+    return {"query": req.query, "recognised": recognised, "resolved": {"skills": exp["skills"], "nodes": exp["nodes"]},
+            "groups": groups}
+
+
+def _summary(res: dict) -> dict:
+    """The fields of one match both the student list and HR ranking show (same MatchingService result)."""
+    keys = ("displayScore", "okfScore", "confidence", "matchedSkills", "missingSkills", "okfVersion", "overallScore",
+            "scoreRange", "observedScore", "evidenceCoverage", "dataSufficiency", "eligibilityStatus",
+            "eligibilityReasons", "partialSkills", "unverifiedSkills", "jobVersion", "calculatedAt")
+    out = {k: res.get(k) for k in keys}
+    out["matchedSkills"] = out["matchedSkills"] or []
+    out["missingSkills"] = out["missingSkills"] or []
+    return out
 
 
 class RecommendRequest(BaseModel):
@@ -78,14 +118,14 @@ async def recommend(req: RecommendRequest):
             continue
         if res.get("status") != "SUCCESS":
             continue
-        ranked.append({
-            "jobId": job_id, "displayScore": res.get("displayScore"), "okfScore": res.get("okfScore"),
-            "confidence": res.get("confidence"), "matchedSkills": res.get("matchedSkills", []),
-            "missingSkills": res.get("missingSkills", []), "okfVersion": res.get("okfVersion"),
-        })
-    ranked.sort(key=lambda r: (-(r["okfScore"] or 0), -(r["confidence"] or 0), r["jobId"]))
-    return {"cvVersionId": req.cvVersionId, "results": ranked[: req.limit],
-            "adjacent": await _adjacent(req.cvVersionId, ranked[req.limit:])}
+        ranked.append({"jobId": job_id, **_summary(res)})
+    ranked.sort(key=lambda r: (-(r["okfScore"] or 0), -(r["evidenceCoverage"] or 0), r["jobId"]))
+    # "Việc phù hợp" lists current fits only: a job whose hard requirements are known not to be met, or with no
+    # evidenced overlap at all, is never used to fill the list; it can still appear under "cần học thêm".
+    fits = [r for r in ranked if r["eligibilityStatus"] != "REQUIREMENTS_NOT_MET" and r["matchedSkills"]]
+    rest = [r for r in ranked if r not in fits[: req.limit]]
+    return {"cvVersionId": req.cvVersionId, "results": fits[: req.limit],
+            "adjacent": await _adjacent(req.cvVersionId, rest)}
 
 
 async def _adjacent(cv_version_id: str, rest: list[dict]) -> list[dict]:

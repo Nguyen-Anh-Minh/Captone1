@@ -8,8 +8,24 @@ from .database import fetch, fetchrow
 
 async def published(job_id: str) -> dict[str, Any] | None:
     return await fetchrow(
-        "SELECT id, field, description, requirements, experience_months, content_hash FROM v_ai_open_jobs "
-        "WHERE id = %s", job_id)
+        "SELECT id, title, field, sector, description, requirements, experience_months, content_hash "
+        "FROM v_ai_open_jobs WHERE id = %s", job_id)
+
+
+_NO_SUCH_TABLE = 1146
+
+
+async def qualifications(job_id: str) -> list[dict[str, Any]] | None:
+    """Structured degree / major / certification / licence requirements (migration 0030).
+    None = the read contract is not there yet (Core not migrated): matching then reports that limitation instead of
+    treating the job as having no such requirement."""
+    try:
+        return await fetch(
+            "SELECT kind, name, requirement FROM v_ai_job_qualifications WHERE job_id = %s ORDER BY kind, name", job_id)
+    except Exception as exc:
+        if getattr(exc, "args", (None,))[0] == _NO_SUCH_TABLE:
+            return None
+        raise
 
 
 async def open_job_ids(limit: int, sectors: list[str] | None = None) -> list[str]:
@@ -27,5 +43,8 @@ async def open_job_ids(limit: int, sectors: list[str] | None = None) -> list[str
 
 
 async def skills(job_id: str) -> list[dict[str, Any]]:
+    """Job skills with the skill's sector (NULL = cross-sector skill such as Teamwork), read through the 0018/0028
+    read-contract views only."""
     return await fetch(
-        "SELECT skill_name AS name, requirement, min_level FROM v_ai_job_requirements WHERE job_id = %s", job_id)
+        "SELECT r.skill_name AS name, r.requirement, r.min_level, s.sector FROM v_ai_job_requirements r "
+        "LEFT JOIN v_ai_skills s ON s.canonical_name = r.skill_name WHERE r.job_id = %s", job_id)

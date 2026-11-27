@@ -4,11 +4,13 @@ import { DataSource, In, Repository } from 'typeorm';
 import { enqueueEvent } from '../../infrastructure/messaging/outbox';
 import { CompaniesService } from '../companies/companies.service';
 import { contentHash, isJobOpen, isSalaryRangeValid, needsUpdateEvent } from './domain/job-rules';
+import { GOOD_FIT_SCORE } from './domain/fit';
 import { pickSectors, SECTORS, StudentSectors } from './domain/sectors';
 import { JobQuery } from './dto/job-query.dto';
 import { JobDto } from './dto/job.dto';
 import { Bookmark } from './entities/bookmark.entity';
-import { JobPosting, JobSkill } from './entities/job-posting.entity';
+import { JobPosting, JobQualification, JobSkill } from './entities/job-posting.entity';
+import { normalizeQualifications, type QualificationInput } from './domain/qualifications';
 
 /** SQL predicate of isJobOpen() for query builders aliased `j` (BUSINESS_RULES §9). */
 const OPEN_JOB_SQL = `(j.status = 'PUBLISHED' AND (j.expires_at IS NULL OR j.expires_at > UTC_TIMESTAMP(3)))`;
@@ -23,7 +25,7 @@ export interface HomeSummary {
   sectors: { sector: string; jobCount: number }[];
   topCompanies: TopCompany[];
 }
-export interface ApplicationCounts { applicationCount: number; newApplicationCount: number; }
+export interface ApplicationCounts { applicationCount: number; newApplicationCount: number; goodFitCount: number }
 
 export interface JobSkillRequirement {
   jobId: string;
@@ -86,9 +88,10 @@ export class JobsService {
          FROM (SELECT ${JOB_SECTOR_SQL} AS sector FROM job_postings j WHERE ${OPEN_JOB_SQL}) x
         GROUP BY x.sector`);
     const counts = new Map(bySector.map((r) => [r.sector, Number(r.jobCount)]));
-    const sectors = [...new Set<string>([...SECTORS, ...counts.keys()])]
+    const industries = await this.industryNames();
+    const sectors = [...new Set<string>([...industries, ...counts.keys()])]
       .map((sector) => ({ sector, jobCount: counts.get(sector) ?? 0 }))
-      .filter((r) => r.jobCount > 0 || (SECTORS as readonly string[]).includes(r.sector))
+      .filter((r) => r.jobCount > 0 || industries.includes(r.sector))
       .sort((a, b) => b.jobCount - a.jobCount || a.sector.localeCompare(b.sector));
     return {
       totalJobs: fields.reduce((sum, f) => sum + f.jobCount, 0),
@@ -99,7 +102,9 @@ export class JobsService {
   }
 
   async detail(id: string) {
-    const job = await this.jobs.findOne({ where: { id }, relations: { company: true, skills: { skill: true } } });
+    const job = await this.jobs.findOne({
+      where: { id }, relations: { company: true, skills: { skill: true }, qualifications: true },
+    });
     if (!job || !isJobOpen(job)) throw new NotFoundException();
     return job;
   }
@@ -107,19 +112,24 @@ export class JobsService {
   /** Employer "Tuyển dụng" list: own jobs with applicant counts (withdrawn excluded; "new" = SUBMITTED). */
   async myJobs(userId: string) {
     const company = await this.companies.findMine(userId);
-    const jobs = await this.jobs.find({ where: { companyId: company.id }, relations: { skills: { skill: true } }, order: { createdAt: 'DESC' } });
+    const jobs = await this.jobs.find({
+      where: { companyId: company.id }, relations: { skills: { skill: true }, qualifications: true }, order: { createdAt: 'DESC' },
+    });
     const counts = await this.applicationCounts(jobs.map((j) => j.id));
-    return jobs.map((j) => ({ ...j, ...(counts.get(j.id) ?? { applicationCount: 0, newApplicationCount: 0 }) }));
+    return jobs.map((j) => ({ ...j, ...(counts.get(j.id) ?? { applicationCount: 0, newApplicationCount: 0, goodFitCount: 0 }) }));
   }
 
   /** HR-03: new postings wait for Admin moderation (AD-04). */
   async create(userId: string, dto: JobDto) {
     const company = await this.companies.findMine(userId);
     this.checkSalary(dto);
-    const { skills, ...fields } = dto;
+    const qualifications = this.checkQualifications(dto.qualifications ?? []);
+    const { skills, qualifications: _sent, ...fields } = dto;
     return this.jobs.save(this.jobs.create({
-      ...fields, companyId: company.id, isRemote: dto.isRemote ?? false, status: 'PENDING', contentHash: contentHash(dto),
+      ...fields, companyId: company.id, isRemote: dto.isRemote ?? false, status: 'PENDING',
+      contentHash: contentHash({ ...dto, qualifications }),
       skills: skills.map((s) => ({ skillId: s.skillId, requirement: s.requirement, minProficiency: s.minProficiency ?? null })),
+      qualifications,
     }));
   }
 
@@ -127,15 +137,27 @@ export class JobsService {
   async update(userId: string, id: string, dto: JobDto) {
     const job = await this.findOwned(userId, id);
     this.checkSalary(dto);
-    const hash = contentHash(dto);
-    const { skills, ...fields } = dto;
+    // Not sent (older form / client): keep the current qualifications. [] clears them. A list replaces them.
+    const keep = dto.qualifications === undefined;
+    const qualifications: QualificationInput[] = keep
+      ? (await this.ds.getRepository(JobQualification).findBy({ jobId: id }))
+        .map((q) => ({ kind: q.kind, name: q.name, requirement: q.requirement }))
+      : this.checkQualifications(dto.qualifications ?? []);
+    const hash = contentHash({ ...dto, qualifications });
+    const { skills, qualifications: _sent, ...fields } = dto;
     await this.ds.transaction(async (em) => {
       await em.getRepository(JobPosting).update(id, { ...fields, contentHash: hash });
       await em.getRepository(JobSkill).delete({ jobId: id });
       await em.getRepository(JobSkill).insert(skills.map((s) => ({ jobId: id, skillId: s.skillId, requirement: s.requirement, minProficiency: s.minProficiency ?? null })));
+      if (!keep) {
+        await em.getRepository(JobQualification).delete({ jobId: id });
+        if (qualifications.length) {
+          await em.getRepository(JobQualification).insert(qualifications.map((q) => ({ ...q, jobId: id })));
+        }
+      }
       if (needsUpdateEvent(job.status, job.contentHash, hash)) await enqueueEvent(em, 'job.updated', { jobId: id, contentHash: hash });
     });
-    return this.jobs.findOne({ where: { id }, relations: { skills: { skill: true } } });
+    return this.jobs.findOne({ where: { id }, relations: { skills: { skill: true }, qualifications: true } });
   }
 
   async close(userId: string, id: string) {
@@ -203,7 +225,20 @@ export class JobsService {
     if (!value) return null;
     const [row]: { sector: string }[] = await this.ds.query(`SELECT sector FROM job_field_sectors WHERE field = ?`, [value]);
     if (row) return row.sector;
-    return (SECTORS as readonly string[]).includes(value) ? value : null;
+    return (await this.industryNames()).includes(value) ? value : null;
+  }
+
+  /**
+   * Active industries (table `industries`, migration 0031; Admin manages them). Before that table exists — or if it
+   * cannot be read — the shipped list of ADR-0008 is used so the home page never breaks.
+   */
+  async industryNames(): Promise<string[]> {
+    try {
+      const rows: { name: string }[] = await this.ds.query(`SELECT name FROM industries WHERE is_active = 1 ORDER BY display_order, name`);
+      return rows.length ? rows.map((r) => r.name) : [...SECTORS];
+    } catch {
+      return [...SECTORS];
+    }
   }
 
   /** Job with its company, any status; null when it does not exist. */
@@ -231,15 +266,24 @@ export class JobsService {
   /** Read-only aggregate over `applications` (owned by the applications module, which depends on this one). */
   private async applicationCounts(jobIds: string[]): Promise<Map<string, ApplicationCounts>> {
     if (!jobIds.length) return new Map();
-    const rows: { jobId: string; total: string; fresh: string }[] = await this.jobs.manager.query(
-      `SELECT job_id AS jobId, COUNT(*) AS total, CAST(SUM(status = 'SUBMITTED') AS UNSIGNED) AS fresh
+    const rows: { jobId: string; total: string; fresh: string; goodFit: string | null }[] = await this.jobs.manager.query(
+      `SELECT job_id AS jobId, COUNT(*) AS total, CAST(SUM(status = 'SUBMITTED') AS UNSIGNED) AS fresh,
+              CAST(SUM(match_score >= ?) AS UNSIGNED) AS goodFit
          FROM applications WHERE job_id IN (?) AND status <> 'WITHDRAWN' GROUP BY job_id`,
-      [jobIds],
+      [GOOD_FIT_SCORE, jobIds],
     );
-    return new Map(rows.map((r) => [r.jobId, { applicationCount: Number(r.total), newApplicationCount: Number(r.fresh) }]));
+    return new Map(rows.map((r) => [r.jobId, {
+      applicationCount: Number(r.total), newApplicationCount: Number(r.fresh), goodFitCount: Number(r.goodFit ?? 0),
+    }]));
   }
 
   private checkSalary(dto: JobDto) {
     if (!isSalaryRangeValid(dto.salaryMin, dto.salaryMax)) throw new UnprocessableEntityException('salaryMin must be <= salaryMax');
+  }
+
+  private checkQualifications(items: QualificationInput[]): QualificationInput[] {
+    const result = normalizeQualifications(items);
+    if (typeof result === 'string') throw new UnprocessableEntityException(result);
+    return result;
   }
 }

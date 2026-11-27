@@ -19,6 +19,8 @@ class OkfSkill(BaseModel):
     level_source: Literal["ASSESSED", "ASSESSED_UNREVIEWED", "DECLARED", "CV"] | None = None
     requirement: Literal["REQUIRED", "PREFERRED"] | None = None  # job side
     min_level: int | None = None                   # job side, 1-5
+    sector: str | None = None                      # both sides: sector of the canonical skill (ADR-0008); None = cross-sector
+    alias: bool = False                            # candidate side: the CV wrote an alias ("JS"), not the name
 
 
 class OkfRelation(BaseModel):
@@ -30,10 +32,30 @@ class OkfRelation(BaseModel):
     weight: float
 
 
+class OkfExperienceEntry(BaseModel):
+    start: int                                      # months since year 0, half-open [start, stop)
+    stop: int
+    text: str = ""                                  # PII-masked text of that entry (role, organisation, duties)
+
+
+class OkfQualification(BaseModel):
+    kind: Literal["DEGREE", "MAJOR", "CERTIFICATION", "LICENSE"]
+    name: str
+    requirement: Literal["REQUIRED", "PREFERRED"] = "REQUIRED"
+
+
 class OkfCandidate(BaseModel):
     skills: list[OkfSkill]
     experience_months: int = 0
+    # DATED = work periods read (experience_entries); NONE_DECLARED = the CV itself says it has no work experience;
+    # UNDATED = an experience section exists but no period could be read; UNKNOWN = no experience section was read
+    # (missing, unrecognised heading, unreadable layout). Only DATED and NONE_DECLARED are evidence.
+    experience_state: Literal["DATED", "NONE_DECLARED", "UNDATED", "UNKNOWN"] = "UNKNOWN"
+    experience_entries: list[OkfExperienceEntry] = Field(default_factory=list)
+    cv_readable: bool = True                        # False = nothing but a header was read: no evidence either way
     education: list[dict[str, Any]] = Field(default_factory=list)
+    education_text: str = ""                        # PII-masked education section
+    certification_text: str = ""                    # PII-masked certifications section
     text: str = ""                                  # PII-masked CV text
 
 
@@ -41,7 +63,10 @@ class OkfJob(BaseModel):
     skills: list[OkfSkill]
     experience_months: int = 0
     field: str = ""
+    sector: str = ""
+    title: str = ""
     text: str = ""
+    qualifications: list[OkfQualification] | None = None  # None = structured requirements unavailable
 
 
 class OkfInput(BaseModel):
@@ -67,3 +92,17 @@ class OkfOutput(BaseModel):
     factors: list[OkfFactor] | None = None
     confidence: float | None = None                 # 0-1, share of the evidence that is verified
     version: str | None = None
+    # okf-2 explanation (all optional so an OKF over HTTP that does not send them still validates).
+    score_low: float | None = None
+    score_high: float | None = None
+    observed_score: float | None = None             # over criteria with data only; information, never for ranking
+    evidence_coverage: float | None = None
+    data_sufficiency: Literal["SUFFICIENT", "LIMITED", "INSUFFICIENT"] | None = None
+    eligibility: Literal["REQUIREMENTS_MET", "REQUIREMENTS_NOT_MET", "VERIFICATION_REQUIRED",
+                         "INSUFFICIENT_DATA"] | None = None
+    eligibility_reasons: list[str] | None = None
+    criteria: list[dict[str, Any]] | None = None
+    limitations: list[str] | None = None
+    partial_skills: list[str] | None = None
+    unverified_skills: list[str] | None = None
+    method: dict[str, Any] | None = None

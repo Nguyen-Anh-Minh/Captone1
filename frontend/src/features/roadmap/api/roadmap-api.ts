@@ -1,14 +1,25 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
 import type { Page } from '@/types/api';
-import type { LearningPlan, LearningStatus, Roadmap, TargetJob } from '../types';
+import type { LearningPlan, LearningStatus, Roadmap, SkillJob, TargetJob } from '../types';
 
 export const roadmapKeys = {
   all: ['roadmap'] as const,
   mine: (jobId: string | null) => ['roadmap', 'me', jobId ?? 'ALL'] as const,
   plan: (skillId: number, targetLevel: number) => ['roadmap', 'plan', skillId, targetLevel] as const,
   targets: ['roadmap', 'target-jobs'] as const,
+  skillJobs: (skillId: number) => ['roadmap', 'skill-jobs', skillId] as const,
 };
+
+/** Open jobs asking for one skill; loaded when the student opens the list. */
+export function useSkillJobs(skillId: number, enabled: boolean) {
+  return useQuery({
+    queryKey: roadmapKeys.skillJobs(skillId),
+    queryFn: () => apiClient<SkillJob[]>(`/students/me/roadmap/skills/${skillId}/jobs`),
+    enabled,
+    staleTime: 60_000,
+  });
+}
 
 const query = (jobId: string | null) => (jobId ? `?jobId=${encodeURIComponent(jobId)}` : '');
 

@@ -1,0 +1,4762 @@
+{
+"note": "Snapshot of the skill dictionary (seed reference data, no personal data) taken from the dev database backup 2026-11-27, used by gen_taxonomy.py to check for duplicates.",
+"skills": [
+[
+".NET",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"ASP.NET",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"AWS",
+"Cloud",
+"Công nghệ thông tin"
+],
+[
+"Accounting",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"Active Directory",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"After Effects",
+"Tool",
+"Thiết kế - Sáng tạo"
+],
+[
+"Agile",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Airflow",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"An toàn lao động",
+"Domain",
+"Kỹ thuật - Xây dựng"
+],
+[
+"Android",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Android Studio",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Angular",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Apache Spark",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Appium",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Auditing",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"AutoCAD",
+"Tool",
+"Kỹ thuật - Xây dựng"
+],
+[
+"Azure",
+"Cloud",
+"Công nghệ thông tin"
+],
+[
+"Bash",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"Bootstrap",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Business Analysis",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Bán hàng B2B",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"Báo cáo tài chính",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"Bảo hiểm xã hội",
+"Domain",
+"Nhân sự - Hành chính"
+],
+[
+"Bảo trì máy móc",
+"Domain",
+"Kỹ thuật - Xây dựng"
+],
+[
+"C",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"C#",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"C++",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"CI/CD",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"CRM",
+"Tool",
+"Kinh doanh - Marketing"
+],
+[
+"CSS",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"Canva",
+"Tool",
+"Thiết kế - Sáng tạo"
+],
+[
+"Chinese",
+"Soft skill",
+null
+],
+[
+"Chuẩn mực kế toán Việt Nam",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"Chăm sóc giảm nhẹ",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Chăm sóc khách hàng doanh nghiệp",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"Chẩn đoán hình ảnh",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Chẩn đoán lâm sàng",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Chủ nhiệm lớp",
+"Domain",
+"Giáo dục - Đào tạo"
+],
+[
+"Cisco",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Communication",
+"Soft skill",
+null
+],
+[
+"Computer Hardware",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Computer Vision",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Content Marketing",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"Copywriting",
+"Domain",
+"Thiết kế - Sáng tạo"
+],
+[
+"Critical Thinking",
+"Soft skill",
+null
+],
+[
+"Customer Service",
+"Domain",
+null
+],
+[
+"Customer Success",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Cơ xương khớp",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Dart",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"Data Analysis",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Data Structures and Algorithms",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Database Administration",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Debugging",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Deep Learning",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Digital Marketing",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"Django",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Docker",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Dược lâm sàng",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Dự toán công trình",
+"Domain",
+"Kỹ thuật - Xây dựng"
+],
+[
+"Dựng video",
+"Domain",
+"Thiết kế - Sáng tạo"
+],
+[
+"E-learning",
+"Tool",
+"Giáo dục - Đào tạo"
+],
+[
+"ETL",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Elasticsearch",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Electronics",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Embedded Systems",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"English",
+"Soft skill",
+null
+],
+[
+"Excel",
+"Tool",
+null
+],
+[
+"Express.js",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Facebook Ads",
+"Tool",
+"Kinh doanh - Marketing"
+],
+[
+"FastAPI",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Figma",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Firebase",
+"Cloud",
+"Công nghệ thông tin"
+],
+[
+"Flask",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Flutter",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Gia công cơ khí",
+"Domain",
+"Kỹ thuật - Xây dựng"
+],
+[
+"Git",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"GitHub",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"GitLab",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Giám sát thi công",
+"Domain",
+"Kỹ thuật - Xây dựng"
+],
+[
+"Giáo dục mầm non",
+"Domain",
+"Giáo dục - Đào tạo"
+],
+[
+"Giáo dục sức khỏe",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Giảng dạy",
+"Domain",
+"Giáo dục - Đào tạo"
+],
+[
+"Giảng dạy tiếng Anh",
+"Domain",
+"Giáo dục - Đào tạo"
+],
+[
+"Go",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"Google Ads",
+"Tool",
+"Kinh doanh - Marketing"
+],
+[
+"Google Cloud",
+"Cloud",
+"Công nghệ thông tin"
+],
+[
+"GraphQL",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"HRIS",
+"Tool",
+"Nhân sự - Hành chính"
+],
+[
+"HTML",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"Hardware Testing",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Hardware Troubleshooting",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Hibernate",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Human Resources",
+"Domain",
+"Nhân sự - Hành chính"
+],
+[
+"Hành chính văn phòng",
+"Domain",
+"Nhân sự - Hành chính"
+],
+[
+"Hướng dẫn viên du lịch",
+"Domain",
+"Du lịch - Nhà hàng - Khách sạn"
+],
+[
+"Hệ thống điện công nghiệp",
+"Domain",
+"Kỹ thuật - Xây dựng"
+],
+[
+"Hồ sơ bệnh án điện tử",
+"Tool",
+"Y tế - Dược"
+],
+[
+"IFRS",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"Illustrator",
+"Tool",
+"Thiết kế - Sáng tạo"
+],
+[
+"Import-Export",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"InDesign",
+"Tool",
+"Thiết kế - Sáng tạo"
+],
+[
+"JSON",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Japanese",
+"Soft skill",
+null
+],
+[
+"Java",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"JavaScript",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"Jenkins",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Jest",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Jetpack Compose",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Jira",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Khám chữa bệnh",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Kiểm soát nhiễm khuẩn",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Kiểm soát nội bộ",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"Kiểm tra đánh giá học sinh",
+"Domain",
+"Giáo dục - Đào tạo"
+],
+[
+"Korean",
+"Soft skill",
+null
+],
+[
+"Kotlin",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"Kubernetes",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Kế toán quản trị",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"Kế toán thuế",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"Laptop Repair",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Laravel",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Leadership",
+"Soft skill",
+null
+],
+[
+"Linux",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Logistics",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"Luật doanh nghiệp",
+"Domain",
+"Luật - Pháp lý"
+],
+[
+"Luật lao động",
+"Domain",
+"Luật - Pháp lý"
+],
+[
+"Luật thương mại",
+"Domain",
+"Luật - Pháp lý"
+],
+[
+"Luật đất đai",
+"Domain",
+"Luật - Pháp lý"
+],
+[
+"Lão khoa",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Lễ tân khách sạn",
+"Domain",
+"Du lịch - Nhà hàng - Khách sạn"
+],
+[
+"Machine Learning",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Manual Testing",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Microsoft Word",
+"Tool",
+null
+],
+[
+"Mobile Development",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Mobile Testing",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Mobile UI",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"MongoDB",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Motherboard Repair",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"MySQL",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"NLP",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"NestJS",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Network Security",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Networking",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Next.js",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Nghiên cứu pháp luật",
+"Domain",
+"Luật - Pháp lý"
+],
+[
+"Nghiên cứu thị trường",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"Nghiệp vụ công chứng",
+"Domain",
+"Luật - Pháp lý"
+],
+[
+"Nghiệp vụ ngân hàng",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"Nginx",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Nhi khoa",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Nhiếp ảnh",
+"Domain",
+"Thiết kế - Sáng tạo"
+],
+[
+"Nhận diện thương hiệu",
+"Domain",
+"Thiết kế - Sáng tạo"
+],
+[
+"Node.js",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"NumPy",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Nấu ăn chuyên nghiệp",
+"Domain",
+"Du lịch - Nhà hàng - Khách sạn"
+],
+[
+"Nội khoa",
+"Domain",
+"Y tế - Dược"
+],
+[
+"OOP",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Oracle",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"PHP",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"PLC",
+"Tool",
+"Kỹ thuật - Xây dựng"
+],
+[
+"Pandas",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Penetration Testing",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Pha chế",
+"Domain",
+"Du lịch - Nhà hàng - Khách sạn"
+],
+[
+"Photoshop",
+"Tool",
+"Thiết kế - Sáng tạo"
+],
+[
+"Phát triển chương trình học",
+"Domain",
+"Giáo dục - Đào tạo"
+],
+[
+"Phát triển kinh doanh",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"Phân tích tài chính",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"Phân tích đầu tư",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"Phần mềm kế toán MISA",
+"Tool",
+"Kế toán - Tài chính"
+],
+[
+"Phần mềm quản lý khách sạn",
+"Tool",
+"Du lịch - Nhà hàng - Khách sạn"
+],
+[
+"Phục vụ nhà hàng",
+"Domain",
+"Du lịch - Nhà hàng - Khách sạn"
+],
+[
+"PostgreSQL",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Postman",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Power BI",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"PowerPoint",
+"Tool",
+null
+],
+[
+"Premiere Pro",
+"Tool",
+"Thiết kế - Sáng tạo"
+],
+[
+"Presales",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Presentation",
+"Soft skill",
+null
+],
+[
+"Problem Solving",
+"Soft skill",
+null
+],
+[
+"Product Management",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"PyTorch",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Python",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"Quality Control",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Quan hệ công chúng",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"Quan hệ lao động",
+"Domain",
+"Nhân sự - Hành chính"
+],
+[
+"Quản lý buồng phòng",
+"Domain",
+"Du lịch - Nhà hàng - Khách sạn"
+],
+[
+"Quản lý chuỗi cung ứng",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"Quản lý dược phẩm",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Quản lý dự án",
+"Soft skill",
+null
+],
+[
+"Quản lý dự án xây dựng",
+"Domain",
+"Kỹ thuật - Xây dựng"
+],
+[
+"Quản lý hiệu suất",
+"Domain",
+"Nhân sự - Hành chính"
+],
+[
+"Quản lý lớp học",
+"Domain",
+"Giáo dục - Đào tạo"
+],
+[
+"Quản lý nhà hàng",
+"Domain",
+"Du lịch - Nhà hàng - Khách sạn"
+],
+[
+"Quản lý rủi ro",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"Quản lý sản xuất",
+"Domain",
+"Kỹ thuật - Xây dựng"
+],
+[
+"Quản lý thương hiệu",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"REST API",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"React",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"React Native",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Recruitment",
+"Domain",
+"Nhân sự - Hành chính"
+],
+[
+"Redis",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Redux",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Revit",
+"Tool",
+"Kỹ thuật - Xây dựng"
+],
+[
+"Ruby",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"Rust",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"SEO",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"SIEM",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"SQL",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"SQL Server",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"SQLite",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Sales",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"Sass",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Scikit-learn",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Scrum",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Selenium",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Smartphone Repair",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Social Media Marketing",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"Soldering",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"SolidWorks",
+"Tool",
+"Kỹ thuật - Xây dựng"
+],
+[
+"Soạn giáo án",
+"Domain",
+"Giáo dục - Đào tạo"
+],
+[
+"Soạn thảo hợp đồng",
+"Domain",
+"Luật - Pháp lý"
+],
+[
+"Spring Boot",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Swift",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"SwiftUI",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Sơ cấp cứu",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Sở hữu trí tuệ",
+"Domain",
+"Luật - Pháp lý"
+],
+[
+"Tableau",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Tailwind CSS",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Teamwork",
+"Soft skill",
+null
+],
+[
+"Technical Support",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Telesales",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"TensorFlow",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Terraform",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Thiết kế 3D",
+"Domain",
+"Thiết kế - Sáng tạo"
+],
+[
+"Thiết kế kết cấu",
+"Domain",
+"Kỹ thuật - Xây dựng"
+],
+[
+"Thiết kế nội thất",
+"Domain",
+"Thiết kế - Sáng tạo"
+],
+[
+"Thiết kế đồ họa",
+"Domain",
+"Thiết kế - Sáng tạo"
+],
+[
+"Thương hiệu tuyển dụng",
+"Domain",
+"Nhân sự - Hành chính"
+],
+[
+"Thương mại điện tử",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"Thẩm định tín dụng",
+"Domain",
+"Kế toán - Tài chính"
+],
+[
+"Time Management",
+"Soft skill",
+null
+],
+[
+"Tin học văn phòng",
+"Tool",
+null
+],
+[
+"Tiêm chủng",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Tuân thủ pháp lý",
+"Domain",
+"Luật - Pháp lý"
+],
+[
+"TypeScript",
+"Language",
+"Công nghệ thông tin"
+],
+[
+"Tâm lý giáo dục",
+"Domain",
+"Giáo dục - Đào tạo"
+],
+[
+"Tính lương",
+"Domain",
+"Nhân sự - Hành chính"
+],
+[
+"Tư vấn pháp lý",
+"Domain",
+"Luật - Pháp lý"
+],
+[
+"Tư vấn tuyển sinh",
+"Domain",
+"Giáo dục - Đào tạo"
+],
+[
+"Tố tụng",
+"Domain",
+"Luật - Pháp lý"
+],
+[
+"Tổ chức sự kiện",
+"Domain",
+"Kinh doanh - Marketing"
+],
+[
+"UI/UX Design",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"UIKit",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Unit Testing",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"Unity",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Vue.js",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"Văn thư lưu trữ",
+"Domain",
+"Nhân sự - Hành chính"
+],
+[
+"Vẽ minh họa",
+"Domain",
+"Thiết kế - Sáng tạo"
+],
+[
+"Vệ sinh an toàn thực phẩm",
+"Domain",
+"Du lịch - Nhà hàng - Khách sạn"
+],
+[
+"Windows",
+"Tool",
+null
+],
+[
+"Windows Server",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Xcode",
+"Tool",
+"Công nghệ thông tin"
+],
+[
+"Xét nghiệm y học",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Y tế công cộng",
+"Domain",
+"Y tế - Dược"
+],
+[
+"iOS",
+"Domain",
+"Công nghệ thông tin"
+],
+[
+"jQuery",
+"Framework",
+"Công nghệ thông tin"
+],
+[
+"macOS",
+"Tool",
+null
+],
+[
+"Điều dưỡng",
+"Domain",
+"Y tế - Dược"
+],
+[
+"Điều hành tour",
+"Domain",
+"Du lịch - Nhà hàng - Khách sạn"
+],
+[
+"Đàm phán",
+"Soft skill",
+null
+],
+[
+"Đào tạo và phát triển nhân sự",
+"Domain",
+"Nhân sự - Hành chính"
+],
+[
+"Đặt phòng khách sạn",
+"Domain",
+"Du lịch - Nhà hàng - Khách sạn"
+],
+[
+"Đọc bản vẽ kỹ thuật",
+"Domain",
+"Kỹ thuật - Xây dựng"
+]
+],
+"aliases": [
+[
+".net core",
+".NET"
+],
+[
+"3d modeling",
+"Thiết kế 3D"
+],
+[
+"3ds max",
+"Thiết kế 3D"
+],
+[
+"account management",
+"Chăm sóc khách hàng doanh nghiệp"
+],
+[
+"admission counseling",
+"Tư vấn tuyển sinh"
+],
+[
+"adobe after effects",
+"After Effects"
+],
+[
+"adobe illustrator",
+"Illustrator"
+],
+[
+"adobe indesign",
+"InDesign"
+],
+[
+"adobe photoshop",
+"Photoshop"
+],
+[
+"adobe premiere",
+"Premiere Pro"
+],
+[
+"amazon web services",
+"AWS"
+],
+[
+"an ninh mạng",
+"Network Security"
+],
+[
+"an toàn vệ sinh lao động",
+"An toàn lao động"
+],
+[
+"android app",
+"Android"
+],
+[
+"android app development",
+"Android"
+],
+[
+"android development",
+"Android"
+],
+[
+"android sdk",
+"Android"
+],
+[
+"angularjs",
+"Angular"
+],
+[
+"anh văn",
+"English"
+],
+[
+"apache airflow",
+"Airflow"
+],
+[
+"asp.net core",
+"ASP.NET"
+],
+[
+"asp.net mvc",
+"ASP.NET"
+],
+[
+"autodesk revit",
+"Revit"
+],
+[
+"b2b sales",
+"Bán hàng B2B"
+],
+[
+"banking operations",
+"Nghiệp vụ ngân hàng"
+],
+[
+"barista",
+"Pha chế"
+],
+[
+"bartender",
+"Pha chế"
+],
+[
+"bhxh",
+"Bảo hiểm xã hội"
+],
+[
+"bim",
+"Revit"
+],
+[
+"biên tập video",
+"Dựng video"
+],
+[
+"blender",
+"Thiết kế 3D"
+],
+[
+"booking khách sạn",
+"Đặt phòng khách sạn"
+],
+[
+"brand identity",
+"Nhận diện thương hiệu"
+],
+[
+"brand management",
+"Quản lý thương hiệu"
+],
+[
+"business analyst",
+"Business Analysis"
+],
+[
+"business development",
+"Phát triển kinh doanh"
+],
+[
+"buồng phòng",
+"Quản lý buồng phòng"
+],
+[
+"bác sĩ nhi",
+"Nhi khoa"
+],
+[
+"bác sĩ nội khoa",
+"Nội khoa"
+],
+[
+"bán hàng doanh nghiệp",
+"Bán hàng B2B"
+],
+[
+"bán hàng qua điện thoại",
+"Telesales"
+],
+[
+"bán thuốc theo đơn",
+"Quản lý dược phẩm"
+],
+[
+"bóc tách khối lượng",
+"Dự toán công trình"
+],
+[
+"bản vẽ kỹ thuật",
+"Đọc bản vẽ kỹ thuật"
+],
+[
+"bảo mật mạng",
+"Network Security"
+],
+[
+"bảo trì bảo dưỡng",
+"Bảo trì máy móc"
+],
+[
+"bảo trì thiết bị công nghiệp",
+"Bảo trì máy móc"
+],
+[
+"bếp nóng",
+"Nấu ăn chuyên nghiệp"
+],
+[
+"bệnh cơ xương khớp",
+"Cơ xương khớp"
+],
+[
+"bệnh thấp khớp",
+"Cơ xương khớp"
+],
+[
+"bệnh án điện tử",
+"Hồ sơ bệnh án điện tử"
+],
+[
+"bộ luật lao động",
+"Luật lao động"
+],
+[
+"bộ nhận diện",
+"Nhận diện thương hiệu"
+],
+[
+"c sharp",
+"C#"
+],
+[
+"cad 2d",
+"AutoCAD"
+],
+[
+"capcut",
+"Dựng video"
+],
+[
+"ccna",
+"Cisco"
+],
+[
+"ccnp",
+"Cisco"
+],
+[
+"celta",
+"Giảng dạy tiếng Anh"
+],
+[
+"chuẩn mực báo cáo tài chính quốc tế",
+"IFRS"
+],
+[
+"chuẩn mực kế toán vn",
+"Chuẩn mực kế toán Việt Nam"
+],
+[
+"chuỗi cung ứng",
+"Quản lý chuỗi cung ứng"
+],
+[
+"chăm sóc bệnh nhân",
+"Điều dưỡng"
+],
+[
+"chăm sóc khách hàng",
+"Customer Service"
+],
+[
+"chăm sóc người bệnh",
+"Điều dưỡng"
+],
+[
+"chăm sóc người cao tuổi",
+"Lão khoa"
+],
+[
+"chương trình tiêm chủng",
+"Tiêm chủng"
+],
+[
+"chẩn đoán bệnh",
+"Chẩn đoán lâm sàng"
+],
+[
+"chẩn đoán lỗi phần cứng",
+"Hardware Troubleshooting"
+],
+[
+"chẩn đoán thiết bị",
+"Hardware Troubleshooting"
+],
+[
+"chống nhiễm khuẩn",
+"Kiểm soát nhiễm khuẩn"
+],
+[
+"chụp ảnh sản phẩm",
+"Nhiếp ảnh"
+],
+[
+"chứng chỉ mos",
+"Tin học văn phòng"
+],
+[
+"classroom management",
+"Quản lý lớp học"
+],
+[
+"clinical diagnosis",
+"Chẩn đoán lâm sàng"
+],
+[
+"clinical examination",
+"Khám chữa bệnh"
+],
+[
+"clinical pharmacy",
+"Dược lâm sàng"
+],
+[
+"cnc",
+"Gia công cơ khí"
+],
+[
+"cocoa touch",
+"UIKit"
+],
+[
+"cocoatouch",
+"UIKit"
+],
+[
+"commercial law",
+"Luật thương mại"
+],
+[
+"compensation and benefits",
+"Tính lương"
+],
+[
+"computer networking",
+"Networking"
+],
+[
+"construction project management",
+"Quản lý dự án xây dựng"
+],
+[
+"construction supervision",
+"Giám sát thi công"
+],
+[
+"content writing",
+"Content Marketing"
+],
+[
+"contract drafting",
+"Soạn thảo hợp đồng"
+],
+[
+"copywriter",
+"Copywriting"
+],
+[
+"corporate law",
+"Luật doanh nghiệp"
+],
+[
+"credit appraisal",
+"Thẩm định tín dụng"
+],
+[
+"csharp",
+"C#"
+],
+[
+"css3",
+"CSS"
+],
+[
+"culinary",
+"Nấu ăn chuyên nghiệp"
+],
+[
+"curriculum development",
+"Phát triển chương trình học"
+],
+[
+"cybersecurity",
+"Network Security"
+],
+[
+"cài đặt windows",
+"Windows"
+],
+[
+"công chứng viên",
+"Nghiệp vụ công chứng"
+],
+[
+"công tác chủ nhiệm",
+"Chủ nhiệm lớp"
+],
+[
+"cấp cứu",
+"Sơ cấp cứu"
+],
+[
+"cấp phát thuốc",
+"Quản lý dược phẩm"
+],
+[
+"cấu trúc dữ liệu và giải thuật",
+"Data Structures and Algorithms"
+],
+[
+"data pipeline",
+"ETL"
+],
+[
+"dba",
+"Database Administration"
+],
+[
+"debug",
+"Debugging"
+],
+[
+"debugging mobile app",
+"Debugging"
+],
+[
+"device diagnostics",
+"Hardware Troubleshooting"
+],
+[
+"digital painting",
+"Vẽ minh họa"
+],
+[
+"dotnet",
+".NET"
+],
+[
+"dsa",
+"Data Structures and Algorithms"
+],
+[
+"dàn trang",
+"InDesign"
+],
+[
+"dược sĩ lâm sàng",
+"Dược lâm sàng"
+],
+[
+"dạy tiếng anh",
+"Giảng dạy tiếng Anh"
+],
+[
+"e-commerce",
+"Thương mại điện tử"
+],
+[
+"early childhood education",
+"Giáo dục mầm non"
+],
+[
+"ecommerce",
+"Thương mại điện tử"
+],
+[
+"educational psychology",
+"Tâm lý giáo dục"
+],
+[
+"electrical systems",
+"Hệ thống điện công nghiệp"
+],
+[
+"electronic medical record",
+"Hồ sơ bệnh án điện tử"
+],
+[
+"embedded c",
+"Embedded Systems"
+],
+[
+"employee relations",
+"Quan hệ lao động"
+],
+[
+"employer branding",
+"Thương hiệu tuyển dụng"
+],
+[
+"event management",
+"Tổ chức sự kiện"
+],
+[
+"express",
+"Express.js"
+],
+[
+"expressjs",
+"Express.js"
+],
+[
+"financial analysis",
+"Phân tích tài chính"
+],
+[
+"financial reporting",
+"Báo cáo tài chính"
+],
+[
+"financial statements",
+"Báo cáo tài chính"
+],
+[
+"first aid",
+"Sơ cấp cứu"
+],
+[
+"food safety",
+"Vệ sinh an toàn thực phẩm"
+],
+[
+"front desk",
+"Lễ tân khách sạn"
+],
+[
+"front office",
+"Lễ tân khách sạn"
+],
+[
+"gcp",
+"Google Cloud"
+],
+[
+"geriatrics",
+"Lão khoa"
+],
+[
+"giao diện di động",
+"Mobile UI"
+],
+[
+"giao dịch viên ngân hàng",
+"Nghiệp vụ ngân hàng"
+],
+[
+"giao tiếp",
+"Communication"
+],
+[
+"giám sát công trình",
+"Giám sát thi công"
+],
+[
+"giáo dục sức khỏe cộng đồng",
+"Giáo dục sức khỏe"
+],
+[
+"giáo viên chủ nhiệm",
+"Chủ nhiệm lớp"
+],
+[
+"giáo viên mầm non",
+"Giáo dục mầm non"
+],
+[
+"giáo viên tiếng anh",
+"Giảng dạy tiếng Anh"
+],
+[
+"giải quyết vấn đề",
+"Problem Solving"
+],
+[
+"golang",
+"Go"
+],
+[
+"google cloud platform",
+"Google Cloud"
+],
+[
+"gpp",
+"Quản lý dược phẩm"
+],
+[
+"graphic design",
+"Thiết kế đồ họa"
+],
+[
+"graphic designer",
+"Thiết kế đồ họa"
+],
+[
+"gỡ lỗi",
+"Debugging"
+],
+[
+"haccp",
+"Vệ sinh an toàn thực phẩm"
+],
+[
+"hardware validation",
+"Hardware Testing"
+],
+[
+"health education",
+"Giáo dục sức khỏe"
+],
+[
+"helpdesk",
+"Technical Support"
+],
+[
+"hotel pms",
+"Phần mềm quản lý khách sạn"
+],
+[
+"hotel reservation",
+"Đặt phòng khách sạn"
+],
+[
+"housekeeping",
+"Quản lý buồng phòng"
+],
+[
+"hse",
+"An toàn lao động"
+],
+[
+"hsk",
+"Chinese"
+],
+[
+"html5",
+"HTML"
+],
+[
+"hubspot",
+"CRM"
+],
+[
+"hàn chip",
+"Soldering"
+],
+[
+"hàn linh kiện",
+"Soldering"
+],
+[
+"hàn mạch",
+"Soldering"
+],
+[
+"hướng dẫn du lịch",
+"Hướng dẫn viên du lịch"
+],
+[
+"hệ thống nhúng",
+"Embedded Systems"
+],
+[
+"học máy",
+"Machine Learning"
+],
+[
+"học sâu",
+"Deep Learning"
+],
+[
+"hồ sơ chăm sóc sức khỏe",
+"Hồ sơ bệnh án điện tử"
+],
+[
+"hồ sơ sức khỏe điện tử",
+"Hồ sơ bệnh án điện tử"
+],
+[
+"hồi sức cấp cứu",
+"Sơ cấp cứu"
+],
+[
+"hồi sức tim phổi",
+"Sơ cấp cứu"
+],
+[
+"hỗ trợ kỹ thuật",
+"Technical Support"
+],
+[
+"ielts",
+"English"
+],
+[
+"immunization",
+"Tiêm chủng"
+],
+[
+"infection control",
+"Kiểm soát nhiễm khuẩn"
+],
+[
+"infrastructure as code",
+"Terraform"
+],
+[
+"intellectual property",
+"Sở hữu trí tuệ"
+],
+[
+"interior design",
+"Thiết kế nội thất"
+],
+[
+"internal control",
+"Kiểm soát nội bộ"
+],
+[
+"internal medicine",
+"Nội khoa"
+],
+[
+"investment analysis",
+"Phân tích đầu tư"
+],
+[
+"ios app",
+"iOS"
+],
+[
+"ios development",
+"iOS"
+],
+[
+"it helpdesk",
+"Technical Support"
+],
+[
+"it support",
+"Technical Support"
+],
+[
+"javascript",
+"JavaScript"
+],
+[
+"jlpt",
+"Japanese"
+],
+[
+"js",
+"JavaScript"
+],
+[
+"k8s",
+"Kubernetes"
+],
+[
+"khai báo thuế",
+"Kế toán thuế"
+],
+[
+"khám bệnh",
+"Khám chữa bệnh"
+],
+[
+"khám và điều trị",
+"Khám chữa bệnh"
+],
+[
+"khám điều trị",
+"Khám chữa bệnh"
+],
+[
+"khảo sát thị trường",
+"Nghiên cứu thị trường"
+],
+[
+"kinh nghiệm giảng dạy",
+"Giảng dạy"
+],
+[
+"kiểm soát chất lượng",
+"Quality Control"
+],
+[
+"kiểm thử phần cứng",
+"Hardware Testing"
+],
+[
+"kiểm thử thủ công",
+"Manual Testing"
+],
+[
+"kiểm thử xâm nhập",
+"Penetration Testing"
+],
+[
+"kiểm thử đơn vị",
+"Unit Testing"
+],
+[
+"kiểm thử ứng dụng di động",
+"Mobile Testing"
+],
+[
+"kiểm toán",
+"Auditing"
+],
+[
+"kê khai thuế",
+"Kế toán thuế"
+],
+[
+"kế toán",
+"Accounting"
+],
+[
+"kỹ năng bán hàng",
+"Sales"
+],
+[
+"kỹ năng đàm phán",
+"Đàm phán"
+],
+[
+"kỹ thuật xét nghiệm",
+"Xét nghiệm y học"
+],
+[
+"kỹ thuật điện tử",
+"Electronics"
+],
+[
+"labor law",
+"Luật lao động"
+],
+[
+"land law",
+"Luật đất đai"
+],
+[
+"lean manufacturing",
+"Quản lý sản xuất"
+],
+[
+"learning management system",
+"E-learning"
+],
+[
+"legal advice",
+"Tư vấn pháp lý"
+],
+[
+"legal compliance",
+"Tuân thủ pháp lý"
+],
+[
+"legal research",
+"Nghiên cứu pháp luật"
+],
+[
+"lesson planning",
+"Soạn giáo án"
+],
+[
+"litigation",
+"Tố tụng"
+],
+[
+"làm việc nhóm",
+"Teamwork"
+],
+[
+"lãnh đạo",
+"Leadership"
+],
+[
+"lưu trữ hồ sơ",
+"Văn thư lưu trữ"
+],
+[
+"lập báo cáo tài chính",
+"Báo cáo tài chính"
+],
+[
+"lập dự toán",
+"Dự toán công trình"
+],
+[
+"lập trình android",
+"Android"
+],
+[
+"lập trình di động",
+"Mobile Development"
+],
+[
+"lập trình hướng đối tượng",
+"OOP"
+],
+[
+"lập trình ios",
+"iOS"
+],
+[
+"lập trình nhúng",
+"Embedded Systems"
+],
+[
+"lập trình plc",
+"PLC"
+],
+[
+"lập trình ứng dụng di động",
+"Mobile Development"
+],
+[
+"lắp ráp máy tính",
+"Computer Hardware"
+],
+[
+"lễ tân",
+"Lễ tân khách sạn"
+],
+[
+"mac os",
+"macOS"
+],
+[
+"machining",
+"Gia công cơ khí"
+],
+[
+"management accounting",
+"Kế toán quản trị"
+],
+[
+"manual test",
+"Manual Testing"
+],
+[
+"market research",
+"Nghiên cứu thị trường"
+],
+[
+"marketing online",
+"Digital Marketing"
+],
+[
+"marketing số",
+"Digital Marketing"
+],
+[
+"medical laboratory",
+"Xét nghiệm y học"
+],
+[
+"mice",
+"Tổ chức sự kiện"
+],
+[
+"microsoft azure",
+"Azure"
+],
+[
+"microsoft excel",
+"Excel"
+],
+[
+"microsoft office",
+"Tin học văn phòng"
+],
+[
+"microsoft powerpoint",
+"PowerPoint"
+],
+[
+"microsoft sql server",
+"SQL Server"
+],
+[
+"misa amis",
+"Phần mềm kế toán MISA"
+],
+[
+"misa sme",
+"Phần mềm kế toán MISA"
+],
+[
+"ml",
+"Machine Learning"
+],
+[
+"mobile app debugging",
+"Debugging"
+],
+[
+"mobile app development",
+"Mobile Development"
+],
+[
+"mobile app testing",
+"Mobile Testing"
+],
+[
+"mobile ui design",
+"Mobile UI"
+],
+[
+"mongo",
+"MongoDB"
+],
+[
+"moodle",
+"E-learning"
+],
+[
+"motherboard diagnostics",
+"Motherboard Repair"
+],
+[
+"motion graphics",
+"After Effects"
+],
+[
+"ms excel",
+"Excel"
+],
+[
+"ms office",
+"Tin học văn phòng"
+],
+[
+"ms sql",
+"SQL Server"
+],
+[
+"ms word",
+"Microsoft Word"
+],
+[
+"mssql",
+"SQL Server"
+],
+[
+"my sql",
+"MySQL"
+],
+[
+"mạng máy tính",
+"Networking"
+],
+[
+"mở rộng thị trường",
+"Phát triển kinh doanh"
+],
+[
+"natural language processing",
+"NLP"
+],
+[
+"negotiation",
+"Đàm phán"
+],
+[
+"nest js",
+"NestJS"
+],
+[
+"nest.js",
+"NestJS"
+],
+[
+"next js",
+"Next.js"
+],
+[
+"nextjs",
+"Next.js"
+],
+[
+"ngân hàng bán lẻ",
+"Nghiệp vụ ngân hàng"
+],
+[
+"node js",
+"Node.js"
+],
+[
+"nodejs",
+"Node.js"
+],
+[
+"notary",
+"Nghiệp vụ công chứng"
+],
+[
+"nursing",
+"Điều dưỡng"
+],
+[
+"object oriented programming",
+"OOP"
+],
+[
+"object-oriented programming",
+"OOP"
+],
+[
+"occupational safety",
+"An toàn lao động"
+],
+[
+"office administration",
+"Hành chính văn phòng"
+],
+[
+"opera pms",
+"Phần mềm quản lý khách sạn"
+],
+[
+"oracle database",
+"Oracle"
+],
+[
+"palliative care",
+"Chăm sóc giảm nhẹ"
+],
+[
+"payroll",
+"Tính lương"
+],
+[
+"pc hardware",
+"Computer Hardware"
+],
+[
+"pediatrics",
+"Nhi khoa"
+],
+[
+"pentest",
+"Penetration Testing"
+],
+[
+"performance management",
+"Quản lý hiệu suất"
+],
+[
+"pha chế đồ uống",
+"Pha chế"
+],
+[
+"photography",
+"Nhiếp ảnh"
+],
+[
+"pháp chế doanh nghiệp",
+"Tuân thủ pháp lý"
+],
+[
+"pháp lý bất động sản",
+"Luật đất đai"
+],
+[
+"phát triển ứng dụng di động",
+"Mobile Development"
+],
+[
+"phân tích báo cáo tài chính",
+"Phân tích tài chính"
+],
+[
+"phân tích chứng khoán",
+"Phân tích đầu tư"
+],
+[
+"phân tích dữ liệu",
+"Data Analysis"
+],
+[
+"phân tích nghiệp vụ",
+"Business Analysis"
+],
+[
+"phân tích tín dụng",
+"Thẩm định tín dụng"
+],
+[
+"phần cứng máy tính",
+"Computer Hardware"
+],
+[
+"phần mềm misa",
+"Phần mềm kế toán MISA"
+],
+[
+"phần mềm quản lý nhân sự",
+"HRIS"
+],
+[
+"phục vụ bàn",
+"Phục vụ nhà hàng"
+],
+[
+"postgres",
+"PostgreSQL"
+],
+[
+"powerbi",
+"Power BI"
+],
+[
+"pre-sales",
+"Presales"
+],
+[
+"production management",
+"Quản lý sản xuất"
+],
+[
+"project management",
+"Quản lý dự án"
+],
+[
+"public health",
+"Y tế công cộng"
+],
+[
+"public relations",
+"Quan hệ công chúng"
+],
+[
+"pyspark",
+"Apache Spark"
+],
+[
+"qc sản phẩm",
+"Quality Control"
+],
+[
+"quan hệ báo chí",
+"Quan hệ công chúng"
+],
+[
+"quantity surveying",
+"Dự toán công trình"
+],
+[
+"quyết toán thuế",
+"Kế toán thuế"
+],
+[
+"quản lý dự án chung",
+"Quản lý dự án"
+],
+[
+"quản lý fanpage",
+"Social Media Marketing"
+],
+[
+"quản lý khách hàng doanh nghiệp",
+"Chăm sóc khách hàng doanh nghiệp"
+],
+[
+"quản lý sản phẩm",
+"Product Management"
+],
+[
+"quản lý thi công",
+"Quản lý dự án xây dựng"
+],
+[
+"quản lý thuốc",
+"Quản lý dược phẩm"
+],
+[
+"quản lý thời gian",
+"Time Management"
+],
+[
+"quản trị cơ sở dữ liệu",
+"Database Administration"
+],
+[
+"quản trị nhân sự",
+"Human Resources"
+],
+[
+"quản trị rủi ro",
+"Quản lý rủi ro"
+],
+[
+"quản trị văn phòng",
+"Hành chính văn phòng"
+],
+[
+"ra đề kiểm tra",
+"Kiểm tra đánh giá học sinh"
+],
+[
+"radiology",
+"Chẩn đoán hình ảnh"
+],
+[
+"react js",
+"React"
+],
+[
+"react.js",
+"React"
+],
+[
+"reactjs",
+"React"
+],
+[
+"redux toolkit",
+"Redux"
+],
+[
+"rest apis",
+"REST API"
+],
+[
+"restaurant management",
+"Quản lý nhà hàng"
+],
+[
+"restful",
+"REST API"
+],
+[
+"restful api",
+"REST API"
+],
+[
+"rheumatology",
+"Cơ xương khớp"
+],
+[
+"risk management",
+"Quản lý rủi ro"
+],
+[
+"rà soát hợp đồng",
+"Soạn thảo hợp đồng"
+],
+[
+"salesforce",
+"CRM"
+],
+[
+"scikit learn",
+"Scikit-learn"
+],
+[
+"shell script",
+"Bash"
+],
+[
+"siemens plc",
+"PLC"
+],
+[
+"siêu âm",
+"Chẩn đoán hình ảnh"
+],
+[
+"sketchup",
+"Thiết kế 3D"
+],
+[
+"sklearn",
+"Scikit-learn"
+],
+[
+"social media",
+"Social Media Marketing"
+],
+[
+"soạn bài giảng",
+"Soạn giáo án"
+],
+[
+"soạn thảo văn bản hành chính",
+"Văn thư lưu trữ"
+],
+[
+"spark",
+"Apache Spark"
+],
+[
+"splunk",
+"SIEM"
+],
+[
+"springboot",
+"Spring Boot"
+],
+[
+"structural design",
+"Thiết kế kết cấu"
+],
+[
+"student assessment",
+"Kiểm tra đánh giá học sinh"
+],
+[
+"supply chain",
+"Quản lý chuỗi cung ứng"
+],
+[
+"sàn thương mại điện tử",
+"Thương mại điện tử"
+],
+[
+"sức khỏe cộng đồng",
+"Y tế công cộng"
+],
+[
+"sửa bo mạch",
+"Motherboard Repair"
+],
+[
+"sửa chữa laptop",
+"Laptop Repair"
+],
+[
+"sửa chữa smartphone",
+"Smartphone Repair"
+],
+[
+"sửa chữa điện thoại",
+"Smartphone Repair"
+],
+[
+"sửa laptop",
+"Laptop Repair"
+],
+[
+"sửa mainboard",
+"Motherboard Repair"
+],
+[
+"sửa điện thoại",
+"Smartphone Repair"
+],
+[
+"tailwind",
+"Tailwind CSS"
+],
+[
+"tailwindcss",
+"Tailwind CSS"
+],
+[
+"tax accounting",
+"Kế toán thuế"
+],
+[
+"teaching",
+"Giảng dạy"
+],
+[
+"team work",
+"Teamwork"
+],
+[
+"tefl",
+"Giảng dạy tiếng Anh"
+],
+[
+"tesol",
+"Giảng dạy tiếng Anh"
+],
+[
+"test app mobile",
+"Mobile Testing"
+],
+[
+"thiết kế bài giảng",
+"Soạn giáo án"
+],
+[
+"thiết kế hệ thống điện",
+"Hệ thống điện công nghiệp"
+],
+[
+"thiết kế khóa học trực tuyến",
+"E-learning"
+],
+[
+"thiết kế logo",
+"Nhận diện thương hiệu"
+],
+[
+"thiết kế tour",
+"Điều hành tour"
+],
+[
+"thiết kế ui/ux",
+"UI/UX Design"
+],
+[
+"thuyết trình",
+"Presentation"
+],
+[
+"thương lượng",
+"Đàm phán"
+],
+[
+"thấp khớp",
+"Cơ xương khớp"
+],
+[
+"thẩm định hồ sơ vay",
+"Thẩm định tín dụng"
+],
+[
+"thị giác máy tính",
+"Computer Vision"
+],
+[
+"thủ tục bảo hiểm xã hội",
+"Bảo hiểm xã hội"
+],
+[
+"tiktok marketing",
+"Social Media Marketing"
+],
+[
+"tiêm phòng",
+"Tiêm chủng"
+],
+[
+"tiếng anh",
+"English"
+],
+[
+"tiếng hàn",
+"Korean"
+],
+[
+"tiếng nhật",
+"Japanese"
+],
+[
+"tiếng trung",
+"Chinese"
+],
+[
+"tiền bán hàng",
+"Presales"
+],
+[
+"tiện phay",
+"Gia công cơ khí"
+],
+[
+"toeic",
+"English"
+],
+[
+"topik",
+"Korean"
+],
+[
+"tour guide",
+"Hướng dẫn viên du lịch"
+],
+[
+"tour operation",
+"Điều hành tour"
+],
+[
+"training and development",
+"Đào tạo và phát triển nhân sự"
+],
+[
+"tranh tụng",
+"Tố tụng"
+],
+[
+"truyền thông báo chí",
+"Quan hệ công chúng"
+],
+[
+"truyền thông sức khỏe",
+"Giáo dục sức khỏe"
+],
+[
+"ts",
+"TypeScript"
+],
+[
+"tuyển dụng",
+"Recruitment"
+],
+[
+"tâm lý học đường",
+"Tâm lý giáo dục"
+],
+[
+"tính lương thưởng",
+"Tính lương"
+],
+[
+"tính toán kết cấu",
+"Thiết kế kết cấu"
+],
+[
+"tư duy phản biện",
+"Critical Thinking"
+],
+[
+"tư vấn du học",
+"Tư vấn tuyển sinh"
+],
+[
+"tư vấn giáo dục",
+"Tư vấn tuyển sinh"
+],
+[
+"tư vấn pháp luật",
+"Tư vấn pháp lý"
+],
+[
+"tư vấn sử dụng thuốc",
+"Dược lâm sàng"
+],
+[
+"tổ chức event",
+"Tổ chức sự kiện"
+],
+[
+"ui mobile",
+"Mobile UI"
+],
+[
+"ui/ux",
+"UI/UX Design"
+],
+[
+"unit test",
+"Unit Testing"
+],
+[
+"unity engine",
+"Unity"
+],
+[
+"unity3d",
+"Unity"
+],
+[
+"ux/ui",
+"UI/UX Design"
+],
+[
+"vaccination",
+"Tiêm chủng"
+],
+[
+"vas",
+"Chuẩn mực kế toán Việt Nam"
+],
+[
+"video editing",
+"Dựng video"
+],
+[
+"viết content",
+"Content Marketing"
+],
+[
+"viết nội dung quảng cáo",
+"Copywriting"
+],
+[
+"vue",
+"Vue.js"
+],
+[
+"vue js",
+"Vue.js"
+],
+[
+"vuejs",
+"Vue.js"
+],
+[
+"vận hành gian hàng",
+"Thương mại điện tử"
+],
+[
+"vẽ tranh minh họa",
+"Vẽ minh họa"
+],
+[
+"waiter",
+"Phục vụ nhà hàng"
+],
+[
+"waitress",
+"Phục vụ nhà hàng"
+],
+[
+"wazuh",
+"SIEM"
+],
+[
+"windows 10",
+"Windows"
+],
+[
+"windows 11",
+"Windows"
+],
+[
+"x-quang",
+"Chẩn đoán hình ảnh"
+],
+[
+"xuất nhập khẩu",
+"Import-Export"
+],
+[
+"xây dựng chương trình đào tạo",
+"Phát triển chương trình học"
+],
+[
+"xây dựng thương hiệu",
+"Quản lý thương hiệu"
+],
+[
+"xét nghiệm",
+"Xét nghiệm y học"
+],
+[
+"xử lý ngôn ngữ tự nhiên",
+"NLP"
+],
+[
+"xử lý ảnh",
+"Computer Vision"
+],
+[
+"y học chăm sóc giảm nhẹ",
+"Chăm sóc giảm nhẹ"
+],
+[
+"điều dưỡng viên",
+"Điều dưỡng"
+],
+[
+"điện công nghiệp",
+"Hệ thống điện công nghiệp"
+],
+[
+"điện tử viễn thông",
+"Electronics"
+],
+[
+"đào tạo nội bộ",
+"Đào tạo và phát triển nhân sự"
+],
+[
+"đánh giá học sinh",
+"Kiểm tra đánh giá học sinh"
+],
+[
+"đánh giá nhân viên",
+"Quản lý hiệu suất"
+],
+[
+"đăng ký nhãn hiệu",
+"Sở hữu trí tuệ"
+],
+[
+"đầu bếp",
+"Nấu ăn chuyên nghiệp"
+],
+[
+"đọc bản vẽ",
+"Đọc bản vẽ kỹ thuật"
+],
+[
+"đứng lớp",
+"Giảng dạy"
+]
+],
+"relations": [
+[
+".NET",
+"C#",
+"IMPLIES"
+],
+[
+"ASP.NET",
+".NET",
+"IMPLIES"
+],
+[
+"ASP.NET",
+"C#",
+"IMPLIES"
+],
+[
+"ASP.NET",
+"REST API",
+"IMPLIES"
+],
+[
+"AWS",
+"Azure",
+"SIMILAR"
+],
+[
+"AWS",
+"Google Cloud",
+"SIMILAR"
+],
+[
+"Accounting",
+"Kế toán thuế",
+"PREREQUISITE"
+],
+[
+"Active Directory",
+"Windows Server",
+"IMPLIES"
+],
+[
+"After Effects",
+"Dựng video",
+"IMPLIES"
+],
+[
+"Airflow",
+"ETL",
+"IMPLIES"
+],
+[
+"Android",
+"Debugging",
+"IMPLIES"
+],
+[
+"Android",
+"Flutter",
+"SIMILAR"
+],
+[
+"Android",
+"Mobile Development",
+"IMPLIES"
+],
+[
+"Android",
+"Mobile UI",
+"IMPLIES"
+],
+[
+"Android",
+"iOS",
+"SIMILAR"
+],
+[
+"Android Studio",
+"Android",
+"IMPLIES"
+],
+[
+"Android Studio",
+"Xcode",
+"SIMILAR"
+],
+[
+"Angular",
+"JavaScript",
+"IMPLIES"
+],
+[
+"Angular",
+"TypeScript",
+"IMPLIES"
+],
+[
+"Apache Spark",
+"ETL",
+"IMPLIES"
+],
+[
+"Appium",
+"Mobile Testing",
+"IMPLIES"
+],
+[
+"Auditing",
+"Accounting",
+"IMPLIES"
+],
+[
+"AutoCAD",
+"Thiết kế kết cấu",
+"PREREQUISITE"
+],
+[
+"AutoCAD",
+"Thiết kế nội thất",
+"PREREQUISITE"
+],
+[
+"Azure",
+"Google Cloud",
+"SIMILAR"
+],
+[
+"Bash",
+"Linux",
+"IMPLIES"
+],
+[
+"Bootstrap",
+"CSS",
+"IMPLIES"
+],
+[
+"Bootstrap",
+"Tailwind CSS",
+"SIMILAR"
+],
+[
+"Business Analysis",
+"Communication",
+"IMPLIES"
+],
+[
+"Bán hàng B2B",
+"Sales",
+"IMPLIES"
+],
+[
+"Báo cáo tài chính",
+"Accounting",
+"IMPLIES"
+],
+[
+"Báo cáo tài chính",
+"Phân tích tài chính",
+"PREREQUISITE"
+],
+[
+"Bảo hiểm xã hội",
+"Tính lương",
+"SIMILAR"
+],
+[
+"Bảo trì máy móc",
+"Đọc bản vẽ kỹ thuật",
+"IMPLIES"
+],
+[
+"C",
+"C++",
+"SIMILAR"
+],
+[
+"C#",
+"ASP.NET",
+"PREREQUISITE"
+],
+[
+"C#",
+"OOP",
+"IMPLIES"
+],
+[
+"CRM",
+"Sales",
+"SIMILAR"
+],
+[
+"CSS",
+"HTML",
+"IMPLIES"
+],
+[
+"Canva",
+"Photoshop",
+"SIMILAR"
+],
+[
+"Canva",
+"Thiết kế đồ họa",
+"IMPLIES"
+],
+[
+"Chuẩn mực kế toán Việt Nam",
+"Báo cáo tài chính",
+"PREREQUISITE"
+],
+[
+"Chăm sóc giảm nhẹ",
+"Lão khoa",
+"SIMILAR"
+],
+[
+"Chăm sóc khách hàng doanh nghiệp",
+"Customer Service",
+"IMPLIES"
+],
+[
+"Chẩn đoán hình ảnh",
+"Chẩn đoán lâm sàng",
+"PREREQUISITE"
+],
+[
+"Chẩn đoán lâm sàng",
+"Khám chữa bệnh",
+"IMPLIES"
+],
+[
+"Chẩn đoán lâm sàng",
+"Nội khoa",
+"PREREQUISITE"
+],
+[
+"Chủ nhiệm lớp",
+"Quản lý lớp học",
+"IMPLIES"
+],
+[
+"Cisco",
+"Networking",
+"IMPLIES"
+],
+[
+"Computer Hardware",
+"Hardware Troubleshooting",
+"IMPLIES"
+],
+[
+"Computer Hardware",
+"Laptop Repair",
+"PREREQUISITE"
+],
+[
+"Computer Vision",
+"Deep Learning",
+"IMPLIES"
+],
+[
+"Computer Vision",
+"Machine Learning",
+"IMPLIES"
+],
+[
+"Content Marketing",
+"Digital Marketing",
+"IMPLIES"
+],
+[
+"Content Marketing",
+"Social Media Marketing",
+"PREREQUISITE"
+],
+[
+"Copywriting",
+"Content Marketing",
+"SIMILAR"
+],
+[
+"Customer Success",
+"Communication",
+"IMPLIES"
+],
+[
+"Customer Success",
+"Customer Service",
+"IMPLIES"
+],
+[
+"Cơ xương khớp",
+"Khám chữa bệnh",
+"IMPLIES"
+],
+[
+"Dart",
+"Flutter",
+"PREREQUISITE"
+],
+[
+"Data Analysis",
+"Machine Learning",
+"PREREQUISITE"
+],
+[
+"Data Structures and Algorithms",
+"Problem Solving",
+"IMPLIES"
+],
+[
+"Database Administration",
+"MySQL",
+"SIMILAR"
+],
+[
+"Database Administration",
+"SQL",
+"IMPLIES"
+],
+[
+"Deep Learning",
+"Machine Learning",
+"IMPLIES"
+],
+[
+"Django",
+"FastAPI",
+"SIMILAR"
+],
+[
+"Django",
+"Flask",
+"SIMILAR"
+],
+[
+"Django",
+"Python",
+"IMPLIES"
+],
+[
+"Django",
+"REST API",
+"IMPLIES"
+],
+[
+"Docker",
+"Kubernetes",
+"PREREQUISITE"
+],
+[
+"Dược lâm sàng",
+"Quản lý dược phẩm",
+"SIMILAR"
+],
+[
+"Dự toán công trình",
+"Đọc bản vẽ kỹ thuật",
+"IMPLIES"
+],
+[
+"E-learning",
+"Soạn giáo án",
+"SIMILAR"
+],
+[
+"ETL",
+"SQL",
+"IMPLIES"
+],
+[
+"Electronics",
+"Motherboard Repair",
+"PREREQUISITE"
+],
+[
+"Electronics",
+"Smartphone Repair",
+"PREREQUISITE"
+],
+[
+"Electronics",
+"Soldering",
+"PREREQUISITE"
+],
+[
+"Embedded Systems",
+"C",
+"PREREQUISITE"
+],
+[
+"Embedded Systems",
+"Electronics",
+"SIMILAR"
+],
+[
+"English",
+"Giảng dạy tiếng Anh",
+"PREREQUISITE"
+],
+[
+"English",
+"Hướng dẫn viên du lịch",
+"PREREQUISITE"
+],
+[
+"Excel",
+"Data Analysis",
+"IMPLIES"
+],
+[
+"Express.js",
+"NestJS",
+"SIMILAR"
+],
+[
+"Express.js",
+"Node.js",
+"IMPLIES"
+],
+[
+"Express.js",
+"REST API",
+"IMPLIES"
+],
+[
+"Facebook Ads",
+"Digital Marketing",
+"IMPLIES"
+],
+[
+"FastAPI",
+"Python",
+"IMPLIES"
+],
+[
+"FastAPI",
+"REST API",
+"IMPLIES"
+],
+[
+"Figma",
+"UI/UX Design",
+"IMPLIES"
+],
+[
+"Flask",
+"FastAPI",
+"SIMILAR"
+],
+[
+"Flask",
+"Python",
+"IMPLIES"
+],
+[
+"Flutter",
+"Dart",
+"IMPLIES"
+],
+[
+"Flutter",
+"Mobile Development",
+"IMPLIES"
+],
+[
+"Flutter",
+"Mobile UI",
+"IMPLIES"
+],
+[
+"Gia công cơ khí",
+"Đọc bản vẽ kỹ thuật",
+"IMPLIES"
+],
+[
+"Git",
+"GitHub",
+"PREREQUISITE"
+],
+[
+"GitHub",
+"Git",
+"IMPLIES"
+],
+[
+"GitHub",
+"GitLab",
+"SIMILAR"
+],
+[
+"GitLab",
+"CI/CD",
+"IMPLIES"
+],
+[
+"GitLab",
+"Git",
+"IMPLIES"
+],
+[
+"Giám sát thi công",
+"An toàn lao động",
+"IMPLIES"
+],
+[
+"Giám sát thi công",
+"Đọc bản vẽ kỹ thuật",
+"IMPLIES"
+],
+[
+"Giáo dục mầm non",
+"Giảng dạy",
+"IMPLIES"
+],
+[
+"Giáo dục sức khỏe",
+"Y tế công cộng",
+"IMPLIES"
+],
+[
+"Giảng dạy tiếng Anh",
+"Giảng dạy",
+"IMPLIES"
+],
+[
+"Google Ads",
+"Digital Marketing",
+"IMPLIES"
+],
+[
+"Google Ads",
+"Facebook Ads",
+"SIMILAR"
+],
+[
+"HRIS",
+"Human Resources",
+"IMPLIES"
+],
+[
+"HTML",
+"React",
+"PREREQUISITE"
+],
+[
+"Hardware Testing",
+"Electronics",
+"PREREQUISITE"
+],
+[
+"Hardware Testing",
+"Quality Control",
+"SIMILAR"
+],
+[
+"Hibernate",
+"Java",
+"IMPLIES"
+],
+[
+"IFRS",
+"Báo cáo tài chính",
+"IMPLIES"
+],
+[
+"IFRS",
+"Chuẩn mực kế toán Việt Nam",
+"SIMILAR"
+],
+[
+"Illustrator",
+"Thiết kế đồ họa",
+"IMPLIES"
+],
+[
+"Import-Export",
+"Logistics",
+"SIMILAR"
+],
+[
+"InDesign",
+"Thiết kế đồ họa",
+"IMPLIES"
+],
+[
+"Java",
+"Android",
+"PREREQUISITE"
+],
+[
+"Java",
+"C#",
+"SIMILAR"
+],
+[
+"Java",
+"Kotlin",
+"SIMILAR"
+],
+[
+"Java",
+"OOP",
+"IMPLIES"
+],
+[
+"Java",
+"Spring Boot",
+"PREREQUISITE"
+],
+[
+"JavaScript",
+"Angular",
+"PREREQUISITE"
+],
+[
+"JavaScript",
+"Node.js",
+"PREREQUISITE"
+],
+[
+"JavaScript",
+"React",
+"PREREQUISITE"
+],
+[
+"JavaScript",
+"TypeScript",
+"PREREQUISITE"
+],
+[
+"JavaScript",
+"Vue.js",
+"PREREQUISITE"
+],
+[
+"Jenkins",
+"CI/CD",
+"IMPLIES"
+],
+[
+"Jenkins",
+"GitLab",
+"SIMILAR"
+],
+[
+"Jest",
+"Unit Testing",
+"IMPLIES"
+],
+[
+"Jetpack Compose",
+"Android",
+"IMPLIES"
+],
+[
+"Jetpack Compose",
+"Kotlin",
+"IMPLIES"
+],
+[
+"Jetpack Compose",
+"SwiftUI",
+"SIMILAR"
+],
+[
+"Jira",
+"Agile",
+"IMPLIES"
+],
+[
+"Kiểm soát nhiễm khuẩn",
+"Điều dưỡng",
+"PREREQUISITE"
+],
+[
+"Kiểm soát nội bộ",
+"Auditing",
+"SIMILAR"
+],
+[
+"Kiểm tra đánh giá học sinh",
+"Giảng dạy",
+"IMPLIES"
+],
+[
+"Kotlin",
+"Android",
+"PREREQUISITE"
+],
+[
+"Kotlin",
+"OOP",
+"IMPLIES"
+],
+[
+"Kubernetes",
+"Docker",
+"IMPLIES"
+],
+[
+"Kế toán quản trị",
+"Accounting",
+"IMPLIES"
+],
+[
+"Kế toán thuế",
+"Accounting",
+"IMPLIES"
+],
+[
+"Laptop Repair",
+"Computer Hardware",
+"IMPLIES"
+],
+[
+"Laptop Repair",
+"Hardware Troubleshooting",
+"IMPLIES"
+],
+[
+"Laptop Repair",
+"Smartphone Repair",
+"SIMILAR"
+],
+[
+"Laravel",
+"Django",
+"SIMILAR"
+],
+[
+"Laravel",
+"PHP",
+"IMPLIES"
+],
+[
+"Laravel",
+"REST API",
+"IMPLIES"
+],
+[
+"Leadership",
+"Teamwork",
+"IMPLIES"
+],
+[
+"Linux",
+"Network Security",
+"PREREQUISITE"
+],
+[
+"Luật doanh nghiệp",
+"Tuân thủ pháp lý",
+"PREREQUISITE"
+],
+[
+"Luật doanh nghiệp",
+"Tư vấn pháp lý",
+"IMPLIES"
+],
+[
+"Luật lao động",
+"Bảo hiểm xã hội",
+"PREREQUISITE"
+],
+[
+"Luật lao động",
+"Quan hệ lao động",
+"PREREQUISITE"
+],
+[
+"Luật lao động",
+"Tư vấn pháp lý",
+"IMPLIES"
+],
+[
+"Luật thương mại",
+"Luật doanh nghiệp",
+"SIMILAR"
+],
+[
+"Luật thương mại",
+"Soạn thảo hợp đồng",
+"PREREQUISITE"
+],
+[
+"Luật đất đai",
+"Tư vấn pháp lý",
+"IMPLIES"
+],
+[
+"Lão khoa",
+"Khám chữa bệnh",
+"IMPLIES"
+],
+[
+"Lão khoa",
+"Nội khoa",
+"SIMILAR"
+],
+[
+"Machine Learning",
+"Data Analysis",
+"IMPLIES"
+],
+[
+"Machine Learning",
+"Deep Learning",
+"PREREQUISITE"
+],
+[
+"Manual Testing",
+"Selenium",
+"PREREQUISITE"
+],
+[
+"Mobile Testing",
+"Manual Testing",
+"IMPLIES"
+],
+[
+"MongoDB",
+"Firebase",
+"SIMILAR"
+],
+[
+"Motherboard Repair",
+"Hardware Troubleshooting",
+"IMPLIES"
+],
+[
+"Motherboard Repair",
+"Laptop Repair",
+"SIMILAR"
+],
+[
+"Motherboard Repair",
+"Soldering",
+"IMPLIES"
+],
+[
+"MySQL",
+"PostgreSQL",
+"SIMILAR"
+],
+[
+"MySQL",
+"SQL",
+"IMPLIES"
+],
+[
+"MySQL",
+"SQL Server",
+"SIMILAR"
+],
+[
+"MySQL",
+"SQLite",
+"SIMILAR"
+],
+[
+"NLP",
+"Deep Learning",
+"IMPLIES"
+],
+[
+"NLP",
+"Machine Learning",
+"IMPLIES"
+],
+[
+"NestJS",
+"Node.js",
+"IMPLIES"
+],
+[
+"NestJS",
+"REST API",
+"IMPLIES"
+],
+[
+"NestJS",
+"TypeScript",
+"IMPLIES"
+],
+[
+"Networking",
+"Network Security",
+"PREREQUISITE"
+],
+[
+"Next.js",
+"JavaScript",
+"IMPLIES"
+],
+[
+"Next.js",
+"React",
+"IMPLIES"
+],
+[
+"Nghiên cứu pháp luật",
+"Tư vấn pháp lý",
+"PREREQUISITE"
+],
+[
+"Nghiên cứu pháp luật",
+"Tố tụng",
+"PREREQUISITE"
+],
+[
+"Nghiên cứu thị trường",
+"Quản lý thương hiệu",
+"PREREQUISITE"
+],
+[
+"Nghiệp vụ ngân hàng",
+"Thẩm định tín dụng",
+"PREREQUISITE"
+],
+[
+"Nhi khoa",
+"Khám chữa bệnh",
+"IMPLIES"
+],
+[
+"Nhận diện thương hiệu",
+"Thiết kế đồ họa",
+"IMPLIES"
+],
+[
+"Node.js",
+"Express.js",
+"PREREQUISITE"
+],
+[
+"Node.js",
+"JavaScript",
+"IMPLIES"
+],
+[
+"Node.js",
+"NestJS",
+"PREREQUISITE"
+],
+[
+"NumPy",
+"Python",
+"IMPLIES"
+],
+[
+"Nội khoa",
+"Khám chữa bệnh",
+"IMPLIES"
+],
+[
+"Nội khoa",
+"Lão khoa",
+"PREREQUISITE"
+],
+[
+"Oracle",
+"SQL",
+"IMPLIES"
+],
+[
+"Oracle",
+"SQL Server",
+"SIMILAR"
+],
+[
+"PHP",
+"Laravel",
+"PREREQUISITE"
+],
+[
+"PLC",
+"Hệ thống điện công nghiệp",
+"IMPLIES"
+],
+[
+"Pandas",
+"Data Analysis",
+"IMPLIES"
+],
+[
+"Pandas",
+"Python",
+"IMPLIES"
+],
+[
+"Penetration Testing",
+"Network Security",
+"IMPLIES"
+],
+[
+"Pha chế",
+"Phục vụ nhà hàng",
+"SIMILAR"
+],
+[
+"Photoshop",
+"Illustrator",
+"SIMILAR"
+],
+[
+"Photoshop",
+"Thiết kế đồ họa",
+"IMPLIES"
+],
+[
+"Phát triển chương trình học",
+"Soạn giáo án",
+"IMPLIES"
+],
+[
+"Phát triển kinh doanh",
+"Sales",
+"IMPLIES"
+],
+[
+"Phân tích tài chính",
+"Phân tích đầu tư",
+"SIMILAR"
+],
+[
+"Phân tích tài chính",
+"Thẩm định tín dụng",
+"PREREQUISITE"
+],
+[
+"Phần mềm kế toán MISA",
+"Accounting",
+"IMPLIES"
+],
+[
+"Phần mềm quản lý khách sạn",
+"Lễ tân khách sạn",
+"IMPLIES"
+],
+[
+"Phần mềm quản lý khách sạn",
+"Đặt phòng khách sạn",
+"IMPLIES"
+],
+[
+"Phục vụ nhà hàng",
+"Quản lý nhà hàng",
+"PREREQUISITE"
+],
+[
+"PostgreSQL",
+"SQL",
+"IMPLIES"
+],
+[
+"PostgreSQL",
+"SQL Server",
+"SIMILAR"
+],
+[
+"Power BI",
+"Data Analysis",
+"IMPLIES"
+],
+[
+"Power BI",
+"Tableau",
+"SIMILAR"
+],
+[
+"Premiere Pro",
+"After Effects",
+"PREREQUISITE"
+],
+[
+"Premiere Pro",
+"Dựng video",
+"IMPLIES"
+],
+[
+"Presales",
+"Sales",
+"IMPLIES"
+],
+[
+"Presales",
+"Technical Support",
+"SIMILAR"
+],
+[
+"Presentation",
+"Communication",
+"IMPLIES"
+],
+[
+"Product Management",
+"Business Analysis",
+"SIMILAR"
+],
+[
+"PyTorch",
+"Deep Learning",
+"IMPLIES"
+],
+[
+"PyTorch",
+"Machine Learning",
+"IMPLIES"
+],
+[
+"PyTorch",
+"Python",
+"IMPLIES"
+],
+[
+"Python",
+"Django",
+"PREREQUISITE"
+],
+[
+"Python",
+"FastAPI",
+"PREREQUISITE"
+],
+[
+"Python",
+"Flask",
+"PREREQUISITE"
+],
+[
+"Python",
+"Machine Learning",
+"PREREQUISITE"
+],
+[
+"Quan hệ công chúng",
+"Quản lý thương hiệu",
+"SIMILAR"
+],
+[
+"Quản lý buồng phòng",
+"Lễ tân khách sạn",
+"SIMILAR"
+],
+[
+"Quản lý chuỗi cung ứng",
+"Logistics",
+"IMPLIES"
+],
+[
+"Quản lý dự án xây dựng",
+"Giám sát thi công",
+"IMPLIES"
+],
+[
+"Quản lý dự án xây dựng",
+"Quản lý dự án",
+"IMPLIES"
+],
+[
+"Quản lý hiệu suất",
+"Human Resources",
+"IMPLIES"
+],
+[
+"Quản lý lớp học",
+"Giảng dạy",
+"IMPLIES"
+],
+[
+"Quản lý rủi ro",
+"Thẩm định tín dụng",
+"SIMILAR"
+],
+[
+"Quản lý sản xuất",
+"An toàn lao động",
+"IMPLIES"
+],
+[
+"REST API",
+"JSON",
+"IMPLIES"
+],
+[
+"React",
+"Angular",
+"SIMILAR"
+],
+[
+"React",
+"JavaScript",
+"IMPLIES"
+],
+[
+"React",
+"Vue.js",
+"SIMILAR"
+],
+[
+"React Native",
+"Flutter",
+"SIMILAR"
+],
+[
+"React Native",
+"Mobile Development",
+"IMPLIES"
+],
+[
+"React Native",
+"React",
+"IMPLIES"
+],
+[
+"Recruitment",
+"Human Resources",
+"IMPLIES"
+],
+[
+"Redux",
+"React",
+"IMPLIES"
+],
+[
+"Revit",
+"AutoCAD",
+"SIMILAR"
+],
+[
+"SEO",
+"Digital Marketing",
+"IMPLIES"
+],
+[
+"SIEM",
+"Network Security",
+"IMPLIES"
+],
+[
+"SQL",
+"MySQL",
+"PREREQUISITE"
+],
+[
+"SQL",
+"PostgreSQL",
+"PREREQUISITE"
+],
+[
+"SQL",
+"SQL Server",
+"PREREQUISITE"
+],
+[
+"SQL Server",
+"SQL",
+"IMPLIES"
+],
+[
+"SQLite",
+"SQL",
+"IMPLIES"
+],
+[
+"Sales",
+"Customer Service",
+"SIMILAR"
+],
+[
+"Sass",
+"CSS",
+"IMPLIES"
+],
+[
+"Scikit-learn",
+"Machine Learning",
+"IMPLIES"
+],
+[
+"Scikit-learn",
+"Python",
+"IMPLIES"
+],
+[
+"Scrum",
+"Agile",
+"IMPLIES"
+],
+[
+"Selenium",
+"Appium",
+"SIMILAR"
+],
+[
+"Selenium",
+"Manual Testing",
+"IMPLIES"
+],
+[
+"Smartphone Repair",
+"Hardware Troubleshooting",
+"IMPLIES"
+],
+[
+"Smartphone Repair",
+"Soldering",
+"IMPLIES"
+],
+[
+"Social Media Marketing",
+"Digital Marketing",
+"IMPLIES"
+],
+[
+"SolidWorks",
+"AutoCAD",
+"SIMILAR"
+],
+[
+"Soạn giáo án",
+"Giảng dạy",
+"PREREQUISITE"
+],
+[
+"Spring Boot",
+"ASP.NET",
+"SIMILAR"
+],
+[
+"Spring Boot",
+"Java",
+"IMPLIES"
+],
+[
+"Spring Boot",
+"REST API",
+"IMPLIES"
+],
+[
+"Swift",
+"Kotlin",
+"SIMILAR"
+],
+[
+"Swift",
+"iOS",
+"PREREQUISITE"
+],
+[
+"SwiftUI",
+"Swift",
+"IMPLIES"
+],
+[
+"SwiftUI",
+"iOS",
+"IMPLIES"
+],
+[
+"Sơ cấp cứu",
+"Điều dưỡng",
+"PREREQUISITE"
+],
+[
+"Sở hữu trí tuệ",
+"Tư vấn pháp lý",
+"IMPLIES"
+],
+[
+"Tableau",
+"Data Analysis",
+"IMPLIES"
+],
+[
+"Tailwind CSS",
+"CSS",
+"IMPLIES"
+],
+[
+"Technical Support",
+"Customer Service",
+"IMPLIES"
+],
+[
+"Technical Support",
+"Windows",
+"IMPLIES"
+],
+[
+"Telesales",
+"Sales",
+"IMPLIES"
+],
+[
+"TensorFlow",
+"Deep Learning",
+"IMPLIES"
+],
+[
+"TensorFlow",
+"Machine Learning",
+"IMPLIES"
+],
+[
+"TensorFlow",
+"PyTorch",
+"SIMILAR"
+],
+[
+"TensorFlow",
+"Python",
+"IMPLIES"
+],
+[
+"Terraform",
+"AWS",
+"SIMILAR"
+],
+[
+"Terraform",
+"CI/CD",
+"SIMILAR"
+],
+[
+"Thiết kế 3D",
+"Thiết kế nội thất",
+"PREREQUISITE"
+],
+[
+"Thiết kế đồ họa",
+"Nhận diện thương hiệu",
+"PREREQUISITE"
+],
+[
+"Thương hiệu tuyển dụng",
+"Recruitment",
+"IMPLIES"
+],
+[
+"Thương mại điện tử",
+"Digital Marketing",
+"IMPLIES"
+],
+[
+"Tin học văn phòng",
+"Hành chính văn phòng",
+"PREREQUISITE"
+],
+[
+"Tiêm chủng",
+"Y tế công cộng",
+"IMPLIES"
+],
+[
+"TypeScript",
+"JavaScript",
+"IMPLIES"
+],
+[
+"Tâm lý giáo dục",
+"Giáo dục mầm non",
+"PREREQUISITE"
+],
+[
+"Tâm lý giáo dục",
+"Quản lý lớp học",
+"PREREQUISITE"
+],
+[
+"Tính lương",
+"Human Resources",
+"IMPLIES"
+],
+[
+"Tổ chức sự kiện",
+"Quan hệ công chúng",
+"SIMILAR"
+],
+[
+"UIKit",
+"Swift",
+"IMPLIES"
+],
+[
+"UIKit",
+"iOS",
+"IMPLIES"
+],
+[
+"Unity",
+"C#",
+"PREREQUISITE"
+],
+[
+"Unity",
+"Mobile Development",
+"SIMILAR"
+],
+[
+"Vue.js",
+"Angular",
+"SIMILAR"
+],
+[
+"Vue.js",
+"JavaScript",
+"IMPLIES"
+],
+[
+"Văn thư lưu trữ",
+"Hành chính văn phòng",
+"IMPLIES"
+],
+[
+"Vẽ minh họa",
+"Thiết kế đồ họa",
+"SIMILAR"
+],
+[
+"Vệ sinh an toàn thực phẩm",
+"Nấu ăn chuyên nghiệp",
+"PREREQUISITE"
+],
+[
+"Vệ sinh an toàn thực phẩm",
+"Quản lý nhà hàng",
+"PREREQUISITE"
+],
+[
+"Windows",
+"macOS",
+"SIMILAR"
+],
+[
+"Windows Server",
+"Windows",
+"IMPLIES"
+],
+[
+"Xcode",
+"iOS",
+"IMPLIES"
+],
+[
+"Xét nghiệm y học",
+"Chẩn đoán lâm sàng",
+"PREREQUISITE"
+],
+[
+"iOS",
+"Debugging",
+"IMPLIES"
+],
+[
+"iOS",
+"Flutter",
+"SIMILAR"
+],
+[
+"iOS",
+"Mobile Development",
+"IMPLIES"
+],
+[
+"iOS",
+"Mobile UI",
+"IMPLIES"
+],
+[
+"jQuery",
+"JavaScript",
+"IMPLIES"
+],
+[
+"Điều dưỡng",
+"Sơ cấp cứu",
+"IMPLIES"
+],
+[
+"Điều hành tour",
+"Hướng dẫn viên du lịch",
+"SIMILAR"
+],
+[
+"Đàm phán",
+"Bán hàng B2B",
+"PREREQUISITE"
+],
+[
+"Đào tạo và phát triển nhân sự",
+"Human Resources",
+"IMPLIES"
+],
+[
+"Đặt phòng khách sạn",
+"Lễ tân khách sạn",
+"SIMILAR"
+],
+[
+"Đọc bản vẽ kỹ thuật",
+"AutoCAD",
+"PREREQUISITE"
+]
+]
+}

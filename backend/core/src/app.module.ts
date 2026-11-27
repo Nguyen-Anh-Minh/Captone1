@@ -15,6 +15,7 @@ import { CvRetentionModule } from './modules/cvs/retention/cv-retention.module';
 import { InfrastructureModule } from './infrastructure/infrastructure.module';
 import { InterviewsModule } from './modules/interviews/interviews.module';
 import { JobsModule } from './modules/jobs/jobs.module';
+import { KnowledgeModule } from './modules/knowledge/knowledge.module';
 import { MatchModule } from './modules/match/match.module';
 import { NotificationEventsModule } from './modules/notifications/events/notification-events.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
@@ -34,6 +35,7 @@ class HealthController {
     InfrastructureModule, AuthModule, SkillsModule, ProfileModule, CvsModule, CompaniesModule, JobsModule, ApplicationsModule,
     AssistantModule,
     NotificationsModule, NotificationEventsModule, AdminModule, MatchModule, CompetencyModule, InterviewsModule, CvRetentionModule, TalentModule,
+    KnowledgeModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: AuthGuard }],

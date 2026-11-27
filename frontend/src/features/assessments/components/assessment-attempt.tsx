@@ -12,7 +12,6 @@ import { ScProgress } from '@/components/sc/progress';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { cn } from '@/utils/cn';
 import { formatDateTime } from '@/utils/format';
-import { confidenceLabel } from '@/utils/skill-level';
 import { useAssessment, useStartAssessment, useSubmitAssessment } from '../api/assessments-api';
 import type { AssessmentAttempt, AssessmentQuestion } from '../types';
 import { DISCLAIMER } from './disclaimer';
@@ -120,7 +119,7 @@ function QuestionCard({ question, index, value, onChange }: {
             ? <ScBadge kind="success">Đúng</ScBadge>
             : <ScBadge kind="error">{question.yourAnswer ? 'Chưa đúng' : 'Bỏ trống'}</ScBadge>)}
         </legend>
-        <p className="mt-0.5 text-xs text-sc-muted">{question.competencyName} · Level {question.level}</p>
+        <p className="mt-0.5 text-xs text-sc-muted">Chủ đề: {question.competencyName}</p>
         {question.codeSnippet && (
           <pre className="mt-3 overflow-x-auto rounded-control bg-slate-900 p-3 text-xs leading-relaxed text-slate-100"><code>{question.codeSnippet}</code></pre>
         )}
@@ -146,60 +145,53 @@ function QuestionCard({ question, index, value, onChange }: {
   );
 }
 
+/**
+ * Result of a knowledge check (MASTER PROMPT ADDENDUM §13): right / wrong answers, score, accuracy, topics understood
+ * and topics to review. No skill level on screen, and the result is not a professional certificate.
+ */
 function GradedAttempt({ attempt }: { attempt: AssessmentAttempt }) {
   const sufficient = attempt.result === 'ASSESSED';
-  const confidence = confidenceLabel(attempt.confidence);
+  const total = attempt.questions.length;
+  const correct = attempt.questions.filter((q) => q.correct).length;
+  const answered = attempt.questions.filter((q) => q.yourAnswer).length;
+  const wrong = answered - correct;
+  const accuracy = answered ? Math.round((correct / answered) * 100) : 0;
+  const topics = (attempt.breakdown?.competencies ?? []).map((c) => ({ ...c, pct: c.max ? Math.round((c.earned / c.max) * 100) : 0 }));
+  const good = topics.filter((t) => t.pct >= 60);
+  const review = topics.filter((t) => t.pct < 60);
   return (
     <div className="space-y-5">
       <ScCard className="p-5 sm:p-6">
-        <p className="text-xs text-sc-muted">Kết quả đánh giá · {attempt.gradedAt ? formatDateTime(attempt.gradedAt) : ''} · {attempt.scoringVersion}</p>
+        <p className="text-xs text-sc-muted">Kết quả kiểm tra kiến thức · {attempt.gradedAt ? formatDateTime(attempt.gradedAt) : ''}</p>
         <h1 className="mt-1 text-[26px] font-bold text-sc-primary">{attempt.skillName}</h1>
-        {sufficient ? (
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <span className="text-[34px] font-bold text-sc-primary">Level {attempt.assessedLevel}/5</span>
-            <ScBadge kind="match" icon={null}>Điểm {Math.round((attempt.score ?? 0) * 100)}%</ScBadge>
-            {confidence && <ScBadge kind="neutral" icon={null}>{confidence}</ScBadge>}
-          </div>
-        ) : (
-          <p className="mt-3 text-sm font-semibold text-sc-danger-text">
-            Chưa đủ dữ liệu để xếp trình độ: số câu đã trả lời quá ít. Hệ thống không gán level cho lần này.
-          </p>
+        <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Stat label="Câu đúng" value={`${correct}/${total}`} tone="text-sc-success-text" />
+          <Stat label="Câu sai" value={String(wrong)} tone="text-sc-danger-text" />
+          <Stat label="Điểm bài làm" value={`${Math.round((attempt.score ?? 0) * 100)}%`} tone="text-sc-primary" />
+          <Stat label="Tỷ lệ chính xác" value={`${accuracy}%`} tone="text-sc-primary" />
+        </dl>
+        {total - answered > 0 && <p className="mt-2 text-[13px] text-sc-muted">Bỏ trống {total - answered} câu.</p>}
+        {!sufficient && (
+          <p className="mt-3 text-sm font-semibold text-sc-danger-text">Số câu đã trả lời quá ít nên kết quả lần này không được ghi nhận vào hồ sơ.</p>
         )}
-        {attempt.assessedLevel === 0 && sufficient && (
-          <p className="mt-2 text-sm text-sc-muted">Level 0 nghĩa là đã đánh giá nhưng chưa đạt tiêu chí Level 1, không phải “chưa đánh giá”.</p>
-        )}
-        {attempt.breakdown && <p className="mt-3 text-xs text-sc-muted">Cách quy đổi: {attempt.breakdown.levelRule}</p>}
-        <p className="mt-1 text-xs text-sc-muted">{DISCLAIMER}</p>
+        <p className="mt-3 text-xs text-sc-muted">{DISCLAIMER} Kết quả trắc nghiệm không phải chứng chỉ hay giấy chứng nhận năng lực nghề nghiệp.</p>
         <BankNotice attempt={attempt} className="mt-3" />
         <div className="mt-4 flex flex-wrap gap-2">
           <ScButton href="/roadmap">Xem lộ trình học</ScButton>
-          <ScButton variant="outline" href={`/assessments?skill=${attempt.skillId}`}>Đánh giá lại</ScButton>
+          <ScButton variant="outline" href={`/assessments?skill=${attempt.skillId}`}>Làm lại</ScButton>
         </div>
       </ScCard>
 
-      {attempt.breakdown && (
-        <ScCard className="p-5">
-          <h2 className="text-[18px] font-bold text-sc-primary">Theo từng nhóm năng lực</h2>
-          <ul className="mt-3 space-y-3">
-            {attempt.breakdown.competencies.map((c) => {
-              const pct = c.max ? Math.round((c.earned / c.max) * 100) : 0;
-              return (
-                <li key={c.code}>
-                  <div className="flex justify-between gap-2 text-sm">
-                    <span className="font-semibold text-sc-ink">Level {c.level} · {c.name}</span>
-                    <span className="shrink-0 text-sc-muted">{c.earned}/{c.max} điểm</span>
-                  </div>
-                  <ScProgress value={pct} className="mt-1" barClassName={pct >= 60 ? undefined : 'bg-sc-danger-text'} />
-                </li>
-              );
-            })}
-          </ul>
-        </ScCard>
+      {topics.length > 0 && (
+        <div className="grid gap-5 md:grid-cols-2">
+          <TopicList title="Chủ đề đã hiểu tốt" empty="Chưa có chủ đề nào đạt từ 60% trở lên." items={good} />
+          <TopicList title="Chủ đề cần ôn tập" empty="Không có chủ đề nào dưới 60%." items={review} danger />
+        </div>
       )}
 
       <section>
         <h2 className="text-[18px] font-bold text-sc-primary">Câu trả lời của bạn</h2>
-        <p className="text-xs text-sc-muted">Đáp án đúng không được hiển thị để bài đánh giá lại vẫn có ý nghĩa.</p>
+        <p className="text-xs text-sc-muted">Đáp án đúng không được hiển thị để lần làm lại vẫn có ý nghĩa; hãy ôn lại theo các chủ đề ở trên.</p>
         <ol className="mt-3 space-y-4">
           {attempt.questions.map((q, i) => (
             <li key={q.id}><QuestionCard question={q} index={i + 1} value={q.yourAnswer ?? null} /></li>
@@ -207,6 +199,36 @@ function GradedAttempt({ attempt }: { attempt: AssessmentAttempt }) {
         </ol>
       </section>
     </div>
+  );
+}
+
+function Stat({ label, value, tone }: { label: string; value: string; tone: string }) {
+  return (
+    <div className="rounded-xl bg-sc-page p-3 text-center">
+      <dd className={cn('text-[24px] font-extrabold', tone)}>{value}</dd>
+      <dt className="text-[12px] text-sc-muted">{label}</dt>
+    </div>
+  );
+}
+
+function TopicList({ title, empty, items, danger }: { title: string; empty: string; items: { code: string; name: string; earned: number; max: number; pct: number }[]; danger?: boolean }) {
+  return (
+    <ScCard className="p-5">
+      <h2 className="text-[16px] font-bold text-sc-primary">{title}</h2>
+      {items.length === 0 ? <p className="mt-2 text-[13px] text-sc-muted">{empty}</p> : (
+        <ul className="mt-3 space-y-3">
+          {items.map((c) => (
+            <li key={c.code}>
+              <div className="flex justify-between gap-2 text-sm">
+                <span className="font-semibold text-sc-ink">{c.name}</span>
+                <span className="shrink-0 text-sc-muted">{c.pct}%</span>
+              </div>
+              <ScProgress value={c.pct} className="mt-1" barClassName={danger ? 'bg-sc-danger-text' : undefined} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </ScCard>
   );
 }
 

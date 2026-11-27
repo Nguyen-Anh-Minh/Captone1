@@ -1,6 +1,6 @@
 /**
- * The 10 sector groups (ADR-0008). Same list as Core `jobs/domain/sectors.ts` and migration 0028; used as suggestions
- * for the job "Ngành nghề" and the profile "Lĩnh vực", so jobs and CVs land in a sector the matching understands.
+ * Fallback list of the sector groups (ADR-0008) — the live list comes from GET /industries (Admin, migration 0031).
+ * Used for the job "Ngành nghề" and the profile "Lĩnh vực", so jobs and CVs land in a sector the matching understands.
  */
 export const SECTORS = [
   'Công nghệ thông tin',

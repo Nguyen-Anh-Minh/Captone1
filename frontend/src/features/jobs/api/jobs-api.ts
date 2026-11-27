@@ -2,6 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import { apiClient } from '@/lib/api-client';
 import type { Page } from '@/types/api';
 import type { ApplyCvOption, HomeSummary, JobDetail, JobQuery, JobSummary, MatchResult, ParseStatus, SkillGap } from '../types';
+import type { MatchExplanation } from '@/types/match';
 
 export const jobKeys = {
   all: ['jobs'] as const,
@@ -145,7 +146,7 @@ export function useSkillGaps(enabled: boolean, limit = 4) {
 }
 
 /** Item of GET /match/recommended: an open job ranked by OKF for the student's current CV. */
-export interface RecommendedJob {
+export interface RecommendedJob extends Partial<MatchExplanation> {
   job: { id: string; title: string; companyName: string; status: string };
   score: number;
   confidence: number | null;

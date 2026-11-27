@@ -72,6 +72,11 @@ def test_broken_image_is_rejected(monkeypatch):
 
 def test_scanned_pdf_falls_back_to_ocr(monkeypatch, fake_tesseract):
     class Page:
+        width = 595
+
+        def extract_words(self, **_kw):  # pdfplumber API used by the layout reader: a scan has no words
+            return []
+
         def extract_text(self):
             return ""
 
@@ -96,6 +101,11 @@ def test_scanned_pdf_falls_back_to_ocr(monkeypatch, fake_tesseract):
 
 def test_pdf_with_text_does_not_use_ocr(monkeypatch, fake_tesseract):
     class Page:
+        width = 595
+
+        def extract_words(self, **_kw):  # no coordinates in this fake: the layout reader falls back to the text
+            return []
+
         def extract_text(self):
             return CV_TEXT
 

@@ -1,23 +1,24 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
-import { CheckCircle2, ChevronDown, ClipboardCheck, Compass, FileUp, Target } from 'lucide-react';
+import Link from 'next/link';
+import { useMemo, useState, type ReactNode } from 'react';
+import { Briefcase, Building2, CheckCircle2, ChevronDown, ClipboardCheck, Compass, FileUp, Layers } from 'lucide-react';
 import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { useToast } from '@/components/feedback/toast';
-import { ScBadge } from '@/components/sc/badge';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
 import { ScDonut } from '@/components/sc/donut';
-import { SkillLevelBadge } from '@/components/sc/skill-level-badge';
 import { cn } from '@/utils/cn';
-import { targetLevelLabel } from '@/utils/skill-level';
-import { useMyRoadmap, useSetProgress, useTargetJobs } from '../api/roadmap-api';
+import { formatDate } from '@/utils/format';
+import { useMyRoadmap, useSetProgress, useSkillJobs, useTargetJobs } from '../api/roadmap-api';
 import type { LearningStatus, RoadmapItem } from '../types';
 import { LearningPlanPanel } from './learning-plan-panel';
 
 /**
- * "Lộ trình học kỹ năng": computed by Core from the current CV, assessed levels and what open jobs ask.
- * Three steps: assess what the CV already shows, learn what is missing, re-assess to prove progress.
+ * "Lộ trình học kỹ năng" (MASTER PROMPT ADDENDUM §11–§12): computed by Core from the current CV and what open jobs of
+ * the student's industry really ask. Skills are grouped by the specialization of the career taxonomy, so the content
+ * follows the student's field (health, accounting, marketing…) without any industry written in this code.
+ * No skill levels and no week plan on screen.
  */
 export function RoadmapPage() {
   const [jobId, setJobId] = useState<string | null>(null);
@@ -27,15 +28,10 @@ export function RoadmapPage() {
   const targetSelect = (
     <label className="relative inline-flex items-center">
       <span className="sr-only">Vị trí mục tiêu</span>
-      <select
-        value={jobId ?? ''}
-        onChange={(e) => setJobId(e.target.value || null)}
-        className="h-9 max-w-[280px] cursor-pointer appearance-none truncate rounded-[8px] border border-sc-line bg-white pl-3 pr-8 text-[13px] text-sc-muted outline-none focus:border-sc-primary"
-      >
-        <option value="">Tất cả việc làm đang mở</option>
-        {targets.data?.map((j) => (
-          <option key={j.id} value={j.id}>{j.title} — {j.company.name}</option>
-        ))}
+      <select value={jobId ?? ''} onChange={(e) => setJobId(e.target.value || null)}
+        className="h-9 max-w-[280px] cursor-pointer appearance-none truncate rounded-[8px] border border-sc-line bg-white pl-3 pr-8 text-[13px] text-sc-muted outline-none focus:border-sc-primary">
+        <option value="">Tất cả việc làm phù hợp ngành của bạn</option>
+        {targets.data?.map((j) => <option key={j.id} value={j.id}>{j.title} — {j.company.name}</option>)}
       </select>
       <ChevronDown className="pointer-events-none absolute right-2.5 h-4 w-4 text-sc-muted" aria-hidden="true" />
     </label>
@@ -46,15 +42,33 @@ export function RoadmapPage() {
   return <RoadmapBody data={roadmap.data} targetSelect={targetSelect} />;
 }
 
+const STATUS: Record<'HAVE' | 'CONFIRMED' | 'MISSING', { label: string; className: string }> = {
+  CONFIRMED: { label: 'Đã xác nhận qua bài đánh giá', className: 'bg-sc-success-bg text-sc-success-text' },
+  HAVE: { label: 'Có trong CV', className: 'bg-sc-info-bg text-sc-primary' },
+  MISSING: { label: 'Chưa có trong hồ sơ', className: 'bg-sc-error-bg text-sc-danger-text' },
+};
+const statusOf = (i: RoadmapItem) => (i.state === 'ACHIEVED' ? 'CONFIRMED' : i.inCv ? 'HAVE' : 'MISSING');
+
 function RoadmapBody({ data, targetSelect }: { data: NonNullable<ReturnType<typeof useMyRoadmap>['data']>; targetSelect: ReactNode }) {
-  const toAssess = data.items.filter((i) => i.state === 'NEEDS_ASSESSMENT');
-  const toLearn = data.items.filter((i) => i.state === 'TO_LEARN');
-  const achieved = data.items.filter((i) => i.state === 'ACHIEVED');
-  const done = data.items.length ? Math.round((achieved.length / data.items.length) * 100) : 0;
+  const missing = data.items.filter((i) => !i.inCv && i.state !== 'ACHIEVED');
+  const have = data.items.filter((i) => i.inCv || i.state === 'ACHIEVED');
+  const done = data.items.length ? Math.round((have.length / data.items.length) * 100) : 0;
+  const groups = useMemo(() => {
+    const map = new Map<string, { industry: string | null; domain: string | null; items: RoadmapItem[] }>();
+    for (const i of data.items) {
+      const key = i.knowledge?.group ?? 'Kỹ năng theo yêu cầu tuyển dụng';
+      const g = map.get(key) ?? { industry: i.knowledge?.industry ?? null, domain: i.knowledge?.domain ?? null, items: [] };
+      g.items.push(i);
+      map.set(key, g);
+    }
+    // Groups with the most skills still missing first; "Kỹ năng chung" (skills of every industry) last.
+    return [...map.entries()].sort(([ka, a], [kb, b]) =>
+      Number(a.industry === null) - Number(b.industry === null)
+      || b.items.filter((x) => !x.inCv).length - a.items.filter((x) => !x.inCv).length || ka.localeCompare(kb, 'vi'));
+  }, [data.items]);
 
   return (
     <div className="space-y-6">
-      {/* Tổng quan lộ trình (Figma: vòng % + mục tiêu + số kỹ năng / số tuần) */}
       <ScCard className="p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <h1 className="text-[22px] font-bold text-sc-primary">Lộ trình học kỹ năng</h1>
@@ -64,14 +78,11 @@ function RoadmapBody({ data, targetSelect }: { data: NonNullable<ReturnType<type
           <ScDonut value={done} size={96} strokeWidth={11} />
           <div className="space-y-1 text-[14px]">
             <p className="text-[16px] font-bold text-sc-primary">{data.title}</p>
-            <p className="text-sc-ink">Hoàn thành lộ trình sẽ đạt <b className="text-sc-success-text">100%</b> kỹ năng mục tiêu</p>
             <p className="text-sc-ink">
-              {toLearn.length} kỹ năng cần học{data.totalWeeks > 0 ? ` - khoảng ${data.totalWeeks} tuần` : ''}
-              {toAssess.length > 0 ? ` · ${toAssess.length} kỹ năng cần đánh giá` : ''}
+              Hồ sơ đã có <b className="text-sc-success-text">{have.length}</b>/{data.items.length} kỹ năng các tin yêu cầu ·{' '}
+              <b className="text-sc-danger-text">{missing.length}</b> kỹ năng còn thiếu
             </p>
-            <p className="text-[12px] text-sc-muted">
-              Tổng hợp từ {data.jobCount} tin đang mở. Chỉ bài đánh giá mới xác nhận một kỹ năng đã đạt.
-            </p>
+            <p className="text-[12px] text-sc-muted">Tổng hợp từ {data.jobCount} tin tuyển dụng đang mở{data.sectors?.length ? ` thuộc ngành ${data.sectors.join(', ')}` : ''}.</p>
           </div>
         </div>
       </ScCard>
@@ -79,9 +90,7 @@ function RoadmapBody({ data, targetSelect }: { data: NonNullable<ReturnType<type
       {!data.hasCv && (
         <ScCard className="flex flex-col items-start gap-3 border-sc-primary/30 bg-sc-info-bg/50 p-4 sm:flex-row sm:items-center">
           <FileUp className="h-5 w-5 shrink-0 text-sc-primary" />
-          <p className="flex-1 text-[14px] text-sc-ink">
-            Bạn chưa có CV đã phân tích, nên mọi kỹ năng đang được coi là “cần học”. Tải CV lên để lộ trình dựa trên kỹ năng thật của bạn.
-          </p>
+          <p className="flex-1 text-[14px] text-sc-ink">Bạn chưa có CV đã phân tích. Tải CV lên để lộ trình dựa trên kỹ năng thật của bạn.</p>
           <ScButton href="/student/cv">Tải CV</ScButton>
         </ScCard>
       )}
@@ -90,9 +99,7 @@ function RoadmapBody({ data, targetSelect }: { data: NonNullable<ReturnType<type
         <ScCard className="p-8 text-center">
           <Compass className="mx-auto h-8 w-8 text-sc-primary" strokeWidth={1.6} />
           <p className="mt-2 text-[15px] font-bold text-sc-ink">Chưa xác định được ngành của bạn</p>
-          <p className="mt-1 text-[13px] text-sc-muted">
-            CV chưa nêu kỹ năng chuyên môn nào hệ thống nhận ra. Chọn Lĩnh vực trong hồ sơ hoặc chọn một vị trí mục tiêu ở trên.
-          </p>
+          <p className="mt-1 text-[13px] text-sc-muted">CV chưa nêu kỹ năng chuyên môn nào hệ thống nhận ra. Chọn Lĩnh vực trong hồ sơ hoặc chọn một vị trí mục tiêu ở trên.</p>
           <ScButton href="/student/profile" className="mt-3">Chọn Lĩnh vực</ScButton>
         </ScCard>
       ) : data.items.length === 0 && (
@@ -101,79 +108,27 @@ function RoadmapBody({ data, targetSelect }: { data: NonNullable<ReturnType<type
           <p className="mt-2 text-[15px] font-bold text-sc-ink">
             {data.jobId ? 'Tin đã chọn chưa khai báo kỹ năng yêu cầu' : `Chưa có việc làm đang mở thuộc ngành ${data.sectors?.join(', ') ?? 'của bạn'}`}
           </p>
-          <p className="mt-1 text-[13px] text-sc-muted">Chọn vị trí mục tiêu khác.</p>
         </ScCard>
       )}
 
-      {toAssess.length > 0 && (
-        <Section title="Kỹ năng có trong CV, cần đánh giá" hint="CV cho biết bạn có kỹ năng này nhưng chưa cho biết trình độ. Đánh giá trước để biết có cần học thêm không.">
-          {toAssess.map((item, i) => <AssessCard key={item.skillId} item={item} index={i + 1} />)}
-        </Section>
-      )}
-
-      {toLearn.length > 0 && (
-        <Section title="Kỹ năng cần học" hint="Theo thứ tự nên học: kỹ năng bắt buộc và được nhiều tin yêu cầu trước.">
-          {toLearn.map((item, i) => <LearnCard key={item.skillId} item={item} index={i + 1} />)}
-        </Section>
-      )}
-
-      {achieved.length > 0 && <AchievedList items={achieved} />}
+      {groups.map(([name, g]) => (
+        <section key={name}>
+          <h2 className="flex flex-wrap items-center gap-2 text-[18px] font-bold text-sc-primary">
+            <Layers className="h-4 w-4" aria-hidden="true" />{name}
+          </h2>
+          <p className="mt-0.5 text-[13px] text-sc-muted">
+            {g.industry ? [g.industry, g.domain].filter(Boolean).join(' › ') : 'Dùng được ở nhiều ngành nghề'}
+            {' · '}{g.items.filter((x) => !x.inCv && x.state !== 'ACHIEVED').length} kỹ năng còn thiếu
+          </p>
+          <ol className="mt-3 space-y-3">{g.items.map((item) => <SkillCard key={item.skillId} item={item} />)}</ol>
+        </section>
+      ))}
 
       <p className="text-[12px] text-sc-muted">
-        AI hỗ trợ phân tích và gợi ý kế hoạch học – kết quả dùng để tham khảo và phát triển năng lực, không bảo đảm được tuyển dụng.
+        AI hỗ trợ phân tích và gợi ý kế hoạch học — kết quả dùng để tham khảo, không bảo đảm được tuyển dụng. Với nghề cần bằng cấp hoặc
+        giấy phép hành nghề, tự học và bài trắc nghiệm không thay thế đào tạo chính quy hay giấy phép.
       </p>
     </div>
-  );
-}
-
-function Section({ title, hint, children }: { title: string; hint: string; children: ReactNode }) {
-  return (
-    <section>
-      <h2 className="text-[18px] font-bold text-sc-primary">{title}</h2>
-      <p className="mt-0.5 text-[13px] text-sc-muted">{hint}</p>
-      <ol className="mt-4 space-y-4">{children}</ol>
-    </section>
-  );
-}
-
-function SkillHeader({ item, index, action }: { item: RoadmapItem; index: number; action?: ReactNode }) {
-  return (
-    <div className="flex items-start gap-4">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sc-primary text-[15px] font-bold text-white">{index}</span>
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h3 className="text-[18px] font-bold text-sc-ink">{item.skillName}</h3>
-          <ScBadge kind={item.required ? 'error' : 'score'} icon={null}>{item.required ? 'Ưu tiên cao' : 'Trung bình'}</ScBadge>
-          {item.weekFrom !== null && (
-            <ScBadge kind="success" icon={null}>
-              Tuần {item.weekFrom}{item.weekTo !== item.weekFrom ? ` - ${item.weekTo}` : ''}
-            </ScBadge>
-          )}
-        </div>
-        <p className="mt-1 text-[13px] text-sc-ink">
-          Cần cho {item.demandCount > 1 ? `${item.demandCount} việc` : 'việc'}: {item.jobTitles.slice(0, 3).join(', ') || item.reason}
-        </p>
-        <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[13px] text-sc-muted">
-          <Target className="h-3.5 w-3.5 text-sc-primary" strokeWidth={1.8} />
-          Hiện tại <SkillLevelBadge level={item.level} /> → cần {targetLevelLabel(item.targetLevel, item.targetLevelSource)}
-        </p>
-      </div>
-      {action && <div className="hidden shrink-0 sm:block">{action}</div>}
-    </div>
-  );
-}
-
-function AssessCard({ item, index }: { item: RoadmapItem; index: number }) {
-  const action = item.assessmentAvailable && (
-    <ScButton href={`/assessments?skill=${item.skillId}`} leftIcon={<ClipboardCheck className="h-4 w-4" />}>Đánh giá kỹ năng</ScButton>
-  );
-  return (
-    <li>
-      <ScCard className="p-5">
-        <SkillHeader item={item} index={index} action={action} />
-        {action && <div className="mt-3 sm:hidden">{action}</div>}
-      </ScCard>
-    </li>
   );
 }
 
@@ -183,73 +138,103 @@ const PROGRESS_OPTIONS: { value: LearningStatus; label: string }[] = [
   { value: 'READY', label: 'Đã học xong' },
 ];
 
-function LearnCard({ item, index }: { item: RoadmapItem; index: number }) {
+function SkillCard({ item }: { item: RoadmapItem }) {
   const toast = useToast();
   const setProgress = useSetProgress();
-  const [open, setOpen] = useState(false);
+  const [panel, setPanel] = useState<'jobs' | 'plan' | null>(null);
+  const k = item.knowledge;
+  const st = STATUS[statusOf(item)];
+  const jobCount = k?.jobCount ?? item.demandCount;
 
   function choose(status: LearningStatus) {
     if (status === item.progress) return;
     setProgress.mutate({ skillId: item.skillId, status }, {
-      onSuccess: () => toast(status === 'READY'
-        ? `Đã ghi nhận. Làm bài đánh giá lại ${item.skillName} để xác nhận trình độ.`
-        : 'Đã cập nhật tiến độ học.', 'success'),
+      onSuccess: () => toast('Đã cập nhật tiến độ học.', 'success'),
       onError: (e) => toast(e.message, 'danger'),
     });
   }
 
   return (
     <li>
-      <ScCard className={cn('p-5', item.progress === 'READY' && 'border-sc-success-text/40')}>
-        <SkillHeader item={item} index={index} />
+      <ScCard className="p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-[17px] font-bold text-sc-ink">{item.skillName}</h3>
+              <span className={cn('rounded-full px-2.5 py-0.5 text-[12px] font-semibold', st.className)}>{st.label}</span>
+              {k ? (
+                <>
+                  {k.requiredCount > 0 && <span className="rounded-full bg-sc-error-bg px-2.5 py-0.5 text-[12px] font-semibold text-sc-danger-text">Bắt buộc ở {k.requiredCount} tin</span>}
+                  {k.preferredCount > 0 && <span className="rounded-full bg-sc-match-bg px-2.5 py-0.5 text-[12px] font-semibold text-sc-match-text">Ưu tiên ở {k.preferredCount} tin</span>}
+                </>
+              ) : <span className="rounded-full bg-sc-page px-2.5 py-0.5 text-[12px] font-semibold text-sc-muted">{item.required ? 'Bắt buộc' : 'Ưu tiên'}</span>}
+            </div>
+            <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-sc-ink">
+              <span className="inline-flex items-center gap-1.5"><Briefcase className="h-3.5 w-3.5 text-sc-primary" />{jobCount} tin tuyển dụng</span>
+              {k && <span className="inline-flex items-center gap-1.5"><Building2 className="h-3.5 w-3.5 text-sc-primary" />{k.companyCount} doanh nghiệp</span>}
+            </p>
+            {k && (k.prerequisites.length > 0 || k.related.length > 0) && (
+              <div className="mt-2 space-y-1 text-[12px]">
+                {k.prerequisites.length > 0 && <p><span className="text-sc-muted">Nên học trước: </span>{k.prerequisites.join(', ')}</p>}
+                {k.related.length > 0 && <p><span className="text-sc-muted">Kỹ năng liên quan: </span>{k.related.join(', ')}</p>}
+              </div>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <ScButton variant="outline" className="h-9 px-3 text-[13px]" aria-expanded={panel === 'jobs'} onClick={() => setPanel((p) => (p === 'jobs' ? null : 'jobs'))}>
+              Xem {jobCount} việc làm
+            </ScButton>
+            {item.state !== 'ACHIEVED' && (
+              <ScButton variant="outline" className="h-9 px-3 text-[13px]" aria-expanded={panel === 'plan'} onClick={() => setPanel((p) => (p === 'plan' ? null : 'plan'))}>
+                Kế hoạch học
+              </ScButton>
+            )}
+            {item.assessmentAvailable && (
+              <ScButton className="h-9 px-3 text-[13px]" href={`/assessments?skill=${item.skillId}`} leftIcon={<ClipboardCheck className="h-3.5 w-3.5" />}>
+                Kiểm tra kiến thức
+              </ScButton>
+            )}
+          </div>
+        </div>
 
-        <div className="mt-4 flex flex-col gap-3 rounded-[10px] bg-sc-info-bg/60 px-4 py-3 sm:ml-[52px] sm:flex-row sm:items-center sm:justify-between">
-          <div role="radiogroup" aria-label={`Tiến độ học ${item.skillName}`} className="inline-flex overflow-hidden rounded-[8px] border border-sc-input-line/40 bg-white">
+        {item.state !== 'ACHIEVED' && !item.inCv && (
+          <div role="radiogroup" aria-label={`Tiến độ học ${item.skillName}`} className="mt-3 inline-flex overflow-hidden rounded-[8px] border border-sc-input-line/40 bg-white">
             {PROGRESS_OPTIONS.map((o) => (
-              <button key={o.value} type="button" role="radio" aria-checked={item.progress === o.value}
-                disabled={setProgress.isPending} onClick={() => choose(o.value)}
-                className={cn('px-3 py-1.5 text-[13px] font-semibold transition-colors',
-                  item.progress === o.value ? 'bg-sc-primary text-white' : 'bg-white text-sc-muted hover:bg-sc-surface/40')}>
+              <button key={o.value} type="button" role="radio" aria-checked={item.progress === o.value} disabled={setProgress.isPending} onClick={() => choose(o.value)}
+                className={cn('px-3 py-1.5 text-[12px] font-semibold transition-colors', item.progress === o.value ? 'bg-sc-primary text-white' : 'text-sc-muted hover:bg-sc-surface/40')}>
                 {o.label}
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap gap-2">
-            {item.nextAction === 'REASSESS' ? (
-              <ScButton className="h-9" href={`/assessments?skill=${item.skillId}`}
-                leftIcon={<ClipboardCheck className="h-3.5 w-3.5" />}>
-                Đánh giá lại để xác nhận
-              </ScButton>
-            ) : item.assessmentAvailable && (
-              <ScButton variant="outline" className="h-9 px-3 text-[13px]" href={`/assessments?skill=${item.skillId}`}>
-                Đã biết kỹ năng này? Đánh giá
-              </ScButton>
-            )}
-            <ScButton variant="outline" className="h-9 px-3 text-[13px]" onClick={() => setOpen((v) => !v)}
-              aria-expanded={open} rightIcon={<ChevronDown className={cn('h-3.5 w-3.5 transition-transform', open && 'rotate-180')} />}>
-              Kế hoạch học
-            </ScButton>
-          </div>
-        </div>
+        )}
 
-        {open && <LearningPlanPanel skillId={item.skillId} skillName={item.skillName} targetLevel={item.targetLevel} />}
+        {panel === 'jobs' && <SkillJobs skillId={item.skillId} />}
+        {panel === 'plan' && <LearningPlanPanel skillId={item.skillId} skillName={item.skillName} targetLevel={item.targetLevel} />}
       </ScCard>
     </li>
   );
 }
 
-function AchievedList({ items }: { items: RoadmapItem[] }) {
+function SkillJobs({ skillId }: { skillId: number }) {
+  const jobs = useSkillJobs(skillId, true);
+  if (jobs.isPending) return <LoadingSkeleton rows={2} className="mt-3" />;
+  if (jobs.isError) return <ErrorState className="mt-3" message={jobs.error.message} onRetry={() => jobs.refetch()} />;
+  if (!jobs.data.length) return <p className="mt-3 text-[13px] text-sc-muted">Hiện không có tin đang mở yêu cầu kỹ năng này.</p>;
   return (
-    <ScCard className="p-6">
-      <h2 className="text-[18px] font-bold text-sc-primary">Kỹ năng bạn đã có</h2>
-      <p className="mt-0.5 text-[13px] text-sc-muted">Bài đánh giá cho thấy bạn đã đạt mức các tin yêu cầu.</p>
-      <ul className="mt-3 flex flex-wrap gap-2">
-        {items.map((i) => (
-          <li key={i.skillId}>
-            <ScBadge kind="success">{i.skillName} · {i.level.value}/5</ScBadge>
-          </li>
-        ))}
-      </ul>
-    </ScCard>
+    <ul className="mt-3 divide-y divide-sc-line rounded-xl border border-sc-line">
+      {jobs.data.map((j) => (
+        <li key={j.id}>
+          <Link href={`/jobs/${j.id}`} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 hover:bg-sc-page">
+            <span className="min-w-0">
+              <span className="block truncate text-[14px] font-semibold text-sc-ink">{j.title}</span>
+              <span className="block truncate text-[12px] text-sc-muted">{j.companyName}{j.location ? ` · ${j.location}` : ''}{j.expiresAt ? ` · hạn ${formatDate(j.expiresAt)}` : ''}</span>
+            </span>
+            <span className={cn('rounded-full px-2 py-0.5 text-[11px] font-semibold', j.requirement === 'REQUIRED' ? 'bg-sc-error-bg text-sc-danger-text' : 'bg-sc-match-bg text-sc-match-text')}>
+              {j.requirement === 'REQUIRED' ? 'Bắt buộc' : 'Ưu tiên'}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -48,6 +48,18 @@ export class ApplicationsService {
   }
 
   /** ST-15: one application per job, with an owned CV version. */
+  /** Applicants of one job for the AI ranking (HR, own job only; withdrawn ones are hidden): CV version they applied with. */
+  async rankingPool(hrUserId: string, jobId: string) {
+    await this.jobs.findOwned(hrUserId, jobId);
+    const rows: { id: string; studentId: string; cvVersionId: string; status: ApplicationStatus; appliedAt: Date; fullName: string | null; email: string | null }[] =
+      await this.ds.query(
+        `SELECT a.id, a.student_id AS studentId, a.cv_version_id AS cvVersionId, a.status, a.applied_at AS appliedAt,
+                u.full_name AS fullName, u.email
+           FROM applications a JOIN users u ON u.id = a.student_id
+          WHERE a.job_id = ? AND a.status <> 'WITHDRAWN' ORDER BY a.applied_at ASC`, [jobId]);
+    return rows.map((r) => ({ ...r, allowedTransitions: allowedHrTransitions(r.status) }));
+  }
+
   /** Students who already applied to a job (talent search shows them as "đã ứng tuyển"). */
   async applicantIds(jobId: string): Promise<Set<string>> {
     const rows: { s: string }[] = await this.ds.query('SELECT student_id AS s FROM applications WHERE job_id = ?', [jobId]);

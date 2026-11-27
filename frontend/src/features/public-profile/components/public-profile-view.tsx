@@ -27,7 +27,7 @@ export function PublicProfileView({ slug }: { slug: string }) {
 
       <section className="rounded-2xl border border-slate-200 bg-white p-6">
         <h2 className="text-[18px] font-bold text-sc-primary">Kỹ năng đã xác thực</h2>
-        <p className="mt-1 text-[13px] text-slate-500">Level 1–5 từ bài đánh giá trên Smart Career, chỉ tính bộ câu do người soạn hoặc đã được admin duyệt.</p>
+        <p className="mt-1 text-[13px] text-slate-500">Kỹ năng đã qua bài kiểm tra kiến thức trên Smart Career (chỉ tính bộ câu do người soạn hoặc đã được admin duyệt). Không phải chứng chỉ nghề nghiệp.</p>
         {p.verifiedSkills.length === 0 ? (
           <p className="mt-3 text-[14px] text-slate-500">Chưa có kỹ năng nào được xác thực.</p>
         ) : (
@@ -37,7 +37,7 @@ export function PublicProfileView({ slug }: { slug: string }) {
                 <span className="inline-flex items-center gap-2 font-semibold text-slate-900">
                   <BadgeCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />{s.name}
                 </span>
-                <span className="text-[13px] text-emerald-800">Level {s.level}/5 · {formatDate(s.verifiedAt)}</span>
+                <span className="text-[13px] text-emerald-800">Kiểm tra ngày {formatDate(s.verifiedAt)}</span>
               </li>
             ))}
           </ul>

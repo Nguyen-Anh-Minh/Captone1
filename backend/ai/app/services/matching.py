@@ -8,14 +8,18 @@ from __future__ import annotations
 import hashlib
 import json
 import time
+from datetime import datetime, timezone
 from typing import Any
 from rapidfuzz import fuzz
 
 from ..adapters import cache
 from ..adapters.okf.adapter import OkfAdapter, OkfUnavailable
-from ..core.pii import mask_pii
+from ..adapters.okf.contract import OkfOutput
+from ..core.pii import mask_pii, mask_sections
 from ..repositories import cv_repository, job_repository, match_repository, ontology_repository
 from ..repositories.ai_log_repository import log_ai
+from .match_features import candidate_features
+from .skill_normalizer import skill_dictionary
 
 
 def split_skills(job_skills: list[dict[str, Any]], cv_skill_names: set[str]) -> tuple[list[str], list[str]]:
@@ -50,24 +54,34 @@ class MatchingService:
         if not state or state[0] != "PARSED":
             return {"status": "PROCESSING"}
         parsed = state[1]
-        cv_skills = await cv_repository.match_skills(cv_version_id)
         job_skills = [dict(r) for r in await job_repository.skills(job_id)]
+        qualifications = await job_repository.qualifications(job_id)
         relations, ontology_hash = await ontology_repository.relations()
-        # S1: OKF reads the masked copy only; older CVs fall back to masking the raw text here.
+        # S1: OKF reads the masked copy only. A CV parsed before the masked copy existed is masked here (private
+        # sections dropped, owner's name masked); nothing raw is passed on.
         masked = parsed.get("masked")
-        text = "\n".join(masked.values()) if masked else mask_pii(parsed.get("raw_text", ""))
+        owner = None if masked is not None else await cv_repository.owner_name(cv_version_id)
+        if masked is None:
+            masked = mask_sections(parsed.get("sections") or {}, owner)
+        fallback = "" if masked else mask_pii(parsed.get("raw_text", ""), owner)
+        features = candidate_features(masked, fallback, parsed, await cv_repository.match_skills(cv_version_id),
+                                      await skill_dictionary())
+        cv_skills = features["skills"]
         okf_input = self.adapter.build_input(
-            {"skills": cv_skills, "experience_months": parsed.get("experience_months", 0),
-             "education": parsed.get("education", []), "text": text},
-            {"skills": job_skills, "experience_months": job["experience_months"],
-             "field": job["field"], "text": f"{job['description']}\n{job['requirements']}"},
+            features,
+            {"skills": job_skills, "experience_months": job["experience_months"], "field": job["field"],
+             "sector": job.get("sector") or "", "title": job.get("title") or "",
+             "text": f"{job['description']}\n{job['requirements']}",
+             "qualifications": [dict(q) for q in qualifications] if qualifications is not None else None},
             relations,
         )
-        # A new assessment changes a level, a new ontology changes evidence: both must miss the cache (ADR-06).
-        levels = hashlib.sha1(json.dumps(sorted((s["name"], s["proficiency"], s["level_source"]) for s in cv_skills),
-                                         default=str).encode()).hexdigest()[:8]
+        # A new assessment changes a level, a new ontology changes evidence, a re-parse changes the structure:
+        # each must miss the cache (ADR-06). Job content (incl. qualifications) is in content_hash (Core).
+        levels = hashlib.sha1(json.dumps(sorted((s["name"], s["proficiency"], s["level_source"], s.get("sector"))
+                                                for s in cv_skills), default=str).encode()).hexdigest()[:8]
+        parse = f"p{parsed.get('parser', '1')}{'q' if qualifications is not None else ''}"
         return {"status": "READY", "job": job, "input": okf_input, "cvSkills": cv_skills, "jobSkills": job_skills,
-                "modelKey": f"{self.adapter.version}|{ontology_hash}|{levels}"}
+                "modelKey": f"{self.adapter.version}|{ontology_hash}|{levels}|{parse}"}
 
     async def get(self, cv_version_id: str, job_id: str, user_id: str | None = None) -> dict[str, Any]:
         started = time.perf_counter()
@@ -106,6 +120,7 @@ class MatchingService:
             "factors": [f.model_dump() for f in out.factors or []],
             "confidence": out.confidence,
             "okfVersion": out.version,
+            **explanation(out, cv_version_id, job_id, job["content_hash"]),
         }
         result["matchId"] = await match_repository.upsert(
             cv_version_id, job_id, job["content_hash"], status="SUCCESS", result=result)
@@ -113,6 +128,29 @@ class MatchingService:
         await log_ai("MATCH", status="SUCCESS", latency_ms=_ms(started), user_id=user_id,
                      ref_id=cv_version_id, provider_model=out.version)
         return result
+
+
+def explanation(out: OkfOutput, cv_version_id: str, job_id: str, job_version: str) -> dict[str, Any]:
+    """Unified match explanation (MASTER PROMPT §45), the same object for the student and for HR.
+    Every number comes from OKF; nothing here computes or changes a score."""
+    def pct(x: float | None) -> int | None:
+        return None if x is None else max(0, min(100, round(x * 100)))
+    return {
+        "cvVersionId": cv_version_id, "jobId": job_id, "jobVersion": job_version, "algorithmVersion": out.version,
+        "overallScore": pct(out.score),             # Professional Fit Score (provisional), used for ranking
+        "scoreRange": [pct(out.score_low), pct(out.score_high)] if out.score_low is not None else None,
+        "observedScore": pct(out.observed_score),   # over criteria with data only; never used for ranking
+        "evidenceCoverage": out.evidence_coverage,
+        "dataSufficiency": out.data_sufficiency,
+        "eligibilityStatus": out.eligibility,
+        "eligibilityReasons": out.eligibility_reasons or [],
+        "criteria": out.criteria or [],
+        "partialSkills": out.partial_skills or [],
+        "unverifiedSkills": out.unverified_skills or [],
+        "limitations": out.limitations or [],
+        "method": out.method,
+        "calculatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
 
 
 def _ms(started: float) -> int:

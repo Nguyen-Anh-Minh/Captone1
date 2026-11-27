@@ -48,7 +48,7 @@ export function ProfileWithCvStatus() {
       hasParsedCv={hasParsedCv}
       sourceVersionId={latestParsedVersionId}
       identity={me.data ? { name: me.data.fullName, email: me.data.email } : undefined}
-      skillsSummary={total > 0 ? `Đã đánh giá ${assessed}/${total}` : undefined}
+      skillsSummary={total > 0 ? `Đã kiểm tra ${assessed}/${total}` : undefined}
       skillExtra={(skillId) => {
         const entry = levelBySkill.get(skillId);
         if (!entry) return null;
@@ -56,9 +56,9 @@ export function ProfileWithCvStatus() {
         return (
           <span className="inline-flex items-center gap-1.5">
             {done ? (
-              <ScBadge kind={entry.level.value ? 'success' : 'score'} icon={null}>Level {entry.level.value}/5</ScBadge>
+              <ScBadge kind="success" icon={null}>Đã kiểm tra kiến thức</ScBadge>
             ) : (
-              <ScBadge kind="match" icon={null}>Chưa đánh giá</ScBadge>
+              <ScBadge kind="match" icon={null}>Chưa kiểm tra</ScBadge>
             )}
             {entry.assessmentAvailable && (
               <Link href={`/assessments?skill=${skillId}`} className="text-[12px] font-semibold text-sc-primary hover:underline">

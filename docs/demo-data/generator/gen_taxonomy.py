@@ -1,0 +1,225 @@
+"""Generates migration 0032 (universal career taxonomy + multi-industry knowledge base) from spec_taxonomy.py and
+docs/demo-data/taxonomy/taxonomy.json (read by tests and docs). Run from the repo root:
+    python3 docs/demo-data/generator/gen_taxonomy.py
+Checks against the dictionary snapshot that no new skill or alias duplicates an existing one (aliases are unique in the
+database, and INSERT IGNORE would silently keep the old meaning). Deterministic."""
+import json
+import os
+import re
+import sys
+import unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+from spec_taxonomy import (ALIAS_MOVES, EXTRA_ALIASES, FIELD_MOVES, INDUSTRIES, NEW_SKILLS, RELATIONS,  # noqa: E402
+                           SKILL_SECTOR_MOVES, TREE)
+
+snap = json.load(open(os.path.join(ROOT, 'docs/demo-data/taxonomy/dictionary_snapshot_20261127.json'), encoding='utf-8'))
+
+
+def key(s):
+    """Same folding as the AI skill normalizer (app/services/skill_normalizer.clean)."""
+    s = unicodedata.normalize('NFKD', s.lower().replace('đ', 'd').replace('Đ', 'd'))
+    s = ''.join(c for c in s if not unicodedata.combining(c))
+    s = re.sub(r'[^a-z0-9+#. ]', ' ', s)
+    return re.sub(r'\s+', ' ', s).strip().rstrip(' .')
+
+
+errors = []
+skills = {n: (c, sec) for n, c, sec in snap['skills']}
+taken = {key(n): ('skill', n) for n in skills}
+for alias, owner in snap['aliases']:
+    taken.setdefault(key(alias), ('alias', owner))
+moved_aliases = {key(a) for a, _, _ in ALIAS_MOVES}
+for a, frm, to in ALIAS_MOVES:
+    if (a, frm) not in {tuple(x) for x in snap['aliases']}:
+        errors.append(f'alias move: {a!r} is not an alias of {frm!r}')
+
+for name, cat, sec, aliases in NEW_SKILLS:
+    k = key(name)
+    if k in taken and k not in moved_aliases:
+        errors.append(f'new skill {name!r} collides with {taken[k]}')
+    taken[k] = ('skill', name)
+    skills[name] = (cat, sec)
+for name, cat, sec, aliases in NEW_SKILLS:
+    for a in aliases:
+        k = key(a)
+        if k in taken and taken[k] != ('skill', name) and k not in moved_aliases:
+            errors.append(f'alias {a!r} of {name!r} collides with {taken[k]}')
+        taken[k] = ('alias', name)
+for name, aliases in EXTRA_ALIASES:
+    if name not in skills:
+        errors.append(f'extra aliases for unknown skill {name!r}')
+    for a in aliases:
+        k = key(a)
+        if k in taken and taken[k] not in (('skill', name), ('alias', name)):
+            errors.append(f'alias {a!r} of {name!r} collides with {taken[k]}')
+        taken[k] = ('alias', name)
+existing_rel = {(a, b, r) for a, b, r in snap['relations']}
+seen_rel = set()
+for a, b, r, w in RELATIONS:
+    for s in (a, b):
+        if s not in skills:
+            errors.append(f'relation uses unknown skill {s!r}')
+    if (a, b, r) in existing_rel or (r == 'SIMILAR' and (b, a, r) in existing_rel):
+        errors.append(f'relation already exists: {a} {r} {b}')
+    if (a, b, r) in seen_rel:
+        errors.append(f'duplicate relation {a} {r} {b}')
+    seen_rel.add((a, b, r))
+    if not 0 < w <= 1:
+        errors.append(f'bad weight {a} {b} {w}')
+
+industry_names = [i[0] for i in INDUSTRIES]
+nodes = []  # (industry, kind, name, name_en, aliases, parent (kind, name) | None, skills)
+for industry, domains in TREE.items():
+    if industry not in industry_names:
+        errors.append(f'tree for unknown industry {industry!r}')
+    for dname, den, dal, specs in domains:
+        nodes.append((industry, 'DOMAIN', dname, den, dal, None, []))
+        for sname, sen, sal, sskills, roles in specs:
+            nodes.append((industry, 'SPECIALIZATION', sname, sen, sal, ('DOMAIN', dname), sskills))
+            for rname, ral, rskills in roles:
+                nodes.append((industry, 'JOB_ROLE', rname, None, ral, ('SPECIALIZATION', sname), rskills))
+ids = set()
+for n in nodes:
+    k = (n[0], n[1], n[2])
+    if k in ids:
+        errors.append(f'duplicate node {k}')
+    ids.add(k)
+    for s in n[6]:
+        if s not in skills:
+            errors.append(f'node {n[2]!r} uses unknown skill {s!r}')
+
+# Every skill of an industry should sit somewhere in the tree (§2: nothing left unclassified silently).
+placed = {s for n in nodes for s in n[6]}
+unplaced = sorted(n for n, (c, sec) in skills.items() if sec and n not in placed)
+
+if errors:
+    print('\n'.join(errors))
+    sys.exit(1)
+
+# ---------------------------------------------------------------------------------------------------------------
+J = lambda v: json.dumps(v, ensure_ascii=False)  # noqa: E731
+node_rows = [[ind, kind, name, en, aliases, parent[0] if parent else None, parent[1] if parent else None, sk]
+             for ind, kind, name, en, aliases, parent, sk in nodes]
+
+ts = f"""import {{ MigrationInterface, QueryRunner }} from 'typeorm';
+
+/**
+ * Universal career taxonomy data (MASTER PROMPT ADDENDUM §3–§6, docs/UNIVERSAL_CAREER_TAXONOMY.md).
+ * GENERATED by docs/demo-data/generator/gen_taxonomy.py from spec_taxonomy.py — edit the spec, not this file.
+ * - industries: English names, `requires_content_review` for health, law and accounting-finance; new industry
+ *   "{INDUSTRIES[-1][0]}" (job field Logistics was filed under Kinh doanh - Marketing).
+ * - {len(NEW_SKILLS)} skills, {sum(len(s[3]) for s in NEW_SKILLS) + sum(len(a) for _, a in EXTRA_ALIASES)} aliases, {len(RELATIONS)} relations, {len(nodes)} career nodes; all source = CURATED_AI
+ *   (used at once, listed for Admin review).
+ * - AI-generated question banks of review-required industries that nobody reviewed go back to DRAFT (not served,
+ *   waiting for Admin review, §13). Each change is written to knowledge_audit_logs so `down` restores exactly them.
+ * Dictionary rows are added in every environment (like 0009/0016/0028). Additive: no row of users is touched.
+ */
+type Skill = [name: string, category: string, industry: string | null, aliases: string[]];
+type Rel = [from: string, to: string, relation: 'IMPLIES' | 'SIMILAR' | 'PREREQUISITE', weight: number];
+type NodeRow = [industry: string, kind: string, name: string, nameEn: string | null, aliases: string[],
+  parentKind: string | null, parentName: string | null, skills: string[]];
+
+const SRC = 'CURATED_AI';
+export const INDUSTRIES: [name: string, nameEn: string, review: boolean][] = {J([list(i) for i in INDUSTRIES])};
+const FIELD_MOVES: [field: string, to: string][] = {J([list(x) for x in FIELD_MOVES])};
+const SKILL_SECTOR_MOVES: [skill: string, to: string][] = {J([list(x) for x in SKILL_SECTOR_MOVES])};
+const ALIAS_MOVES: [alias: string, from: string, to: string][] = {J([list(x) for x in ALIAS_MOVES])};
+export const SKILLS: Skill[] = {J([list(s) for s in NEW_SKILLS])};
+const EXTRA_ALIASES: [skill: string, aliases: string[]][] = {J([list(x) for x in EXTRA_ALIASES])};
+export const RELATIONS: Rel[] = {J([list(r) for r in RELATIONS])};
+export const NODES: NodeRow[] = {J(node_rows)};
+
+export class CareerKnowledgeBase1794000000032 implements MigrationInterface {{
+  name = 'CareerKnowledgeBase1794000000032';
+
+  async up(q: QueryRunner): Promise<void> {{
+    for (const [i, [name, nameEn, review]] of INDUSTRIES.entries()) {{
+      await q.query(`INSERT IGNORE INTO industries (name, display_order, source) VALUES (?, ?, ?)`, [name, i + 1, SRC]);
+      await q.query(`UPDATE industries SET name_en = ?, requires_content_review = ?, display_order = ? WHERE name = ?`,
+        [nameEn, review ? 1 : 0, i + 1, name]);
+    }}
+    for (const [field, to] of FIELD_MOVES) await q.query(`UPDATE job_field_sectors SET sector = ? WHERE field = ?`, [to, field]);
+    for (const [skill, to] of SKILL_SECTOR_MOVES) await q.query(`UPDATE skills SET sector = ? WHERE canonical_name = ?`, [to, skill]);
+
+    for (const [name, category, industry, aliases] of SKILLS) {{
+      await q.query(`INSERT IGNORE INTO skills (canonical_name, category, sector, source) VALUES (?, ?, ?, ?)`, [name, category, industry, SRC]);
+      for (const alias of aliases) await this.alias(q, alias, name);
+    }}
+    for (const [alias, from, to] of ALIAS_MOVES) {{
+      await q.query(`UPDATE skill_aliases a JOIN skills f ON f.id = a.skill_id AND f.canonical_name = ?
+        JOIN skills t ON t.canonical_name = ? SET a.skill_id = t.id WHERE a.alias = ?`, [from, to, alias]);
+    }}
+    for (const [name, aliases] of EXTRA_ALIASES) for (const alias of aliases) await this.alias(q, alias, name);
+    for (const [a, b, relation, weight] of RELATIONS) {{
+      await q.query(`INSERT IGNORE INTO skill_relations (skill_id, related_skill_id, relation, weight, source)
+        SELECT x.id, y.id, ?, ?, ? FROM skills x JOIN skills y ON y.canonical_name = ? WHERE x.canonical_name = ?`,
+      [relation, weight, SRC, b, a]);
+    }}
+
+    for (const [industry, kind, name, nameEn, aliases, parentKind, parentName, skills] of NODES) {{
+      await q.query(`INSERT IGNORE INTO career_nodes (industry_id, parent_id, kind, name, name_en, aliases, source)
+        SELECT i.id, (SELECT p.id FROM career_nodes p WHERE p.industry_id = i.id AND p.kind = ? AND p.name = ?), ?, ?, ?, ?, ?
+        FROM industries i WHERE i.name = ?`,
+      [parentKind, parentName, kind, name, nameEn, JSON.stringify(aliases), SRC, industry]);
+      for (const skill of skills) {{
+        await q.query(`INSERT IGNORE INTO skill_career_nodes (skill_id, node_id, source)
+          SELECT s.id, n.id, ? FROM skills s, career_nodes n JOIN industries i ON i.id = n.industry_id
+          WHERE s.canonical_name = ? AND i.name = ? AND n.kind = ? AND n.name = ?`, [SRC, skill, industry, kind, name]);
+      }}
+    }}
+
+    // §13: unreviewed AI banks of review-required industries are not served until Admin approves them.
+    const banks: {{ id: number }}[] = await q.query(`SELECT r.id FROM skill_rubrics r JOIN skills s ON s.id = r.skill_id
+      JOIN industries i ON i.name = s.sector
+      WHERE i.requires_content_review = 1 AND r.origin = 'AI_GENERATED' AND r.reviewed_at IS NULL AND r.status = 'ACTIVE'`);
+    for (const {{ id }} of banks) {{
+      await q.query(`UPDATE skill_rubrics SET status = 'DRAFT' WHERE id = ?`, [id]);
+      await q.query(`INSERT INTO knowledge_audit_logs (entity, entity_id, action, before_data, after_data)
+        VALUES ('skill_rubric', ?, 'UPDATE', '{{"status":"ACTIVE"}}', '{{"status":"DRAFT","by":"migration-0032"}}')`, [String(id)]);
+    }}
+  }}
+
+  async down(q: QueryRunner): Promise<void> {{
+    const banks: {{ entity_id: string }}[] = await q.query(`SELECT entity_id FROM knowledge_audit_logs
+      WHERE entity = 'skill_rubric' AND JSON_EXTRACT(after_data, '$.by') = 'migration-0032'`);
+    for (const {{ entity_id }} of banks) {{
+      await q.query(`UPDATE skill_rubrics SET status = 'ACTIVE' WHERE id = ? AND status = 'DRAFT'`, [Number(entity_id)]);
+    }}
+    await q.query(`DELETE FROM knowledge_audit_logs WHERE entity = 'skill_rubric' AND JSON_EXTRACT(after_data, '$.by') = 'migration-0032'`);
+    await q.query(`DELETE FROM skill_career_nodes WHERE source = ?`, [SRC]);
+    await q.query(`UPDATE career_nodes SET parent_id = NULL WHERE source = ?`, [SRC]);
+    await q.query(`DELETE FROM career_nodes WHERE source = ?`, [SRC]);
+    for (const [a, b, relation] of RELATIONS) {{
+      await q.query(`DELETE r FROM skill_relations r JOIN skills x ON x.id = r.skill_id JOIN skills y ON y.id = r.related_skill_id
+        WHERE x.canonical_name = ? AND y.canonical_name = ? AND r.relation = ? AND r.source = ?`, [a, b, relation, SRC]);
+    }}
+    for (const [, aliases] of EXTRA_ALIASES) for (const alias of aliases) {{
+      await q.query(`DELETE FROM skill_aliases WHERE alias = ? AND source = ?`, [alias, SRC]);
+    }}
+    for (const [alias, from, to] of ALIAS_MOVES) {{
+      await q.query(`UPDATE skill_aliases a JOIN skills t ON t.id = a.skill_id AND t.canonical_name = ?
+        JOIN skills f ON f.canonical_name = ? SET a.skill_id = f.id WHERE a.alias = ?`, [to, from, alias]);
+    }}
+    for (const [name] of SKILLS) await q.query(`DELETE FROM skills WHERE canonical_name = ? AND source = ?`, [name, SRC]);
+    for (const [skill] of SKILL_SECTOR_MOVES) await q.query(`UPDATE skills SET sector = 'Kinh doanh - Marketing' WHERE canonical_name = ?`, [skill]);
+    for (const [field] of FIELD_MOVES) await q.query(`UPDATE job_field_sectors SET sector = 'Kinh doanh - Marketing' WHERE field = ?`, [field]);
+    await q.query(`DELETE FROM industries WHERE source = ? AND NOT EXISTS (SELECT 1 FROM skills s WHERE s.sector = industries.name)
+      AND NOT EXISTS (SELECT 1 FROM job_field_sectors f WHERE f.sector = industries.name)`, [SRC]);
+    await q.query(`UPDATE industries SET name_en = NULL, requires_content_review = 0`);
+  }}
+
+  private alias(q: QueryRunner, alias: string, skill: string) {{
+    return q.query(`INSERT IGNORE INTO skill_aliases (skill_id, alias, source) SELECT id, ?, ? FROM skills WHERE canonical_name = ?`,
+      [alias, SRC, skill]);
+  }}
+}}
+"""
+out = os.path.join(ROOT, 'backend/core/src/migrations/0032-career-knowledge-base.ts')
+open(out, 'w', encoding='utf-8').write(ts)
+json.dump({'industries': INDUSTRIES, 'nodes': node_rows, 'skills': NEW_SKILLS, 'relations': RELATIONS,
+           'unplaced_skills': unplaced},
+          open(os.path.join(ROOT, 'docs/demo-data/taxonomy/taxonomy.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(f'skills {len(NEW_SKILLS)}, relations {len(RELATIONS)}, nodes {len(nodes)}, unplaced {len(unplaced)}: {unplaced}')

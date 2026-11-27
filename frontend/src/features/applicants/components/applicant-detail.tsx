@@ -23,8 +23,7 @@ import {
   useScheduleInterview,
 } from '../api/applicants-api';
 import { MAX_NOTE_LENGTH, type ApplicantDetail as Detail, type HrTargetStatus, type Interview, type InterviewMode } from '../types';
-import { ACTION_LABEL, ACTION_TOAST, INTERVIEW_ACTIVE } from '../utils/transitions';
-import { applicantHref } from './applicants-list';
+import { ACTION_LABEL, ACTION_TOAST, applicantHref, INTERVIEW_ACTIVE, INTERVIEW_STATUS_LABEL } from '../utils/transitions';
 
 /** "Chi tiết ứng viên" (UI Design Document v1.2, 2.1.18) on GET /companies/me/applications/:id + interviews (BE-2). */
 export function ApplicantDetail({ jobId, applicationId }: { jobId: string | null; applicationId: string }) {
@@ -216,13 +215,6 @@ function Interviews({ applicant: a }: { applicant: Detail }) {
     </>
   );
 }
-
-const INTERVIEW_STATUS_LABEL: Record<Interview['status'], string> = {
-  SCHEDULED: 'Đã hẹn',
-  RESCHEDULED: 'Đã đổi lịch',
-  CANCELLED: 'Đã huỷ',
-  DONE: 'Đã phỏng vấn',
-};
 
 function StatusActions({ applicant: a }: { applicant: Detail }) {
   const toast = useToast();

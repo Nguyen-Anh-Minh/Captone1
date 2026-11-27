@@ -127,7 +127,7 @@ async def match_skills(version_id: str) -> list[dict[str, Any]]:
     """CV skills with the best known level for OKF: the latest graded assessment taken since the student's
     current CV was created (ASSESSED), else the student's own level (DECLARED), else none (CV)."""
     rows = await fetch(
-        """SELECT s.canonical_name AS name, d.level AS declared,
+        """SELECT s.canonical_name AS name, s.sector, cs.evidence, d.level AS declared,
                   (SELECT CONCAT(a.level, ':', IF(a.unreviewed, 'U', 'R'))
                      FROM v_ai_assessed_levels a
                     WHERE a.student_id = o.student_id AND a.skill_id = cs.skill_id AND a.graded_at >= o.cv_created_at
@@ -138,7 +138,9 @@ async def match_skills(version_id: str) -> list[dict[str, Any]]:
              LEFT JOIN v_ai_declared_levels d ON d.student_id = o.student_id AND d.skill_id = cs.skill_id
             WHERE cs.cv_version_id = %s AND (cs.confirmed_by_user OR COALESCE(cs.confidence, 1) >= %s)""",
         version_id, MIN_SKILL_CONFIDENCE)
-    return [with_level(r) for r in rows]
+    # `evidence` (the CV line the skill was found in) is only used by MatchingService to tell an alias match and is
+    # dropped there; it never reaches OKF, the cache or a response.
+    return [{**with_level(r), "sector": r.get("sector"), "evidence": r.get("evidence")} for r in rows]
 
 
 def with_level(row: dict[str, Any]) -> dict[str, Any]:

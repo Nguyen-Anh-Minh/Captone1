@@ -2,15 +2,13 @@ import { ConflictException, ForbiddenException, Injectable, NotFoundException } 
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
+import { type AiMatchSummary, matchExplanation } from '../../infrastructure/ai-client/match-summary';
 import { CvsService } from '../cvs/cvs.service';
 import { JobsService } from '../jobs/jobs.service';
 import { ProfileService } from '../profile/profile.service';
 import { MatchResult } from './entities/match-result.entity';
 
-interface AiRecommendation {
-  jobId: string; displayScore: number | null; okfScore: number | null; confidence: number | null;
-  matchedSkills: string[]; missingSkills: string[]; okfVersion: string;
-}
+interface AiRecommendation extends AiMatchSummary { jobId: string }
 
 /** Same-domain job outside the top list (AI app/services/adjacent.py): its OKF score is unchanged. */
 interface AiAdjacent extends AiRecommendation { sharedDomains: string[]; missingRequired: string[] }
@@ -45,6 +43,7 @@ export class MatchService {
     const toItem = (r: AiRecommendation) => ({
       job: jobs.get(r.jobId), score: r.displayScore ?? Math.round((r.okfScore ?? 0) * 100), confidence: r.confidence,
       matchedSkills: r.matchedSkills, missingSkills: r.missingSkills, okfVersion: r.okfVersion,
+      ...matchExplanation(r),
     });
     const items = res.results.filter((r) => jobs.has(r.jobId)).map(toItem);
     const adjacent = near.filter((r) => jobs.has(r.jobId))

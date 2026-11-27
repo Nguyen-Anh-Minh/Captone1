@@ -53,7 +53,7 @@ Nhãn hiển thị tiếng Việt đặt trong cùng map. Match score là hệ k
 ## 5. Layout
 - Public: header + content `max-w-6xl` + footer.
 - Portal: sidebar 240px (thu gọn < 1024px, drawer < 768px) + topbar (thông báo, avatar) + nội dung `max-w-7xl`.
-- Menu theo role khai báo ở `config/nav.ts`.
+- Menu theo role khai báo ở `config/nav.ts`; sidebar portal HR/Admin ở `config/portal-sidebar.ts` (xem `UI_UX_DESIGN_SYSTEM.md`).
 
 ## 6. Trạng thái màn hình (bắt buộc)
 Loading → skeleton đúng hình khối · Empty → icon + mô tả + CTA · Error → thông báo + nút "Thử lại" · Đang xử lý AI → badge PARSING + gợi ý "sẽ có thông báo khi xong".

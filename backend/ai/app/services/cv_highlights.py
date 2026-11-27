@@ -46,6 +46,8 @@ def rule_based(sections: dict[str, str]) -> CvHighlights:
         certifications=[Certification(name=line[:200]) for line in certification_lines if not _AWARD.search(line)][:12],
         activities=[line[:300] for line in _lines(sections.get("activities"))][:10],
         languages=[line[:120] for line in _lines(sections.get("languages"))][:8],
+        research=[line[:300] for line in _lines(sections.get("research"))][:8],
+        volunteer=[line[:300] for line in _lines(sections.get("volunteer"))][:8],
     )
 
 

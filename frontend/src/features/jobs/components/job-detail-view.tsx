@@ -15,7 +15,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useAppliedJobIds, useBookmarkIds, useCvOptions, useJob, useJobs, useMatch, useToggleBookmark } from '../api/jobs-api';
-import type { MatchFactor, MatchResult } from '../types';
+import type { MatchResult } from '../types';
 import { JOB_TYPE_LABEL, formatSalary } from '../utils/format';
 import { ApplyDialog } from './apply-dialog';
 import { useSessionRole } from '@/hooks/use-session-role';
@@ -26,7 +26,9 @@ import { ScCard } from '@/components/sc/card';
 import { ScChip } from '@/components/sc/chip';
 import { ScFab } from '@/components/sc/fab';
 import { ScDonut } from '@/components/sc/donut';
-import { ScProgress } from '@/components/sc/progress';
+import {
+  groupSkills, ScEligibilityBadge, ScMatchScore, ScQualificationList, ScSkillGroups, SKILL_TONE, skillTone,
+} from '@/components/sc/match-explanation';
 import { FigmaImage } from '@/components/ui/figma-image';
 import { companyLogo, fitScale } from '@/config/figma-assets';
 import { toneOf } from '@/utils/tone';
@@ -117,8 +119,11 @@ export function JobDetailView({ jobId }: { jobId: string }) {
   }
   const skills = data.skills.map((s) => s.skill.canonicalName);
   const otherJobs = (related.data?.items ?? []).filter((j) => j.id !== data.id).slice(0, 3);
-  const matched = new Set(match.data?.status === 'SUCCESS' ? match.data.matchedSkills.map((x) => x.toLowerCase()) : []);
-  const missing = new Set(match.data?.status === 'SUCCESS' ? match.data.missingSkills.map((x) => x.toLowerCase()) : []);
+  // okf-2: the status of each job skill for this CV (verified, stated but unverified, related, no evidence...).
+  const skillItems = new Map(
+    (match.data?.status === 'SUCCESS' ? match.data.criteria?.find((c) => c.criterion === 'skills')?.items ?? [] : [])
+      .map((i) => [(i.skill ?? '').toLowerCase(), i]),
+  );
   const sections = [
     { title: 'Mô tả công việc', lines: toLines(data.description) },
     { title: 'Yêu cầu ứng viên', lines: toLines(data.requirements) },
@@ -190,24 +195,23 @@ export function JobDetailView({ jobId }: { jobId: string }) {
               <h2 className="text-[18px] font-bold text-sc-primary">Kỹ năng yêu cầu</h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {skills.map((name) => {
-                  const key = name.toLowerCase();
-                  if (matched.has(key)) {
-                    return (
-                      <span key={name} className="inline-flex items-center gap-1 rounded-full border border-sc-success-text/40 bg-sc-success-bg px-3 py-1 text-[13px] font-medium text-sc-success-text">
-                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> {name}
-                      </span>
-                    );
-                  }
-                  if (missing.has(key)) {
-                    return (
-                      <span key={name} className="rounded-full border border-sc-danger-text/40 bg-sc-error-bg px-3 py-1 text-[13px] font-medium text-sc-danger-text">
-                        Thiếu {name}
-                      </span>
-                    );
-                  }
-                  return <ScChip key={name} label={name} selected />;
+                  const item = skillItems.get(name.toLowerCase());
+                  if (!item) return <ScChip key={name} label={name} selected />;
+                  return (
+                    <span key={name} className={`rounded-full border px-3 py-1 text-[12px] font-medium ${SKILL_TONE[skillTone(item)].pill}`}>
+                      {name}{item.requirement === 'REQUIRED' ? ' *' : ''}
+                    </span>
+                  );
                 })}
               </div>
+              {skillItems.size > 0 && (
+                <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-sc-muted">
+                  <span>* bắt buộc</span>
+                  {(['MATCHED', 'RELATED', 'MISSING'] as const).map((t) => (
+                    <span key={t} className="inline-flex items-center gap-1.5"><span className={`h-2 w-2 rounded-full ${SKILL_TONE[t].dot}`} />{SKILL_TONE[t].title}</span>
+                  ))}
+                </p>
+              )}
             </ScCard>
           )}
 
@@ -361,6 +365,8 @@ function MatchPanel({
       </p>
     );
   }
+  if (match.criteria?.length) return <MatchExplanationPanel match={match} />;
+  // Older AI Service (okf-1): keep the previous view.
   return (
     <div className="mt-4 space-y-4">
       <div className="flex items-center gap-4">
@@ -370,62 +376,27 @@ function MatchPanel({
           {match.missingSkills.length > 0 && ` Học thêm ${match.missingSkills.slice(0, 3).join(', ')} để tăng độ phù hợp.`}
         </p>
       </div>
-      <div>
-        <div className="mb-1.5 flex items-center justify-between text-[14px]">
-          <span className="text-sc-ink">Kỹ năng</span>
-          <span className="text-sc-ink">{match.displayScore}%</span>
-        </div>
-        <ScProgress value={match.displayScore} />
-      </div>
-      <MatchReasons factors={match.factors ?? []} confidence={match.confidence ?? null} />
       <p className="text-[12px] text-sc-chip-text">{match.label ?? 'Gợi ý của AI — chỉ để tham khảo.'}</p>
     </div>
   );
 }
 
-const CONFIDENCE_TEXT = (c: number) =>
-  c >= 0.8 ? 'Cao: phần lớn kỹ năng đã được xác thực qua bài đánh giá'
-    : c >= 0.55 ? 'Trung bình: một phần kỹ năng mới là tự khai'
-      : 'Thấp: kỹ năng chủ yếu chỉ có trong CV, hãy làm bài đánh giá để tăng độ tin cậy';
+type SuccessMatch = Extract<MatchResult, { status: 'SUCCESS' }>;
 
-/** OKF explanation: why the score is what it is, strongest reasons first, and how much of it is verified. */
-function MatchReasons({ factors, confidence }: { factors: MatchFactor[]; confidence: number | null }) {
-  const skills = factors.filter((f) => f.type === 'skill' || f.type === 'skill_missing');
-  if (!skills.length) return null;
-  const good = skills.filter((f) => f.value >= 0.5).sort((a, b) => b.value - a.value).slice(0, 3);
-  const weak = skills.filter((f) => f.value < 0.5).sort((a, b) =>
-    Number(b.requirement === 'REQUIRED') - Number(a.requirement === 'REQUIRED')).slice(0, 3);
+/** One score, skills in three colour groups, degree / licence requirements apart (MASTER PROMPT ADDENDUM §9). */
+function MatchExplanationPanel({ match }: { match: SuccessMatch }) {
+  const groups = groupSkills(match.criteria);
   return (
-    <div className="space-y-3 rounded-xl border border-sc-line p-3.5 text-[13px]">
-      {good.length > 0 && (
-        <div>
-          <p className="font-semibold text-sc-ink">Vì sao phù hợp</p>
-          <ul className="mt-1 space-y-1">
-            {good.map((f) => (
-              <li key={f.label} className="flex gap-1.5 text-sc-ink">
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sc-success-text" aria-hidden="true" />{f.label}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {weak.length > 0 && (
-        <div>
-          <p className="font-semibold text-sc-ink">Còn thiếu hoặc chưa đủ</p>
-          <ul className="mt-1 space-y-1">
-            {weak.map((f) => (
-              <li key={f.label} className="flex gap-1.5 text-sc-muted">
-                <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sc-danger-text" aria-hidden="true" />{f.label}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {confidence !== null && (
-        <p className="text-[12px] text-sc-muted">
-          <span className="font-semibold text-sc-ink">Độ tin cậy {Math.round(confidence * 100)}%</span> · {CONFIDENCE_TEXT(confidence)}
-        </p>
-      )}
+    <div className="mt-4 space-y-4">
+      <ScMatchScore score={match.overallScore ?? match.displayScore} sufficiency={match.dataSufficiency ?? null} />
+      <div className="space-y-1.5">
+        <ScEligibilityBadge status={match.eligibilityStatus ?? null} />
+        {(match.eligibilityReasons ?? []).map((r) => <p key={r} className="text-[12px] text-sc-ink">{r}</p>)}
+      </div>
+      <ScSkillGroups groups={groups} />
+      <ScQualificationList criteria={match.criteria} />
+      <p className="text-[12px] text-sc-chip-text">{match.label ?? 'Gợi ý của AI — chỉ để tham khảo.'} Quyết định tuyển dụng do nhà tuyển dụng đưa ra.</p>
     </div>
   );
 }
+

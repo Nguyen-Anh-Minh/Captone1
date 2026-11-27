@@ -16,7 +16,7 @@ import { CvAccessLog } from '../../modules/cvs/entities/cv-access-log.entity';
 import { TalentInvitation } from '../../modules/talent/entities/talent-invitation.entity';
 import { Cv, CvVersion } from '../../modules/cvs/entities/cv.entity';
 import { Bookmark } from '../../modules/jobs/entities/bookmark.entity';
-import { JobPosting, JobSkill } from '../../modules/jobs/entities/job-posting.entity';
+import { JobPosting, JobQualification, JobSkill } from '../../modules/jobs/entities/job-posting.entity';
 import { MatchResult } from '../../modules/match/entities/match-result.entity';
 import { ModerationRecord } from '../../modules/moderation/entities/moderation-record.entity';
 import { Notification } from '../../modules/notifications/entities/notification.entity';
@@ -54,11 +54,14 @@ import { DemoJobs3001794000000026 } from '../../migrations/0026-demo-jobs-300';
 import { DemoLogos3001794000000027 } from '../../migrations/0027-demo-logos-300';
 import { MultiSector1794000000028 } from '../../migrations/0028-multi-sector';
 import { DemoJobsSectors1794000000029 } from '../../migrations/0029-demo-jobs-sectors';
+import { JobQualifications1794000000030 } from '../../migrations/0030-job-qualifications';
+import { CareerTaxonomy1794000000031 } from '../../migrations/0031-career-taxonomy';
+import { CareerKnowledgeBase1794000000032 } from '../../migrations/0032-career-knowledge-base';
 
 /** Single source of DB options for the Nest app and the TypeORM CLI (ADR-05, ADR-10). */
 /** Every entity lives in the module that owns its table (ARCHITECTURE §4.2). */
 const ENTITIES = [
-  User, RefreshToken, AuthToken, StudentProfile, Skill, StudentSkill, Cv, CvVersion, Company, JobPosting, JobSkill, Bookmark,
+  User, RefreshToken, AuthToken, StudentProfile, Skill, StudentSkill, Cv, CvVersion, Company, JobPosting, JobSkill, JobQualification, Bookmark,
   Application, ApplicationStatusHistory, Notification, ModerationRecord, OutboxEvent, MatchResult,
   LearningProgress, SkillLearningPlan, SkillRubric, SkillCompetency, AssessmentQuestion, SkillAssessmentAttempt, SkillAssessmentAnswer,
   Interview, AssistantConversation, AssistantMessage, AiJob, CvAccessLog, TalentInvitation,
@@ -74,7 +77,7 @@ export const dataSourceOptions: DataSourceOptions = {
     Be2Schema1793232000004, DemoData1793232000005, CvSkillProvenance1794000000006, CvProfileAutoSync1794000000007,
     SkillDictionaryExpansion1794000000009, SkillLevelProvenance1794000000010, SkillAssessments1794000000011,
     CsharpAssessmentSeed1794000000012, AiGeneratedRubrics1794000000013,
-    LearningProgressAndPlans1794000000014, CvPipelineHardening1794000000015, SkillOntology1794000000016, TalentSearch1794000000017, AiReadContract1794000000018, AiReadContractV21794000000019, PublicProfile1794000000020, DemoLogosLocal1794000000021, JobLevels1794000000022, DemoTechJobs1794000000023, DemoCompanyLogos1794000000024, LogoPlates1794000000025, DemoJobs3001794000000026, DemoLogos3001794000000027, MultiSector1794000000028, DemoJobsSectors1794000000029],
+    LearningProgressAndPlans1794000000014, CvPipelineHardening1794000000015, SkillOntology1794000000016, TalentSearch1794000000017, AiReadContract1794000000018, AiReadContractV21794000000019, PublicProfile1794000000020, DemoLogosLocal1794000000021, JobLevels1794000000022, DemoTechJobs1794000000023, DemoCompanyLogos1794000000024, LogoPlates1794000000025, DemoJobs3001794000000026, DemoLogos3001794000000027, MultiSector1794000000028, DemoJobsSectors1794000000029, JobQualifications1794000000030, CareerTaxonomy1794000000031, CareerKnowledgeBase1794000000032],
   migrationsTableName: 'migrations',
   synchronize: false,
 };

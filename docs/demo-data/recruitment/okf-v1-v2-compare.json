@@ -1,0 +1,970 @@
+{
+ "dataset": {
+  "jobs": 300,
+  "personas": 12,
+  "relations": 212
+ },
+ "labels": "self-defined role families (eval300.py RELEVANT), not expert labels",
+ "v1": {
+  "version": "okf-1.1.0",
+  "mean": {
+   "p_at_5": 0.967,
+   "ndcg_at_10": 0.843,
+   "mrr": 1.0,
+   "top5_with_unevidenced_required_skill": 3,
+   "latency_ms_p50": 0.555,
+   "latency_ms_p95": 0.663
+  },
+  "personas": {
+   "android_dev": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.727,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0181",
+      "android",
+      0.877
+     ],
+     [
+      "SSCIP-DEMO-0143",
+      "android",
+      0.777
+     ],
+     [
+      "SSCIP-DEMO-0164",
+      "kotlin",
+      0.771
+     ],
+     [
+      "SSCIP-DEMO-0183",
+      "kotlin",
+      0.771
+     ],
+     [
+      "SSCIP-DEMO-0022",
+      "android",
+      0.719
+     ]
+    ]
+   },
+   "ios_dev": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.797,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0182",
+      "ios",
+      0.939
+     ],
+     [
+      "SSCIP-DEMO-0146",
+      "swiftdev",
+      0.848
+     ],
+     [
+      "SSCIP-DEMO-0165",
+      "swiftdev",
+      0.848
+     ],
+     [
+      "SSCIP-DEMO-0023",
+      "ios",
+      0.688
+     ],
+     [
+      "SSCIP-DEMO-0144",
+      "ios",
+      0.628
+     ]
+    ]
+   },
+   "react_fe": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 1.0,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0001",
+      "frontend",
+      1.0
+     ],
+     [
+      "SSCIP-DEMO-0031",
+      "frontend",
+      0.948
+     ],
+     [
+      "SSCIP-DEMO-0051",
+      "frontend",
+      0.884
+     ],
+     [
+      "SSCIP-DEMO-0111",
+      "frontend",
+      0.884
+     ],
+     [
+      "SSCIP-DEMO-0034",
+      "react",
+      0.815
+     ]
+    ]
+   },
+   "java_be": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.727,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0032",
+      "backend",
+      0.897
+     ],
+     [
+      "SSCIP-DEMO-0112",
+      "backend",
+      0.897
+     ],
+     [
+      "SSCIP-DEMO-0038",
+      "java",
+      0.877
+     ],
+     [
+      "SSCIP-DEMO-0058",
+      "java",
+      0.877
+     ],
+     [
+      "SSCIP-DEMO-0118",
+      "java",
+      0.877
+     ]
+    ]
+   },
+   "data_analyst": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.83,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0244",
+      "da",
+      0.924
+     ],
+     [
+      "SSCIP-DEMO-0258",
+      "da",
+      0.924
+     ],
+     [
+      "SSCIP-DEMO-0252",
+      "daintern",
+      0.9
+     ],
+     [
+      "SSCIP-DEMO-0266",
+      "daintern",
+      0.9
+     ],
+     [
+      "SSCIP-DEMO-0007",
+      "da",
+      0.857
+     ]
+    ]
+   },
+   "ml_student": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 1.0,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 1,
+    "top5": [
+     [
+      "SSCIP-DEMO-0251",
+      "aiintern",
+      0.886
+     ],
+     [
+      "SSCIP-DEMO-0265",
+      "aiintern",
+      0.886
+     ],
+     [
+      "SSCIP-DEMO-0254",
+      "aieng",
+      0.748
+     ],
+     [
+      "SSCIP-DEMO-0240",
+      "aieng",
+      0.487
+     ],
+     [
+      "SSCIP-DEMO-0242",
+      "nlp",
+      0.485
+     ]
+    ]
+   },
+   "laptop_tech": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 1.0,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0225",
+      "laptoprepair",
+      0.916
+     ],
+     [
+      "SSCIP-DEMO-0014",
+      "pcassembly",
+      0.906
+     ],
+     [
+      "SSCIP-DEMO-0201",
+      "pcdiag",
+      0.886
+     ],
+     [
+      "SSCIP-DEMO-0216",
+      "pcdiag",
+      0.886
+     ],
+     [
+      "SSCIP-DEMO-0231",
+      "pcdiag",
+      0.886
+     ]
+    ]
+   },
+   "phone_tech": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.791,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0026",
+      "phonerepair",
+      1.0
+     ],
+     [
+      "SSCIP-DEMO-0153",
+      "phonerepair",
+      0.916
+     ],
+     [
+      "SSCIP-DEMO-0172",
+      "phonerepair",
+      0.916
+     ],
+     [
+      "SSCIP-DEMO-0191",
+      "phonerepair",
+      0.916
+     ],
+     [
+      "SSCIP-DEMO-0174",
+      "diag",
+      0.771
+     ]
+    ]
+   },
+   "helpdesk": {
+    "p_at_5": 0.8,
+    "ndcg_at_10": 0.63,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0269",
+      "itsupport",
+      0.916
+     ],
+     [
+      "SSCIP-DEMO-0279",
+      "itsupport",
+      0.916
+     ],
+     [
+      "SSCIP-DEMO-0268",
+      "helpdesk",
+      0.9
+     ],
+     [
+      "SSCIP-DEMO-0278",
+      "helpdesk",
+      0.9
+     ],
+     [
+      "SSCIP-DEMO-0028",
+      "androidsupport",
+      0.856
+     ]
+    ]
+   },
+   "devops": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.832,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 2,
+    "top5": [
+     [
+      "SSCIP-DEMO-0282",
+      "devops",
+      0.871
+     ],
+     [
+      "SSCIP-DEMO-0272",
+      "devops",
+      0.756
+     ],
+     [
+      "SSCIP-DEMO-0006",
+      "devops",
+      0.699
+     ],
+     [
+      "SSCIP-DEMO-0273",
+      "cloud",
+      0.533
+     ],
+     [
+      "SSCIP-DEMO-0283",
+      "cloud",
+      0.533
+     ]
+    ]
+   },
+   "security": {
+    "p_at_5": 0.8,
+    "ndcg_at_10": 0.978,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0253",
+      "secintern",
+      0.886
+     ],
+     [
+      "SSCIP-DEMO-0267",
+      "secintern",
+      0.886
+     ],
+     [
+      "SSCIP-DEMO-0248",
+      "secanalyst",
+      0.832
+     ],
+     [
+      "SSCIP-DEMO-0262",
+      "secanalyst",
+      0.832
+     ],
+     [
+      "SSCIP-DEMO-0277",
+      "itops",
+      0.771
+     ]
+    ]
+   },
+   "tech_sales": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.801,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0285",
+      "techsales",
+      1.0
+     ],
+     [
+      "SSCIP-DEMO-0286",
+      "laptopsales",
+      1.0
+     ],
+     [
+      "SSCIP-DEMO-0295",
+      "techsales",
+      1.0
+     ],
+     [
+      "SSCIP-DEMO-0296",
+      "laptopsales",
+      1.0
+     ],
+     [
+      "SSCIP-DEMO-0287",
+      "phonesales",
+      0.916
+     ]
+    ]
+   }
+  }
+ },
+ "v2": {
+  "version": "okf-2.0.0",
+  "mean": {
+   "p_at_5": 0.983,
+   "ndcg_at_10": 0.914,
+   "mrr": 1.0,
+   "top5_with_unevidenced_required_skill": 2,
+   "latency_ms_p50": 0.671,
+   "latency_ms_p95": 1.243
+  },
+  "personas": {
+   "android_dev": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.936,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0181",
+      "android",
+      0.708
+     ],
+     [
+      "SSCIP-DEMO-0022",
+      "android",
+      0.672
+     ],
+     [
+      "SSCIP-DEMO-0143",
+      "android",
+      0.638
+     ],
+     [
+      "SSCIP-DEMO-0162",
+      "android",
+      0.638
+     ],
+     [
+      "SSCIP-DEMO-0164",
+      "kotlin",
+      0.629
+     ]
+    ],
+    "eligibility_top10": [
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA"
+    ]
+   },
+   "ios_dev": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.801,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0182",
+      "ios",
+      0.754
+     ],
+     [
+      "SSCIP-DEMO-0146",
+      "swiftdev",
+      0.686
+     ],
+     [
+      "SSCIP-DEMO-0165",
+      "swiftdev",
+      0.686
+     ],
+     [
+      "SSCIP-DEMO-0144",
+      "ios",
+      0.669
+     ],
+     [
+      "SSCIP-DEMO-0163",
+      "ios",
+      0.669
+     ]
+    ],
+    "eligibility_top10": [
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA"
+    ]
+   },
+   "react_fe": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 1.0,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0001",
+      "frontend",
+      0.8
+     ],
+     [
+      "SSCIP-DEMO-0031",
+      "frontend",
+      0.761
+     ],
+     [
+      "SSCIP-DEMO-0051",
+      "frontend",
+      0.713
+     ],
+     [
+      "SSCIP-DEMO-0111",
+      "frontend",
+      0.713
+     ],
+     [
+      "SSCIP-DEMO-0071",
+      "frontend",
+      0.712
+     ]
+    ],
+    "eligibility_top10": [
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA"
+    ]
+   },
+   "java_be": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.727,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0032",
+      "backend",
+      0.723
+     ],
+     [
+      "SSCIP-DEMO-0112",
+      "backend",
+      0.723
+     ],
+     [
+      "SSCIP-DEMO-0038",
+      "java",
+      0.708
+     ],
+     [
+      "SSCIP-DEMO-0058",
+      "java",
+      0.708
+     ],
+     [
+      "SSCIP-DEMO-0118",
+      "java",
+      0.708
+     ]
+    ],
+    "eligibility_top10": [
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED"
+    ]
+   },
+   "data_analyst": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 1.0,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0007",
+      "da",
+      0.75
+     ],
+     [
+      "SSCIP-DEMO-0244",
+      "da",
+      0.743
+     ],
+     [
+      "SSCIP-DEMO-0258",
+      "da",
+      0.743
+     ],
+     [
+      "SSCIP-DEMO-0252",
+      "daintern",
+      0.725
+     ],
+     [
+      "SSCIP-DEMO-0266",
+      "daintern",
+      0.725
+     ]
+    ],
+    "eligibility_top10": [
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA"
+    ]
+   },
+   "ml_student": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 1.0,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 1,
+    "top5": [
+     [
+      "SSCIP-DEMO-0251",
+      "aiintern",
+      0.714
+     ],
+     [
+      "SSCIP-DEMO-0265",
+      "aiintern",
+      0.714
+     ],
+     [
+      "SSCIP-DEMO-0240",
+      "aieng",
+      0.624
+     ],
+     [
+      "SSCIP-DEMO-0254",
+      "aieng",
+      0.624
+     ],
+     [
+      "SSCIP-DEMO-0245",
+      "ds",
+      0.558
+     ]
+    ],
+    "eligibility_top10": [
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA"
+    ]
+   },
+   "laptop_tech": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 1.0,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0225",
+      "laptoprepair",
+      0.737
+     ],
+     [
+      "SSCIP-DEMO-0014",
+      "pcassembly",
+      0.729
+     ],
+     [
+      "SSCIP-DEMO-0201",
+      "pcdiag",
+      0.714
+     ],
+     [
+      "SSCIP-DEMO-0216",
+      "pcdiag",
+      0.714
+     ],
+     [
+      "SSCIP-DEMO-0231",
+      "pcdiag",
+      0.714
+     ]
+    ],
+    "eligibility_top10": [
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED"
+    ]
+   },
+   "phone_tech": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 1.0,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0026",
+      "phonerepair",
+      0.8
+     ],
+     [
+      "SSCIP-DEMO-0153",
+      "phonerepair",
+      0.737
+     ],
+     [
+      "SSCIP-DEMO-0172",
+      "phonerepair",
+      0.737
+     ],
+     [
+      "SSCIP-DEMO-0191",
+      "phonerepair",
+      0.737
+     ],
+     [
+      "SSCIP-DEMO-0174",
+      "diag",
+      0.629
+     ]
+    ],
+    "eligibility_top10": [
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA"
+    ]
+   },
+   "helpdesk": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.801,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 1,
+    "top5": [
+     [
+      "SSCIP-DEMO-0269",
+      "itsupport",
+      0.737
+     ],
+     [
+      "SSCIP-DEMO-0279",
+      "itsupport",
+      0.737
+     ],
+     [
+      "SSCIP-DEMO-0268",
+      "helpdesk",
+      0.725
+     ],
+     [
+      "SSCIP-DEMO-0278",
+      "helpdesk",
+      0.725
+     ],
+     [
+      "SSCIP-DEMO-0009",
+      "itsupport",
+      0.644
+     ]
+    ],
+    "eligibility_top10": [
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED"
+    ]
+   },
+   "devops": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.855,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0282",
+      "devops",
+      0.703
+     ],
+     [
+      "SSCIP-DEMO-0006",
+      "devops",
+      0.653
+     ],
+     [
+      "SSCIP-DEMO-0272",
+      "devops",
+      0.635
+     ],
+     [
+      "SSCIP-DEMO-0273",
+      "cloud",
+      0.595
+     ],
+     [
+      "SSCIP-DEMO-0283",
+      "cloud",
+      0.595
+     ]
+    ],
+    "eligibility_top10": [
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA"
+    ]
+   },
+   "security": {
+    "p_at_5": 0.8,
+    "ndcg_at_10": 0.978,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0253",
+      "secintern",
+      0.714
+     ],
+     [
+      "SSCIP-DEMO-0267",
+      "secintern",
+      0.714
+     ],
+     [
+      "SSCIP-DEMO-0248",
+      "secanalyst",
+      0.674
+     ],
+     [
+      "SSCIP-DEMO-0262",
+      "secanalyst",
+      0.674
+     ],
+     [
+      "SSCIP-DEMO-0277",
+      "itops",
+      0.629
+     ]
+    ],
+    "eligibility_top10": [
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA"
+    ]
+   },
+   "tech_sales": {
+    "p_at_5": 1.0,
+    "ndcg_at_10": 0.87,
+    "mrr": 1.0,
+    "top5_with_unevidenced_required_skill": 0,
+    "top5": [
+     [
+      "SSCIP-DEMO-0285",
+      "techsales",
+      0.8
+     ],
+     [
+      "SSCIP-DEMO-0286",
+      "laptopsales",
+      0.8
+     ],
+     [
+      "SSCIP-DEMO-0295",
+      "techsales",
+      0.8
+     ],
+     [
+      "SSCIP-DEMO-0296",
+      "laptopsales",
+      0.8
+     ],
+     [
+      "SSCIP-DEMO-0287",
+      "phonesales",
+      0.737
+     ]
+    ],
+    "eligibility_top10": [
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "VERIFICATION_REQUIRED",
+     "INSUFFICIENT_DATA",
+     "INSUFFICIENT_DATA"
+    ]
+   }
+  }
+ }
+}

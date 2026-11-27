@@ -32,8 +32,10 @@
 | Route | Web feature | Core module | Endpoint |
 |---|---|---|---|
 | `/employer/company` | company | companies (hiện ở jobs.ts) | `GET/PUT /companies/me` (có) |
-| `/employer` (form đăng tin + "Tin đã đăng"), `/employer/jobs/[id]/edit` | employer-jobs | jobs | `GET/POST /companies/me/jobs` (có `applicationCount`, `newApplicationCount`), `PUT /companies/me/jobs/:id`, `POST /companies/me/jobs/:id/close` (có) |
-| `/employer/applicants?jobId`, `/employer/applicants/[applicationId]?jobId` | applicants | applications | `GET /companies/me/jobs/:jobId/applications`, `GET /companies/me/applications/:id`, `PATCH /applications/:id/status` (có) |
+| `/employer` (Dashboard) | employer-dashboard | applications | `GET /companies/me/dashboard?days=7\|30\|90` (2026-11-27) |
+| `/employer/jobs` (bảng tin), `/employer/jobs/new[?from=id]`, `/employer/jobs/[id]/edit` (wizard 7 bước) | employer-jobs | jobs | `GET/POST /companies/me/jobs` (có `applicationCount`, `newApplicationCount`), `PUT /companies/me/jobs/:id`, `POST /companies/me/jobs/:id/close` (có) |
+| `/employer/applicants[?jobId&status]` (ATS Kanban + bảng), `/employer/applicants/[applicationId]?jobId` | applicants | applications | `GET /companies/me/applications` (2026-11-27), `GET /companies/me/jobs/:jobId/applications`, `GET /companies/me/applications/:id`, `PATCH /applications/:id/status` (có) |
+| `/employer/ranking?jobId` | applicants | talent | `GET /companies/me/jobs/:id/ranking` (2026-11-27) |
 | `/employer/interviews` | interviews | interviews | `POST /companies/me/applications/:applicationId/interviews`, `GET /companies/me/interviews`, `PATCH /companies/me/interviews/:id`, `POST /companies/me/interviews/:id/cancel`, `POST /companies/me/interviews/:id/complete` (có) |
 | `/employer/notifications` | notifications | notifications | như trên |
 
@@ -205,3 +207,30 @@ Chưa gắn được: đăng nhập Google/Facebook, xu hướng kỹ năng (`/s
 | `/student/profile` (công tắc "Hồ sơ năng lực công khai") | `GET`/`PUT /students/me/public-profile` | talent → profile |
 | `/p/[slug]` (công khai, không đăng nhập) | `GET /public/profiles/:slug` | talent → competency, profile, users |
 | `/admin` (thẻ "Hàng đợi xử lý nền") | `GET /admin/queues` | admin → messaging |
+
+## Cập nhật 2026-11-27 — Portal HR (MASTER PROMPT §7, `docs/UI_UX_DESIGN_SYSTEM.md`)
+Khung chung `ScPortalShell` + `config/portal-sidebar.ts`. API mới (role BUSINESS, chỉ công ty của HR; chưa có hồ sơ công ty → 404):
+- `GET /companies/me/dashboard?days=7|30|90` (mặc định 30) →
+  `{ company, period: {days, from, to}, goodFitScore, kpis: {openJobs, pendingJobs, totalJobs, totalApplications,
+  newApplications, goodFitApplications, upcomingInterviews, hired, awaitingReview}, byStatus, funnel: {applied, reviewed,
+  interviewed, hired, rejected}, timeline: [{date, count}], upcomingInterviews[≤5], recentJobs[≤5], topCandidates[≤5],
+  activity[≤10], label }`. Không tính đơn `WITHDRAWN`; phễu là số đơn đã từng tới bước đó (không giảm dần sai).
+- `GET /companies/me/applications?jobId&status&q&sort=matchScore|appliedAt&page&size≤200` →
+  `{ items: [{ id, status, matchScore, appliedAt, updatedAt, studentId, fullName, email, jobId, jobTitle, jobField,
+  allowedTransitions, scoreLabel }], total, page, size }`. `q` tìm theo tên/email/tên tin (ký tự `%`/`_` được escape).
+- `GET /companies/me/jobs/:id/ranking` → `{ jobId, items, insufficientData, unscored, label }`; mỗi item gồm
+  `applicationId, status, appliedAt, allowedTransitions, fullName, email, score, confidence, matchedSkills,
+  missingSkills, criteria, limitations, okfVersion` + các trường giải thích (`types/match.ts`). Gọi AI `/internal/ai/talent`
+  với `ref = applicationId`; ứng viên AI chưa chấm được nằm ở `unscored`, không bị bỏ.
+- `GET /companies/me/jobs` thêm `goodFitCount` (số đơn có `match_score ≥ GOOD_FIT_SCORE`).
+
+## Cập nhật 2026-11-27 — Tri thức đa ngành (MASTER PROMPT ADDENDUM, `docs/UNIVERSAL_CAREER_TAXONOMY.md`)
+| Route | API | Module |
+|---|---|---|
+| `/admin/knowledge` (Tri thức nghề nghiệp) | `GET /admin/knowledge/overview`; `POST/PATCH /admin/knowledge/industries[/:id]`; `GET /admin/knowledge/industries/:id/tree`; `POST/PATCH/DELETE /admin/knowledge/nodes[/:id]`; `GET/PUT /admin/knowledge/nodes/:id/skills`; `GET/POST/PATCH /admin/knowledge/skills[/:id]`; `POST /admin/knowledge/skills/:id/aliases`; `DELETE /admin/knowledge/aliases/:id`; `GET/POST/PATCH/DELETE /admin/knowledge/relations[/:id]`; `POST /admin/knowledge/review {entity, ids}`; `GET/PUT /admin/knowledge/fields`; `GET /admin/knowledge/duplicates`; `GET /admin/knowledge/proposals?status`, `POST /admin/knowledge/proposals/:id/decision {decision: APPROVE_ALIAS\|APPROVE_SKILL\|REJECT}`; `GET /admin/knowledge/export?format=json\|csv`; `POST /admin/knowledge/import {format, dryRun, csv\|skills+relations}`; `GET /admin/knowledge/audit?entity&entityId&page` | knowledge |
+| mọi ô "Ngành nghề" / "Lĩnh vực" | `GET /industries` (công khai, ngành đang hoạt động) | knowledge |
+| `/employer/talent` (Tìm theo từ khóa) | `GET /companies/me/talent/search?q=` → `{query, recognised, resolved:{skills, nodes}, groups:{DIRECT, RELATED, TRANSFERABLE, INSUFFICIENT: [{ref, alias, matched, related, transferable}]}, poolSize}`; AI `POST /internal/ai/talent/search` | talent → AI |
+| `/roadmap` (danh sách việc theo kỹ năng) | `GET /students/me/roadmap` (mỗi item thêm `knowledge: {industry, group, domain, related, prerequisites, jobCount, companyCount, requiredCount, preferredCount}`); `GET /students/me/roadmap/skills/:skillId/jobs` | competency |
+| `/assessments` | `POST /students/me/assessments` có thể trả `{status: 'PENDING_REVIEW'}` khi bộ câu AI của ngành cần duyệt đang chờ Admin | competency |
+- `POST /companies/me/jobs/analyze`: các thuật ngữ `unmatched` được ghi thành đề xuất tri thức (Admin duyệt).
+- Assessment banks: `GET /admin/assessment-banks` liệt kê cả bộ DRAFT (chưa phục vụ); duyệt bộ DRAFT thì bộ đó chuyển ACTIVE.

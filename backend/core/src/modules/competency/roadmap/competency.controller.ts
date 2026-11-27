@@ -19,6 +19,10 @@ export class CompetencyController {
     return this.svc.setProgress(u.id, skillId, dto.status);
   }
 
+  /** Open jobs that ask for this skill (each item of the roadmap links to them). */
+  @Get('skills/:skillId/jobs')
+  jobs(@Param('skillId', ParseIntPipe) skillId: number) { return this.svc.skillJobs(skillId); }
+
   /** 200 with the plan, or 202 `{ status: 'PREPARING', jobId }` while it is generated in the background. */
   @Get('skills/:skillId/plan')
   async plan(@Param('skillId', ParseIntPipe) skillId: number, @Query() q: LearningPlanQuery, @Res({ passthrough: true }) res: StatusSetter) {

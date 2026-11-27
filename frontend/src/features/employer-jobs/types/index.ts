@@ -32,10 +32,28 @@ export interface EmployerJob {
   createdAt: string;
   updatedAt: string;
   skills: EmployerJobSkill[];
+  /** Structured degree / major / certificate / licence requirements (migration 0030). */
+  qualifications?: JobQualification[];
   /** GET /companies/me/jobs only (BE-2): applications excluding WITHDRAWN / still SUBMITTED. */
   applicationCount?: number;
   newApplicationCount?: number;
+  /** Applications whose advisory AI score reaches GOOD_FIT_SCORE (Core jobs/domain/fit.ts). */
+  goodFitCount?: number;
 }
+
+export type QualificationKind = 'DEGREE' | 'MAJOR' | 'CERTIFICATION' | 'LICENSE';
+export interface JobQualification { kind: QualificationKind; name: string; requirement: SkillRequirement }
+
+export const QUALIFICATION_KIND_LABEL: Record<QualificationKind, string> = {
+  DEGREE: 'Bằng cấp tối thiểu', MAJOR: 'Chuyên ngành', CERTIFICATION: 'Chứng chỉ', LICENSE: 'Giấy phép hành nghề',
+};
+/** Same order as Core DEGREE_LEVELS (jobs/domain/qualifications.ts). */
+export const DEGREE_LEVELS = ['VOCATIONAL', 'COLLEGE', 'BACHELOR', 'MASTER', 'DOCTORATE'] as const;
+export const DEGREE_LABEL: Record<(typeof DEGREE_LEVELS)[number], string> = {
+  VOCATIONAL: 'Trung cấp', COLLEGE: 'Cao đẳng', BACHELOR: 'Đại học', MASTER: 'Thạc sĩ', DOCTORATE: 'Tiến sĩ',
+};
+/** JobDto: at most 15 qualifications. */
+export const MAX_JOB_QUALIFICATIONS = 15;
 
 /** Body of POST /companies/me/jobs and PUT /companies/me/jobs/:id (JobDto). */
 export interface JobInput {
@@ -51,6 +69,8 @@ export interface JobInput {
   benefits?: string;
   experienceMonths?: number;
   skills: { skillId: number; requirement: SkillRequirement; minProficiency?: number }[];
+  /** Not sent = keep; [] = clear; a list replaces them (Core JobsService.update). */
+  qualifications?: JobQualification[];
 }
 
 export interface CatalogSkill {

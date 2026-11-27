@@ -15,6 +15,14 @@ export async function apiClient<T>(path: string, init: RequestInit = {}): Promis
   return parse<T>(res);
 }
 
+/** Authenticated GET of a file (CSV / JSON export): the raw body as a Blob, errors as Error like apiClient. */
+export async function apiDownload(path: string): Promise<Blob> {
+  let res = await send(path, {});
+  if (res.status === 401 && getSession() && (await refreshOnce())) res = await send(path, {});
+  if (!res.ok) await parse<never>(res);
+  return res.blob();
+}
+
 function send(path: string, init: RequestInit): Promise<Response> {
   const headers = new Headers(init.headers);
   if (init.body && !(init.body instanceof FormData)) headers.set('content-type', 'application/json');

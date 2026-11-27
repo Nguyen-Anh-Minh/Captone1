@@ -141,7 +141,11 @@ export class AssessmentService {
    */
   async start(studentId: string, skillId: number) {
     const rubric = await this.activeRubric(skillId);
-    if (!rubric) return this.requestBank(skillId, studentId);
+    if (!rubric) {
+      // A generated bank of a review-required industry waits for Admin (MASTER PROMPT ADDENDUM §13): never a second one.
+      if (await this.bankAwaitingReview(skillId)) return { status: 'PENDING_REVIEW' as const };
+      return this.requestBank(skillId, studentId);
+    }
 
     const attemptId = await this.ds.transaction(async (em) => {
       await this.lockStudent(em, studentId); // serialises concurrent starts of one student
@@ -240,6 +244,17 @@ export class AssessmentService {
     return this.rubrics.findOne({ where: { skillId, status: 'ACTIVE' }, order: { version: 'DESC' } });
   }
 
+  private async bankAwaitingReview(skillId: number) {
+    return (await this.rubrics.count({ where: { skillId, status: 'DRAFT', origin: 'AI_GENERATED' } })) > 0;
+  }
+
+  /** Industry policy (table industries, migration 0031): AI content of e.g. health, law, finance needs a reviewer. */
+  private async requiresReview(skillId: number): Promise<boolean> {
+    const [row] = await this.ds.query(
+      `SELECT i.requires_content_review AS r FROM skills s JOIN industries i ON i.name = s.sector WHERE s.id = ?`, [skillId]);
+    return Boolean(Number(row?.r ?? 0));
+  }
+
   /** Asks the AI Service for a bank (keys cross-checked there); a recent failure is reported, not retried at once. */
   private async requestBank(skillId: number, studentId: string | null): Promise<{ status: 'PREPARING'; jobId: string }> {
     if (!aiGenerationEnabled()) throw new UnprocessableEntityException('No assessment is available for this skill yet');
@@ -261,6 +276,7 @@ export class AssessmentService {
     for (const skillId of skillIds) {
       if (requested >= limit) break;
       if (await this.activeRubric(skillId)) continue;
+      if (await this.bankAwaitingReview(skillId)) continue;
       if (await this.aiJobs.isPending('ASSESSMENT_BANK', String(skillId))) continue;
       try {
         if ((await this.requestBank(skillId, null)).status === 'PREPARING') requested++;
@@ -273,21 +289,25 @@ export class AssessmentService {
 
   /** Event `assessment.bank.generated`: store the bank as an AI_GENERATED rubric shared by every student. */
   async onBankGenerated(e: { jobId: string; skillId: number; model: string; questions: GeneratedQuestion[] }) {
-    if (!(await this.activeRubric(e.skillId))) await this.storeGeneratedBank(e.skillId, e.questions, e.model);
+    if (!(await this.activeRubric(e.skillId)) && !(await this.bankAwaitingReview(e.skillId))) {
+      await this.storeGeneratedBank(e.skillId, e.questions, e.model, (await this.requiresReview(e.skillId)) ? 'DRAFT' : 'ACTIVE');
+    }
     await this.aiJobs.complete(e.jobId);
   }
 
   /**
    * A concurrent store for the same skill loses on the unique (skill_id, version) key and keeps the winner's rubric.
    */
-  private async storeGeneratedBank(skillId: number, generated: GeneratedQuestion[], model: string): Promise<SkillRubric> {
+  private async storeGeneratedBank(
+    skillId: number, generated: GeneratedQuestion[], model: string, status: 'ACTIVE' | 'DRAFT' = 'ACTIVE',
+  ): Promise<SkillRubric> {
     try {
       return await this.ds.transaction(async (em) => {
         const rubrics = em.getRepository(SkillRubric);
         const last = await rubrics.findOne({ where: { skillId }, order: { version: 'DESC' } });
         const version = (last?.version ?? 0) + 1;
         const rubric = await rubrics.save(rubrics.create({
-          skillId, code: `ai-skill${skillId}-r${version}`, version, status: 'ACTIVE', origin: 'AI_GENERATED',
+          skillId, code: `ai-skill${skillId}-r${version}`, version, status, origin: 'AI_GENERATED',
           generatedBy: model.slice(0, 80), reviewedAt: null, ...AI_RUBRIC,
         }));
         const competencies = em.getRepository(SkillCompetency);

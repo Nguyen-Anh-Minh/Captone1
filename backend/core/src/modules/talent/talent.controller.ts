@@ -1,8 +1,8 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Put } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Put, Query } from '@nestjs/common';
 import { Public } from '../../common/auth/decorators';
 import { AuthUser, CurrentUser, Roles } from '../../common/auth';
 import { RoleCode } from '../users/entities/user.entity';
-import { AnalyzeJobDto, DiscoverableDto, InviteDto, PublicProfileDto, RespondDto } from './dto/talent.dto';
+import { AnalyzeJobDto, DiscoverableDto, InviteDto, PublicProfileDto, RespondDto, TalentKeywordQuery } from './dto/talent.dto';
 import { PublicProfileService } from './public-profile.service';
 import { TalentService } from './talent.service';
 
@@ -16,10 +16,23 @@ export class EmployerTalentController {
   @Get(':id/talent')
   search(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string) { return this.svc.search(u.id, id); }
 
+  /** "AI xếp hạng ứng viên": applicants of the job ranked by OKF with the match explanation (decision support). */
+  @Get(':id/ranking')
+  ranking(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string) { return this.svc.rankApplicants(u.id, id); }
+
   @Post(':id/talent/:ref/invite')
   invite(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Param('ref') ref: string, @Body() dto: InviteDto) {
     return this.svc.invite(u.id, id, ref, dto.message);
   }
+}
+
+/** HR keyword search across industries (MASTER PROMPT ADDENDUM §10). */
+@Roles(RoleCode.BUSINESS)
+@Controller('companies/me/talent')
+export class EmployerTalentSearchController {
+  constructor(private readonly svc: TalentService) {}
+
+  @Get('search') search(@CurrentUser() u: AuthUser, @Query() q: TalentKeywordQuery) { return this.svc.keywordSearch(u.id, q.q); }
 }
 
 @Roles(RoleCode.STUDENT)

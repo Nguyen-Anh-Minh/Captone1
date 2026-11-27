@@ -74,11 +74,22 @@ def test_parse_stores_masked_copy_and_queues_highlights(monkeypatch, wired):
 
 def test_identical_reupload_reuses_previous_parse(monkeypatch, wired):
     publish, published = wired
-    repo = Repo(reusable="v0", parsed={"highlightsStatus": "READY", "dictionary": "fp-now"})
+    repo = Repo(reusable="v0", parsed={"highlightsStatus": "READY", "dictionary": "fp-now",
+                                       "parser": handlers.PARSER_VERSION})
     monkeypatch.setattr(handlers, "cv_repository", repo)
     asyncio.run(handlers.handle_cv_uploaded({"cvVersionId": "v1", "storageKey": "k", "mimeType": "application/pdf"}, publish))
     assert repo.calls == [("copy", "v1", "v0")]
     assert published == [("cv.parsed", {"cvVersionId": "v1", "status": "PARSED"})]
+
+
+def test_identical_reupload_parsed_by_an_older_parser_is_parsed_again(monkeypatch, wired):
+    # A two-column CV parsed before PARSER_VERSION 2 was read as a header only: re-uploading it must re-read it.
+    publish, published = wired
+    repo = Repo(reusable="v0", parsed={"highlightsStatus": "READY", "dictionary": "fp-now"})
+    monkeypatch.setattr(handlers, "cv_repository", repo)
+    asyncio.run(handlers.handle_cv_uploaded({"cvVersionId": "v1", "storageKey": "k", "mimeType": "application/pdf"}, publish))
+    assert not any(c[0] == "copy" for c in repo.calls)
+    assert any(c[0] == "save" for c in repo.calls)
 
 
 def test_identical_reupload_parsed_with_an_older_dictionary_is_parsed_again(monkeypatch, wired):

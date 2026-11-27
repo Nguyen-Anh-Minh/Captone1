@@ -17,7 +17,7 @@ import { DISCLAIMER } from './disclaimer';
 
 type Row = SkillLevels['skills'][number];
 
-/** "Đánh giá kỹ năng": the skills of the CURRENT CV only, with their level, and the attempt history. */
+/** "Đánh giá kỹ năng": the skills of the CURRENT CV only, whether each was checked, and the attempt history. */
 export function AssessmentsHome({ focusSkillId }: { focusSkillId: number | null }) {
   const levels = useSkillLevels();
 
@@ -36,13 +36,13 @@ export function AssessmentsHome({ focusSkillId }: { focusSkillId: number | null 
     <div className="space-y-6">
       {/* Tổng quan (cùng kiểu thẻ "Lộ trình học kỹ năng" của Figma) */}
       <ScCard className="p-6">
-        <h1 className="text-[22px] font-bold text-sc-primary">Đánh giá kỹ năng</h1>
+        <h1 className="text-[22px] font-bold text-sc-primary">Kiểm tra kiến thức kỹ năng</h1>
         <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center">
           <ScDonut value={pct} size={96} strokeWidth={11} />
           <div className="space-y-1 text-[14px]">
-            <p className="text-[16px] font-bold text-sc-primary">Đã đánh giá {assessed}/{rows.length} kỹ năng trong CV</p>
+            <p className="text-[16px] font-bold text-sc-primary">Đã kiểm tra {assessed}/{rows.length} kỹ năng trong CV</p>
             <p className="text-sc-ink">
-              Kỹ năng có trong CV chưa cho biết trình độ. Làm bài để có mức đã kiểm tra; mức tự khai báo không được coi là đã xác minh.
+              Làm bài kiểm tra kiến thức để biết chủ đề nào đã hiểu tốt và chủ đề nào cần ôn tập. Kết quả không phải chứng chỉ nghề nghiệp.
             </p>
             <p className="text-[12px] text-sc-muted">{DISCLAIMER}</p>
           </div>
@@ -136,7 +136,7 @@ function AttemptHistory({ currentSkillIds }: { currentSkillIds: Set<number> }) {
 function resultText(a: AttemptSummary): string {
   if (a.status === 'EXPIRED') return 'Hết giờ';
   if (a.status === 'IN_PROGRESS') return 'Đang làm';
-  return a.result === 'ASSESSED' ? `Level ${a.assessedLevel}/5 · ${Math.round((a.score ?? 0) * 100)}%` : 'Chưa đủ dữ liệu';
+  return a.result === 'ASSESSED' ? `Điểm ${Math.round((a.score ?? 0) * 100)}%` : 'Chưa đủ dữ liệu';
 }
 
 function SkillRow({ row, index, focused }: { row: Row; index: number; focused: boolean }) {
