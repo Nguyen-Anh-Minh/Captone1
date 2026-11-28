@@ -14,7 +14,7 @@ from rapidfuzz import fuzz
 
 from ..adapters import cache
 from ..adapters.okf.adapter import OkfAdapter, OkfUnavailable
-from ..adapters.okf.contract import OkfOutput
+from ..adapters.okf.contract import OkfOutput, OkfSkill
 from ..core.pii import mask_pii, mask_sections
 from ..repositories import cv_repository, job_repository, match_repository, ontology_repository
 from ..repositories.ai_log_repository import log_ai
@@ -128,6 +128,54 @@ class MatchingService:
         await log_ai("MATCH", status="SUCCESS", latency_ms=_ms(started), user_id=user_id,
                      ref_id=cv_version_id, provider_model=out.version)
         return result
+
+
+MAX_SIMULATED_SKILLS = 10
+
+
+async def simulate(service: "MatchingService", cv_version_id: str, job_id: str, add_skills: list[dict[str, Any]]) -> dict[str, Any]:
+    """Career What-If (MASTER PROMPT §15): the SAME OKF input as the real match, plus hypothetical skills on a copy of
+    the candidate. Nothing is written: no match_results row, no cache entry, no change to the CV or profile; the
+    result is labelled hypothetical. A hypothetical skill is presence only (level_source CV, no level): it can never
+    become an assessed / verified skill or a certificate."""
+    if len(add_skills) > MAX_SIMULATED_SKILLS:
+        return {"status": "INVALID", "message": f"At most {MAX_SIMULATED_SKILLS} skills per simulation"}
+    prepared = await service.prepare(cv_version_id, job_id)
+    if prepared["status"] != "READY":
+        return {"status": prepared["status"]}
+    before = await service.get(cv_version_id, job_id)
+    if before.get("status") != "SUCCESS":
+        return {"status": before.get("status", "FAILED")}
+    sim = prepared["input"].model_copy(deep=True)
+    have = {s.name.strip().lower() for s in sim.candidate.skills}
+    added, already = [], []
+    for s in add_skills:
+        name = str(s.get("name") or "").strip()
+        if not name:
+            continue
+        if name.lower() in have:
+            already.append(name)
+            continue
+        have.add(name.lower())
+        sim.candidate.skills.append(OkfSkill(name=name, proficiency=None, level_source="CV", sector=s.get("sector"), alias=False))
+        added.append(name)
+    try:
+        out = await service.adapter.match(sim)
+    except OkfUnavailable:
+        return {"status": "FAILED", "message": "Matching is temporarily not available"}
+    if out.matched_skills is not None and out.missing_skills is not None:
+        matched, missing = out.matched_skills, out.missing_skills
+    else:
+        matched, missing = split_skills(prepared["jobSkills"], have)
+    after = {"matchedSkills": matched, "missingSkills": missing,
+             **explanation(out, cv_version_id, job_id, prepared["job"]["content_hash"])}
+    keys = ("overallScore", "dataSufficiency", "eligibilityStatus", "eligibilityReasons", "matchedSkills", "missingSkills",
+            "partialSkills", "criteria")
+    return {
+        "status": "SUCCESS", "hypothetical": True, "jobId": job_id, "addedSkills": added, "alreadyHad": already,
+        "before": {k: before.get(k) for k in keys}, "after": {k: after.get(k) for k in keys},
+        "newlyMatched": [m for m in matched if m not in (before.get("matchedSkills") or [])],
+    }
 
 
 def explanation(out: OkfOutput, cv_version_id: str, job_id: str, job_version: str) -> dict[str, Any]:

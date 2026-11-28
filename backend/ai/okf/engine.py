@@ -612,10 +612,9 @@ def match(payload: dict[str, Any]) -> dict[str, Any]:
     onto = Ontology(payload.get("relations") or [])
     candidate = {_key(s["name"]): s for s in cand.get("skills", [])}
     quals = job.get("qualifications")
-    sector_skills = [s["name"] for s in cand.get("skills", []) if job.get("sector") and s.get("sector") == job["sector"]]
 
     reqs = [_skill_requirement(onto, js, candidate) for js in job.get("skills", [])]
-    experience = _experience(cand, job, sector_skills)
+    experience = _experience(cand, job, onto)
     criteria = {
         "skills": _skills(reqs),
         "experience": experience,
