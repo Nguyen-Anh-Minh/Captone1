@@ -1,3 +1,4 @@
+import { AccountStateService } from './account-state.service';
 import { BadRequestException, ConflictException, ForbiddenException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
@@ -15,7 +16,7 @@ import { RefreshToken } from './entities/refresh-token.entity';
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 
 describe('AuthService', () => {
-  let users: jest.Mocked<Pick<UsersService, 'existsByEmail' | 'findCredentials' | 'findById' | 'findByEmail' | 'touchLastLogin'>>;
+  let users: jest.Mocked<Pick<UsersService, 'existsByEmail' | 'findCredentials' | 'findById' | 'findByEmail' | 'touchLastLogin' | 'findState'>>;
   let tokens: jest.Mocked<Pick<Repository<RefreshToken>, 'findOne' | 'update' | 'insert'>>;
   let authTokens: jest.Mocked<Pick<Repository<AuthToken>, 'findOne'>>;
   let mail: { send: jest.Mock };
@@ -41,6 +42,7 @@ describe('AuthService', () => {
       findById: jest.fn(),
       findByEmail: jest.fn(),
       touchLastLogin: jest.fn(),
+      findState: jest.fn(),
     };
     tokens = { findOne: jest.fn(), update: jest.fn(), insert: jest.fn() };
     authTokens = { findOne: jest.fn() };
@@ -62,6 +64,7 @@ describe('AuthService', () => {
       mail as unknown as MailService,
       tokens as unknown as Repository<RefreshToken>,
       authTokens as unknown as Repository<AuthToken>,
+      { invalidate: jest.fn() } as unknown as AccountStateService,
     );
   });
 
@@ -198,7 +201,7 @@ describe('AuthService', () => {
 
     it('rotates: revokes the old token and issues a new pair', async () => {
       tokens.findOne.mockResolvedValue(validRow);
-      users.findById.mockResolvedValue(user('ACTIVE'));
+      users.findState.mockResolvedValue(user('ACTIVE'));
       const out = await service.refresh('old-token');
       expect(tokens.update).toHaveBeenCalledWith('t1', { revokedAt: expect.any(Date) });
       expect(out.refreshToken).not.toBe('old-token');
@@ -213,9 +216,69 @@ describe('AuthService', () => {
 
     it('rejects when the account is no longer active', async () => {
       tokens.findOne.mockResolvedValue(validRow);
-      users.findById.mockResolvedValue(user('LOCKED'));
+      users.findState.mockResolvedValue(user('LOCKED'));
       await expect(service.refresh('x')).rejects.toThrow('Account not active');
       expect(tokens.update).not.toHaveBeenCalled();
+    });
+
+    it('rejects a soft-deleted account even when its status is ACTIVE', async () => {
+      tokens.findOne.mockResolvedValue(validRow);
+      users.findState.mockResolvedValue({ ...user('ACTIVE'), deletedAt: new Date() } as User);
+      await expect(service.refresh('x')).rejects.toThrow('Account not active');
+    });
+  });
+
+  describe('login of a soft-deleted account', () => {
+    it('answers like an unknown account (no enumeration of deleted accounts)', async () => {
+      users.findCredentials.mockResolvedValue({ ...user('ACTIVE'), deletedAt: new Date() } as User);
+      await expect(service.login({ email: 'a@x.com', password: 'secret123' })).rejects.toThrow('Invalid email or password');
+    });
+  });
+
+  describe('password reset (ST-23)', () => {
+    it('forgot-password on an unknown email sends nothing and does not throw', async () => {
+      users.findCredentials.mockResolvedValue(null);
+      await expect(service.requestPasswordReset('nobody@x.com')).resolves.toBeUndefined();
+      expect(mail.send).not.toHaveBeenCalled();
+    });
+
+    it('a second link within the cooldown is not sent', async () => {
+      (authTokens as unknown as { exist: jest.Mock }).exist = jest.fn().mockResolvedValue(true);
+      await expect(service.sendPasswordReset('u1')).resolves.toBe(false);
+      expect(mail.send).not.toHaveBeenCalled();
+    });
+
+    it('sends a one-time link and voids the previous unused ones', async () => {
+      (authTokens as unknown as { exist: jest.Mock }).exist = jest.fn().mockResolvedValue(false);
+      users.findById.mockResolvedValue(user('ACTIVE'));
+      await expect(service.sendPasswordReset('u1')).resolves.toBe(true);
+      expect(repo(AuthToken).update).toHaveBeenCalledWith(
+        expect.objectContaining({ userId: 'u1', purpose: 'PASSWORD_RESET' }), { usedAt: expect.any(Date) });
+      expect(repo(AuthToken).insert).toHaveBeenCalledWith(expect.objectContaining({ purpose: 'PASSWORD_RESET' }));
+      const text = (mail.send.mock.calls[0][0] as { text: string }).text;
+      expect(text).toContain('/reset-password?token=');
+    });
+
+    it('rejects an invalid or expired link', async () => {
+      authTokens.findOne.mockResolvedValue(null);
+      await expect(service.resetPassword('bad', 'newpass123')).rejects.toBeInstanceOf(BadRequestException);
+    });
+
+    it('sets the new hash, marks the link used and signs out every session', async () => {
+      authTokens.findOne.mockResolvedValue({ id: 'r1', userId: 'u1' } as AuthToken);
+      users.findState.mockResolvedValue(user('ACTIVE'));
+      repo(AuthToken).update.mockResolvedValue({ affected: 1 });
+      await service.resetPassword('good', 'newpass123');
+      expect(repo(User).update).toHaveBeenCalledWith('u1', { passwordHash: expect.any(String) });
+      expect(tokens.update).toHaveBeenCalledWith(expect.objectContaining({ userId: 'u1' }), { revokedAt: expect.any(Date) });
+    });
+
+    it('a link used concurrently by another request is refused', async () => {
+      authTokens.findOne.mockResolvedValue({ id: 'r1', userId: 'u1' } as AuthToken);
+      users.findState.mockResolvedValue(user('ACTIVE'));
+      repo(AuthToken).update.mockResolvedValue({ affected: 0 });
+      await expect(service.resetPassword('good', 'newpass123')).rejects.toThrow('đã được sử dụng');
+      expect(repo(User).update).not.toHaveBeenCalled();
     });
   });
 });

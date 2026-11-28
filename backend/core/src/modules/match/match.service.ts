@@ -1,4 +1,4 @@
-import { ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
@@ -6,6 +6,7 @@ import { type AiMatchSummary, matchExplanation } from '../../infrastructure/ai-c
 import { CvsService } from '../cvs/cvs.service';
 import { JobsService } from '../jobs/jobs.service';
 import { ProfileService } from '../profile/profile.service';
+import { SkillsService } from '../skills/skills.service';
 import { MatchResult } from './entities/match-result.entity';
 
 interface AiRecommendation extends AiMatchSummary { jobId: string }
@@ -21,6 +22,7 @@ export class MatchService {
     @InjectRepository(MatchResult) private readonly results: Repository<MatchResult>,
     private readonly jobs: JobsService,
     private readonly profiles: ProfileService,
+    private readonly skills: SkillsService,
   ) {}
 
   /**
@@ -64,6 +66,28 @@ export class MatchService {
     if (parseStatus === 'FAILED') throw new ConflictException('CV parsing failed; upload the CV again');
     const result = await this.ai.post<Record<string, unknown>>('/internal/ai/match', { cvVersionId, jobId, userId: studentId });
     return { ...result, label: 'AI recommendation - decision support only' };
+  }
+
+  /**
+   * Career What-If Simulator (MASTER PROMPT §15): the student's CURRENT analysed CV + up to 10 skills they plan to
+   * learn, scored by the same OKF engine against one job. The AI Service works on a copy and stores nothing; this
+   * method writes nothing either. HR never sees it (no row, no event). Skills are dictionary ids, so a simulation
+   * cannot invent a certificate or a verified level.
+   */
+  async simulate(studentId: string, jobId: string, skillIds: number[]) {
+    const unique = [...new Set(skillIds)];
+    if (!unique.length || unique.length > 10) throw new BadRequestException('Chọn từ 1 đến 10 kỹ năng để mô phỏng.');
+    const profile = await this.profiles.get(studentId);
+    const cvVersionId = profile.cvSourceVersionId ?? await this.cvs.latestParsedVersionId(studentId);
+    if (!cvVersionId) return { status: 'NO_CV', hypothetical: true };
+    const skills = await this.skills.findActiveMany(unique);
+    if (skills.length !== unique.length) throw new BadRequestException('Có kỹ năng không tồn tại trong danh mục.');
+    const job = (await this.jobs.findPublicSummaries([jobId])).get(jobId);
+    if (!job || job.status !== 'PUBLISHED') throw new NotFoundException('Không tìm thấy tin tuyển dụng đang mở');
+    const res = await this.ai.post<Record<string, unknown>>('/internal/ai/simulate', {
+      cvVersionId, jobId, addSkills: skills.map((s) => ({ name: s.canonicalName, sector: s.sector })),
+    }, 20_000);
+    return { ...res, job, cvVersionId, label: 'Kết quả giả định - không phải điểm phù hợp chính thức' };
   }
 
   /** Latest successful OKF display score, or null when not computed yet (HR-06 sorting snapshot). */

@@ -1,6 +1,6 @@
 import {
-  Briefcase, Building2, CalendarClock, FilePlus2, KanbanSquare, LayoutDashboard, Search, Sparkles,
-  type LucideIcon,
+  BookOpenCheck, Briefcase, Building2, CalendarClock, ClipboardCheck, FilePlus2, History, KanbanSquare, LayoutDashboard, Network,
+  Search, Sparkles, Users, type LucideIcon,
 } from 'lucide-react';
 
 export interface SidebarItem {
@@ -42,3 +42,28 @@ export const EMPLOYER_CRUMBS: { match: RegExp; label: string; parent?: { href: s
   { match: /^\/employer\/applicants\/[^/]+$/, label: 'Chi tiết ứng viên', parent: { href: '/employer/applicants', label: 'Quản lý ứng viên (ATS)' } },
 ];
 
+
+/**
+ * Admin Control Center sidebar (MASTER PROMPT §22.2). Every item is a working screen backed by a Core API; AI Operations,
+ * Monitoring and Data Quality come back when their screens exist (milestone 7).
+ */
+export const ADMIN_SIDEBAR: SidebarGroup[] = [
+  { title: 'Tổng quan', items: [{ href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true }] },
+  {
+    title: 'Người dùng',
+    items: [
+      { href: '/admin/users', label: 'Quản lý người dùng', icon: Users },
+      { href: '/admin/companies', label: 'Doanh nghiệp', icon: Building2 },
+    ],
+  },
+  {
+    title: 'Nội dung',
+    items: [
+      { href: '/admin/jobs', label: 'Quản lý tin tuyển dụng', icon: Briefcase },
+      { href: '/admin/moderation', label: 'Hàng chờ duyệt tin', icon: ClipboardCheck },
+      { href: '/admin/assessment-banks', label: 'Bộ câu hỏi đánh giá', icon: BookOpenCheck },
+      { href: '/admin/knowledge', label: 'Tri thức nghề nghiệp', icon: Network },
+    ],
+  },
+  { title: 'Hệ thống', items: [{ href: '/admin/audit-logs', label: 'Nhật ký hoạt động', icon: History }] },
+];

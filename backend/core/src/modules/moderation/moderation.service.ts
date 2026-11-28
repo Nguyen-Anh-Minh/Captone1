@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { enqueueEvent } from '../../infrastructure/messaging/outbox';
+import { AuditService } from '../audit/audit.service';
 import { AuthService } from '../auth/auth.service';
 import { CompaniesService } from '../companies/companies.service';
 import { Company } from '../companies/entities/company.entity';
@@ -28,6 +29,7 @@ export class ModerationService {
     private readonly jobs: JobsService,
     private readonly notifications: NotificationsService,
     private readonly companies: CompaniesService,
+    private readonly audit: AuditService,
   ) {}
 
   /** AD-03: approving an employer also verifies its company; locking revokes sessions. */
@@ -63,6 +65,10 @@ export class ModerationService {
       await em.getRepository(ModerationRecord).insert({
         adminId, targetType: 'COMPANY', targetId: companyId, action: dto.action, reason: dto.reason ?? null,
       });
+      await this.audit.record({
+        actorId: adminId, actorRole: 'ADMIN', action: `COMPANY_${dto.action}`, targetType: 'COMPANY', targetId: companyId,
+        summary: { from: 'PENDING', to: approve ? 'VERIFIED' : 'REJECTED', reason: dto.reason ?? null },
+      }, em);
     });
     await this.notifications.notify({
       userId: company.ownerUserId, type: 'MODERATION',
@@ -82,6 +88,10 @@ export class ModerationService {
     await this.ds.transaction(async (em) => {
       await em.getRepository(JobPosting).update(jobId, approve ? { status: 'PUBLISHED', publishedAt: new Date() } : { status: 'REJECTED' });
       await em.getRepository(ModerationRecord).insert({ adminId, targetType: 'JOB', targetId: jobId, action: dto.action, reason: dto.reason ?? null });
+      await this.audit.record({
+        actorId: adminId, actorRole: 'ADMIN', action: `JOB_${dto.action}`, targetType: 'JOB', targetId: jobId,
+        summary: { from: 'PENDING', to: approve ? 'PUBLISHED' : 'REJECTED', reason: dto.reason ?? null },
+      }, em);
       // AI Service extracts skills/embeds the JD; SearchSync indexes it (SYS-03, SYS-06).
       if (approve) await enqueueEvent(em, 'job.published', { jobId, contentHash: job.contentHash });
     });

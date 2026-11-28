@@ -8,12 +8,13 @@ import { AuthToken } from './entities/auth-token.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
+import { AccountStateService } from './account-state.service';
 
 @Global()
 @Module({
   imports: [JwtModule.register({}), TypeOrmModule.forFeature([RefreshToken, AuthToken, StudentProfile, Company]), UsersModule],
   controllers: [AuthController],
-  providers: [AuthService],
-  exports: [AuthService, JwtModule],
+  providers: [AuthService, AccountStateService],
+  exports: [AuthService, AccountStateService, JwtModule],
 })
 export class AuthModule {}

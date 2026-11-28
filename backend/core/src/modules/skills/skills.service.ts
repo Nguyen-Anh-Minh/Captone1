@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { Skill } from './entities/skill.entity';
 
 @Injectable()
@@ -15,6 +15,12 @@ export class SkillsService {
   /** An active skill with its name and category, or null. */
   findActive(id: number): Promise<Skill | null> {
     return this.skills.findOneBy({ id, isActive: true });
+  }
+
+  /** Several active skills (unknown or inactive ids are left out). */
+  findActiveMany(ids: number[]): Promise<Skill[]> {
+    if (!ids.length) return Promise.resolve([]);
+    return this.skills.find({ where: { id: In(ids), isActive: true } });
   }
 
   isActive(id: number): Promise<boolean> {

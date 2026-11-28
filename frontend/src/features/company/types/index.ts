@@ -12,6 +12,11 @@ export interface Company {
   website: string | null;
   description: string | null;
   verificationStatus: CompanyVerification;
+  /** Admin suspension (jobs closed, posting blocked) and request for more information (cleared when the profile is saved). */
+  suspendedAt?: string | null;
+  suspensionReason?: string | null;
+  infoRequestedAt?: string | null;
+  infoRequestNote?: string | null;
 }
 
 export interface CompanyInput {

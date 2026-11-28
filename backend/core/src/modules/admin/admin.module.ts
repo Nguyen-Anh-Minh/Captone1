@@ -4,10 +4,14 @@ import { ModerationModule } from '../moderation/moderation.module';
 import { UsersModule } from '../users/users.module';
 import { AdminController } from './admin.controller';
 import { AdminStatsService } from './admin-stats.service';
+import { AdminUsersService } from './admin-users.service';
+import { AdminCompaniesService } from './admin-companies.service';
+import { AdminJobsService } from './admin-jobs.service';
+import { NotificationsModule } from '../notifications/notifications.module';
 
 @Module({
-  imports: [UsersModule, ModerationModule, CompaniesModule],
+  imports: [UsersModule, ModerationModule, CompaniesModule, NotificationsModule],
   controllers: [AdminController],
-  providers: [AdminStatsService],
+  providers: [AdminStatsService, AdminUsersService, AdminCompaniesService, AdminJobsService],
 })
 export class AdminModule {}

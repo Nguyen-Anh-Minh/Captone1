@@ -223,6 +223,7 @@ export function JobDetailView({ jobId }: { jobId: string }) {
             <h2 className="text-[18px] font-bold text-sc-primary">Độ phù hợp với hồ sơ của bạn</h2>
             <MatchPanel isStudent={isStudent} hasCv={Boolean(latestCv)} cvLoading={cvs.isPending && isStudent} match={match.data} matchError={match.error?.message} requiredCount={skills.length} />
             <ScButton variant="outline" fullWidth href="/roadmap" className="mt-5">Xem lộ trình học</ScButton>
+            {isStudent && latestCv && <ScButton variant="outline" fullWidth href={`/career?tab=simulate&jobId=${data.id}`} className="mt-2">Mô phỏng nếu học thêm kỹ năng</ScButton>}
           </ScCard>
 
           <ScCard className="p-6">

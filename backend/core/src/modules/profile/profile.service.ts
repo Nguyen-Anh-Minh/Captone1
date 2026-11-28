@@ -47,12 +47,13 @@ export class ProfileService {
     return { ...profile, skills };
   }
 
-  /** Talent search pool: students who opted in and have an analysed CV. */
+  /** Talent search pool: students who opted in and have an analysed CV, on an active (not locked, not deleted) account. */
   async discoverable(limit = 300): Promise<{ studentId: string; cvVersionId: string }[]> {
     const rows = await this.profiles.createQueryBuilder('p')
+      .innerJoin('users', 'u', "u.id = p.user_id AND u.status = 'ACTIVE' AND u.deleted_at IS NULL")
       .select(['p.userId', 'p.cvSourceVersionId'])
       .where('p.discoverable = 1 AND p.cvSourceVersionId IS NOT NULL')
-      .orderBy('p.discoverableAt', 'DESC').take(limit).getMany();
+      .orderBy('p.discoverableAt', 'DESC').limit(limit).getMany(); // limit, not take: take + join wraps the query in a DISTINCT subquery that drops p.discoverable_at
     return rows.map((r) => ({ studentId: r.userId, cvVersionId: r.cvSourceVersionId as string }));
   }
 

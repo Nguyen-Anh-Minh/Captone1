@@ -1,3 +1,4 @@
+import { AuditService } from '../audit/audit.service';
 import { NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { DataSource, EntityManager } from 'typeorm';
 import * as outbox from '../../infrastructure/messaging/outbox';
@@ -41,6 +42,7 @@ describe('ModerationService', () => {
       jobs as unknown as JobsService,
       notifications as unknown as NotificationsService,
       companies as unknown as CompaniesService,
+      { record: jest.fn() } as unknown as AuditService,
     );
   });
 

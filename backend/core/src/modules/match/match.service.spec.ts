@@ -21,9 +21,10 @@ describe('MatchService.recommended', () => {
     };
     const profiles = { get: jest.fn().mockResolvedValue({ cvSourceVersionId, field: 'Công nghệ thông tin' }) };
     const cvs = { latestParsedVersionId: jest.fn().mockResolvedValue(null) };
+    const skills = { findActiveMany: jest.fn(async (ids: number[]) => ids.filter((i) => i < 100).map((id) => ({ id, canonicalName: `Skill ${id}`, sector: 'S' }))) };
     const svc = new MatchService(ai as unknown as AiClient, cvs as unknown as CvsService, {} as never, jobs as unknown as JobsService,
-      profiles as unknown as ProfileService);
-    return { svc, ai, jobs };
+      profiles as unknown as ProfileService, skills as never);
+    return { svc, ai, jobs, skills };
   };
 
   it('ranks open jobs for the current CV and drops jobs that no longer exist', async () => {
@@ -60,5 +61,30 @@ describe('MatchService.recommended', () => {
     const { svc, ai } = make('v1', []);
     expect(await svc.recommended('s1')).toEqual({ cvVersionId: 'v1', items: [], adjacent: [], sectors: [], sectorSource: null });
     expect(ai.post).not.toHaveBeenCalled();
+  });
+
+  describe('simulate (Career What-If)', () => {
+    it('sends the current CV, the job and the dictionary names of the chosen skills; labels the answer hypothetical', async () => {
+      const { svc, ai } = make('v1');
+      ai.post.mockResolvedValueOnce({ status: 'SUCCESS', hypothetical: true });
+      const out = await svc.simulate('s1', 'j1', [3, 3, 7]);
+      expect(ai.post).toHaveBeenCalledWith('/internal/ai/simulate',
+        { cvVersionId: 'v1', jobId: 'j1', addSkills: [{ name: 'Skill 3', sector: 'S' }, { name: 'Skill 7', sector: 'S' }] }, 20_000);
+      expect(out).toMatchObject({ hypothetical: true, label: expect.stringContaining('giả định') });
+    });
+
+    it('refuses unknown skills, more than 10 skills and a job that is not open', async () => {
+      const { svc, ai } = make('v1');
+      await expect(svc.simulate('s1', 'j1', [500])).rejects.toThrow('không tồn tại');
+      await expect(svc.simulate('s1', 'j1', Array.from({ length: 11 }, (_, i) => i + 1))).rejects.toThrow('10');
+      await expect(svc.simulate('s1', 'missing', [1])).rejects.toThrow('đang mở');
+      expect(ai.post).not.toHaveBeenCalled();
+    });
+
+    it('answers NO_CV without calling the AI when the student has no analysed CV', async () => {
+      const { svc, ai } = make(null);
+      expect(await svc.simulate('s1', 'j1', [1])).toEqual({ status: 'NO_CV', hypothetical: true });
+      expect(ai.post).not.toHaveBeenCalled();
+    });
   });
 });

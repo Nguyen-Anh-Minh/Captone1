@@ -5,6 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthGuard, Public } from './common/auth';
 import { dataSourceOptions } from './infrastructure/database/data-source';
 import { AdminModule } from './modules/admin/admin.module';
+import { AuditModule } from './modules/audit/audit.module';
 import { ApplicationsModule } from './modules/applications/applications.module';
 import { AssistantModule } from './modules/assistant/assistant.module';
 import { AuthModule } from './modules/auth/auth.module';
@@ -32,7 +33,7 @@ class HealthController {
   imports: [
     ScheduleModule.forRoot(),
     TypeOrmModule.forRoot({ ...dataSourceOptions, migrationsRun: true }),
-    InfrastructureModule, AuthModule, SkillsModule, ProfileModule, CvsModule, CompaniesModule, JobsModule, ApplicationsModule,
+    InfrastructureModule, AuditModule, AuthModule, SkillsModule, ProfileModule, CvsModule, CompaniesModule, JobsModule, ApplicationsModule,
     AssistantModule,
     NotificationsModule, NotificationEventsModule, AdminModule, MatchModule, CompetencyModule, InterviewsModule, CvRetentionModule, TalentModule,
     KnowledgeModule,

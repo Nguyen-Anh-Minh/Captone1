@@ -1,15 +1,39 @@
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
 
-/** GET /admin/stats (AdminStatsService.stats). MySQL COUNT may arrive as text, so numbers are coerced. */
+/** GET /admin/stats?days= (AdminStatsService.stats). Every number is a live COUNT; definitions in the service. */
 export interface AdminStats {
+  totalUsers: number;
   students: number;
   businesses: number;
+  admins: number;
+  activeUsers: number;
+  pendingUsers: number;
+  lockedUsers: number;
+  deletedUsers: number;
+  companies: number;
+  pendingCompanies: number;
+  verifiedCompanies: number;
+  totalJobs: number;
   publishedJobs: number;
   pendingJobs: number;
   applications: number;
   cvUploads: number;
+  cvParsed: number;
+  cvFailed: number;
+  cvProcessing: number;
+  assessments: number;
+  matches: number;
+  upcomingInterviews: number;
+  period: { days: number; newUsers: number; newApplications: number; cvUploads: number; cvFailed: number; jobsPublished: number };
+  applicationsByStatus: { status: string; total: number }[];
+  jobsByField: { field: string; total: number }[];
+  jobsBySector: { sector: string; total: number }[];
+  daily: { day: string; newUsers: number; newApplications: number }[];
+  recentActivity: { action: string; targetType: string; targetId: string | null; outcome: string; actorName: string | null; createdAt: string }[];
 }
+
+export type StatsPeriod = 7 | 30 | 90;
 
 /** GET /admin/ai-logs: AI calls of the last 7 days grouped by request type (latency percentiles, queue wait). */
 export interface AiLogRow {
@@ -33,20 +57,11 @@ export const adminStatsKeys = {
   aiLogs: ['admin', 'ai-logs'] as const,
 };
 
-export function useAdminStats() {
+export function useAdminStats(days: StatsPeriod) {
   return useQuery({
-    queryKey: adminStatsKeys.stats,
-    queryFn: async (): Promise<AdminStats> => {
-      const r = await apiClient<Raw<AdminStats>>('/admin/stats');
-      return {
-        students: num(r.students),
-        businesses: num(r.businesses),
-        publishedJobs: num(r.publishedJobs),
-        pendingJobs: num(r.pendingJobs),
-        applications: num(r.applications),
-        cvUploads: num(r.cvUploads),
-      };
-    },
+    queryKey: [...adminStatsKeys.stats, days] as const,
+    queryFn: () => apiClient<AdminStats>(`/admin/stats?days=${days}`),
+    placeholderData: keepPreviousData,
   });
 }
 

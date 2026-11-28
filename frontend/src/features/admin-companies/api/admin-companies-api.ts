@@ -1,58 +1,77 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
-import type { Page } from '@/types/api';
 
-export type CompanyVerification = 'PENDING' | 'VERIFIED' | 'REJECTED';
+/** Status shown to the Admin (Core AdminCompaniesService): suspension wins over verification. */
+export type CompanyAdminStatus = 'PENDING' | 'INFO_REQUESTED' | 'VERIFIED' | 'REJECTED' | 'SUSPENDED';
 
-/** Item of GET /admin/companies (BE-2): company + owner account. */
 export interface AdminCompany {
   id: string;
   name: string;
   industry: string | null;
-  sizeRange: string | null;
   location: string | null;
   website: string | null;
+  sizeRange: string | null;
   logoUrl: string | null;
-  verificationStatus: CompanyVerification;
+  verificationStatus: 'PENDING' | 'VERIFIED' | 'REJECTED';
+  status: CompanyAdminStatus;
   verifiedAt: string | null;
-  createdAt: string;
-  ownerEmail: string;
-  ownerName: string;
-  ownerStatus: string;
+  suspendedAt: string | null;
+  suspensionReason: string | null;
+  infoRequestedAt: string | null;
+  infoRequestNote: string | null;
+  createdAt: string | null;
+  owner: { id: string; email: string; fullName: string; status: string; deleted: boolean };
+  totalJobs: number;
+  openJobs: number;
+  pendingJobs: number;
 }
 
-export interface CompanyQuery {
-  status: CompanyVerification;
-  q?: string;
-  page: number;
+export interface AdminCompanyDetail extends AdminCompany {
+  description: string | null;
+  jobs: { id: string; title: string; status: string; createdAt: string | null; expiresAt: string | null; applications: number }[];
+  history: { id: string; actorName: string | null; action: string; outcome: string; summary: Record<string, unknown> | null; createdAt: string }[];
+  moderation: { action: string; reason: string | null; createdAt: string; adminName: string | null }[];
 }
 
-export const COMPANIES_PAGE_SIZE = 20;
+export interface CompanyQuery { status?: CompanyAdminStatus; q?: string; sort?: 'createdAt' | 'name' | 'openJobs'; page: number; size: 10 | 20 | 50 }
 
 export const adminCompanyKeys = {
   all: ['admin', 'companies'] as const,
-  list: (q: CompanyQuery) => ['admin', 'companies', q] as const,
+  list: (q: CompanyQuery) => ['admin', 'companies', 'list', q] as const,
+  detail: (id: string) => ['admin', 'companies', 'detail', id] as const,
 };
 
 export function useAdminCompanies(q: CompanyQuery) {
-  const params = new URLSearchParams({ status: q.status, page: String(q.page), size: String(COMPANIES_PAGE_SIZE) });
-  if (q.q) params.set('q', q.q);
+  const p = new URLSearchParams();
+  for (const [k, v] of Object.entries(q)) if (v !== undefined && v !== '') p.set(k, String(v));
   return useQuery({
     queryKey: adminCompanyKeys.list(q),
-    queryFn: () => apiClient<Page<AdminCompany>>(`/admin/companies?${params}`),
+    queryFn: () => apiClient<{ items: AdminCompany[]; total: number; counts: Partial<Record<CompanyAdminStatus, number>> }>(`/admin/companies?${p}`),
     placeholderData: keepPreviousData,
   });
 }
 
-/** PATCH /admin/companies/:id/verification — APPROVE kích hoạt luôn tài khoản chủ công ty; REJECT cần lý do. */
-export function useVerifyCompany() {
-  const queryClient = useQueryClient();
+export function useAdminCompany(id: string | null) {
+  return useQuery({
+    queryKey: adminCompanyKeys.detail(id ?? ''),
+    queryFn: () => apiClient<AdminCompanyDetail>(`/admin/companies/${id}`),
+    enabled: !!id,
+  });
+}
+
+export type CompanyAction = 'APPROVE' | 'REJECT' | 'REQUEST_INFO' | 'SUSPEND' | 'UNSUSPEND';
+
+/** Approve / reject keep the existing moderation endpoint; the others are the §22.5 additions. */
+export function useCompanyAction() {
+  const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, ...body }: { id: string; action: 'APPROVE' | 'REJECT'; reason?: string }) =>
-      apiClient<void>(`/admin/companies/${id}/verification`, { method: 'PATCH', body: JSON.stringify(body) }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: adminCompanyKeys.all });
-      queryClient.invalidateQueries({ queryKey: ['admin'] });
+    mutationFn: ({ id, action, reason }: { id: string; action: CompanyAction; reason?: string }) => {
+      if (action === 'APPROVE' || action === 'REJECT') {
+        return apiClient<unknown>(`/admin/companies/${id}/verification`, { method: 'PATCH', body: JSON.stringify({ action, reason }) });
+      }
+      const path = { REQUEST_INFO: 'request-info', SUSPEND: 'suspend', UNSUSPEND: 'unsuspend' }[action];
+      return apiClient<unknown>(`/admin/companies/${id}/${path}`, { method: 'POST', body: action === 'UNSUSPEND' ? undefined : JSON.stringify({ reason }) });
     },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['admin'] }),
   });
 }

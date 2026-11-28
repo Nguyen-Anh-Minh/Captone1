@@ -36,6 +36,13 @@ export interface JobSkillRequirement {
   minProficiency: number | null;
 }
 
+/** MASTER PROMPT §22.5: a company suspended by an Admin cannot create or edit jobs until the suspension is lifted. */
+function assertNotSuspended(company: { suspendedAt: Date | null; suspensionReason: string | null }) {
+  if (company.suspendedAt) {
+    throw new ForbiddenException(`Doanh nghiệp đang bị tạm ngưng${company.suspensionReason ? `: ${company.suspensionReason}` : ''}. Liên hệ quản trị viên.`);
+  }
+}
+
 export interface JobPublicSummary { id: string; title: string; companyName: string; status: string }
 
 @Injectable()
@@ -122,6 +129,7 @@ export class JobsService {
   /** HR-03: new postings wait for Admin moderation (AD-04). */
   async create(userId: string, dto: JobDto) {
     const company = await this.companies.findMine(userId);
+    assertNotSuspended(company);
     this.checkSalary(dto);
     const qualifications = this.checkQualifications(dto.qualifications ?? []);
     const { skills, qualifications: _sent, ...fields } = dto;
@@ -135,6 +143,7 @@ export class JobsService {
 
   /** HR-04: an edit of a published job publishes job.updated (re-embed, re-index, cache invalidation). */
   async update(userId: string, id: string, dto: JobDto) {
+    assertNotSuspended(await this.companies.findMine(userId));
     const job = await this.findOwned(userId, id);
     this.checkSalary(dto);
     // Not sent (older form / client): keep the current qualifications. [] clears them. A list replaces them.

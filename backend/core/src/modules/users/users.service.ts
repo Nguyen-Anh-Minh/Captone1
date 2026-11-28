@@ -20,7 +20,12 @@ export class UsersService {
 
   /** Includes the password hash, which is excluded from every other read. */
   findCredentials(email: string): Promise<User | null> {
-    return this.users.findOne({ where: { email }, select: ['id', 'roleId', 'status', 'emailVerifiedAt', 'passwordHash'] });
+    return this.users.findOne({ where: { email }, select: ['id', 'roleId', 'status', 'emailVerifiedAt', 'passwordHash', 'deletedAt'] });
+  }
+
+  /** Status, role and soft-delete marker (refresh and password reset refuse a deleted account). */
+  findState(id: string): Promise<Pick<User, 'id' | 'roleId' | 'status' | 'deletedAt'> | null> {
+    return this.users.findOne({ where: { id }, select: ['id', 'roleId', 'status', 'deletedAt'] });
   }
 
   findById(id: string): Promise<User | null> {

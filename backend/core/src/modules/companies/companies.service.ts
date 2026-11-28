@@ -20,7 +20,8 @@ export class CompaniesService {
 
   async updateMine(userId: string, dto: CompanyDto): Promise<Company> {
     const company = await this.findMine(userId);
-    await this.companies.update(company.id, dto);
+    // Saving the profile answers an Admin's "request more information" (MASTER PROMPT §22.5).
+    await this.companies.update(company.id, { ...dto, infoRequestedAt: null, infoRequestNote: null });
     return this.findMine(userId);
   }
 
