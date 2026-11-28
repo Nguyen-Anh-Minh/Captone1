@@ -13,7 +13,7 @@ Branch `feature/career-intelligence-platform` (from `main` a4eeb52). Progress an
 | M6 | Audit documents (system, student, HR, admin, AI matching, database, security) | P0 | PARTIAL: AI matching done; others pending |
 | M7 | HR: qualifications in job form, candidate detail analysis, ATS pipeline + notes + audit log, dashboard | P1/P2 | PARTIAL: dashboard, jobs table, 7-step wizard, ATS Kanban/table (note → status history), AI ranking + compare, interview list (2026-11-27). TODO: audit log, candidate-detail analysis panel |
 | M8 | Student: edit/confirm extracted facts (no overwrite on re-parse), skill-gap answers, preference fit separate | P1 | TODO |
-| M9 | Admin Control Center: user management (lock/unlock, soft delete, sessions), taxonomy management, matching config versions, AI ops, audit | P1/P2 | TODO |
+| M9 | Admin Control Center: user management (lock/unlock, soft delete, sessions), taxonomy management, matching config versions, AI ops, audit | P1/P2 | PARTIAL (2026-11-28): layout, dashboard, user CRUD, audit log, session revocation; TODO: company suspend/request-info, all-jobs management, AI ops, monitoring |
 | M10 | Performance measurement (p50/p95 per stage) and optimisation | P3 | TODO |
 | M11 | Real benchmark with independent labels | P2 | BLOCKED on labels (MATCHING_BENCHMARK.md §4) |
 

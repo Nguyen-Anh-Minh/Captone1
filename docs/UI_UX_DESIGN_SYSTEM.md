@@ -81,3 +81,25 @@ Chuyển động duy nhất: `animate-fade-up` khi đổi bước/mở chi tiế
 - Xanh **Kỹ năng phù hợp** (trùng tên hoặc tên gọi khác) · vàng **Kỹ năng liên quan** (liên quan / chuyển đổi / có nhưng cần bổ sung) · đỏ **Còn thiếu trong hồ sơ**. Ánh xạ từ trạng thái engine chỉ nằm ở `skillTone()`.
 - Không hiện: level 1–5, khoảng điểm, độ bao phủ bằng chứng, "cách tính điểm", thuật ngữ OKF. CV chưa phân tích xong thì không tô đỏ và không có điểm.
 - Bằng cấp / chứng chỉ / giấy phép hiện riêng: Đáp ứng / Chưa đáp ứng / Cần bổ sung thông tin.
+
+## 9. Admin Control Center (MASTER PROMPT 2026-11-28, Milestone 1)
+Cùng `ScPortalShell` với HR; menu `ADMIN_SIDEBAR` (`config/portal-sidebar.ts`) chỉ gồm màn hình đã có API.
+
+| Route | Nội dung | API |
+|---|---|---|
+| `/admin` | Chọn kỳ 7/30/90 ngày; 12 ô số liệu (link tới danh sách đã lọc khi có); biểu đồ người dùng + đơn theo ngày; "Việc cần xử lý" (DN/tin/tài khoản chờ duyệt, CV lỗi, DLQ); phân bố ngành; đơn theo trạng thái; hoạt động quản trị gần đây; AI 7 ngày; định nghĩa chỉ số | `GET /admin/stats?days=`, `/admin/queues`, `/admin/ai-logs` |
+| `/admin/users[?role&status&create=1]` | Bảng: tìm tên/email, lọc vai trò/trạng thái (kể cả **Đã xoá**)/ngày tạo, sắp xếp tên/ngày tạo/đăng nhập, 10/20/50 dòng; chọn ≤ 50 dòng → khoá/mở khoá/xoá/khôi phục; menu từng dòng; ngăn chi tiết (số CV/đơn/tin, phiên còn hiệu lực, lịch sử); hộp tạo/sửa; xuất CSV | `GET/POST /admin/users`, `GET/PATCH/DELETE /admin/users/:id`, `POST …/:id/{lock,unlock,approve,restore,password-reset}`, `POST /admin/users/bulk`, `GET /admin/users/export` |
+| `/admin/audit-logs` | Nhật ký chỉ đọc: lọc thao tác/đối tượng/kết quả/ngày, phân trang | `GET /admin/audit-logs`, `…/actions` |
+| `/admin/companies[?status&id]` | Tab theo trạng thái (chờ duyệt / chờ bổ sung / đã xác minh / từ chối / tạm ngưng) kèm số lượng, tìm, sắp xếp; ngăn chi tiết: hồ sơ, tài khoản HR, tin, lịch sử; duyệt / từ chối / yêu cầu bổ sung / tạm ngưng / mở lại (bắt buộc lý do) | `GET /admin/companies`, `/:id`, `POST …/:id/{request-info,suspend,unsuspend}`, `PATCH …/:id/verification` |
+| `/admin/jobs[?status&companyId&id]` | Mọi tin: tìm, lọc trạng thái (kể cả hết hạn), ngành, trùng lặp; cờ kiểm tra nội dung; ngăn chi tiết; duyệt / từ chối / đóng / mở lại có kiểm tra phiên bản (409 nếu HR vừa sửa); CSV | `GET /admin/jobs`, `/:id`, `/export`, `POST …/:id/{approve,reject,close,reopen}` |
+| `/admin/moderation`, `/admin/assessment-banks`, `/admin/knowledge` | màn hình có sẵn, đặt trong khung mới | như FEATURE_MAP |
+
+Quy tắc: không có nút cho thao tác Core luôn từ chối (tự khoá/xoá mình, đổi vai trò Nhà tuyển dụng); Admin không bao giờ thấy hay đặt mật khẩu (chỉ gửi liên kết 1 giờ); mọi thao tác đổi trạng thái qua hộp xác nhận, khoá bắt buộc lý do.
+
+## 10. Student — Bản đồ nghề nghiệp `/career` (MASTER PROMPT §14, §15, §17)
+| Tab | Nội dung | API |
+|---|---|---|
+| Career DNA | Ngành chính, chọn ngành; lĩnh vực → chuyên môn/nhóm nghề: kỹ năng đã có (xanh), còn thiếu theo số tin (đỏ), số tin đang mở; kỹ năng dùng chung; chưa phân loại. Không có % năng lực, level hay đánh giá tính cách | `GET /students/me/career/dna` |
+| Hướng nghề nghiệp (Mobility Map) | Trực tiếp / liên quan (ngành chính) / chuyển đổi (ngành khác qua kỹ năng dùng chung hoặc IMPLIES/SIMILAR): đã có x/y kỹ năng, kỹ năng liên quan (vàng), cần học theo số tin, số tin đang mở, cảnh báo tin cần giấy phép hành nghề; không hứa đủ điều kiện | `GET /students/me/career/mobility` |
+| Cơ hội kỹ năng (Radar) | Lọc ngành (mặc định theo CV), địa điểm, chỉ kỹ năng còn thiếu; mỗi kỹ năng: số tin / %, bắt buộc / ưu tiên, số doanh nghiệp, đã có / còn thiếu / đang học / nền tảng; Xem tin, Mô phỏng, Lưu để học, Đánh giá. Ghi rõ là dữ liệu của Smart Career (có demo), chưa có xu hướng theo thời gian | `GET /students/me/career/radar`, `GET /students/me/roadmap/skills/:id/jobs`, `PUT …/progress` |
+| Mô phỏng nghề nghiệp | Chọn tin mục tiêu (gợi ý + cùng lĩnh vực, hoặc từ trang chi tiết tin), ≤ 10 kỹ năng từ danh mục; kết quả trước/sau, yêu cầu đáp ứng thêm, còn thiếu, điều kiện bắt buộc vẫn chưa đạt. Nhãn "giả định" | `POST /match/simulate` |
