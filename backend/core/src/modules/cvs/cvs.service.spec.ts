@@ -17,7 +17,7 @@ const pdf = (size = 1000) =>
 describe('CvsService.upload', () => {
   let profiles: jest.Mocked<Pick<ProfileService, 'hasAiConsent' | 'giveAiConsent'>>;
   let cvs: jest.Mocked<Pick<Repository<Cv>, 'findOneBy'>>;
-  let storage: jest.Mocked<Pick<StorageService, 'put'>>;
+  let storage: jest.Mocked<Pick<StorageService, 'put' | 'delete'>>;
   let versionRepo: { createQueryBuilder: jest.Mock; create: jest.Mock; save: jest.Mock };
   let enqueue: jest.SpyInstance;
   let service: CvsService;
@@ -25,14 +25,14 @@ describe('CvsService.upload', () => {
   beforeEach(() => {
     profiles = { hasAiConsent: jest.fn().mockResolvedValue(true), giveAiConsent: jest.fn() };
     cvs = { findOneBy: jest.fn().mockResolvedValue({ id: 'cv1', studentId: 's1' } as Cv) };
-    storage = { put: jest.fn() };
+    storage = { put: jest.fn(), delete: jest.fn() };
     const qb = { select: jest.fn().mockReturnThis(), where: jest.fn().mockReturnThis(), getRawOne: jest.fn().mockResolvedValue({ max: '2' }) };
     versionRepo = {
       createQueryBuilder: jest.fn(() => qb),
       create: jest.fn((v) => v),
       save: jest.fn(async (v) => ({ ...v, id: 'v3' })),
     };
-    const em = { getRepository: () => versionRepo } as unknown as EntityManager;
+    const em = { getRepository: () => versionRepo, query: jest.fn() } as unknown as EntityManager;
     const ds = { transaction: (fn: (em: EntityManager) => unknown) => fn(em) } as unknown as DataSource;
     enqueue = jest.spyOn(outbox, 'enqueueEvent').mockResolvedValue(undefined);
     service = new CvsService(
@@ -76,6 +76,13 @@ describe('CvsService.upload', () => {
     expect(out).toEqual({ versionId: 'v3', versionNo: 3, parseStatus: 'UPLOADED' });
     expect(enqueue).toHaveBeenCalledWith(expect.anything(), 'cv.uploaded',
       { cvVersionId: 'v3', storageKey: key, mimeType: 'application/pdf' });
+  });
+
+  it('removes the stored file when the version cannot be saved, and still fails', async () => {
+    versionRepo.save.mockRejectedValueOnce(new Error('db down'));
+    await expect(service.upload('s1', 'cv1', pdf())).rejects.toThrow('db down');
+    expect(storage.delete).toHaveBeenCalledWith(storage.put.mock.calls[0][0]);
+    expect(enqueue).not.toHaveBeenCalled();
   });
 
   it('accepts a PNG photo of a CV (OCR, ADR-0007): it is not checked as a Word file', async () => {

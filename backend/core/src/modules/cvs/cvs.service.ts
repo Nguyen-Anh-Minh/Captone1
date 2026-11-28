@@ -172,7 +172,23 @@ export class CvsService {
     const storageKey = `cv/${studentId}/${randomUUID()}`; // never derived from the user's file name
     await this.storage.put(storageKey, file.buffer, mimeType);
 
+    try {
+      return await this.saveVersion(cvId, storageKey, mimeType, file);
+    } catch (err) {
+      // The file went to storage before the transaction; no version references it now, so remove it (best-effort).
+      try { await this.storage.delete(storageKey); } catch (e) {
+        this.logger.warn(`orphan CV file not removed: ${(e as Error).message}`);
+      }
+      throw err;
+    }
+  }
+
+  private saveVersion(cvId: string, storageKey: string, mimeType: string, file: Express.Multer.File) {
     return this.ds.transaction(async (em) => {
+      // Serialise uploads to the same CV: lock its row first, so MAX(version_no) below is read only after any other
+      // upload to this CV has committed (InnoDB takes the read snapshot at the first non-locking read, i.e. after the
+      // lock). Without it, parallel uploads read the same MAX and all but one fail with ER_DUP_ENTRY (R-M0-02).
+      await em.query('SELECT id FROM cvs WHERE id = ? FOR UPDATE', [cvId]);
       const { max } = await em.getRepository(CvVersion).createQueryBuilder('v')
         .select('COALESCE(MAX(v.version_no), 0)', 'max').where('v.cv_id = :cvId', { cvId }).getRawOne();
       const version = await em.getRepository(CvVersion).save(em.getRepository(CvVersion).create({
