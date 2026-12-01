@@ -16,7 +16,7 @@ describe('MatchService.recommended', () => {
         sharedDomains: [], missingRequired: [] },
     ] }) };
     const jobs = {
-      findPublicSummaries: jest.fn().mockResolvedValue(new Map([['j1', { id: 'j1', title: 'FE', companyName: 'Co', status: 'PUBLISHED' }]])),
+      findPublicSummaries: jest.fn().mockResolvedValue(new Map([['j1', { id: 'j1', title: 'FE', companyName: 'Co', status: 'PUBLISHED', location: 'Hà Nội', isRemote: false, field: 'Công nghệ thông tin' }]])),
       studentSectors: jest.fn().mockResolvedValue({ sectors, source: sectors.length ? 'CV' : null }),
     };
     const profiles = { get: jest.fn().mockResolvedValue({ cvSourceVersionId, field: 'Công nghệ thông tin' }) };
@@ -34,6 +34,8 @@ describe('MatchService.recommended', () => {
       { cvVersionId: 'v1', limit: 10, sectors: ['Công nghệ thông tin'] }, 30_000);
     expect(out.items).toHaveLength(1);
     expect(out.items[0]).toMatchObject({ score: 82, job: { title: 'FE' } });
+    // Preference fit is a separate label: the profile has a field and no location; the OKF score is untouched.
+    expect(out.items[0].preferenceFit).toEqual({ location: 'UNKNOWN', field: 'MATCH', wanted: { location: null, field: 'Công nghệ thông tin' } });
   });
 
   it('passes same-domain jobs through with their own score and what is missing', async () => {

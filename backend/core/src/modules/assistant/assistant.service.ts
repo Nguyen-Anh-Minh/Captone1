@@ -15,7 +15,8 @@ import { ChatDto } from './dto/chat.dto';
 interface AiChatResponse { reply: string; }
 
 /** Same switch as the AI Service (shared .env): whether CV content may be sent to the LLM. */
-const cvContentAllowed = () => (process.env.LLM_ALLOW_CV_CONTENT ?? 'true').trim().toLowerCase() !== 'false';
+/** Off unless LLM_ALLOW_CV_CONTENT=true (BUSINESS_RULES: only with a paid Gemini project); same rule as the AI Service. */
+const cvContentAllowed = () => (process.env.LLM_ALLOW_CV_CONTENT ?? 'false').trim().toLowerCase() === 'true';
 
 @Injectable()
 export class AssistantService {

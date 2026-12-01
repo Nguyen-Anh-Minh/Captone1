@@ -50,6 +50,39 @@ async def invalidate_cv(cv_version_id: str) -> None:
     try:
         async for k in _redis.scan_iter(f"match:{cv_version_id}:*"):
             await _redis.delete(k)
+        await _redis.delete(highlights_key(cv_version_id))
+    except Exception as exc:
+        _skip("invalidation", exc)
+
+
+# Highlights answer of a CV version in a settled state (READY / SKIPPED / FAILED; never PENDING). Reading it used to
+# load the whole parsed_data and rebuild the rule-based view on every profile / review page (TC-PERF-API-001).
+HIGHLIGHTS_TTL_S = 600
+
+
+def highlights_key(cv_version_id: str) -> str:
+    return f"highlights:{cv_version_id}"
+
+
+async def get_highlights(cv_version_id: str) -> dict[str, Any] | None:
+    try:
+        cached = await _redis.get(highlights_key(cv_version_id))
+    except Exception as exc:
+        _skip("read", exc)
+        return None
+    return json.loads(cached) if cached else None
+
+
+async def set_highlights(cv_version_id: str, answer: dict[str, Any]) -> None:
+    try:
+        await _redis.set(highlights_key(cv_version_id), json.dumps(answer), ex=HIGHLIGHTS_TTL_S)
+    except Exception as exc:
+        _skip("write", exc)
+
+
+async def invalidate_highlights(cv_version_id: str) -> None:
+    try:
+        await _redis.delete(highlights_key(cv_version_id))
     except Exception as exc:
         _skip("invalidation", exc)
 

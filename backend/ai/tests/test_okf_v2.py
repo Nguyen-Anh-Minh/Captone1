@@ -31,7 +31,10 @@ def payload(skills, job_skills, *, state="UNKNOWN", entries=(), education="", ce
         "candidate": {"skills": skills, "experience_state": state, "experience_entries": list(entries),
                       "education_text": education, "certification_text": certs, "text": text,
                       "cv_readable": readable, "education": []},
-        "job": {"skills": [{"name": n, "requirement": r, "min_level": m} for n, r, m in job_skills],
+        # (name, requirement, min_level[, sector]): the sector makes the skill SPECIALIST / CROSS_SECTOR for experience
+        # relevance (engine.skill_class); without it the classification is unknown, as in an input with no sector data.
+        "job": {"skills": [{"name": js[0], "requirement": js[1], "min_level": js[2], **({"sector": js[3]} if len(js) > 3 else {})}
+                           for js in job_skills],
                 "experience_months": need, "sector": sector, "field": field, "title": title, "text": job_text,
                 "qualifications": quals},
         "relations": REL,
@@ -48,6 +51,8 @@ def req(out, name):
 
 DOCTOR_JOB = [("Leadership", "PREFERRED", 2), ("Cơ xương khớp", "PREFERRED", 2), ("Hồ sơ bệnh án điện tử", "PREFERRED", 2),
               ("Khám chữa bệnh", "REQUIRED", 3), ("Lão khoa", "REQUIRED", 3), ("Chăm sóc giảm nhẹ", "REQUIRED", 2)]
+# Same job with the dictionary sectors of its skills (Leadership is cross-sector: no sector).
+DOCTOR_JOB_SECTORED = [(n, r, m, None if n == "Leadership" else MED) for n, r, m in DOCTOR_JOB]
 DOCTOR_SKILLS = [skill("Leadership"), skill("Lão khoa", sector=MED), skill("Chăm sóc giảm nhẹ", sector=MED),
                  skill("Cơ xương khớp", sector=MED), skill("Hồ sơ bệnh án điện tử", sector=MED),
                  skill("Tiêm chủng", sector=MED)]
@@ -89,7 +94,9 @@ def test_v2_explains_the_same_case_on_the_same_stored_data():
 
 
 def test_v2_doctor_cv_read_with_columns_breakdown_is_reproducible():
-    p = payload(DOCTOR_SKILLS, DOCTOR_JOB, state="DATED", need=12, sector=MED, field=MED, title="Bác sĩ Lão khoa",
+    # Experience relevance needs sector data (2026-11 RELEVANCE_RULES: title + a SPECIALIST skill named): the job's skills
+    # carry their dictionary sectors, as the AI read contract provides them in production.
+    p = payload(DOCTOR_SKILLS, DOCTOR_JOB_SECTORED, state="DATED", need=12, sector=MED, field=MED, title="Bác sĩ Lão khoa",
                 entries=[entry(2022, 41, "Bác sĩ điều trị khoa Lão khoa\nKhám chữa bệnh người cao tuổi")],
                 education="Đại học Y Dược - Bác sĩ đa khoa", job_text="Có chứng chỉ hành nghề khám chữa bệnh", quals=[])
     out = match(p)
@@ -209,8 +216,9 @@ def test_assessment_verifies_levels_without_adding_points_twice():
 # ---------------------------------------------------------------- experience: total vs relevant, 4 states
 
 def test_relevant_experience_is_separate_from_total():
-    out = match(payload([skill("Kế toán thuế")], [("Kế toán thuế", "REQUIRED", 2)], state="DATED", need=24,
-                        title="Kế toán thuế", entries=[entry(2021, 12, "Kế toán thuế công ty A"),
+    tax = "Kế toán - Tài chính"
+    out = match(payload([skill("Kế toán thuế", sector=tax)], [("Kế toán thuế", "REQUIRED", 2, tax)], state="DATED", need=24,
+                        sector=tax, title="Kế toán thuế", entries=[entry(2021, 12, "Kế toán thuế công ty A"),
                                                        entry(2023, 24, "Nhân viên bán hàng")]))
     e = crit(out, "experience")
     assert (e["relevant"], e["total"]) == (12, 36) and (e["low"], e["high"]) == (0.5, 1.0)
@@ -269,8 +277,9 @@ def test_one_skill_of_the_sector_is_not_full_domain():
 
 
 def test_domain_mixes_skills_education_and_relevant_experience():
+    # The relevant year needs a job title and a specialist job skill named in the entry (RELEVANCE_RULES).
     p = payload([skill(n, sector=MED) for n in ("Lão khoa", "Nội khoa", "Nhi khoa")] + [skill("Excel", sector="Kế toán - Tài chính")],
-                [], sector=MED, field=MED, education="Đại học Y Dược", state="DATED",
-                entries=[entry(2020, 12, "Lão khoa bệnh viện"), entry(2021, 12, "Bán hàng")])
+                [("Lão khoa", "REQUIRED", 2, MED)], sector=MED, field=MED, education="Đại học Y Dược", state="DATED",
+                title="Bác sĩ Lão khoa", entries=[entry(2020, 12, "Bác sĩ Lão khoa bệnh viện"), entry(2021, 12, "Bán hàng")])
     d = crit(match(p), "domain")
     assert d["low"] == pytest.approx((3 / 4 + 1 + 12 / 24) / 3, abs=1e-4) and d["coverage"] == 1.0

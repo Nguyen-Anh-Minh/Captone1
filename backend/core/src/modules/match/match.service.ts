@@ -7,6 +7,7 @@ import { CvsService } from '../cvs/cvs.service';
 import { JobsService } from '../jobs/jobs.service';
 import { ProfileService } from '../profile/profile.service';
 import { SkillsService } from '../skills/skills.service';
+import { preferenceFit } from './domain/preference-fit';
 import { MatchResult } from './entities/match-result.entity';
 
 interface AiRecommendation extends AiMatchSummary { jobId: string }
@@ -42,8 +43,12 @@ export class MatchService {
       '/internal/ai/recommend', { cvVersionId, limit: 10, sectors }, 30_000);
     const near = res.adjacent ?? [];
     const jobs = await this.jobs.findPublicSummaries([...res.results, ...near].map((r) => r.jobId));
+    const wanted = { location: profile.location ?? null, field: profile.field ?? null };
     const toItem = (r: AiRecommendation) => ({
-      job: jobs.get(r.jobId), score: r.displayScore ?? Math.round((r.okfScore ?? 0) * 100), confidence: r.confidence,
+      job: jobs.get(r.jobId),
+      // Shown next to the score, never mixed into it (OKF is professional fit only).
+      preferenceFit: preferenceFit(wanted, jobs.get(r.jobId)!),
+      score: r.displayScore ?? Math.round((r.okfScore ?? 0) * 100), confidence: r.confidence,
       matchedSkills: r.matchedSkills, missingSkills: r.missingSkills, okfVersion: r.okfVersion,
       ...matchExplanation(r),
     });
@@ -64,8 +69,14 @@ export class MatchService {
     const { parseStatus } = found.version;
     if (parseStatus === 'UPLOADED' || parseStatus === 'PARSING') return { status: 'PROCESSING' };
     if (parseStatus === 'FAILED') throw new ConflictException('CV parsing failed; upload the CV again');
-    const result = await this.ai.post<Record<string, unknown>>('/internal/ai/match', { cvVersionId, jobId, userId: studentId });
-    return { ...result, label: 'AI recommendation - decision support only' };
+    const [result, profile, jobs] = await Promise.all([
+      this.ai.post<Record<string, unknown>>('/internal/ai/match', { cvVersionId, jobId, userId: studentId }),
+      this.profiles.get(studentId),
+      this.jobs.findPublicSummaries([jobId]),
+    ]);
+    const job = jobs.get(jobId);
+    const fit = job ? preferenceFit({ location: profile.location ?? null, field: profile.field ?? null }, job) : null;
+    return { ...result, preferenceFit: fit, label: 'AI recommendation - decision support only' };
   }
 
   /**

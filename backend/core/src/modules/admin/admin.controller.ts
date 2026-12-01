@@ -16,7 +16,8 @@ import { AdminJobListQuery, JobDecisionDto, JobVersionDto } from './dto/admin-jo
 import {
   AdminUserListQuery, AuditLogQuery, BulkUsersDto, CreateAdminUserDto, DeleteUserDto, LockUserDto, UpdateAdminUserDto,
 } from './dto/admin-users.dto';
-import { StatsQuery } from './dto/stats-query.dto';
+import { AiOpsQuery, StatsQuery } from './dto/stats-query.dto';
+import { AdminAiOpsService } from './admin-ai-ops.service';
 
 /** Queues declared by the AI Service (backend/ai/app/consumers/handlers.py) and by Core consumers. */
 const MONITORED_QUEUES = [
@@ -36,6 +37,7 @@ export class AdminController {
     private readonly moderation: ModerationService,
     private readonly reports: AdminStatsService,
     private readonly messaging: MessagingService,
+    private readonly aiOps: AdminAiOpsService,
   ) {}
 
   // ---------------------------------------------------------------- users (MASTER PROMPT §22.4)
@@ -170,4 +172,18 @@ export class AdminController {
 
   /** Messages waiting and dead-lettered per queue: a non-zero `dead` means some work failed for good. */
   @Get('queues') queues() { return this.messaging.queueDepths(MONITORED_QUEUES); }
+
+  /** "Vận hành AI": CV pipeline, outbox, background AI jobs, LLM usage, AI Service health, queue depths. */
+  @Get('ai-ops')
+  async aiOpsOverview(@Query() q: AiOpsQuery) {
+    const [overview, queues] = await Promise.all([this.aiOps.overview(q.days), this.messaging.queueDepths(MONITORED_QUEUES)]);
+    return { ...overview, queues };
+  }
+
+  /** OKF version, weights, confidence per source, relevance rules, ontology version: read-only. */
+  @Get('ai-ops/okf-config') okfConfig() { return this.aiOps.okfConfig(); }
+
+  /** Put a FAILED (or stuck UPLOADED) CV version back on the parse queue; audited CV_PARSE_RETRY. */
+  @Post('ai-ops/cv-versions/:id/retry') @HttpCode(202)
+  retryCvParse(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string) { return this.aiOps.retryParse(u, id); }
 }

@@ -41,7 +41,7 @@ export class InterviewsService {
       mode: dto.mode, locationOrLink: dto.locationOrLink, note: dto.note ?? null, status: 'SCHEDULED',
     }));
     await this.notifyStudent(app, saved, 'scheduled',
-      `Interview for "${app.job.title}" on ${formatSlot(saved.scheduledAt)} (${saved.mode === 'ONLINE' ? 'online' : 'onsite'}).`);
+      `Lịch phỏng vấn "${app.job.title}" lúc ${formatSlot(saved.scheduledAt)} (${saved.mode === 'ONLINE' ? 'trực tuyến' : 'trực tiếp'}).`);
     return saved;
   }
 
@@ -57,7 +57,7 @@ export class InterviewsService {
     await this.interviews.update(id, patch);
     const updated = await this.interviews.findOneByOrFail({ id });
     await this.notifyStudent(app, updated, `rescheduled:${updated.updatedAt.getTime()}`,
-      `Your interview for "${app.job.title}" was moved to ${formatSlot(updated.scheduledAt)}.`);
+      `Lịch phỏng vấn "${app.job.title}" được dời sang ${formatSlot(updated.scheduledAt)}.`);
     return updated;
   }
 
@@ -66,7 +66,7 @@ export class InterviewsService {
     if (!canCancel(interview.status)) throw new UnprocessableEntityException(`Cannot cancel a ${interview.status} interview`);
     await this.interviews.update(id, { status: 'CANCELLED', cancelReason: dto.reason ?? null });
     await this.notifyStudent(app, interview, 'cancelled',
-      `Your interview for "${app.job.title}" on ${formatSlot(interview.scheduledAt)} was cancelled.${dto.reason ? ` Reason: ${dto.reason}` : ''}`);
+      `Lịch phỏng vấn "${app.job.title}" lúc ${formatSlot(interview.scheduledAt)} đã bị huỷ.${dto.reason ? ` Lý do: ${dto.reason}` : ''}`);
   }
 
   async complete(hrUserId: string, id: string): Promise<Interview> {
@@ -115,7 +115,7 @@ export class InterviewsService {
 
   private notifyStudent(app: Application, interview: Interview, event: string, body: string) {
     return this.notifications.notify({
-      userId: app.studentId, type: 'INTERVIEW', title: 'Interview update', body,
+      userId: app.studentId, type: 'INTERVIEW', title: 'Cập nhật lịch phỏng vấn', body,
       link: '/applications', dedupeKey: `interview:${interview.id}:${event}`,
     });
   }

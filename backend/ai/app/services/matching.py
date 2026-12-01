@@ -44,19 +44,13 @@ class MatchingService:
     def __init__(self, adapter: OkfAdapter | None = None):
         self.adapter = adapter or OkfAdapter()
 
-    async def prepare(self, cv_version_id: str, job_id: str) -> dict[str, Any]:
-        """Everything OKF needs for one (CV version, job): {"status": ...} when it cannot run yet.
-        Also used by the evaluation export (app/tools/export_okf_pairs.py) so eval and production see one input."""
-        job = await job_repository.published(job_id)
-        if not job:
-            return {"status": "NO_RESULT", "reason": "job_not_available"}
+    async def cv_context(self, cv_version_id: str) -> dict[str, Any]:
+        """The CV side of a match, independent of the job: computed once and reused when one CV is scored against
+        many jobs (/recommend, /talent). {"status": "PROCESSING"} when the CV is not parsed yet."""
         state = await cv_repository.parse_state(cv_version_id)
         if not state or state[0] != "PARSED":
             return {"status": "PROCESSING"}
         parsed = state[1]
-        job_skills = [dict(r) for r in await job_repository.skills(job_id)]
-        qualifications = await job_repository.qualifications(job_id)
-        relations, ontology_hash = await ontology_repository.relations()
         # S1: OKF reads the masked copy only. A CV parsed before the masked copy existed is masked here (private
         # sections dropped, owner's name masked); nothing raw is passed on.
         masked = parsed.get("masked")
@@ -66,6 +60,31 @@ class MatchingService:
         fallback = "" if masked else mask_pii(parsed.get("raw_text", ""), owner)
         features = candidate_features(masked, fallback, parsed, await cv_repository.match_skills(cv_version_id),
                                       await skill_dictionary())
+        # A new assessment changes a level, a re-parse changes the structure: each must miss the cache (ADR-06).
+        levels = hashlib.sha1(json.dumps(sorted((s["name"], s["proficiency"], s["level_source"], s.get("sector"))
+                                                for s in features["skills"]), default=str).encode()).hexdigest()[:8]
+        return {"status": "READY", "features": features, "levels": levels, "parser": parsed.get("parser", "1")}
+
+    def _model_key(self, cv: dict[str, Any], qualifications: Any, ontology_hash: str) -> str:
+        """What else must miss the cache besides the job content (ADR-06): OKF version, ontology, the CV's levels and
+        parse structure, whether qualifications are known. One place, used before and after building the input."""
+        parse = f"p{cv['parser']}{'q' if qualifications is not None else ''}"
+        return f"{self.adapter.version}|{ontology_hash}|{cv['levels']}|{parse}"
+
+    async def prepare(self, cv_version_id: str, job_id: str, cv: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Everything OKF needs for one (CV version, job): {"status": ...} when it cannot run yet.
+        `cv` = a cv_context() of the same CV version computed earlier in the same request (never across requests).
+        Also used by the evaluation export (app/tools/export_okf_pairs.py) so eval and production see one input."""
+        job = await job_repository.published(job_id)
+        if not job:
+            return {"status": "NO_RESULT", "reason": "job_not_available"}
+        cv = cv or await self.cv_context(cv_version_id)
+        if cv["status"] != "READY":
+            return {"status": cv["status"]}
+        features = cv["features"]
+        job_skills = [dict(r) for r in await job_repository.skills(job_id)]
+        qualifications = await job_repository.qualifications(job_id)
+        relations, ontology_hash = await ontology_repository.relations()
         cv_skills = features["skills"]
         okf_input = self.adapter.build_input(
             features,
@@ -75,26 +94,42 @@ class MatchingService:
              "qualifications": [dict(q) for q in qualifications] if qualifications is not None else None},
             relations,
         )
-        # A new assessment changes a level, a new ontology changes evidence, a re-parse changes the structure:
-        # each must miss the cache (ADR-06). Job content (incl. qualifications) is in content_hash (Core).
-        levels = hashlib.sha1(json.dumps(sorted((s["name"], s["proficiency"], s["level_source"], s.get("sector"))
-                                                for s in cv_skills), default=str).encode()).hexdigest()[:8]
-        parse = f"p{parsed.get('parser', '1')}{'q' if qualifications is not None else ''}"
         return {"status": "READY", "job": job, "input": okf_input, "cvSkills": cv_skills, "jobSkills": job_skills,
-                "modelKey": f"{self.adapter.version}|{ontology_hash}|{levels}|{parse}"}
+                "modelKey": self._model_key(cv, qualifications, ontology_hash)}
 
-    async def get(self, cv_version_id: str, job_id: str, user_id: str | None = None) -> dict[str, Any]:
+    async def cached(self, cv_version_id: str, job_id: str, cv: dict[str, Any]) -> dict[str, Any] | None:
+        """The stored result for (CV version, job) WITHOUT building the OKF input (TC-PERF-API-001: a cache hit used to
+        read the job's skills and build the whole input first). Same key as get(); None on a miss or if not ready."""
+        if cv.get("status") != "READY":
+            return None
+        job = await job_repository.published(job_id)
+        if not job:
+            return None
+        qualifications = await job_repository.qualifications(job_id)
+        _, ontology_hash = await ontology_repository.relations()
+        return await cache.get_match(
+            cache.match_key(cv_version_id, job_id, job["content_hash"], self._model_key(cv, qualifications, ontology_hash)))
+
+    async def get(self, cv_version_id: str, job_id: str, user_id: str | None = None,
+                  cv: dict[str, Any] | None = None, quiet: bool = False) -> dict[str, Any]:
+        """`quiet`: a bulk caller (/recommend) logs once per request instead of once per job."""
         started = time.perf_counter()
-        prepared = await self.prepare(cv_version_id, job_id)
+        if cv is not None and (hit := await self.cached(cv_version_id, job_id, cv)):
+            if not quiet:
+                await log_ai("MATCH", status="SUCCESS", latency_ms=_ms(started), user_id=user_id,
+                             ref_id=cv_version_id, cache_hit=True)
+            return hit
+        prepared = await self.prepare(cv_version_id, job_id, cv)
         if prepared["status"] != "READY":
             return {k: v for k, v in prepared.items()}
         job = prepared["job"]
         key = cache.match_key(cv_version_id, job_id, job["content_hash"], prepared["modelKey"])
 
-        if cached := await cache.get_match(key):
-            await log_ai("MATCH", status="SUCCESS", latency_ms=_ms(started), user_id=user_id,
-                         ref_id=cv_version_id, cache_hit=True)
-            return cached
+        if hit := await cache.get_match(key):
+            if not quiet:
+                await log_ai("MATCH", status="SUCCESS", latency_ms=_ms(started), user_id=user_id,
+                             ref_id=cv_version_id, cache_hit=True)
+            return hit
 
         try:
             out = await self.adapter.match(prepared["input"])

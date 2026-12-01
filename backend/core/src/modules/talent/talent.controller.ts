@@ -57,7 +57,9 @@ export class StudentPublicProfileController {
   constructor(private readonly svc: PublicProfileService) {}
 
   @Get() setting(@CurrentUser() u: AuthUser) { return this.svc.setting(u.id); }
-  @Put() set(@CurrentUser() u: AuthUser, @Body() dto: PublicProfileDto) { return this.svc.set(u.id, dto.enabled); }
+  @Put() set(@CurrentUser() u: AuthUser, @Body() dto: PublicProfileDto) {
+    return this.svc.set(u.id, dto.enabled, { expiresInDays: dto.expiresInDays, scope: dto.scope, regenerate: dto.regenerate });
+  }
 }
 
 /** Anyone with the link: no sign-in. The slug is random and dies when the student turns the profile off. */

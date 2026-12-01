@@ -9,6 +9,7 @@ import { JobPosting } from '../jobs/entities/job-posting.entity';
 import { JobsService } from '../jobs/jobs.service';
 import { MatchService } from '../match/match.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { GapAnswersService } from '../profile/gap-answers.service';
 import { ProfileService } from '../profile/profile.service';
 import { User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
@@ -61,6 +62,7 @@ describe('ApplicationsService', () => {
       profiles as unknown as ProfileService,
       apps as unknown as Repository<Application>,
       history as unknown as Repository<ApplicationStatusHistory>,
+      { list: jest.fn().mockResolvedValue([{ kind: 'SKILL', item: 'React', answer: 'HAVE', note: 'Đồ án', updatedAt: new Date() }]) } as unknown as GapAnswersService,
     );
   });
 
@@ -151,6 +153,7 @@ describe('ApplicationsService', () => {
       expect(d.profile).toBeNull();
       expect(d.cv).toMatchObject({ versionId: 'v1', name: 'CV IT', downloadUrl: 'https://signed' });
       expect(d.allowedTransitions).toEqual(['INTERVIEW', 'ACCEPTED', 'REJECTED']);
+      expect(d.gapAnswers).toEqual([expect.objectContaining({ item: 'React', answer: 'HAVE' })]);
       expect(cvs.downloadUrlFor).toHaveBeenCalledWith(expect.objectContaining({ id: 'v1' }), { userId: 'hr1', role: 'BUSINESS' }, 'APPLICATION_REVIEW', 'a1');
     });
   });

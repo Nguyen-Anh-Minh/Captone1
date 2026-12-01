@@ -7,11 +7,12 @@ import { AdminStatsService } from './admin-stats.service';
 import { AdminUsersService } from './admin-users.service';
 import { AdminCompaniesService } from './admin-companies.service';
 import { AdminJobsService } from './admin-jobs.service';
+import { AdminAiOpsService } from './admin-ai-ops.service';
 import { NotificationsModule } from '../notifications/notifications.module';
 
 @Module({
   imports: [UsersModule, ModerationModule, CompaniesModule, NotificationsModule],
   controllers: [AdminController],
-  providers: [AdminStatsService, AdminUsersService, AdminCompaniesService, AdminJobsService],
+  providers: [AdminStatsService, AdminUsersService, AdminCompaniesService, AdminJobsService, AdminAiOpsService],
 })
 export class AdminModule {}

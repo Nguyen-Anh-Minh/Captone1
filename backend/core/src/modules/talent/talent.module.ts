@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ApplicationsModule } from '../applications/applications.module';
 import { CompetencyModule } from '../competency/competency.module';
+import { CvsModule } from '../cvs/cvs.module';
 import { JobsModule } from '../jobs/jobs.module';
 import { KnowledgeModule } from '../knowledge/knowledge.module';
 import { NotificationsModule } from '../notifications/notifications.module';
@@ -15,7 +16,7 @@ import {
 import { TalentService } from './talent.service';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([TalentInvitation]), JobsModule, ProfileModule, ApplicationsModule, NotificationsModule, UsersModule, CompetencyModule, KnowledgeModule],
+  imports: [TypeOrmModule.forFeature([TalentInvitation]), JobsModule, ProfileModule, ApplicationsModule, NotificationsModule, UsersModule, CompetencyModule, KnowledgeModule, CvsModule],
   controllers: [EmployerTalentController, EmployerTalentSearchController, StudentTalentController, StudentPublicProfileController, PublicProfileController],
   providers: [TalentService, PublicProfileService],
 })

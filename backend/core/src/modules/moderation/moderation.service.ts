@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { enqueueEvent } from '../../infrastructure/messaging/outbox';
 import { AuditService } from '../audit/audit.service';
@@ -45,7 +45,7 @@ export class ModerationService {
       await em.getRepository(ModerationRecord).insert({ adminId, targetType: 'USER', targetId: userId, action: dto.action, reason: dto.reason ?? null });
     });
     if (dto.action === 'LOCK') await this.auth.revokeAll(userId);
-    await this.notifications.notify({ userId, type: 'ACCOUNT', title: 'Account status changed', body: `Your account is now ${next}.` });
+    await this.notifications.notify({ userId, type: 'ACCOUNT', title: 'Trạng thái tài khoản thay đổi', body: `Tài khoản của bạn hiện ở trạng thái: ${({ ACTIVE: 'đang hoạt động', LOCKED: 'bị khoá', PENDING: 'chờ duyệt' } as Record<string, string>)[next] ?? next}.` });
   }
 
   /**
@@ -86,7 +86,10 @@ export class ModerationService {
     if (job.status !== 'PENDING') throw new UnprocessableEntityException('Job is not pending moderation');
     const approve = dto.action === 'APPROVE';
     await this.ds.transaction(async (em) => {
-      await em.getRepository(JobPosting).update(jobId, approve ? { status: 'PUBLISHED', publishedAt: new Date() } : { status: 'REJECTED' });
+      // Decide only the version the admin read, and only once: a second admin or an HR edit in between → 409.
+      const where = { id: jobId, status: 'PENDING' as const, ...(dto.contentHash ? { contentHash: dto.contentHash } : {}) };
+      const r = await em.getRepository(JobPosting).update(where, approve ? { status: 'PUBLISHED', publishedAt: new Date() } : { status: 'REJECTED' });
+      if (!r?.affected) throw new ConflictException('Tin đã được người khác xử lý hoặc doanh nghiệp vừa sửa nội dung. Hãy tải lại hàng chờ.');
       await em.getRepository(ModerationRecord).insert({ adminId, targetType: 'JOB', targetId: jobId, action: dto.action, reason: dto.reason ?? null });
       await this.audit.record({
         actorId: adminId, actorRole: 'ADMIN', action: `JOB_${dto.action}`, targetType: 'JOB', targetId: jobId,

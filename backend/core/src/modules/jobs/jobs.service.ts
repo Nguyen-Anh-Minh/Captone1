@@ -43,7 +43,9 @@ function assertNotSuspended(company: { suspendedAt: Date | null; suspensionReaso
   }
 }
 
-export interface JobPublicSummary { id: string; title: string; companyName: string; status: string }
+export interface JobPublicSummary {
+  id: string; title: string; companyName: string; status: string; location: string; isRemote: boolean; field: string;
+}
 
 @Injectable()
 export class JobsService {
@@ -260,7 +262,9 @@ export class JobsService {
   async findPublicSummaries(ids: string[]): Promise<Map<string, JobPublicSummary>> {
     if (!ids.length) return new Map();
     const jobs = await this.jobs.find({ where: { id: In(ids) }, relations: { company: true } });
-    return new Map(jobs.map((j) => [j.id, { id: j.id, title: j.title, companyName: j.company?.name ?? '', status: j.status }]));
+    return new Map(jobs.map((j) => [j.id, {
+      id: j.id, title: j.title, companyName: j.company?.name ?? '', status: j.status, location: j.location, isRemote: j.isRemote, field: j.field,
+    }]));
   }
 
   /** A job of the employer's own company: 404 if missing, 403 if another company's. */

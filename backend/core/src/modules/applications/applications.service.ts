@@ -10,6 +10,7 @@ import { isJobOpen } from '../jobs/domain/job-rules';
 import { JobsService } from '../jobs/jobs.service';
 import { MatchService } from '../match/match.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { GapAnswersService } from '../profile/gap-answers.service';
 import { ProfileService } from '../profile/profile.service';
 import { UsersService } from '../users/users.service';
 import { allowedHrTransitions, canHrMove, canWithdraw, cancelsInterviews, FINAL_APPLICATION_STATUSES } from './domain/status-machine';
@@ -31,6 +32,7 @@ export class ApplicationsService {
     private readonly profiles: ProfileService,
     @InjectRepository(Application) private readonly apps: Repository<Application>,
     @InjectRepository(ApplicationStatusHistory) private readonly history: Repository<ApplicationStatusHistory>,
+    private readonly gaps: GapAnswersService,
   ) {}
 
   /**
@@ -124,11 +126,13 @@ export class ApplicationsService {
   /** Figma "Chi tiết ứng viên": candidate, profile + skills, CV link (5 min), history and allowed moves. */
   async candidateDetail(hrUserId: string, id: string) {
     const a = await this.findForHr(hrUserId, id);
-    const [user, profile, cv, history] = await Promise.all([
+    const [user, profile, cv, history, gapAnswers] = await Promise.all([
       this.users.findById(a.studentId),
       this.profiles.get(a.studentId).catch(() => null),
       this.cvs.findVersionWithOwner(a.cvVersionId),
       this.history.find({ where: { applicationId: a.id }, order: { changedAt: 'ASC' } }),
+      // The student's own answers to missing / to-verify requirements: shown as "tự khai", never a score input.
+      this.gaps.list(a.studentId).catch(() => []),
     ]);
     return {
       ...a,
@@ -139,6 +143,7 @@ export class ApplicationsService {
         downloadUrl: await this.cvs.downloadUrlFor(cv.version, { userId: hrUserId, role: 'BUSINESS' }, 'APPLICATION_REVIEW', a.id),
       },
       history,
+      gapAnswers,
       allowedTransitions: allowedHrTransitions(a.status),
       scoreLabel: 'AI recommendation',
     };

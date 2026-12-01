@@ -1,11 +1,11 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { randomBytes } from 'crypto';
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, In, Repository } from 'typeorm';
 import { SkillsService } from '../skills/skills.service';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { UpsertSkillDto } from './dto/upsert-skill.dto';
-import { StudentProfile } from './entities/student-profile.entity';
+import { PublicScope, StudentProfile } from './entities/student-profile.entity';
 import { StudentSkill } from './entities/student-skill.entity';
 
 /** A profile skill reduced to its level facts; `fromCv` = it came from a parsed CV version. */
@@ -21,6 +21,14 @@ export interface CurrentCvSkills {
   skills: Map<number, ProfileSkillFact & { skillName: string }>;
   /** The profile's "Lĩnh vực" (student's choice); the roadmap falls back to its sector when the CV shows none (ADR-0008). */
   profileField?: string | null;
+}
+
+/** Previous behaviour: only CV skills (besides verified levels and what the student wrote). */
+export const DEFAULT_PUBLIC_SCOPE: PublicScope = { cvSkills: true, education: false, experience: false, certifications: false };
+
+export interface PublicOptions { expiresInDays?: number | null; scope?: PublicScope; regenerate?: boolean }
+export interface PublicSetting {
+  enabled: boolean; slug: string | null; since: Date | null; expiresAt: Date | null; expired: boolean; scope: PublicScope;
 }
 
 @Injectable()
@@ -43,6 +51,8 @@ export class ProfileService {
     const skills = rows.map((r) => ({
       id: r.skillId, name: r.skill.canonicalName, proficiency: r.proficiency, proficiencySource: r.proficiencySource,
       years: r.years, sourceCvVersionId: r.sourceCvVersionId,
+      // Dictionary category (Language, Framework, Tool, Cloud, Domain, Soft skill): lets the profile group skills.
+      category: r.skill.category ?? null,
     }));
     return { ...profile, skills };
   }
@@ -63,20 +73,52 @@ export class ProfileService {
   }
 
   /** Turns the public competency profile on (new random link) or off (link dies). */
-  async setPublic(userId: string, on: boolean): Promise<{ enabled: boolean; slug: string | null }> {
-    const slug = on ? randomBytes(12).toString('base64url') : null;
-    await this.profiles.update({ userId }, { publicSlug: slug, publicSince: on ? new Date() : null });
-    return { enabled: on, slug };
+  /**
+   * Turns the public profile (Skill Passport) on or off. Turning it on while it is already on keeps the same link unless
+   * `regenerate` (old link stops working); options (expiry, shared sections) are updated either way. Off clears all.
+   */
+  async setPublic(userId: string, on: boolean, opts: PublicOptions = {}): Promise<PublicSetting> {
+    if (!on) {
+      await this.profiles.update({ userId }, { publicSlug: null, publicSince: null, publicExpiresAt: null, publicScope: null });
+      return this.publicSetting(userId);
+    }
+    const current = await this.profiles.findOne({ where: { userId }, select: ['userId', 'publicSlug', 'publicScope', 'publicExpiresAt'] });
+    const keep = Boolean(current?.publicSlug) && !opts.regenerate;
+    const patch: Partial<StudentProfile> = {
+      publicScope: opts.scope ?? current?.publicScope ?? null,
+    };
+    if (opts.expiresInDays !== undefined) {
+      patch.publicExpiresAt = opts.expiresInDays ? new Date(Date.now() + opts.expiresInDays * 86_400_000) : null;
+    }
+    if (!keep) {
+      patch.publicSlug = randomBytes(12).toString('base64url');
+      patch.publicSince = new Date();
+    }
+    await this.profiles.update({ userId }, patch);
+    return this.publicSetting(userId);
   }
 
-  async publicSetting(userId: string): Promise<{ enabled: boolean; slug: string | null }> {
-    const p = await this.profiles.findOne({ where: { userId }, select: ['userId', 'publicSlug'] });
-    return { enabled: Boolean(p?.publicSlug), slug: p?.publicSlug ?? null };
+  async publicSetting(userId: string): Promise<PublicSetting> {
+    const p = await this.profiles.findOne({
+      where: { userId }, select: ['userId', 'publicSlug', 'publicSince', 'publicExpiresAt', 'publicScope'],
+    });
+    const expired = Boolean(p?.publicExpiresAt && p.publicExpiresAt.getTime() <= Date.now());
+    return {
+      enabled: Boolean(p?.publicSlug), slug: p?.publicSlug ?? null, since: p?.publicSince ?? null,
+      expiresAt: p?.publicExpiresAt ?? null, expired, scope: { ...DEFAULT_PUBLIC_SCOPE, ...(p?.publicScope ?? {}) },
+    };
   }
 
-  /** Owner of a public profile link, or null when the link is unknown or was turned off. */
+  /**
+   * Owner of a public profile link, or null when the link is unknown, turned off, expired, or the account is not usable
+   * (locked, pending or soft-deleted by an Admin): a link must never outlive the account behind it.
+   */
   async findByPublicSlug(slug: string): Promise<StudentProfile | null> {
-    return this.profiles.findOneBy({ publicSlug: slug });
+    return this.profiles.createQueryBuilder('p')
+      .innerJoin('users', 'u', "u.id = p.user_id AND u.status = 'ACTIVE' AND u.deleted_at IS NULL")
+      .where('p.public_slug = :slug', { slug })
+      .andWhere('(p.public_expires_at IS NULL OR p.public_expires_at > UTC_TIMESTAMP(3))')
+      .getOne();
   }
 
   async update(userId: string, dto: UpdateProfileDto) {
@@ -130,13 +172,20 @@ export class ProfileService {
     if (active.some((isActive) => !isActive)) throw new NotFoundException('Unknown skill from CV');
 
     await this.ds.transaction(async (manager) => {
+      // Lock only this student's profile row (primary key): syncs of the same student run one after another.
+      // Then touch student_skills by exact primary key only. The former `DELETE ... WHERE student_id = ?` on a student
+      // with no rows took a gap lock; two new students next to each other in the index then both inserted into that
+      // gap and deadlocked (seen when several CVs finished parsing at once, R-M0-03).
+      await manager.query('SELECT user_id FROM student_profiles WHERE user_id = ? FOR UPDATE', [userId]);
       const profileRepo = manager.getRepository(StudentProfile);
       const profile = await profileRepo.findOneBy({ userId });
       if (!profile) throw new NotFoundException();
       const skillRepo = manager.getRepository(StudentSkill);
       const existing = await skillRepo.findBy({ studentId: userId });
       const previous = new Map(existing.map((row) => [row.skillId, row]));
-      await skillRepo.delete({ studentId: userId });
+      const keep = new Set(ids);
+      const stale = existing.filter((row) => !keep.has(row.skillId)).map((row) => row.skillId);
+      if (stale.length) await skillRepo.delete({ studentId: userId, skillId: In(stale) });
       if (ids.length) {
         await skillRepo.save(ids.map((skillId) => {
           const prior = previous.get(skillId);

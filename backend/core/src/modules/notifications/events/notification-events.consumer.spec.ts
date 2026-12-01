@@ -29,7 +29,7 @@ describe('NotificationEventsConsumer', () => {
     cvs.findVersionWithOwner.mockResolvedValue({ version, studentId: 's1' });
     await consumer.onCvParsed({ cvVersionId: 'v1', status: 'PARSED' });
     expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({
-      userId: 's1', type: 'CV_PARSED', body: '"My CV" v2 is ready.', dedupeKey: 'cv-parsed:v1:PARSED',
+      userId: 's1', type: 'CV_PARSED', body: '"My CV" phiên bản 2 đã sẵn sàng.', dedupeKey: 'cv-parsed:v1:PARSED',
     }));
     expect(cvs.syncParsedProfile).toHaveBeenCalledWith('v1');
   });
@@ -37,7 +37,7 @@ describe('NotificationEventsConsumer', () => {
   it('cv.parsed FAILED asks the student to upload again', async () => {
     cvs.findVersionWithOwner.mockResolvedValue({ version: { id: 'v1', cvId: 'cv1', cv: {} } as CvVersion, studentId: 's1' });
     await consumer.onCvParsed({ cvVersionId: 'v1', status: 'FAILED' });
-    expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ title: 'CV analysis failed' }));
+    expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ title: 'Phân tích CV không thành công' }));
   });
 
   it('ignores events for records that no longer exist', async () => {
@@ -52,7 +52,7 @@ describe('NotificationEventsConsumer', () => {
     applications.findWithJob.mockResolvedValue({ id: 'a1', studentId: 's1', job: { title: 'Intern' } } as Application);
     await consumer.onApplicationStatusChanged({ eventId: 'e1', applicationId: 'a1', to: 'INTERVIEW' });
     expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({
-      userId: 's1', body: 'Your application for "Intern" is now INTERVIEW.', dedupeKey: 'app:a1:INTERVIEW:e1',
+      userId: 's1', body: 'Đơn ứng tuyển "Intern" chuyển sang: Mời phỏng vấn.', dedupeKey: 'app:a1:INTERVIEW:e1',
     }));
   });
 });
