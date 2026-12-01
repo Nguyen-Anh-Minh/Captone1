@@ -58,7 +58,7 @@ function DirectionCard({ d, onSimulate }: { d: Direction; onSimulate: (skillIds:
       {d.toLearn.length > 0 && (
         <>
           <p className="mt-3 text-[12px] font-semibold text-sc-muted">Cần học thêm (theo số tin yêu cầu)</p>
-          <div className="mt-1 flex flex-wrap gap-1.5">{d.toLearn.map((s) => <span key={s.skillId} className="rounded-full bg-sc-error-bg px-2 py-0.5 text-[12px] font-semibold text-sc-danger-text">{s.name} · {s.jobs}</span>)}</div>
+          <div className="mt-1 flex flex-wrap gap-1.5">{d.toLearn.map((s) => <span key={s.skillId} title={s.jobs ? `${s.jobs} tin đang mở yêu cầu` : 'Thuộc chuyên môn này nhưng hiện chưa có tin nào yêu cầu'} className={s.jobs ? 'rounded-full bg-sc-error-bg px-2 py-0.5 text-[12px] font-semibold text-sc-danger-text' : 'rounded-full border border-sc-line px-2 py-0.5 text-[12px] text-sc-muted'}>{s.name}{s.jobs ? ` · ${s.jobs}` : ' · chưa có tin'}</span>)}</div>
         </>
       )}
       <div className="mt-3 flex flex-wrap gap-3">

@@ -24,6 +24,8 @@ function describe(l: AuditLog): string {
     out.push(`vai trò ${r.from} → ${r.to}`);
   } else if (typeof role === 'string') out.push(`vai trò ${role}`);
   if (typeof s.from === 'string' && typeof s.to === 'string') out.push(`${s.from} → ${s.to}`);
+  else if (typeof s.from === 'string') out.push(`từ trạng thái ${s.from}`);
+  if (typeof s.status === 'string' && l.outcome === 'DENIED') out.push(`trạng thái ${s.status}`);
   if (s.fullName) out.push('đổi họ tên');
   if (s.phone) out.push('đổi số điện thoại');
   if (typeof s.rows === 'number') out.push(`${formatNumber(s.rows)} dòng${s.capped ? ' (đã giới hạn)' : ''}`);
@@ -52,7 +54,7 @@ export function AuditLogTable() {
         <label className="text-[13px] text-sc-muted">Đối tượng
           <ScSelect className="mt-1 w-44" value={q.targetType ?? ''} onChange={(e) => patch({ targetType: e.target.value || undefined })}>
             <option value="">Tất cả</option>
-            {['USER', 'COMPANY', 'JOB'].map((t) => <option key={t} value={t}>{AUDIT_TARGET_LABEL[t]}</option>)}
+            {['USER', 'COMPANY', 'JOB', 'CV_VERSION'].map((t) => <option key={t} value={t}>{AUDIT_TARGET_LABEL[t]}</option>)}
           </ScSelect>
         </label>
         <label className="text-[13px] text-sc-muted">Kết quả

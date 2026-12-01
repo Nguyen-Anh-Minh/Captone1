@@ -2,10 +2,7 @@
 
 import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import Link from 'next/link';
-import { ScBadge } from '@/components/sc/badge';
 import { useCurrentUser } from '@/features/auth/api/auth-api';
-import { useSkillLevels } from '@/features/assessments/api/assessments-api';
 import { assessmentKeys } from '@/features/assessments/api/keys';
 import { useMyCvs } from '@/features/cvs/api/cvs-api';
 import { ProfilePage } from '@/features/profile/components/profile-page';
@@ -16,10 +13,8 @@ import { PublicProfileToggle } from '@/features/public-profile/components/public
 /** App-level composition keeps the profile and CV features independent. */
 export function ProfileWithCvStatus() {
   const cvs = useMyCvs();
-  const levels = useSkillLevels();
   const me = useCurrentUser();
   const profile = useMyProfile();
-  const levelBySkill = new Map((levels.data?.skills ?? []).map((s) => [s.skillId, s]));
   const queryClient = useQueryClient();
   const latestParsedVersionId = cvs.data
     ?.flatMap((cv) => cv.versions ?? [])
@@ -39,35 +34,13 @@ export function ProfileWithCvStatus() {
     return () => { clearTimeout(first); clearTimeout(second); };
   }, [latestParsedVersionId, queryClient]);
 
-  const assessed = (levels.data?.skills ?? []).filter((s) => s.level.status === 'ASSESSED').length;
-  const total = levels.data?.skills.length ?? 0;
-
   return (
     <>
+    {/* No per-skill check status on the profile (PO request 2, 2026-11-28): checking knowledge lives on /assessments. */}
     <ProfilePage
       hasParsedCv={hasParsedCv}
       sourceVersionId={latestParsedVersionId}
       identity={me.data ? { name: me.data.fullName, email: me.data.email } : undefined}
-      skillsSummary={total > 0 ? `Đã kiểm tra ${assessed}/${total}` : undefined}
-      skillExtra={(skillId) => {
-        const entry = levelBySkill.get(skillId);
-        if (!entry) return null;
-        const done = entry.level.status === 'ASSESSED';
-        return (
-          <span className="inline-flex items-center gap-1.5">
-            {done ? (
-              <ScBadge kind="success" icon={null}>Đã kiểm tra kiến thức</ScBadge>
-            ) : (
-              <ScBadge kind="match" icon={null}>Chưa kiểm tra</ScBadge>
-            )}
-            {entry.assessmentAvailable && (
-              <Link href={`/assessments?skill=${skillId}`} className="text-[12px] font-semibold text-sc-primary hover:underline">
-                {done ? 'Lại' : 'Đánh giá'}
-              </Link>
-            )}
-          </span>
-        );
-      }}
     />
     {/* Sharing settings: below the profile instead of above the hero, where they pushed the page down. */}
     <section className="mx-auto mt-2 max-w-[1200px] px-4 pb-20 sm:px-6" aria-label="Chia sẻ hồ sơ">

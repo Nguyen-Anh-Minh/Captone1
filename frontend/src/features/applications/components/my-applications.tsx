@@ -8,6 +8,7 @@ import { ScCard } from '@/components/sc/card';
 import { ScStat } from '@/components/sc/page';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { cn } from '@/utils/cn';
+import { CandidateTabs } from '@/components/sc/candidate-tabs';
 import { useMyApplications, useMyInterviews, useWithdrawApplication } from '../api/applications-api';
 import type { ApplicationFilter, MyApplication, MyInterview } from '../types';
 import { countByFilter, matchesFilter } from '../utils/status';
@@ -63,29 +64,14 @@ export function MyApplications() {
       <MyInterviews />
 
       <ScCard className="mt-6 p-5 sm:p-6">
-      <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Lọc đơn ứng tuyển">
-        {TABS.map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            role="tab"
-            aria-selected={filter === t.key}
-            onClick={() => setFilter(t.key)}
-            className={cn(
-              'h-9 cursor-pointer rounded-full border px-4 text-[13px] font-medium transition-colors',
-              filter === t.key
-                ? 'border-sc-input-line font-semibold text-sc-primary'
-                : 'border-sc-line bg-white text-sc-chip-text hover:border-sc-primary hover:text-sc-primary',
-            )}
-          >
-            {t.label} ({counts[t.key]})
-          </button>
-        ))}
-      </div>
+      <CandidateTabs label="Lọc đơn ứng tuyển" value={filter} onChange={setFilter}
+        tabs={TABS.map((t) => ({ key: t.key, label: t.label, count: counts[t.key] }))} />
 
       <div className="mt-5 space-y-4">
-        {visible.map((app) => (
-          <ApplicationCard key={app.id} application={app} onWithdraw={setPending} />
+        {visible.map((app, i) => (
+          <div key={app.id} className="animate-fade-up" style={{ animationDelay: `${Math.min(i, 5) * 40}ms` }}>
+            <ApplicationCard application={app} onWithdraw={setPending} />
+          </div>
         ))}
 
         {visible.length === 0 && (

@@ -10,6 +10,7 @@ import { ScPage, ScPageTitle } from '@/components/sc/page';
 import { cn } from '@/utils/cn';
 import { formatDateTime } from '@/utils/format';
 import { useCompanyInterviews } from '../api/applicants-api';
+import { InterviewWeek } from './interview-week';
 import type { CompanyInterview } from '../types';
 import { applicantHref, INTERVIEW_ACTIVE, INTERVIEW_MODE_LABEL, INTERVIEW_STATUS_LABEL } from '../utils/transitions';
 
@@ -19,6 +20,7 @@ type Tab = 'upcoming' | 'past' | 'cancelled';
 export function CompanyInterviews() {
   const query = useCompanyInterviews();
   const [tab, setTab] = useState<Tab>('upcoming');
+  const [view, setView] = useState<'list' | 'week'>('list');
   const now = Date.now();
 
   const groups = useMemo(() => {
@@ -39,7 +41,8 @@ export function CompanyInterviews() {
   return (
     <ScPage className="space-y-5">
       <ScPageTitle title="Lịch phỏng vấn" description="Tất cả lịch phỏng vấn của công ty. Đặt, đổi hoặc huỷ lịch trong hồ sơ từng ứng viên." />
-      <div role="tablist" className="flex gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div role="tablist" className={cn('flex gap-2', view === 'week' && 'invisible')}>
         {tabs.map((t) => (
           <button key={t.key} role="tab" type="button" aria-selected={tab === t.key} onClick={() => setTab(t.key)}
             className={cn('h-9 rounded-[10px] px-4 text-[13px] font-semibold transition-colors',
@@ -48,7 +51,18 @@ export function CompanyInterviews() {
           </button>
         ))}
       </div>
-      {query.isPending ? (
+      <div className="flex rounded-[10px] border border-sc-line bg-white p-0.5" role="group" aria-label="Cách xem">
+        {(['list', 'week'] as const).map((v) => (
+          <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}
+            className={cn('h-8 rounded-lg px-3 text-[13px] font-semibold', view === v ? 'bg-sc-primary text-white' : 'text-sc-primary')}>
+            {v === 'list' ? 'Danh sách' : 'Lịch tuần'}
+          </button>
+        ))}
+      </div>
+      </div>
+      {view === 'week' && query.data ? (
+        <InterviewWeek items={query.data} />
+      ) : query.isPending ? (
         <LoadingSkeleton rows={3} className="[&>div]:h-20" />
       ) : query.isError ? (
         <ErrorState message={query.error.message} onRetry={() => query.refetch()} />

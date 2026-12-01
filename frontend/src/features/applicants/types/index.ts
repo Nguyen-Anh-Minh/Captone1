@@ -45,6 +45,8 @@ export interface ApplicantDetail {
   } | null;
   cv: { versionId: string; name: string; versionNo: number; parseStatus: string; downloadUrl: string } | null;
   history: { id: number; fromStatus: ApplicationStatus | null; toStatus: ApplicationStatus; note: string | null; changedAt: string }[];
+  /** The student's own answers to missing / to-verify requirements ("tự khai"); never part of the score. */
+  gapAnswers?: { kind: 'SKILL' | 'QUALIFICATION'; item: string; answer: 'HAVE' | 'LEARNING' | 'NO'; note: string | null; updatedAt: string }[];
   allowedTransitions: HrTargetStatus[];
 }
 

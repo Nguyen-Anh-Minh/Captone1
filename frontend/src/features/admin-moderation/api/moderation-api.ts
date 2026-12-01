@@ -15,6 +15,8 @@ export interface PendingJob {
   requirements: string;
   benefits: string | null;
   createdAt: string;
+  /** Version of the content the admin reads; sent back with the decision (409 if HR changed it meanwhile). */
+  contentHash?: string;
   company: { id: string; name: string; verificationStatus: 'PENDING' | 'VERIFIED' | 'REJECTED' };
   skills: { skillId: number; requirement: 'REQUIRED' | 'PREFERRED'; skill: { canonicalName: string } }[];
 }
@@ -24,6 +26,7 @@ export interface ModerateJobInput {
   action: 'APPROVE' | 'REJECT';
   /** Required when rejecting (≤ 500). */
   reason?: string;
+  contentHash?: string;
 }
 
 export const moderationKeys = {
@@ -39,7 +42,8 @@ export function useModerateJob() {
   return useMutation({
     mutationFn: ({ id, ...body }: ModerateJobInput) =>
       apiClient<void>(`/admin/jobs/${id}/moderation`, { method: 'PATCH', body: JSON.stringify(body) }),
-    onSuccess: () => {
+    // Also after a 409 (someone else decided / HR edited): the queue must show the current state.
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: moderationKeys.pendingJobs });
       queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] });
     },

@@ -9,7 +9,7 @@ import { PortalHeader } from '@/app/portal-header';
  */
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-sc-page">
+    <div className="sc-candidate flex min-h-screen flex-col overflow-x-clip bg-sc-page">
       <PortalHeader portal="candidate" />
       <ScSearchBand />
       <main className="w-full flex-1">{children}</main>

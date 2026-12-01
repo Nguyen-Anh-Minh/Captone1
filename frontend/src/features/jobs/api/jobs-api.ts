@@ -1,5 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
+import type { PreferenceFit } from '@/components/sc/preference-fit';
 import type { Page } from '@/types/api';
 import type { ApplyCvOption, HomeSummary, JobDetail, JobQuery, JobSummary, MatchResult, ParseStatus, SkillGap } from '../types';
 import type { MatchExplanation } from '@/types/match';
@@ -147,7 +148,9 @@ export function useSkillGaps(enabled: boolean, limit = 4) {
 
 /** Item of GET /match/recommended: an open job ranked by OKF for the student's current CV. */
 export interface RecommendedJob extends Partial<MatchExplanation> {
-  job: { id: string; title: string; companyName: string; status: string };
+  job: { id: string; title: string; companyName: string; status: string; location?: string; isRemote?: boolean; field?: string };
+  /** What the student wants vs the job; never part of the score. */
+  preferenceFit?: PreferenceFit | null;
   score: number;
   confidence: number | null;
   matchedSkills: string[];

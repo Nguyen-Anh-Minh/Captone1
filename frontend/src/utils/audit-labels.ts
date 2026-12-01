@@ -21,10 +21,11 @@ export const AUDIT_ACTION_LABEL: Record<string, string> = {
   COMPANY_REQUEST_INFO: 'Yêu cầu doanh nghiệp bổ sung',
   COMPANY_SUSPEND: 'Tạm ngưng doanh nghiệp',
   COMPANY_UNSUSPEND: 'Mở lại doanh nghiệp',
+  CV_PARSE_RETRY: 'Cho đọc lại CV',
 };
 
 export const AUDIT_TARGET_LABEL: Record<string, string> = {
-  USER: 'Người dùng', COMPANY: 'Doanh nghiệp', JOB: 'Tin tuyển dụng', KNOWLEDGE: 'Tri thức', REVIEW: 'Đánh giá',
+  USER: 'Người dùng', COMPANY: 'Doanh nghiệp', JOB: 'Tin tuyển dụng', KNOWLEDGE: 'Tri thức', REVIEW: 'Đánh giá', CV_VERSION: 'Phiên bản CV',
 };
 
 export const AUDIT_OUTCOME_LABEL: Record<string, string> = { SUCCESS: 'Thành công', DENIED: 'Bị từ chối', FAILED: 'Lỗi' };

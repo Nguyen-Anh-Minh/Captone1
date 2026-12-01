@@ -17,6 +17,7 @@ import {
 import { useAppliedJobIds, useBookmarkIds, useCvOptions, useJob, useJobs, useMatch, useToggleBookmark } from '../api/jobs-api';
 import type { MatchResult } from '../types';
 import { JOB_TYPE_LABEL, formatSalary } from '../utils/format';
+import { stripLegacyLevel } from '../utils/legacy-level';
 import { ApplyDialog } from './apply-dialog';
 import { useSessionRole } from '@/hooks/use-session-role';
 import { useToast } from '@/components/feedback/toast';
@@ -29,6 +30,8 @@ import { ScDonut } from '@/components/sc/donut';
 import {
   groupSkills, ScEligibilityBadge, ScMatchScore, ScQualificationList, ScSkillGroups, SKILL_TONE, skillTone,
 } from '@/components/sc/match-explanation';
+import { ScPreferenceFit } from '@/components/sc/preference-fit';
+import { GapAnswersPanel } from '@/features/profile/components/gap-answers-panel';
 import { FigmaImage } from '@/components/ui/figma-image';
 import { companyLogo, fitScale } from '@/config/figma-assets';
 import { toneOf } from '@/utils/tone';
@@ -47,7 +50,7 @@ import { CompanyLogoImg } from '@/components/sc/logo';
 
 function toLines(text: string | null | undefined): string[] {
   if (!text) return [];
-  return text
+  return stripLegacyLevel(text)
     .split(/\r?\n|•|;/)
     .map((s) => s.replace(/^[-*\d.)\s]+/, '').trim())
     .filter(Boolean);
@@ -396,6 +399,13 @@ function MatchExplanationPanel({ match }: { match: SuccessMatch }) {
       </div>
       <ScSkillGroups groups={groups} />
       <ScQualificationList criteria={match.criteria} />
+      <GapAnswersPanel criteria={match.criteria} />
+      {match.preferenceFit && (
+        <div className="space-y-1.5 border-t border-sc-line pt-3">
+          <p className="text-[12px] font-semibold text-sc-ink">So với nguyện vọng của bạn <span className="font-normal text-sc-muted">(không tính vào điểm)</span></p>
+          <ScPreferenceFit fit={match.preferenceFit} />
+        </div>
+      )}
       <p className="text-[12px] text-sc-chip-text">{match.label ?? 'Gợi ý của AI — chỉ để tham khảo.'} Quyết định tuyển dụng do nhà tuyển dụng đưa ra.</p>
     </div>
   );

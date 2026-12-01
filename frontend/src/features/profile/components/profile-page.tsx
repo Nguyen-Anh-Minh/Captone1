@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { Check, Circle, FileText, GraduationCap, MapPin, Pencil, Target } from 'lucide-react';
+import { Check, ChevronDown, Circle, CircleCheck, FileText, GraduationCap, MapPin, Pencil, Target } from 'lucide-react';
 import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
@@ -90,22 +90,11 @@ export function ProfilePage({ hasParsedCv, sourceVersionId, identity, skillExtra
         <CvHighlightsColumn cvVersionId={hasParsedCv ? sourceVersionId : null} ownSummary={p.summary} />
 
         {/* ===== Cột phụ ===== */}
-        <aside className="space-y-5 lg:sticky lg:top-[88px]">
-          <ScCard className="p-5">
-            <h2 className="text-[16px] font-bold text-sc-primary">Hoàn thiện hồ sơ · {percent}%</h2>
-            <ul className="mt-3 space-y-2 text-[14px]">
-              {checklist.map((c) => (
-                <li key={c.label} className="flex items-center gap-2.5">
-                  {c.done
-                    ? <span className="flex h-5 w-5 items-center justify-center rounded-full bg-sc-success-bg text-sc-success-text"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span>
-                    : <Circle className="h-5 w-5 text-sc-line" aria-hidden="true" />}
-                  <span className={c.done ? 'text-sc-ink' : 'text-sc-muted'}>{c.label}</span>
-                </li>
-              ))}
-            </ul>
-          </ScCard>
+        {/* Not sticky: a sidebar taller than the window could not be read to its end while the main column scrolled. */}
+        <aside className="space-y-5">
+          <Completion checklist={checklist} percent={percent} />
 
-          <ScCard className="p-5">
+          <ScCard className="p-5" id="mong-muon">
             <div className="flex items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 text-[16px] font-bold text-sc-primary"><Target className="h-[18px] w-[18px]" aria-hidden="true" />Mong muốn công việc</h2>
               {!editing && (
@@ -150,6 +139,49 @@ export function ProfilePage({ hasParsedCv, sourceVersionId, identity, skillExtra
   );
 }
 
+/**
+ * "Hoàn thiện hồ sơ" = which profile fields are filled (not skill verification, not CV extraction confidence, not a
+ * match score). Below 100%: the missing steps with where to fix them. At 100%: one compact success line that can be
+ * expanded, instead of a full card of ticked items.
+ */
+function Completion({ checklist, percent }: { checklist: { label: string; done: boolean; href: string }[]; percent: number }) {
+  const [open, setOpen] = useState(false);
+  const complete = percent === 100;
+  const list = (
+    <ul className="mt-3 space-y-2 text-[14px]">
+      {checklist.map((c) => (
+        <li key={c.label} className="flex items-center gap-2.5">
+          {c.done
+            ? <span className="flex h-5 w-5 items-center justify-center rounded-full bg-sc-success-bg text-sc-success-text"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span>
+            : <Circle className="h-5 w-5 text-slate-300" aria-hidden="true" />}
+          {c.done ? <span className="text-slate-700">{c.label}</span>
+            : <Link href={c.href} className="font-medium text-sc-primary hover:underline">{c.label}</Link>}
+        </li>
+      ))}
+    </ul>
+  );
+  if (!complete) {
+    return (
+      <ScCard className="p-5">
+        <h2 className="text-[16px] font-bold text-sc-primary">Hoàn thiện hồ sơ · {percent}%</h2>
+        <p className="mt-0.5 text-[12px] text-sc-muted">Còn {checklist.filter((c) => !c.done).length} mục; bấm vào mục để bổ sung.</p>
+        {list}
+      </ScCard>
+    );
+  }
+  return (
+    <ScCard className="px-5 py-3.5">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-center justify-between gap-2 text-left">
+        <span className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
+          <CircleCheck className="h-5 w-5 text-sc-success-text" aria-hidden="true" />Hồ sơ đã đủ thông tin cơ bản
+        </span>
+        <ChevronDown className={`h-4 w-4 text-slate-500 transition-transform duration-std ease-sc-out ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      {open && <div className="animate-fade-in">{list}</div>}
+    </ScCard>
+  );
+}
+
 function Goal({ label, value }: { label: string; value: string | null }) {
   if (!value) return null;
   return (
@@ -163,12 +195,12 @@ function Goal({ label, value }: { label: string; value: string | null }) {
 /** What makes the profile complete — every item is checked against real data, never a fixed number. */
 function completionChecklist(p: StudentProfile, hasParsedCv: boolean, skillCount: number) {
   return [
-    { label: 'Tải CV và phân tích xong', done: hasParsedCv },
-    { label: 'Có kỹ năng từ CV', done: skillCount > 0 },
-    { label: 'Vị trí mong muốn', done: Boolean(p.headline) },
-    { label: 'Lĩnh vực', done: Boolean(p.field) },
-    { label: 'Địa điểm', done: Boolean(p.location) },
-    { label: 'Giới thiệu bản thân', done: Boolean(p.summary) },
+    { label: 'Tải CV và phân tích xong', done: hasParsedCv, href: '/student/cv' },
+    { label: 'Có kỹ năng từ CV', done: skillCount > 0, href: '/student/cv' },
+    { label: 'Vị trí mong muốn', done: Boolean(p.headline), href: '#mong-muon' },
+    { label: 'Lĩnh vực', done: Boolean(p.field), href: '#mong-muon' },
+    { label: 'Địa điểm', done: Boolean(p.location), href: '#mong-muon' },
+    { label: 'Giới thiệu bản thân', done: Boolean(p.summary), href: '#mong-muon' },
   ];
 }
 

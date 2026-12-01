@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Building2, GraduationCap, HardHat, Palette, Plane, Scale, Stethoscope, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Building2, Calculator, Factory, GraduationCap, HardHat, Laptop, Megaphone, Palette, Plane, Scale, Stethoscope, Truck, Users, type LucideIcon } from 'lucide-react';
 import { FigmaImage } from '@/components/ui/figma-image';
-import { companyLogo, FIGMA, fieldIcon } from '@/config/figma-assets';
+import { companyLogo, FIGMA } from '@/config/figma-assets';
 import { useHomeSummary } from '@/features/jobs/api/jobs-api';
 import { toneOf } from '@/utils/tone';
 import { CompanyLogoImg } from '@/components/sc/logo';
@@ -16,7 +16,14 @@ import { CompanyLogoImg } from '@/components/sc/logo';
  */
 
 /** Icons of the sector groups that have no Figma icon (ADR-0008: the board covers every sector, not only IT). */
+/** One icon set (Lucide, same stroke) for every sector; the Figma raster icons were a different style. */
 const SECTOR_ICONS: { match: RegExp; icon: LucideIcon }[] = [
+  { match: /công nghệ|thông tin|phần mềm/i, icon: Laptop },
+  { match: /kinh doanh|marketing|bán hàng/i, icon: Megaphone },
+  { match: /kế toán|tài chính|ngân hàng/i, icon: Calculator },
+  { match: /logistics|vận tải|chuỗi cung ứng/i, icon: Truck },
+  { match: /sản xuất|chế tạo|cơ khí/i, icon: Factory },
+  { match: /nhân sự|hành chính/i, icon: Users },
   { match: /y tế|dược/i, icon: Stethoscope },
   { match: /giáo dục|đào tạo/i, icon: GraduationCap },
   { match: /kỹ thuật|xây dựng/i, icon: HardHat },
@@ -117,29 +124,25 @@ export default function HomePage() {
           </p>
         )}
         {summary.isSuccess && sectors.length === 0 && <p className="mt-6 text-[15px] text-sc-muted">Chưa có tin tuyển dụng nào đang mở.</p>}
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
+        {/* Columns chosen so the last row is (nearly) full (11 sectors: 6 + 5, centred) instead of one card alone; one
+            icon style for every sector (Candidate redesign 2026-11-28). */}
+        <div className="mt-6 flex flex-wrap justify-center gap-4 lg:gap-5" style={{ ['--cols' as string]: balancedColumns(sectors.length) }}>
           {sectors.map((ind) => {
-            const icon = fieldIcon(ind.sector);
             const Lucide = SECTOR_ICONS.find((s) => s.match.test(ind.sector))?.icon ?? Building2;
             return (
               <button
                 key={ind.sector}
                 type="button"
                 onClick={() => router.push(`/jobs?sector=${encodeURIComponent(ind.sector)}`)}
-                className="group flex h-[156px] flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 text-center transition-all hover:-translate-y-0.5 hover:border-sc-input-line hover:shadow-[0_8px_24px_rgba(21,49,120,0.12)]"
+                className="group flex h-[148px] basis-[calc((100%-16px)/2)] flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 text-center transition-[transform,box-shadow,border-color] duration-std ease-sc-out hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-card active:translate-y-0 sm:basis-[calc((100%-32px)/3)] lg:basis-[calc((100%-(var(--cols)-1)*20px)/var(--cols))]"
               >
-                <span className="flex h-[52px] items-center justify-center">
-                  {icon ? (
-                    <FigmaImage image={icon} scale={0.72} />
-                  ) : (
-                    <span className={`flex h-[52px] w-[52px] items-center justify-center rounded-2xl transition-transform group-hover:scale-110 ${toneOf(ind.sector)}`}>
-                      <Lucide className="h-7 w-7" strokeWidth={1.6} aria-hidden="true" />
-                    </span>
-                  )}
+                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-std ease-sc-out group-hover:scale-110 ${toneOf(ind.sector)}`}>
+                  <Lucide className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" />
                 </span>
-                <span className="mt-3 text-[15px] font-semibold leading-snug text-sc-ink">{ind.sector}</span>
-                <span className="mt-1 text-[13px] font-medium text-sc-primary">
+                <span className="mt-3 text-[15px] font-semibold leading-snug text-slate-900">{ind.sector}</span>
+                <span className="mt-1 inline-flex items-center gap-1 text-[13px] font-medium text-sc-primary">
                   {ind.jobCount > 0 ? `${ind.jobCount.toLocaleString('vi-VN')} việc làm` : 'Sắp có việc làm'}
+                  <ArrowRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-[opacity,transform] duration-fast group-hover:translate-x-0 group-hover:opacity-100" aria-hidden="true" />
                 </span>
               </button>
             );
@@ -169,13 +172,9 @@ export default function HomePage() {
                 type="button"
                 onClick={() => router.push(`/jobs?companyId=${c.id}`)}
                 title={`${c.name} · ${c.openJobs} việc đang tuyển`}
-                className="relative flex h-[148px] flex-col items-center justify-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3 pt-4 transition-all hover:-translate-y-0.5 hover:border-sc-input-line hover:shadow-[0_8px_24px_rgba(21,49,120,0.12)]"
+                className="relative flex h-[148px] flex-col items-center justify-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3 transition-[transform,box-shadow,border-color] duration-std ease-sc-out hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-card"
               >
-                <span className="absolute left-2.5 top-2.5 flex h-[22px] w-[52px] items-center justify-center">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static asset exported from the Figma file */}
-                  <img src={FIGMA.topRibbon} alt="" className="absolute inset-0 h-full w-full" />
-                  <span className="relative text-[11px] font-bold tracking-wide text-white">TOP</span>
-                </span>
+                {/* No "TOP" ribbon: the platform has no data that ranks employers (Candidate redesign 2026-11-28). */}
                 {logo ? (
                   <FigmaImage image={logo} scale={0.7} alt={c.name} className="max-w-full" />
                 ) : c.logoUrl ? (
@@ -195,4 +194,16 @@ export default function HomePage() {
 
     </div>
   );
+}
+
+/** Columns (4–6) whose last row is the fullest for `n` cards, ties to more columns: 11 → 6 (6 + 5), 10 → 5, 8 → 4. */
+function balancedColumns(n: number): number {
+  let best = 5;
+  let bestScore = -1;
+  for (const c of [6, 5, 4]) {
+    const last = n % c === 0 ? c : n % c;
+    const score = last / c;
+    if (score > bestScore) { best = c; bestScore = score; }
+  }
+  return best;
 }

@@ -53,6 +53,10 @@ function RoadmapBody({ data, targetSelect }: { data: NonNullable<ReturnType<type
   const missing = data.items.filter((i) => !i.inCv && i.state !== 'ACHIEVED');
   const have = data.items.filter((i) => i.inCv || i.state === 'ACHIEVED');
   const done = data.items.length ? Math.round((have.length / data.items.length) * 100) : 0;
+  // Learning progress is what the student marks (Chưa bắt đầu / Đang học / Đã học xong); it is NOT the coverage above
+  // and does not change any match score (Candidate redesign 2026-11-28: the two are shown apart).
+  const learning = missing.filter((i) => i.progress === 'IN_PROGRESS').length;
+  const learned = missing.filter((i) => i.progress === 'READY').length;
   const groups = useMemo(() => {
     const map = new Map<string, { industry: string | null; domain: string | null; items: RoadmapItem[] }>();
     for (const i of data.items) {
@@ -75,13 +79,22 @@ function RoadmapBody({ data, targetSelect }: { data: NonNullable<ReturnType<type
           {targetSelect}
         </div>
         <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center">
-          <ScDonut value={done} size={96} strokeWidth={11} />
+          <div className="flex flex-col items-center">
+            <ScDonut value={done} size={96} strokeWidth={11} />
+            <span className="mt-1 text-[12px] font-medium text-slate-500">Độ phủ kỹ năng</span>
+          </div>
           <div className="space-y-1 text-[14px]">
             <p className="text-[16px] font-bold text-sc-primary">{data.title}</p>
             <p className="text-sc-ink">
               Hồ sơ đã có <b className="text-sc-success-text">{have.length}</b>/{data.items.length} kỹ năng các tin yêu cầu ·{' '}
               <b className="text-sc-danger-text">{missing.length}</b> kỹ năng còn thiếu
             </p>
+            {missing.length > 0 && (
+              <p className="text-[13px] text-slate-600">
+                Tiến độ học bạn tự đánh dấu: <b className="text-slate-800">{learning}</b> đang học · <b className="text-slate-800">{learned}</b> đã học xong
+                <span className="text-slate-500"> (không làm thay đổi điểm phù hợp)</span>
+              </p>
+            )}
             <p className="text-[12px] text-sc-muted">Tổng hợp từ {data.jobCount} tin tuyển dụng đang mở{data.sectors?.length ? ` thuộc ngành ${data.sectors.join(', ')}` : ''}.</p>
           </div>
         </div>
@@ -111,17 +124,8 @@ function RoadmapBody({ data, targetSelect }: { data: NonNullable<ReturnType<type
         </ScCard>
       )}
 
-      {groups.map(([name, g]) => (
-        <section key={name}>
-          <h2 className="flex flex-wrap items-center gap-2 text-[18px] font-bold text-sc-primary">
-            <Layers className="h-4 w-4" aria-hidden="true" />{name}
-          </h2>
-          <p className="mt-0.5 text-[13px] text-sc-muted">
-            {g.industry ? [g.industry, g.domain].filter(Boolean).join(' › ') : 'Dùng được ở nhiều ngành nghề'}
-            {' · '}{g.items.filter((x) => !x.inCv && x.state !== 'ACHIEVED').length} kỹ năng còn thiếu
-          </p>
-          <ol className="mt-3 space-y-3">{g.items.map((item) => <SkillCard key={item.skillId} item={item} />)}</ol>
-        </section>
+      {groups.map(([name, g], idx) => (
+        <RoadmapGroup key={name} name={name} group={g} defaultOpen={idx === 0} />
       ))}
 
       <p className="text-[12px] text-sc-muted">
@@ -129,6 +133,36 @@ function RoadmapBody({ data, targetSelect }: { data: NonNullable<ReturnType<type
         giấy phép hành nghề, tự học và bài trắc nghiệm không thay thế đào tạo chính quy hay giấy phép.
       </p>
     </div>
+  );
+}
+
+/** One collapsible group (accordion); the first group starts open, the others show their counts only. */
+function RoadmapGroup({ name, group: g, defaultOpen }: { name: string; group: { industry: string | null; domain: string | null; items: RoadmapItem[] }; defaultOpen: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const missingCount = g.items.filter((x) => !x.inCv && x.state !== 'ACHIEVED').length;
+  const id = `rm-${name.replace(/\W+/g, '-')}`;
+  return (
+    <section className="rounded-2xl bg-white shadow-subtle ring-1 ring-slate-200">
+      <h2>
+        <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}
+          className="flex w-full items-center gap-3 rounded-2xl px-5 py-4 text-left transition-colors duration-fast hover:bg-slate-50">
+          <Layers className="h-4 w-4 shrink-0 text-sc-primary" aria-hidden="true" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16px] font-bold text-sc-primary">{name}</span>
+            <span className="mt-0.5 block text-[13px] font-normal text-slate-500">
+              {g.industry ? [g.industry, g.domain].filter(Boolean).join(' › ') : 'Dùng được ở nhiều ngành nghề'}
+            </span>
+          </span>
+          <span className={cn('shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold', missingCount ? 'bg-sc-error-bg text-sc-danger-text' : 'bg-sc-success-bg text-sc-success-text')}>
+            {missingCount ? `${missingCount}/${g.items.length} còn thiếu` : `Đủ ${g.items.length} kỹ năng`}
+          </span>
+          <ChevronDown className={cn('h-5 w-5 shrink-0 text-slate-400 transition-transform duration-std ease-sc-out', open && 'rotate-180')} aria-hidden="true" />
+        </button>
+      </h2>
+      {open && (
+        <ol id={id} className="space-y-3 px-5 pb-5 animate-fade-in">{g.items.map((item) => <SkillCard key={item.skillId} item={item} />)}</ol>
+      )}
+    </section>
   );
 }
 
@@ -156,11 +190,11 @@ function SkillCard({ item }: { item: RoadmapItem }) {
 
   return (
     <li>
-      <ScCard className="p-5">
+      <div className="rounded-xl border border-slate-200 p-4 transition-colors duration-fast hover:border-slate-300">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-[17px] font-bold text-sc-ink">{item.skillName}</h3>
+              <h3 className="text-[16px] font-semibold text-slate-900">{item.skillName}</h3>
               <span className={cn('rounded-full px-2.5 py-0.5 text-[12px] font-semibold', st.className)}>{st.label}</span>
               {k ? (
                 <>
@@ -181,9 +215,10 @@ function SkillCard({ item }: { item: RoadmapItem }) {
             )}
           </div>
           <div className="flex flex-wrap gap-2">
-            <ScButton variant="outline" className="h-9 px-3 text-[13px]" aria-expanded={panel === 'jobs'} onClick={() => setPanel((p) => (p === 'jobs' ? null : 'jobs'))}>
-              Xem {jobCount} việc làm
-            </ScButton>
+            <button type="button" aria-expanded={panel === 'jobs'} onClick={() => setPanel((p) => (p === 'jobs' ? null : 'jobs'))}
+              className="inline-flex h-9 items-center gap-1 rounded-lg px-2.5 text-[13px] font-semibold text-sc-primary transition-colors duration-fast hover:bg-slate-100">
+              Xem {jobCount} việc làm<ChevronDown className={cn('h-4 w-4 transition-transform duration-std ease-sc-out', panel === 'jobs' && 'rotate-180')} />
+            </button>
             {item.state !== 'ACHIEVED' && (
               <ScButton variant="outline" className="h-9 px-3 text-[13px]" aria-expanded={panel === 'plan'} onClick={() => setPanel((p) => (p === 'plan' ? null : 'plan'))}>
                 Kế hoạch học
@@ -210,7 +245,7 @@ function SkillCard({ item }: { item: RoadmapItem }) {
 
         {panel === 'jobs' && <SkillJobs skillId={item.skillId} />}
         {panel === 'plan' && <LearningPlanPanel skillId={item.skillId} skillName={item.skillName} targetLevel={item.targetLevel} />}
-      </ScCard>
+      </div>
     </li>
   );
 }

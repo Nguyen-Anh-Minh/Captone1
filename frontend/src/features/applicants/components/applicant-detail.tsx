@@ -22,6 +22,7 @@ import {
   useChangeApplicantStatus,
   useScheduleInterview,
 } from '../api/applicants-api';
+import { ApplicantAnalysis, ApplicantHistory } from './applicant-analysis';
 import { MAX_NOTE_LENGTH, type ApplicantDetail as Detail, type HrTargetStatus, type Interview, type InterviewMode } from '../types';
 import { ACTION_LABEL, ACTION_TOAST, applicantHref, INTERVIEW_ACTIVE, INTERVIEW_STATUS_LABEL } from '../utils/transitions';
 
@@ -42,6 +43,7 @@ export function ApplicantDetail({ jobId, applicationId }: { jobId: string | null
         <div className="space-y-5">
           <ProfileHeader applicant={a} />
           <CandidateProfile applicant={a} />
+          <ApplicantAnalysis applicant={a} />
           <ScCard className="p-5 sm:p-6">
             <h2 className="text-[18px] font-bold text-sc-primary">Thư giới thiệu</h2>
             {a.coverLetter ? (
@@ -52,6 +54,7 @@ export function ApplicantDetail({ jobId, applicationId }: { jobId: string | null
           </ScCard>
           <Interviews applicant={a} />
           <StatusActions applicant={a} />
+          <ApplicantHistory applicant={a} />
         </div>
         <OtherApplicants jobId={jobId ?? a.jobId} currentId={a.id} />
       </div>

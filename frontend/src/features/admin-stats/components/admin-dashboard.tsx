@@ -168,7 +168,7 @@ function Tasks({ s }: { s: AdminStats }) {
     { label: 'Doanh nghiệp chờ duyệt', value: s.pendingCompanies, href: '/admin/companies', icon: Building2 },
     { label: 'Tin tuyển dụng chờ duyệt', value: s.pendingJobs, href: '/admin/moderation', icon: ClipboardCheck },
     { label: 'Tài khoản chờ duyệt', value: s.pendingUsers, href: '/admin/users?status=PENDING', icon: UserPlus },
-    { label: `CV xử lý lỗi (${s.period.days} ngày)`, value: s.period.cvFailed, icon: FileWarning, hint: 'Xem lý do trong log AI theo mã yêu cầu' },
+    { label: `CV xử lý lỗi (${s.period.days} ngày)`, value: s.period.cvFailed, href: '/admin/ai-ops', icon: FileWarning, hint: 'Xem lý do và cho đọc lại ở Vận hành AI' },
     { label: 'Việc nền lỗi hẳn (DLQ)', value: queues.isSuccess ? dead : null, href: '#queues', icon: AlertTriangle },
   ];
   const open = rows.filter((r) => (r.value ?? 0) > 0).length;

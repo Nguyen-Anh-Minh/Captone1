@@ -1,4 +1,5 @@
 /** Shapes of GET /jobs, GET /jobs/:id, GET /home/summary (Core jobs) and the student calls made from job pages. */
+import type { PreferenceFit } from '@/components/sc/preference-fit';
 import type { MatchCriterion, MatchExplanation } from '@/types/match';
 export type JobType = 'INTERNSHIP' | 'FRESHER' | 'PART_TIME' | 'JUNIOR' | 'MIDDLE' | 'SENIOR';
 
@@ -101,6 +102,8 @@ export type MatchResult =
       /** okf-2: criteria with weight, range and contribution (absent on an older AI Service). */
       criteria?: MatchCriterion[];
       limitations?: string[];
+      /** What the student wants vs the job (Core), shown apart from the score. */
+      preferenceFit?: PreferenceFit | null;
     } & Partial<MatchExplanation>);
 
 export interface MatchFactor {

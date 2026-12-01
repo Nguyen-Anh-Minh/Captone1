@@ -1,5 +1,5 @@
 import {
-  BookOpenCheck, Briefcase, Building2, CalendarClock, ClipboardCheck, FilePlus2, History, KanbanSquare, LayoutDashboard, Network,
+  BookOpenCheck, Briefcase, Building2, CalendarClock, ClipboardCheck, Cpu, FilePlus2, History, KanbanSquare, LayoutDashboard, Network,
   Search, Sparkles, Users, type LucideIcon,
 } from 'lucide-react';
 
@@ -65,5 +65,11 @@ export const ADMIN_SIDEBAR: SidebarGroup[] = [
       { href: '/admin/knowledge', label: 'Tri thức nghề nghiệp', icon: Network },
     ],
   },
-  { title: 'Hệ thống', items: [{ href: '/admin/audit-logs', label: 'Nhật ký hoạt động', icon: History }] },
+  {
+    title: 'Hệ thống',
+    items: [
+      { href: '/admin/ai-ops', label: 'Vận hành AI', icon: Cpu },
+      { href: '/admin/audit-logs', label: 'Nhật ký hoạt động', icon: History },
+    ],
+  },
 ];

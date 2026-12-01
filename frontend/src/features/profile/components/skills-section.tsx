@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Award, X } from 'lucide-react';
 import { EmptyState } from '@/components/feedback/states';
 import { useToast } from '@/components/feedback/toast';
@@ -10,6 +10,22 @@ import { useRemoveSkill } from '../api/profile-api';
 import type { StudentSkill } from '../types';
 import { formatYears } from '../utils/skills';
 
+/** Dictionary categories (skills.category) in reading order; anything else falls under "Kỹ năng khác". */
+const GROUPS: [key: string, label: string][] = [
+  ['Language', 'Ngôn ngữ lập trình'],
+  ['Framework', 'Framework & thư viện'],
+  ['Tool', 'Công cụ & nền tảng'],
+  ['Cloud', 'Cloud & hạ tầng'],
+  ['Domain', 'Chuyên môn ngành'],
+  ['Soft skill', 'Kỹ năng mềm'],
+];
+
+/**
+ * Profile skills (Candidate redesign 2026-11-28): grouped by the dictionary category, as chips. No per-skill
+ * "Chưa kiểm tra" badge, no "Đã kiểm tra x/y" counter, no repeated "Đánh giá" links (PO request 2): the profile shows
+ * what the student can do; checking knowledge stays on /assessments (one button in the profile header). Hiding the
+ * status here does NOT mark any skill as verified, and matching is unchanged.
+ */
 export function SkillsSection({ skills, hasParsedCv, skillExtra, summary, otherSkills = [] }: {
   skills: StudentSkill[];
   hasParsedCv: boolean;
@@ -21,6 +37,12 @@ export function SkillsSection({ skills, hasParsedCv, skillExtra, summary, otherS
   const remove = useRemoveSkill();
   const toast = useToast();
   const [pending, setPending] = useState<StudentSkill | null>(null);
+  const groups = useMemo(() => {
+    const known = new Set(GROUPS.map(([k]) => k));
+    const out = GROUPS.map(([k, label]) => ({ label, items: skills.filter((x) => x.category === k) }));
+    out.push({ label: 'Kỹ năng khác', items: skills.filter((x) => !x.category || !known.has(x.category)) });
+    return out.filter((g) => g.items.length > 0);
+  }, [skills]);
 
   function confirmRemove() {
     if (!pending) return;
@@ -37,7 +59,7 @@ export function SkillsSection({ skills, hasParsedCv, skillExtra, summary, otherS
         <h2 className="text-[16px] font-bold text-sc-primary">Kỹ năng ({skills.length})</h2>
         {summary && <span className="text-[12px] text-sc-muted">{summary}</span>}
       </div>
-      <p className="mt-0.5 text-[12px] text-sc-muted">Lấy từ CV. Có trong CV chưa có nghĩa là đã được đánh giá trình độ.</p>
+      <p className="mt-0.5 text-[12px] text-sc-muted">Lấy từ CV của bạn, nhóm theo từ điển kỹ năng.</p>
 
       {skills.length === 0 && otherSkills.length > 0 ? null : skills.length === 0 ? (
         <EmptyState
@@ -47,27 +69,30 @@ export function SkillsSection({ skills, hasParsedCv, skillExtra, summary, otherS
           description={hasParsedCv ? 'Không tìm thấy kỹ năng trong CV.' : 'Tải CV lên để hiện kỹ năng.'}
         />
       ) : (
-        <ul className="mt-3 max-h-[420px] divide-y divide-sc-line overflow-y-auto pr-1">
-          {skills.map((s) => (
-            <li key={s.id} className="group flex items-center justify-between gap-2 py-2">
-              <span className="min-w-0 truncate text-[14px] font-medium text-sc-ink">
-                {s.name}
-                {formatYears(s.years) && <span className="ml-1.5 text-[12px] font-normal text-sc-muted">{formatYears(s.years)}</span>}
-              </span>
-              <span className="flex shrink-0 items-center gap-1.5">
-                {skillExtra?.(s.id)}
-                <button
-                  type="button"
-                  onClick={() => setPending(s)}
-                  className="rounded-full p-1 text-sc-chip-text opacity-0 transition hover:bg-sc-error-bg hover:text-sc-danger-text focus-visible:opacity-100 group-hover:opacity-100"
-                  aria-label={`Xoá ${s.name}`}
-                >
-                  <X className="h-3.5 w-3.5" strokeWidth={2} />
-                </button>
-              </span>
-            </li>
+        <div className="mt-3 space-y-3">
+          {groups.map((g) => (
+            <div key={g.label}>
+              <h3 className="text-[12px] font-semibold uppercase tracking-wide text-slate-500">{g.label}</h3>
+              <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                {g.items.map((s) => (
+                  <li key={s.id} className="group inline-flex max-w-full items-center gap-1 rounded-full border border-slate-200 bg-white py-1 pl-3 pr-1 text-[13px] font-medium text-slate-800 transition-colors duration-fast hover:border-slate-300">
+                    <span className="min-w-0 break-words">{s.name}</span>
+                    {formatYears(s.years) && <span className="text-[12px] font-normal text-sc-muted">· {formatYears(s.years)}</span>}
+                    {skillExtra?.(s.id)}
+                    <button
+                      type="button"
+                      onClick={() => setPending(s)}
+                      className="rounded-full p-1 text-slate-400 opacity-60 transition hover:bg-sc-error-bg hover:text-sc-danger-text hover:opacity-100 focus-visible:opacity-100"
+                      aria-label={`Xoá ${s.name}`}
+                    >
+                      <X className="h-3 w-3" strokeWidth={2} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
 
       {otherSkills.length > 0 && (

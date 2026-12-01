@@ -10,7 +10,7 @@ import type { CvHighlights } from '../types';
 
 /**
  * Main column of the profile: what the CURRENT CV says, one card per section (about, projects, experience,
- * education, achievements, certificates…), like a professional profile page. Read-only: it changes only
+ * education, achievements, certificates…), like a professional profile page. Education, experience and certificates can be corrected on /student/profile/cv-review; the rest changes only
  * when a new CV is analysed; deleting the CV removes it.
  */
 export function CvHighlightsColumn({ cvVersionId, ownSummary }: { cvVersionId: string | null; ownSummary: string | null }) {
@@ -39,16 +39,39 @@ export function CvHighlightsColumn({ cvVersionId, ownSummary }: { cvVersionId: s
   }
   if (query.isError) return <ErrorState title="Chưa đọc được thông tin từ CV" message={query.error.message} onRetry={() => query.refetch()} />;
   if (!query.data.highlights) return <ScCard className="p-6 text-[14px] text-sc-muted">CV đang được phân tích, vui lòng quay lại sau.</ScCard>;
+  // ONE element: this column is a single cell of the profile grid. A fragment made each child its own grid cell
+  // (review bar alone in the main column, the cards pushed into the sidebar column, the sidebar onto a new row).
   return (
-    <>
+    <div className="min-w-0">
       {query.data.status === 'PENDING' && (
         <p className="mb-4 flex items-center gap-2 rounded-xl bg-sc-info-bg px-4 py-2.5 text-[13px] text-sc-primary" role="status">
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           AI đang sắp xếp lại nội dung CV ở nền; bản tóm tắt bên dưới sẽ tự cập nhật khi xong.
         </p>
       )}
+      <ReviewBar confirmedAt={query.data.confirmedAt ?? null} />
       <HighlightsCards h={query.data.highlights} ownSummary={ownSummary} />
-    </>
+    </div>
+  );
+}
+
+/** Whether education / experience / certificates shown are the student's confirmed copy or the AI reading. */
+function ReviewBar({ confirmedAt }: { confirmedAt: string | null }) {
+  return (
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sc-line bg-white px-4 py-2.5 text-[13px]">
+      {confirmedAt ? (
+        <span className="flex items-center gap-1.5 font-medium text-sc-success-text">
+          <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+          Học vấn, kinh nghiệm, chứng chỉ đã được bạn xác nhận ({new Date(confirmedAt).toLocaleDateString('vi-VN')})
+        </span>
+      ) : (
+        <span className="flex items-center gap-1.5 text-sc-muted">
+          <Sparkles className="h-4 w-4 text-sc-primary" aria-hidden="true" />
+          Dữ liệu do AI đọc từ CV, chưa được bạn xác nhận
+        </span>
+      )}
+      <Link href="/student/profile/cv-review" className="font-semibold text-sc-primary hover:underline">Xem lại &amp; sửa</Link>
+    </div>
   );
 }
 
