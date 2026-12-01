@@ -1,13 +1,48 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
-import type { Applicant, ApplicantDetail, ApplicantQuery, ChangeStatusInput, Interview, ScheduleInterviewInput } from '../types';
+import type {
+  Applicant, ApplicantDetail, ApplicantQuery, ApplicantRanking, ChangeStatusInput, CompanyInterview, HrApplication,
+  HrApplicationQuery, Interview, Paged, ScheduleInterviewInput,
+} from '../types';
 
 export const applicantKeys = {
   all: ['applicants'] as const,
   byJob: (jobId: string, query: ApplicantQuery) => ['applicants', jobId, query] as const,
   detail: (id: string) => ['applicants', 'detail', id] as const,
   interviews: (applicationId: string) => ['applicants', 'interviews', applicationId] as const,
+  company: (query: HrApplicationQuery) => ['applicants', 'company', query] as const,
+  ranking: (jobId: string) => ['applicants', 'ranking', jobId] as const,
+  calendar: ['applicants', 'calendar'] as const,
 };
+
+/** Every applicant of the company (ATS board / table): GET /companies/me/applications. */
+export function useHrApplications(query: HrApplicationQuery) {
+  const params = new URLSearchParams();
+  for (const [k, v] of Object.entries(query)) if (v !== undefined && v !== '') params.set(k, String(v));
+  return useQuery({
+    queryKey: applicantKeys.company(query),
+    queryFn: () => apiClient<Paged<HrApplication>>(`/companies/me/applications?${params}`),
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** "AI xếp hạng ứng viên": GET /companies/me/jobs/:id/ranking (OKF explanation per applicant). */
+export function useApplicantRanking(jobId: string | null) {
+  return useQuery({
+    queryKey: applicantKeys.ranking(jobId ?? ''),
+    queryFn: () => apiClient<ApplicantRanking>(`/companies/me/jobs/${jobId}/ranking`),
+    enabled: Boolean(jobId),
+    staleTime: 60_000,
+  });
+}
+
+/** Company interview calendar: GET /companies/me/interviews (all applications). */
+export function useCompanyInterviews() {
+  return useQuery({
+    queryKey: applicantKeys.calendar,
+    queryFn: () => apiClient<CompanyInterview[]>('/companies/me/interviews'),
+  });
+}
 
 export function useApplicants(jobId: string, query: ApplicantQuery) {
   const params = new URLSearchParams({ sort: query.sort });

@@ -30,7 +30,8 @@ const attempt = (over: Partial<SkillAssessmentAttempt> = {}): SkillAssessmentAtt
 } as SkillAssessmentAttempt);
 
 describe('AssessmentService', () => {
-  let rubrics: { findOne: jest.Mock; find: jest.Mock };
+  let rubrics: { findOne: jest.Mock; find: jest.Mock; count: jest.Mock };
+  let industryQuery: jest.Mock;
   let attempts: { find: jest.Mock; findOne: jest.Mock };
   let answers: { findBy: jest.Mock };
   let tx: { attempts: Record<string, jest.Mock>; answers: { insert: jest.Mock }; questions: { find: jest.Mock }; rubrics: { findOneByOrFail: jest.Mock } };
@@ -44,7 +45,8 @@ describe('AssessmentService', () => {
 
   beforeEach(() => {
     locked = attempt();
-    rubrics = { findOne: jest.fn().mockResolvedValue(rubric), find: jest.fn().mockResolvedValue([rubric]) };
+    rubrics = { findOne: jest.fn().mockResolvedValue(rubric), find: jest.fn().mockResolvedValue([rubric]), count: jest.fn().mockResolvedValue(0) };
+    industryQuery = jest.fn().mockResolvedValue([]);
     attempts = { find: jest.fn().mockResolvedValue([]), findOne: jest.fn(async () => locked) };
     answers = { findBy: jest.fn().mockResolvedValue([]) };
     const queryBuilder = () => {
@@ -80,7 +82,7 @@ describe('AssessmentService', () => {
         throw new Error('unexpected repository');
       },
     } as unknown as EntityManager;
-    const ds = { transaction: (fn: (m: EntityManager) => unknown) => fn(em) } as unknown as DataSource;
+    const ds = { transaction: (fn: (m: EntityManager) => unknown) => fn(em), query: industryQuery } as unknown as DataSource;
     service = new AssessmentService(
       ds,
       { current: jest.fn() } as unknown as CvScopeService,
@@ -135,6 +137,25 @@ describe('AssessmentService', () => {
       expect(saved).toHaveLength(4);
       expect(saved[0]).toMatchObject({ answerKey: 'C', options: [{ key: 'A', text: 'a' }, { key: 'B', text: 'b' }, { key: 'C', text: 'c' }, { key: 'D', text: 'd' }] });
       expect(aiJobs.complete).toHaveBeenCalledWith('job-1');
+    });
+
+    it('keeps a generated bank of a review-required industry as DRAFT (not served before review, ADDENDUM §13)', async () => {
+      rubrics.findOne.mockResolvedValue(null);
+      industryQuery.mockResolvedValue([{ r: 1 }]);
+      await service.onBankGenerated({
+        jobId: 'job-3', skillId: 9, model: 'm',
+        questions: [{ level: 1, competencyCode: 'L1', competencyName: 'n', type: 'MCQ' as const, prompt: 'q', codeSnippet: null, options: ['a', 'b'], answer: 'A' }],
+      });
+      expect(txRubrics.save).toHaveBeenCalledWith(expect.objectContaining({ status: 'DRAFT', origin: 'AI_GENERATED' }));
+    });
+
+    it('answers PENDING_REVIEW and requests no second bank while a DRAFT AI bank waits for Admin', async () => {
+      rubrics.findOne.mockResolvedValue(null);
+      rubrics.count.mockResolvedValue(1);
+      expect(await service.start('s1', 9)).toEqual({ status: 'PENDING_REVIEW' });
+      expect(aiJobs.request).not.toHaveBeenCalled();
+      await service.onBankGenerated({ jobId: 'job-4', skillId: 9, model: 'm', questions: [] });
+      expect(txRubrics.save).not.toHaveBeenCalled();
     });
 
     it('ignores a late bank when the skill already has a rubric', async () => {

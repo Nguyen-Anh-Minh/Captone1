@@ -54,6 +54,16 @@ class SkillDictionary:
             d.by_key.setdefault(clean(alias), sid)
         return d
 
+    def keys_of(self, skill_id: int) -> list[str]:
+        """Every cleaned key (canonical name and registered aliases) of one skill. The reverse index is built once
+        per dictionary instance (the dictionary is immutable once loaded)."""
+        if not hasattr(self, "_keys_of"):
+            index: dict[int, list[str]] = {}
+            for key, sid in self.by_key.items():
+                index.setdefault(sid, []).append(key)
+            self._keys_of = index
+        return self._keys_of.get(skill_id, [])
+
     @property
     def fingerprint(self) -> str:
         """Changes whenever a skill or alias is added or removed. Stored with each parse so an identical re-upload

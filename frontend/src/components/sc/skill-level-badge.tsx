@@ -1,15 +1,14 @@
 import type { SkillLevel } from '@/types/skill-level';
-import { skillLevelLabel } from '@/utils/skill-level';
 import { ScBadge } from './badge';
 
-/** One badge per level state; "Chưa đánh giá" is never drawn as 0/5. */
+/**
+ * Whether a skill's knowledge was checked by an assessment. No level number on screen (MASTER PROMPT ADDENDUM §9, §13).
+ */
 export function SkillLevelBadge({ level, className }: { level: SkillLevel; className?: string }) {
-  const label = skillLevelLabel(level);
+  const checked = level.status === 'ASSESSED';
   return (
-    <span title={label.hint} className={className}>
-      <ScBadge kind={label.tone} icon={label.tone === 'success' ? undefined : null}>
-        {label.text}
-      </ScBadge>
+    <span className={className}>
+      <ScBadge kind={checked ? 'success' : 'neutral'} icon={checked ? undefined : null}>{checked ? 'Đã kiểm tra kiến thức' : 'Chưa kiểm tra'}</ScBadge>
     </span>
   );
 }

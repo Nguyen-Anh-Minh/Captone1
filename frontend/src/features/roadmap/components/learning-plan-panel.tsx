@@ -33,7 +33,7 @@ export function LearningPlanPanel({ skillId, skillName, targetLevel }: { skillId
     <div className="mt-4 space-y-4 border-t border-sc-line pt-4 text-sm">
       <p className="flex items-start gap-2 text-sc-ink">
         <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-sc-primary" />
-        <span><strong>Mục tiêu level {p.targetLevel}/5:</strong> {p.summary}</span>
+        <span><strong>Mục tiêu:</strong> {p.summary}</span>
       </p>
 
       <ul className="list-disc space-y-1 pl-5 text-xs text-sc-ink">

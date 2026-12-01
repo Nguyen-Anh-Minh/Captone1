@@ -28,7 +28,7 @@ export function JobSwitcher({ jobId }: { jobId: string | null }) {
     return (
       <p className="text-sm text-sc-muted">
         Chưa có tin tuyển dụng.{' '}
-        <Link href="/employer" className="font-semibold text-sc-primary hover:underline">
+        <Link href="/employer/jobs/new" className="font-semibold text-sc-primary hover:underline">
           Đăng tin
         </Link>{' '}
         để bắt đầu nhận hồ sơ.

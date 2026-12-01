@@ -21,7 +21,7 @@ export function useCvHighlights(cvVersionId: string | null) {
     queryKey: profileKeys.highlights(cvVersionId),
     // otherSkills (ADR-0008): skills the CV lists that the dictionary does not know, as written; not used for matching.
     queryFn: () => apiClient<{ cvVersionId: string | null; status: HighlightsStatus | null; highlights: CvHighlights | null;
-      otherSkills?: string[] }>('/students/me/cv-highlights'),
+      otherSkills?: string[]; confirmedAt?: string | null }>('/students/me/cv-highlights'),
     enabled: cvVersionId !== null,
     staleTime: Infinity,
     retry: false,

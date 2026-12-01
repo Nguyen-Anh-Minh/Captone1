@@ -1,13 +1,13 @@
-import { PageHeader } from '@/components/layout/page-header';
-import { CompaniesReview } from '@/features/admin-companies/components/companies-review';
+import { Suspense } from 'react';
+import { LoadingSkeleton } from '@/components/feedback/states';
+import { CompaniesAdmin } from '@/features/admin-companies/components/companies-admin';
 
-export const metadata = { title: 'Duyệt công ty | Smart Career' };
+export const metadata = { title: 'Quản lý doanh nghiệp | Smart Career' };
 
 export default function Page() {
   return (
-    <div className="space-y-6">
-      <PageHeader title="Duyệt công ty" description="Nhà tuyển dụng mới chỉ đăng tin được sau khi công ty được duyệt." />
-      <CompaniesReview />
-    </div>
+    <Suspense fallback={<LoadingSkeleton rows={6} className="m-8 [&>div]:h-14" />}>
+      <CompaniesAdmin />
+    </Suspense>
   );
 }

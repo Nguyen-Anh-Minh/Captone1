@@ -10,6 +10,7 @@ import { isJobOpen } from '../jobs/domain/job-rules';
 import { JobsService } from '../jobs/jobs.service';
 import { MatchService } from '../match/match.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { GapAnswersService } from '../profile/gap-answers.service';
 import { ProfileService } from '../profile/profile.service';
 import { UsersService } from '../users/users.service';
 import { allowedHrTransitions, canHrMove, canWithdraw, cancelsInterviews, FINAL_APPLICATION_STATUSES } from './domain/status-machine';
@@ -31,6 +32,7 @@ export class ApplicationsService {
     private readonly profiles: ProfileService,
     @InjectRepository(Application) private readonly apps: Repository<Application>,
     @InjectRepository(ApplicationStatusHistory) private readonly history: Repository<ApplicationStatusHistory>,
+    private readonly gaps: GapAnswersService,
   ) {}
 
   /**
@@ -48,6 +50,18 @@ export class ApplicationsService {
   }
 
   /** ST-15: one application per job, with an owned CV version. */
+  /** Applicants of one job for the AI ranking (HR, own job only; withdrawn ones are hidden): CV version they applied with. */
+  async rankingPool(hrUserId: string, jobId: string) {
+    await this.jobs.findOwned(hrUserId, jobId);
+    const rows: { id: string; studentId: string; cvVersionId: string; status: ApplicationStatus; appliedAt: Date; fullName: string | null; email: string | null }[] =
+      await this.ds.query(
+        `SELECT a.id, a.student_id AS studentId, a.cv_version_id AS cvVersionId, a.status, a.applied_at AS appliedAt,
+                u.full_name AS fullName, u.email
+           FROM applications a JOIN users u ON u.id = a.student_id
+          WHERE a.job_id = ? AND a.status <> 'WITHDRAWN' ORDER BY a.applied_at ASC`, [jobId]);
+    return rows.map((r) => ({ ...r, allowedTransitions: allowedHrTransitions(r.status) }));
+  }
+
   /** Students who already applied to a job (talent search shows them as "đã ứng tuyển"). */
   async applicantIds(jobId: string): Promise<Set<string>> {
     const rows: { s: string }[] = await this.ds.query('SELECT student_id AS s FROM applications WHERE job_id = ?', [jobId]);
@@ -112,11 +126,13 @@ export class ApplicationsService {
   /** Figma "Chi tiết ứng viên": candidate, profile + skills, CV link (5 min), history and allowed moves. */
   async candidateDetail(hrUserId: string, id: string) {
     const a = await this.findForHr(hrUserId, id);
-    const [user, profile, cv, history] = await Promise.all([
+    const [user, profile, cv, history, gapAnswers] = await Promise.all([
       this.users.findById(a.studentId),
       this.profiles.get(a.studentId).catch(() => null),
       this.cvs.findVersionWithOwner(a.cvVersionId),
       this.history.find({ where: { applicationId: a.id }, order: { changedAt: 'ASC' } }),
+      // The student's own answers to missing / to-verify requirements: shown as "tự khai", never a score input.
+      this.gaps.list(a.studentId).catch(() => []),
     ]);
     return {
       ...a,
@@ -127,6 +143,7 @@ export class ApplicationsService {
         downloadUrl: await this.cvs.downloadUrlFor(cv.version, { userId: hrUserId, role: 'BUSINESS' }, 'APPLICATION_REVIEW', a.id),
       },
       history,
+      gapAnswers,
       allowedTransitions: allowedHrTransitions(a.status),
       scoreLabel: 'AI recommendation',
     };

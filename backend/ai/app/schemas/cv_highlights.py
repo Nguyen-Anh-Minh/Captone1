@@ -50,6 +50,8 @@ class CvHighlightsData(BaseModel):
     certifications: list[Certification] = Field(default_factory=list, max_length=12)
     activities: list[str] = Field(default_factory=list, max_length=10)
     languages: list[str] = Field(default_factory=list, max_length=8)
+    research: list[str] = Field(default_factory=list, max_length=8)
+    volunteer: list[str] = Field(default_factory=list, max_length=8)
 
 
 class CvHighlights(CvHighlightsData):

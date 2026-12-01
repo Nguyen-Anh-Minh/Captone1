@@ -1,16 +1,28 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
-import type { StudentInvitation, TalentCandidate } from '../types';
+import type { KeywordSearchResponse, StudentInvitation, TalentSearchResponse } from '../types';
 
 export const talentKeys = {
   search: (jobId: string) => ['talent', 'search', jobId] as const,
   invitations: ['talent', 'invitations'] as const,
+  keyword: (q: string) => ['talent', 'keyword', q] as const,
 };
+
+/** Keyword search across industries; runs only for a term of 2+ characters. */
+export function useTalentKeywordSearch(q: string) {
+  const term = q.trim();
+  return useQuery({
+    queryKey: talentKeys.keyword(term),
+    queryFn: () => apiClient<KeywordSearchResponse>(`/companies/me/talent/search?q=${encodeURIComponent(term)}`),
+    enabled: term.length >= 2,
+    staleTime: 60_000,
+  });
+}
 
 export function useTalent(jobId: string | null) {
   return useQuery({
     queryKey: talentKeys.search(jobId ?? ''),
-    queryFn: () => apiClient<{ jobId: string; items: TalentCandidate[] }>(`/companies/me/jobs/${jobId}/talent`),
+    queryFn: () => apiClient<TalentSearchResponse>(`/companies/me/jobs/${jobId}/talent`),
     enabled: !!jobId,
   });
 }

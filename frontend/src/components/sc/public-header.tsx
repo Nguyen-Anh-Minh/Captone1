@@ -9,6 +9,7 @@ import { PORTAL_NAV } from '@/config/nav';
 import { getSession, setSession, type Session } from '@/lib/auth/session';
 import { ROLE_HOME, type Role } from '@/types/role';
 import { cn } from '@/utils/cn';
+import { CandidateNav } from './candidate-nav';
 
 export type Portal = 'candidate' | 'employer' | 'admin';
 
@@ -89,6 +90,8 @@ export function ScPublicHeader({
   // Figma "1. Trang chủ": on the home page the header sits on the hero photo, transparent with white text.
   const overlay = pathname === '/';
   const currentPortal = session ? ROLE_PORTAL[session.role] : portal;
+  // Candidate Portal redesign (2026-11-28) applies to the candidate menu only; HR / Admin keep their header as is.
+  const candidate = currentPortal === 'candidate';
   const nav = PORTAL_NAV[
     currentPortal === 'candidate' ? 'STUDENT' : currentPortal === 'employer' ? 'BUSINESS' : 'ADMIN'
   ].items;
@@ -139,7 +142,8 @@ export function ScPublicHeader({
     >
       <div
         className={cn(
-          'mx-auto flex h-[72px] max-w-[1200px] items-center gap-8 px-4 sm:px-6',
+          'mx-auto flex h-[72px] max-w-[1200px] items-center px-4 sm:px-6',
+          candidate ? 'gap-6' : 'gap-8',
           overlay && 'border-b border-white/15',
         )}
       >
@@ -150,9 +154,13 @@ export function ScPublicHeader({
           className="shrink-0 transition-opacity hover:opacity-90"
         />
 
-        <nav className="hidden h-full min-w-0 flex-1 items-center justify-center gap-7 xl:flex" aria-label="Menu chính">
-          {navLinks}
-        </nav>
+        {candidate ? (
+          <CandidateNav items={nav} pathname={pathname} overlay={overlay} />
+        ) : (
+          <nav className="hidden h-full min-w-0 flex-1 items-center justify-center gap-7 xl:flex" aria-label="Menu chính">
+            {navLinks}
+          </nav>
+        )}
 
         <div className="ml-auto flex shrink-0 items-center gap-2.5">
           {session && <span className={cn('contents', overlay && '[&_button]:text-white [&_button:hover]:bg-white/10')}>{actions}</span>}
@@ -172,7 +180,7 @@ export function ScPublicHeader({
               </button>
 
               {accountOpen && (
-                <div className="absolute right-0 top-full z-50 mt-2 w-52 rounded-xl border border-sc-line bg-white p-2 shadow-xl">
+                <div role="menu" className={cn('absolute right-0 top-full z-50 mt-2 w-52 rounded-xl border border-sc-line bg-white p-2 shadow-xl', candidate && 'animate-pop-in origin-top-right')}>
                   <div className="border-b border-sc-line px-3 py-2">
                     <p className="text-xs font-semibold text-sc-ink">Tài khoản {PORTAL_NAV[session.role].title}</p>
                   </div>
@@ -217,8 +225,23 @@ export function ScPublicHeader({
       </div>
 
       {mobileOpen && (
-        <nav className="border-t border-sc-line bg-white px-4 py-3 shadow-sm xl:hidden" aria-label="Menu di động">
-          <div className="mx-auto flex max-w-7xl flex-wrap gap-x-5 gap-y-2 sm:px-2 [&_a]:h-9 [&_a]:text-sc-ink">{navLinks}</div>
+        <nav className={cn('border-t border-sc-line bg-white px-4 py-3 shadow-sm xl:hidden', candidate && 'animate-fade-in')} aria-label="Menu di động">
+          {candidate ? (
+            <div className="mx-auto grid max-w-3xl grid-cols-2 gap-1 sm:grid-cols-4">
+              {nav.map((item) => {
+                const on = isCurrentPath(pathname, item.href);
+                return (
+                  <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} aria-current={on ? 'page' : undefined}
+                    className={cn('rounded-lg px-3 py-2.5 text-[14px] transition-colors duration-fast',
+                      on ? 'bg-sc-info-bg font-semibold text-sc-primary' : 'text-slate-700 hover:bg-slate-100')}>
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="mx-auto flex max-w-7xl flex-wrap gap-x-5 gap-y-2 sm:px-2 [&_a]:h-9 [&_a]:text-sc-ink">{navLinks}</div>
+          )}
           {!session && (
             <div className="mx-auto mt-3 flex max-w-7xl gap-2 border-t border-sc-line pt-3 sm:px-2">
               <Link href="/login" onClick={() => setMobileOpen(false)} className="flex-1 rounded-[10px] border border-sc-outline px-4 py-2.5 text-center text-sm font-semibold text-sc-primary">Đăng nhập</Link>

@@ -17,6 +17,11 @@ export class User {
   @Column() status: 'PENDING' | 'ACTIVE' | 'LOCKED';
   @Column({ name: 'email_verified_at', type: 'datetime', precision: 3, nullable: true }) emailVerifiedAt: Date | null;
   @Column({ name: 'last_login_at', type: 'datetime', precision: 3, nullable: true }) lastLoginAt: Date | null;
+  /** Soft delete (migration 0033): the account cannot sign in; its data stays so an Admin can restore it. */
+  @Column({ name: 'deleted_at', type: 'datetime', precision: 3, nullable: true, select: false }) deletedAt?: Date | null;
+  @Column({ name: 'deleted_by', type: 'varchar', nullable: true, select: false }) deletedBy?: string | null;
+  /** Optimistic concurrency for Admin edits; bumped by every Admin write. */
+  @Column({ name: 'row_version', type: 'int', default: 1, select: false }) rowVersion?: number;
   @CreateDateColumn({ name: 'created_at', type: 'datetime', precision: 3 }) createdAt: Date;
   @UpdateDateColumn({ name: 'updated_at', type: 'datetime', precision: 3 }) updatedAt: Date;
 }

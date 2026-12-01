@@ -28,6 +28,18 @@ export class JobPosting {
   @CreateDateColumn({ name: 'created_at', type: 'datetime', precision: 3 }) createdAt: Date;
   @UpdateDateColumn({ name: 'updated_at', type: 'datetime', precision: 3 }) updatedAt: Date;
   @OneToMany(() => JobSkill, (s) => s.job, { cascade: true }) skills: JobSkill[];
+  @OneToMany(() => JobQualification, (r) => r.job, { cascade: true }) qualifications: JobQualification[];
+}
+
+/** Structured education / certification / licence requirement (migration 0030, domain/qualifications.ts). */
+@Entity('job_qualifications')
+export class JobQualification {
+  @PrimaryGeneratedColumn() id: number;
+  @Column({ name: 'job_id', type: 'uuid' }) jobId: string;
+  @ManyToOne(() => JobPosting, (j) => j.qualifications, { onDelete: 'CASCADE' }) @JoinColumn({ name: 'job_id' }) job: JobPosting;
+  @Column() kind: 'DEGREE' | 'MAJOR' | 'CERTIFICATION' | 'LICENSE';
+  @Column() name: string;
+  @Column() requirement: 'REQUIRED' | 'PREFERRED';
 }
 
 @Entity('job_skills')

@@ -13,6 +13,8 @@ import { AssessmentService } from './assessments/assessment.service';
 import { CompetencyController } from './roadmap/competency.controller';
 import { CompetencyService } from './roadmap/competency.service';
 import { CvScopeService } from './cv-scope/cv-scope.service';
+import { CareerController } from './career/career.controller';
+import { CareerService } from './career/career.service';
 import {
   AssessmentQuestion, SkillAssessmentAnswer, SkillAssessmentAttempt, SkillCompetency, SkillRubric,
 } from './entities/assessment.entity';
@@ -29,8 +31,8 @@ import { LearningProgress, SkillLearningPlan } from './entities/learning.entity'
     CvsModule,
     SkillsModule,
   ],
-  controllers: [CompetencyController, AssessmentController, BankReviewController],
-  providers: [BankReviewService, CompetencyService, AssessmentService, CvScopeService, AiJobsService, AiResultsConsumer],
+  controllers: [CompetencyController, AssessmentController, BankReviewController, CareerController],
+  providers: [BankReviewService, CompetencyService, CareerService, AssessmentService, CvScopeService, AiJobsService, AiResultsConsumer],
   exports: [AssessmentService],
 })
 export class CompetencyModule {}

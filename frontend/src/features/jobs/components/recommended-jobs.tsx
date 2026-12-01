@@ -3,11 +3,17 @@
 import Link from 'next/link';
 import { Compass, Sparkles } from 'lucide-react';
 import { SkeletonItem } from '@/components/feedback/states';
+import { ScEligibilityBadge, ScMatchScore } from '@/components/sc/match-explanation';
+import { ScPreferenceFit } from '@/components/sc/preference-fit';
 import { scoreTone } from '@/utils/tone';
 import { useRecommendedJobs, type AdjacentJob } from '../api/jobs-api';
 
-/** "Việc phù hợp với bạn": the best open jobs for the student's current CV, ranked by OKF. Hidden for others. */
-export function RecommendedJobs({ enabled }: { enabled: boolean }) {
+/**
+ * "Việc phù hợp với bạn": the best open jobs for the student's current CV, ranked by OKF. Hidden for others.
+ * `show` (jobs page tabs, Candidate redesign 2026-11-28): 'top' = the ranked list only, 'adjacent' = "Cùng lĩnh vực"
+ * only; 'all' = both, as before.
+ */
+export function RecommendedJobs({ enabled, show = 'all' }: { enabled: boolean; show?: 'all' | 'top' | 'adjacent' }) {
   const query = useRecommendedJobs(enabled);
   if (!enabled) return null;
   if (query.isPending) return <SkeletonItem className="mt-6 h-24 w-full" />;
@@ -33,6 +39,13 @@ export function RecommendedJobs({ enabled }: { enabled: boolean }) {
       </p>
     );
   }
+  if (show === 'adjacent' && adjacent.length === 0) {
+    return (
+      <p className="mt-6 rounded-2xl border border-dashed border-sc-line bg-white p-4 text-[14px] text-sc-muted">
+        Chưa có việc cùng lĩnh vực cần học thêm: các việc cùng lĩnh vực với hồ sơ đều đã nằm trong tab Phù hợp với CV, hoặc chưa có tin đang mở.
+      </p>
+    );
+  }
   if (query.data.items.length === 0 && adjacent.length === 0) {
     return (
       <p className="mt-6 rounded-2xl border border-dashed border-sc-line bg-white p-4 text-[14px] text-sc-muted">
@@ -43,35 +56,41 @@ export function RecommendedJobs({ enabled }: { enabled: boolean }) {
 
   return (
     <>
-    {query.data.items.length > 0 && (
+    {show !== 'adjacent' && query.data.items.length > 0 && (
     <section className="mt-6 rounded-2xl border border-sc-line bg-white p-4 sm:p-5" aria-label="Việc phù hợp với bạn">
       <h2 className="flex items-center gap-2 text-[16px] font-bold text-sc-ink">
         <Sparkles className="h-4 w-4 text-sc-primary" aria-hidden="true" /> Việc phù hợp với bạn
       </h2>
-      <p className="mt-1 text-[12px] text-sc-muted">Xếp hạng theo OKF từ CV hiện tại của bạn. AI chỉ gợi ý, quyết định là của bạn.</p>
+      <p className="mt-1 text-[12px] text-sc-muted">
+        Xếp theo mức độ phù hợp giữa CV hiện tại và yêu cầu của từng tin. Nguyện vọng của bạn không làm thay đổi điểm này.
+      </p>
       {sectors.length > 0 && <SectorLine sectors={sectors} source={query.data.sectorSource ?? null} />}
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-        {query.data.items.slice(0, 6).map((r, i) => (
+        {query.data.items.slice(0, show === 'top' ? 10 : 6).map((r, i) => (
           <li key={r.job.id}>
             <Link href={`/jobs/${r.job.id}`} className="flex items-center justify-between gap-3 rounded-xl border border-sc-line p-3 transition-all hover:-translate-y-0.5 hover:border-sc-primary hover:shadow-[0_6px_18px_rgba(21,49,120,0.08)]">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sc-primary text-[12px] font-bold text-white">{i + 1}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[14px] font-semibold text-sc-ink">{r.job.title}</span>
                 <span className="block truncate text-[12px] text-sc-muted">
-                  {r.job.companyName}{r.missingSkills.length ? ` · thiếu ${r.missingSkills.slice(0, 2).join(', ')}` : ''}
+                  {r.job.companyName}{r.missingSkills.length ? ` · còn thiếu: ${r.missingSkills.slice(0, 2).join(', ')}` : ''}
                 </span>
+                <ScEligibilityBadge status={r.eligibilityStatus ?? null} className="mt-1 text-[11px]" />
+                <ScPreferenceFit fit={r.preferenceFit} compact className="mt-1" />
                 <span className="mt-1.5 block h-1 w-full overflow-hidden rounded-full bg-sc-line">
-                  <span className={`block h-full rounded-full ${scoreTone(r.score).bar}`} style={{ width: `${Math.max(4, Math.min(100, r.score))}%` }} />
+                  <span className={`block h-full rounded-full ${scoreTone(r.score).bar}`} style={{ width: `${Math.max(0, Math.min(100, r.score))}%` }} />
                 </span>
               </span>
-              <span className={`shrink-0 rounded-full px-2.5 py-1 text-[13px] font-bold ${scoreTone(r.score).pill}`}>{r.score}%</span>
+              <span className={`shrink-0 rounded-full px-2.5 py-1 ${scoreTone(r.score).pill}`}>
+                <ScMatchScore compact score={r.overallScore ?? r.score} sufficiency={r.dataSufficiency ?? null} />
+              </span>
             </Link>
           </li>
         ))}
       </ul>
     </section>
     )}
-    {adjacent.length > 0 && <AdjacentJobs items={adjacent} />}
+    {show !== 'top' && adjacent.length > 0 && <AdjacentJobs items={adjacent} />}
     </>
   );
 }

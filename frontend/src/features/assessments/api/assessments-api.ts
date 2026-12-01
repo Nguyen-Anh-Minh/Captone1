@@ -27,6 +27,8 @@ export function useAssessment(id: string) {
 
 /** HTTP 202 while the AI question bank of a skill is generated in the background (first attempt on that skill). */
 interface BankPreparing { status: 'PREPARING'; jobId: string }
+/** The bank exists but its industry requires a person to review AI content first (MASTER PROMPT ADDENDUM §13). */
+interface BankPendingReview { status: 'PENDING_REVIEW' }
 
 const BANK_POLL_MS = 5000;
 const BANK_MAX_POLLS = 72; // 6 minutes
@@ -43,10 +45,13 @@ export function useStartAssessment() {
   return useMutation({
     mutationFn: async (skillId: number) => {
       for (let poll = 0; poll <= BANK_MAX_POLLS; poll++) {
-        const out = await apiClient<AssessmentAttempt | BankPreparing>('/students/me/assessments', {
+        const out = await apiClient<AssessmentAttempt | BankPreparing | BankPendingReview>('/students/me/assessments', {
           method: 'POST', body: JSON.stringify({ skillId }),
         });
-        if (!('jobId' in out)) return out;
+        if ('status' in out && out.status === 'PENDING_REVIEW') {
+          throw new Error('Bộ câu hỏi của kỹ năng này đang chờ chuyên môn kiểm duyệt trước khi sử dụng. Vui lòng quay lại sau.');
+        }
+        if (!('jobId' in out)) return out as AssessmentAttempt;
         await sleep(BANK_POLL_MS);
       }
       throw new Error('AI vẫn đang soạn bộ câu hỏi cho kỹ năng này. Vui lòng quay lại sau ít phút.');

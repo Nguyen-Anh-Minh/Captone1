@@ -10,6 +10,8 @@ export interface StudentSkill {
   years: string | null;
   /** CV version the student confirmed as the source; null means not yet verified from a CV. */
   sourceCvVersionId: string | null;
+  /** Skill dictionary category (Language, Framework, Tool, Cloud, Domain, Soft skill); used to group skills. */
+  category?: string | null;
 }
 
 export interface StudentProfile {

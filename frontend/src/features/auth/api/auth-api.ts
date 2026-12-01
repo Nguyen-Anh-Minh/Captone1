@@ -25,6 +25,21 @@ export function useRegister() {
   });
 }
 
+/** ST-23: always 204 on Core (no account enumeration). */
+export function useForgotPassword() {
+  return useMutation({
+    mutationFn: (email: string) => apiClient<void>('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
+  });
+}
+
+/** ST-23: one-time token from the e-mailed link; every session of the account is signed out on success. */
+export function useResetPassword() {
+  return useMutation({
+    mutationFn: (input: { token: string; password: string }) =>
+      apiClient<void>('/auth/reset-password', { method: 'POST', body: JSON.stringify(input) }),
+  });
+}
+
 export function useCurrentUser() {
   return useQuery({
     queryKey: authKeys.me,

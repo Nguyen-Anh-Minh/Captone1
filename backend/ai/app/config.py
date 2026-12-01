@@ -25,7 +25,9 @@ class Settings:
     # Tried in order when the main model is overloaded (503) or out of quota (429); each model has its own quota.
     llm_fallback_models: str = os.getenv("LLM_FALLBACK_MODELS", "gemini-3.5-flash-lite,gemini-3.6-flash,gemini-2.5-flash")
     # false: no CV content (even masked) is sent to the LLM; CV highlights stay rule-based (CV_PIPELINE_PLAN S3).
-    llm_allow_cv_content: bool = os.getenv("LLM_ALLOW_CV_CONTENT", "true").strip().lower() != "false"
+    # Off unless set to "true" (BUSINESS_RULES: only with a PAID Gemini project; unpaid Gemini input may be read by
+    # human reviewers). Rule-based CV highlights and the student's own review (cv_confirmed_data) work without it.
+    llm_allow_cv_content: bool = os.getenv("LLM_ALLOW_CV_CONTENT", "false").strip().lower() == "true"
     # Second PII layer before every LLM call: a local Ollama model finds person names and addresses the regex
     # layer misses. When it fails the call is stopped (never sent unmasked). false = regex layer only.
     pii_ollama_enabled: bool = os.getenv("PII_OLLAMA_ENABLED", "true").strip().lower() != "false"

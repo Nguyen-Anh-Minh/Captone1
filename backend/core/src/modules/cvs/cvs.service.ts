@@ -43,6 +43,22 @@ export interface CvHighlights {
   languages: string[];
 }
 
+/** The part of the highlights a student can correct and confirm (cv_confirmed_data.data). */
+export type ReviewedCvData = Pick<CvHighlights, 'education' | 'experience' | 'certifications'>;
+
+export function emptyHighlights(): CvHighlights {
+  return {
+    source: 'RULES', summary: null, gpa: null, education: [], experience: [], projects: [], achievements: [],
+    certifications: [], activities: [], languages: [],
+  };
+}
+
+/** mysql2 returns JSON columns parsed; a string can still arrive through some drivers/mocks. */
+export function parseReviewed(raw: unknown): ReviewedCvData {
+  const v = (typeof raw === 'string' ? JSON.parse(raw) : raw) as Partial<ReviewedCvData> | null;
+  return { education: v?.education ?? [], experience: v?.experience ?? [], certifications: v?.certifications ?? [] };
+}
+
 /** READY: AI result; PENDING: being built in the background; FAILED / SKIPPED: rule-based view only. */
 export type HighlightsStatus = 'READY' | 'PENDING' | 'FAILED' | 'SKIPPED';
 
@@ -172,7 +188,23 @@ export class CvsService {
     const storageKey = `cv/${studentId}/${randomUUID()}`; // never derived from the user's file name
     await this.storage.put(storageKey, file.buffer, mimeType);
 
+    try {
+      return await this.saveVersion(cvId, storageKey, mimeType, file);
+    } catch (err) {
+      // The file went to storage before the transaction; no version references it now, so remove it (best-effort).
+      try { await this.storage.delete(storageKey); } catch (e) {
+        this.logger.warn(`orphan CV file not removed: ${(e as Error).message}`);
+      }
+      throw err;
+    }
+  }
+
+  private saveVersion(cvId: string, storageKey: string, mimeType: string, file: Express.Multer.File) {
     return this.ds.transaction(async (em) => {
+      // Serialise uploads to the same CV: lock its row first, so MAX(version_no) below is read only after any other
+      // upload to this CV has committed (InnoDB takes the read snapshot at the first non-locking read, i.e. after the
+      // lock). Without it, parallel uploads read the same MAX and all but one fail with ER_DUP_ENTRY (R-M0-02).
+      await em.query('SELECT id FROM cvs WHERE id = ? FOR UPDATE', [cvId]);
       const { max } = await em.getRepository(CvVersion).createQueryBuilder('v')
         .select('COALESCE(MAX(v.version_no), 0)', 'max').where('v.cv_id = :cvId', { cvId }).getRawOne();
       const version = await em.getRepository(CvVersion).save(em.getRepository(CvVersion).create({
@@ -247,6 +279,8 @@ export class CvsService {
     await this.storage.delete(version.storageKey);
     await this.ds.transaction(async (em) => {
       await em.getRepository(CvVersion).update(version.id, { purgedAt: new Date() });
+      // The student's corrected copy is CV content too: it goes with the file (retention, S6).
+      await em.query('DELETE FROM cv_confirmed_data WHERE cv_version_id = ?', [version.id]);
       await enqueueEvent(em, 'cv.purged', { cvVersionId: version.id });
     });
   }
@@ -275,12 +309,12 @@ export class CvsService {
   }
 
   /**
-   * Highlights of the CV currently synced into the profile; none once that CV is deleted. A new CV is a new
-   * version, so its highlights replace the old ones. Built in the background (P1): this only reads them, and
+   * What the AI read from the student's current CV version (the one synced into the profile), without the student's
+   * corrections; none once that CV is deleted. Built in the background (P1): this only reads them, and
    * `status: PENDING` means the AI version is still coming (the rule-based one is returned meanwhile).
    * The owner's name is sent only to mask it.
    */
-  async currentHighlights(studentId: string): Promise<{
+  async highlightsFromAi(studentId: string): Promise<{
     cvVersionId: string | null; status: HighlightsStatus | null; highlights: CvHighlights | null; otherSkills: string[];
   }> {
     const profile = await this.profiles.get(studentId);
@@ -292,6 +326,32 @@ export class CvsService {
     );
     // Skills the CV lists that the dictionary does not know (ADR-0008): shown as written, not used for matching.
     return { cvVersionId: versionId, status: res.highlightsStatus ?? null, highlights: res.highlights, otherSkills: res.otherSkills ?? [] };
+  }
+
+  /**
+   * Profile section "Thông tin từ CV". Education, experience and certifications the student confirmed
+   * (docs/CV_REVIEW_CONFIRM_PLAN.md) replace what the AI read; `confirmedAt` says which one is shown.
+   */
+  async currentHighlights(studentId: string): Promise<{
+    cvVersionId: string | null; status: HighlightsStatus | null; highlights: CvHighlights | null; otherSkills: string[];
+    confirmedAt: Date | null;
+  }> {
+    const ai = await this.highlightsFromAi(studentId);
+    if (!ai.cvVersionId) return { ...ai, confirmedAt: null };
+    const confirmed = await this.confirmedReview(studentId, ai.cvVersionId);
+    if (!confirmed) return { ...ai, confirmedAt: null };
+    const base = ai.highlights ?? emptyHighlights();
+    return { ...ai, highlights: { ...base, ...confirmed.data }, confirmedAt: confirmed.confirmedAt };
+  }
+
+  /** The student's confirmed copy for one CV version, or null (drafts are not shown outside the review page). */
+  async confirmedReview(studentId: string, versionId: string): Promise<{ data: ReviewedCvData; confirmedAt: Date } | null> {
+    const rows: { data: unknown; confirmed_at: Date | null }[] = await this.ds.query(
+      'SELECT data, confirmed_at FROM cv_confirmed_data WHERE cv_version_id = ? AND student_id = ? AND confirmed_at IS NOT NULL',
+      [versionId, studentId],
+    );
+    if (!rows.length) return null;
+    return { data: parseReviewed(rows[0].data), confirmedAt: rows[0].confirmed_at as Date };
   }
 
   async applyExtractedSkills(

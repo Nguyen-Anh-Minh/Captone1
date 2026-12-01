@@ -3,11 +3,18 @@ import {
   ArrayMaxSize, IsArray, IsBoolean, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min, ValidateNested,
 } from 'class-validator';
 import { JOB_TYPES, type JobType } from '../domain/job-rules';
+import { QUALIFICATION_KINDS, type QualificationKind } from '../domain/qualifications';
 
 export class JobSkillDto {
   @IsInt() skillId: number;
   @IsIn(['REQUIRED', 'PREFERRED']) requirement: 'REQUIRED' | 'PREFERRED';
   @IsOptional() @IsInt() @Min(1) @Max(5) minProficiency?: number;
+}
+
+export class JobQualificationDto {
+  @IsIn(QUALIFICATION_KINDS) kind: QualificationKind;
+  @IsString() @IsNotEmpty() @MaxLength(200) name: string;
+  @IsIn(['REQUIRED', 'PREFERRED']) requirement: 'REQUIRED' | 'PREFERRED';
 }
 
 export class JobDto {
@@ -23,4 +30,7 @@ export class JobDto {
   @IsOptional() @IsString() benefits?: string;
   @IsOptional() @IsInt() @Min(0) experienceMonths?: number;
   @IsArray() @ArrayMaxSize(30) @ValidateNested({ each: true }) @Type(() => JobSkillDto) skills: JobSkillDto[];
+  /** Degree / major / certification / licence requirements (optional, migration 0030). */
+  @IsOptional() @IsArray() @ArrayMaxSize(15) @ValidateNested({ each: true }) @Type(() => JobQualificationDto)
+  qualifications?: JobQualificationDto[];
 }

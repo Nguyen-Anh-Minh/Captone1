@@ -13,6 +13,7 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
       { href: '/jobs', label: 'Việc làm' },
       { href: '/student/cv', label: 'Tải CV' },
       { href: '/student/profile', label: 'Hồ sơ' },
+      { href: '/career', label: 'Bản đồ nghề nghiệp' },
       { href: '/roadmap', label: 'Lộ trình học' },
       { href: '/assessments', label: 'Đánh giá kỹ năng' },
       { href: '/applications', label: 'Đơn ứng tuyển' },
@@ -22,9 +23,10 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
   BUSINESS: {
     title: 'Nhà tuyển dụng',
     items: [
-      { href: '/employer', label: 'Tin tuyển dụng' },
+      { href: '/employer', label: 'Dashboard' },
+      { href: '/employer/jobs', label: 'Tin tuyển dụng' },
       { href: '/employer/applicants', label: 'Ứng viên' },
-      { href: '/employer/talent', label: 'Tìm ứng viên' },
+      { href: '/employer/ranking', label: 'AI xếp hạng' },
       { href: '/employer/company', label: 'Công ty' },
     ],
   },
@@ -35,6 +37,7 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
       { href: '/admin/companies', label: 'Duyệt công ty' },
       { href: '/admin/moderation', label: 'Kiểm duyệt tin' },
       { href: '/admin/assessment-banks', label: 'Duyệt bộ câu' },
+      { href: '/admin/knowledge', label: 'Tri thức nghề nghiệp' },
     ],
   },
 };

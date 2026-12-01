@@ -49,7 +49,15 @@ def test_recommend_passes_the_sectors_to_the_job_query(monkeypatch):
         seen["sectors"] = sectors
         return []
 
+    async def cv_context(cv):
+        return {"status": "READY", "features": {}, "levels": "x", "parser": "2"}
+
     monkeypatch.setattr(employer.job_repository, "open_job_ids", open_job_ids)
+    async def no_log(*a, **k):
+        return None
+
+    monkeypatch.setattr(employer.matching, "cv_context", cv_context)
+    monkeypatch.setattr(employer, "log_ai", no_log)
     req = employer.RecommendRequest(cvVersionId="v1", sectors=["Y tế - Dược"])
     out = asyncio.run(employer.recommend(req))
     assert seen["sectors"] == ["Y tế - Dược"] and out["results"] == []

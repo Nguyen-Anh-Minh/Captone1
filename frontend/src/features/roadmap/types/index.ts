@@ -26,6 +26,32 @@ export interface RoadmapItem {
   estimatedHours: number | null;
   weekFrom: number | null;
   weekTo: number | null;
+  /** Career taxonomy context and real demand (MASTER PROMPT ADDENDUM §12); null before migration 0031. */
+  knowledge: SkillKnowledge | null;
+}
+
+export interface SkillKnowledge {
+  industry: string | null;
+  group: string;
+  domain: string | null;
+  related: string[];
+  prerequisites: string[];
+  jobCount: number;
+  companyCount: number;
+  requiredCount: number;
+  preferredCount: number;
+}
+
+/** GET /students/me/roadmap/skills/:id/jobs — open jobs that really ask for the skill. */
+export interface SkillJob {
+  id: string;
+  title: string;
+  location: string | null;
+  jobType: string;
+  expiresAt: string | null;
+  requirement: 'REQUIRED' | 'PREFERRED';
+  companyName: string;
+  companyLogoUrl: string | null;
 }
 
 export interface Roadmap {

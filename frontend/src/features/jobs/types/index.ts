@@ -1,4 +1,6 @@
 /** Shapes of GET /jobs, GET /jobs/:id, GET /home/summary (Core jobs) and the student calls made from job pages. */
+import type { PreferenceFit } from '@/components/sc/preference-fit';
+import type { MatchCriterion, MatchExplanation } from '@/types/match';
 export type JobType = 'INTERNSHIP' | 'FRESHER' | 'PART_TIME' | 'JUNIOR' | 'MIDDLE' | 'SENIOR';
 
 export interface JobSummary {
@@ -86,18 +88,23 @@ export interface ApplyCvOption {
 /** GET /match?cvVersionId&jobId (Core match → AI service). */
 export type MatchResult =
   | { status: 'PROCESSING' | 'NO_RESULT' | 'FAILED'; message?: string }
-  | {
+  | ({
       status: 'SUCCESS';
       displayScore: number;
       matchedSkills: string[];
       missingSkills: string[];
-      /** OKF explanation: one entry per job skill (+ experience, field, penalty). */
+      /** OKF explanation: one entry per job skill (+ experience, field...). */
       factors?: MatchFactor[];
       /** 0–1: how much of the evidence comes from assessed (verified) levels. */
       confidence?: number | null;
       okfVersion?: string | null;
       label?: string;
-    };
+      /** okf-2: criteria with weight, range and contribution (absent on an older AI Service). */
+      criteria?: MatchCriterion[];
+      limitations?: string[];
+      /** What the student wants vs the job (Core), shown apart from the score. */
+      preferenceFit?: PreferenceFit | null;
+    } & Partial<MatchExplanation>);
 
 export interface MatchFactor {
   type: 'skill' | 'skill_missing' | 'experience' | 'field' | 'penalty' | string;

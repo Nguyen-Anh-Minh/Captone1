@@ -1,4 +1,4 @@
-import type { EmployerJob, JobInput, JobType, SkillRequirement } from '../types';
+import type { EmployerJob, JobInput, JobQualification, JobType, SkillRequirement } from '../types';
 
 /** Form state: numbers are kept as strings while typing. */
 export interface JobFormValues {
@@ -14,6 +14,7 @@ export interface JobFormValues {
   requirements: string;
   benefits: string;
   skills: { skillId: number; name: string; requirement: SkillRequirement; minProficiency?: number | null }[];
+  qualifications: JobQualification[];
 }
 
 export type JobFormErrors = Partial<Record<keyof JobFormValues, string>>;
@@ -31,6 +32,7 @@ export const EMPTY_JOB_FORM: JobFormValues = {
   requirements: '',
   benefits: '',
   skills: [],
+  qualifications: [],
 };
 
 export function toFormValues(job: EmployerJob): JobFormValues {
@@ -47,6 +49,7 @@ export function toFormValues(job: EmployerJob): JobFormValues {
     requirements: job.requirements,
     benefits: job.benefits ?? '',
     skills: job.skills.map((s) => ({ skillId: s.skillId, name: s.skill.canonicalName, requirement: s.requirement, minProficiency: s.minProficiency })),
+    qualifications: (job.qualifications ?? []).map((q) => ({ kind: q.kind, name: q.name, requirement: q.requirement })),
   };
 }
 
@@ -70,7 +73,38 @@ export function validateJob(v: JobFormValues): JobFormErrors {
     if (min != null && max != null && min > max) errors.salaryMax = 'Mức "Đến" phải lớn hơn hoặc bằng mức "Từ".';
   }
   if (!isNonNegativeInt(v.experienceMonths)) errors.experienceMonths = 'Nhập số tháng (số nguyên).';
+  const quals = v.qualifications.filter((q) => q.name.trim());
+  if (quals.length > MAX_QUALIFICATIONS) errors.qualifications = `Tối đa ${MAX_QUALIFICATIONS} yêu cầu.`;
+  else if (quals.filter((q) => q.kind === 'DEGREE').length > 1) errors.qualifications = 'Chỉ khai báo một bằng cấp tối thiểu.';
+  else if (quals.some((q) => q.kind !== 'DEGREE' && (q.name.trim().length < 2 || q.name.trim().length > 200))) {
+    errors.qualifications = 'Tên chuyên ngành, chứng chỉ, giấy phép phải từ 2 đến 200 ký tự.';
+  }
   return errors;
+}
+
+const MAX_QUALIFICATIONS = 15;
+
+/** The 7 steps of the job wizard (MASTER PROMPT HR §7.4) and the form fields each step owns. */
+export const WIZARD_STEPS = [
+  'Thông tin công việc', 'Mô tả và trách nhiệm', 'Yêu cầu chuyên môn', 'Kỹ năng bắt buộc và ưu tiên',
+  'Bằng cấp, chứng chỉ, giấy phép', 'Lương và phúc lợi', 'Xem trước và gửi duyệt',
+] as const;
+
+const STEP_FIELDS: (keyof JobFormValues)[][] = [
+  ['title', 'jobType', 'field', 'location', 'isRemote'], ['description'], ['requirements', 'experienceMonths'], ['skills'],
+  ['qualifications'], ['salaryMin', 'salaryMax', 'benefits'], [],
+];
+
+/** Errors of one step only, so "Tiếp tục" blocks on what the HR can see. */
+export function errorsForStep(step: number, errors: JobFormErrors): JobFormErrors {
+  const out: JobFormErrors = {};
+  for (const f of STEP_FIELDS[step] ?? []) if (errors[f]) out[f] = errors[f];
+  return out;
+}
+
+/** First step (0-based) holding an error, or -1. */
+export function firstStepWithError(errors: JobFormErrors): number {
+  return STEP_FIELDS.findIndex((fields) => fields.some((f) => errors[f]));
 }
 
 export function toJobInput(v: JobFormValues): JobInput {
@@ -87,5 +121,6 @@ export function toJobInput(v: JobFormValues): JobInput {
     requirements: v.requirements.trim(),
     benefits: v.benefits.trim() || undefined,
     skills: v.skills.map((s) => ({ skillId: s.skillId, requirement: s.requirement, ...(s.minProficiency ? { minProficiency: s.minProficiency } : {}) })),
+    qualifications: v.qualifications.map((q) => ({ kind: q.kind, name: q.name.trim(), requirement: q.requirement })).filter((q) => q.name),
   };
 }

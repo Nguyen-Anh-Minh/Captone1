@@ -8,6 +8,7 @@ import { ProfileModule } from '../profile/profile.module';
 import { UsersModule } from '../users/users.module';
 import { ApplicationsController } from './applications.controller';
 import { ApplicationsService } from './applications.service';
+import { EmployerDashboardService } from './employer-dashboard.service';
 import { ApplicationStatusHistory } from './entities/application-status-history.entity';
 import { Application } from './entities/application.entity';
 
@@ -17,7 +18,7 @@ import { Application } from './entities/application.entity';
     JobsModule, CvsModule, MatchModule, NotificationsModule, UsersModule, ProfileModule,
   ],
   controllers: [ApplicationsController],
-  providers: [ApplicationsService],
+  providers: [ApplicationsService, EmployerDashboardService],
   exports: [ApplicationsService],
 })
 export class ApplicationsModule {}

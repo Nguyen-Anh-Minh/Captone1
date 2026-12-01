@@ -1,11 +1,12 @@
-import { Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { Injectable, NotFoundException, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { QueryFailedError, Repository } from 'typeorm';
+import { DataSource, QueryFailedError, Repository } from 'typeorm';
 import { JobsService } from '../../jobs/jobs.service';
 import { SkillsService } from '../../skills/skills.service';
 import { AiJobsService } from '../ai-processing/ai-jobs.service';
 import { AssessmentService } from '../assessments/assessment.service';
 import { CvScopeService } from '../cv-scope/cv-scope.service';
+import { JobDemandRow, SkillKnowledge, skillKnowledge, SkillKnowledgeRow, SkillLinkRow } from '../domain/roadmap-knowledge';
 import { LearningStatus, planRoadmap, RoadmapItem } from '../domain/roadmap-plan';
 import { guidanceFor } from '../domain/skill-gap';
 import { resolveSkillLevel } from '../domain/skill-level';
@@ -29,6 +30,7 @@ export class CompetencyService {
     private readonly aiJobs: AiJobsService,
     @InjectRepository(LearningProgress) private readonly progress: Repository<LearningProgress>,
     @InjectRepository(SkillLearningPlan) private readonly plans: Repository<SkillLearningPlan>,
+    @Optional() private readonly ds?: DataSource,
   ) {}
 
   async roadmap(studentId: string, jobId?: string) {
@@ -51,6 +53,7 @@ export class CompetencyService {
         assessable: canAssess(skillId),
       };
     });
+    const knowledge = await this.knowledgeOf(items.map((i) => i.skillId), requirements);
     const count = (pick: (i: RoadmapItem) => boolean) => items.filter(pick).length;
     const learning = items.filter((i) => i.weekTo !== null);
     return {
@@ -71,8 +74,55 @@ export class CompetencyService {
         ready: count((i) => i.state !== 'ACHIEVED' && i.progress === 'READY'),
       },
       totalWeeks: learning.length ? Math.max(...learning.map((i) => i.weekTo ?? 0)) : 0,
-      items: items.map((i) => ({ ...i, reason: guidanceFor(i) })),
+      items: items.map((i) => ({ ...i, reason: guidanceFor(i), knowledge: knowledge.get(i.skillId) ?? null })),
     };
+  }
+
+  /**
+   * Industry, specialization, related and foundation skills, and how many real open jobs / companies ask for each
+   * skill (MASTER PROMPT ADDENDUM §12). From the career taxonomy (migration 0031); empty before it exists.
+   */
+  private async knowledgeOf(skillIds: number[], requirements: { jobId: string; skillId: number; requirement: 'REQUIRED' | 'PREFERRED' }[]): Promise<Map<number, SkillKnowledge>> {
+    if (!this.ds || !skillIds.length) return new Map();
+    const ids = [...new Set(skillIds)];
+    const marks = ids.map(() => '?').join(',');
+    const jobIds = [...new Set(requirements.map((r) => r.jobId))];
+    try {
+      const [nodes, links, companies] = await Promise.all([
+        this.ds.query(`SELECT s.id AS skillId, s.sector AS industry, n.name AS nodeName, n.kind AS nodeKind, p.name AS parentName
+          FROM skills s
+          LEFT JOIN skill_career_nodes sc ON sc.skill_id = s.id
+          LEFT JOIN career_nodes n ON n.id = sc.node_id AND n.is_active = 1
+            AND n.industry_id = (SELECT i.id FROM industries i WHERE i.name = s.sector)
+          LEFT JOIN career_nodes p ON p.id = n.parent_id
+          WHERE s.id IN (${marks})`, ids) as Promise<SkillKnowledgeRow[]>,
+        this.ds.query(`SELECT r.skill_id AS skillId, b.canonical_name AS otherName, r.relation, 'OUT' AS direction
+            FROM skill_relations r JOIN skills b ON b.id = r.related_skill_id WHERE r.skill_id IN (${marks})
+          UNION ALL
+          SELECT r.related_skill_id, a.canonical_name, r.relation, 'IN'
+            FROM skill_relations r JOIN skills a ON a.id = r.skill_id WHERE r.related_skill_id IN (${marks})`, [...ids, ...ids]) as Promise<SkillLinkRow[]>,
+        jobIds.length
+          ? this.ds.query(`SELECT id AS jobId, company_id AS companyId FROM job_postings WHERE id IN (${jobIds.map(() => '?').join(',')})`, jobIds) as Promise<{ jobId: string; companyId: string }[]>
+          : Promise.resolve([]),
+      ]);
+      const companyOf = new Map(companies.map((c) => [c.jobId, c.companyId]));
+      const demand: JobDemandRow[] = requirements.map((r) => ({ skillId: r.skillId, jobId: r.jobId, companyId: companyOf.get(r.jobId) ?? r.jobId, requirement: r.requirement }));
+      return skillKnowledge(ids, nodes.map((n) => ({ ...n, skillId: Number(n.skillId) })), links.map((l) => ({ ...l, skillId: Number(l.skillId) })), demand);
+    } catch {
+      return new Map();
+    }
+  }
+
+  /** Open jobs that really ask for one skill (§12: "Danh sách công việc cụ thể đang yêu cầu kỹ năng"). */
+  async skillJobs(skillId: number) {
+    if (!(await this.skills.isActive(skillId))) throw new NotFoundException('Unknown skill');
+    if (!this.ds) return [];
+    const rows = await this.ds.query(`SELECT j.id, j.title, j.location, j.job_type AS jobType, j.expires_at AS expiresAt,
+        js.requirement, c.name AS companyName, c.logo_url AS companyLogoUrl
+      FROM job_skills js JOIN job_postings j ON j.id = js.job_id JOIN companies c ON c.id = j.company_id
+      WHERE js.skill_id = ? AND j.status = 'PUBLISHED' AND (j.expires_at IS NULL OR j.expires_at > UTC_TIMESTAMP(3))
+      ORDER BY js.requirement = 'REQUIRED' DESC, j.published_at DESC LIMIT 50`, [skillId]);
+    return rows;
   }
 
   /** The student's own progress; it never changes a level. */

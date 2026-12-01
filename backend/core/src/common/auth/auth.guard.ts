@@ -1,15 +1,23 @@
 import { CanActivate, ExecutionContext, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
+import { AccountStateService } from '../../modules/auth/account-state.service';
 import { RoleCode } from '../../modules/users/entities/user.entity';
 import { AuthUser, IS_PUBLIC, ROLES } from './decorators';
 
-/** Global guard: verifies the access JWT, then checks @Roles. Rejects before business logic. */
+/**
+ * Global guard: verifies the access JWT, checks that the account is still active with the same role (lock, soft delete
+ * and role change take effect on the next request), then checks @Roles. Rejects before business logic.
+ */
 @Injectable()
 export class AuthGuard implements CanActivate {
-  constructor(private readonly jwt: JwtService, private readonly reflector: Reflector) {}
+  constructor(
+    private readonly jwt: JwtService,
+    private readonly reflector: Reflector,
+    private readonly accounts: AccountStateService,
+  ) {}
 
-  canActivate(ctx: ExecutionContext): boolean {
+  async canActivate(ctx: ExecutionContext): Promise<boolean> {
     const targets = [ctx.getHandler(), ctx.getClass()];
     if (this.reflector.getAllAndOverride<boolean>(IS_PUBLIC, targets)) return true;
 
@@ -23,6 +31,9 @@ export class AuthGuard implements CanActivate {
       req.user = { id: payload.sub, role: payload.role } as AuthUser;
     } catch {
       throw new UnauthorizedException('Invalid or expired token');
+    }
+    if (!(await this.accounts.allows(req.user.id, req.user.role))) {
+      throw new UnauthorizedException('Phiên đăng nhập không còn hiệu lực. Vui lòng đăng nhập lại.');
     }
 
     const roles = this.reflector.getAllAndOverride<RoleCode[]>(ROLES, targets);

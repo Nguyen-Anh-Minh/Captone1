@@ -1,16 +1,16 @@
-import { ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
+import { type AiMatchSummary, matchExplanation } from '../../infrastructure/ai-client/match-summary';
 import { CvsService } from '../cvs/cvs.service';
 import { JobsService } from '../jobs/jobs.service';
 import { ProfileService } from '../profile/profile.service';
+import { SkillsService } from '../skills/skills.service';
+import { preferenceFit } from './domain/preference-fit';
 import { MatchResult } from './entities/match-result.entity';
 
-interface AiRecommendation {
-  jobId: string; displayScore: number | null; okfScore: number | null; confidence: number | null;
-  matchedSkills: string[]; missingSkills: string[]; okfVersion: string;
-}
+interface AiRecommendation extends AiMatchSummary { jobId: string }
 
 /** Same-domain job outside the top list (AI app/services/adjacent.py): its OKF score is unchanged. */
 interface AiAdjacent extends AiRecommendation { sharedDomains: string[]; missingRequired: string[] }
@@ -23,6 +23,7 @@ export class MatchService {
     @InjectRepository(MatchResult) private readonly results: Repository<MatchResult>,
     private readonly jobs: JobsService,
     private readonly profiles: ProfileService,
+    private readonly skills: SkillsService,
   ) {}
 
   /**
@@ -42,9 +43,14 @@ export class MatchService {
       '/internal/ai/recommend', { cvVersionId, limit: 10, sectors }, 30_000);
     const near = res.adjacent ?? [];
     const jobs = await this.jobs.findPublicSummaries([...res.results, ...near].map((r) => r.jobId));
+    const wanted = { location: profile.location ?? null, field: profile.field ?? null };
     const toItem = (r: AiRecommendation) => ({
-      job: jobs.get(r.jobId), score: r.displayScore ?? Math.round((r.okfScore ?? 0) * 100), confidence: r.confidence,
+      job: jobs.get(r.jobId),
+      // Shown next to the score, never mixed into it (OKF is professional fit only).
+      preferenceFit: preferenceFit(wanted, jobs.get(r.jobId)!),
+      score: r.displayScore ?? Math.round((r.okfScore ?? 0) * 100), confidence: r.confidence,
       matchedSkills: r.matchedSkills, missingSkills: r.missingSkills, okfVersion: r.okfVersion,
+      ...matchExplanation(r),
     });
     const items = res.results.filter((r) => jobs.has(r.jobId)).map(toItem);
     const adjacent = near.filter((r) => jobs.has(r.jobId))
@@ -63,8 +69,36 @@ export class MatchService {
     const { parseStatus } = found.version;
     if (parseStatus === 'UPLOADED' || parseStatus === 'PARSING') return { status: 'PROCESSING' };
     if (parseStatus === 'FAILED') throw new ConflictException('CV parsing failed; upload the CV again');
-    const result = await this.ai.post<Record<string, unknown>>('/internal/ai/match', { cvVersionId, jobId, userId: studentId });
-    return { ...result, label: 'AI recommendation - decision support only' };
+    const [result, profile, jobs] = await Promise.all([
+      this.ai.post<Record<string, unknown>>('/internal/ai/match', { cvVersionId, jobId, userId: studentId }),
+      this.profiles.get(studentId),
+      this.jobs.findPublicSummaries([jobId]),
+    ]);
+    const job = jobs.get(jobId);
+    const fit = job ? preferenceFit({ location: profile.location ?? null, field: profile.field ?? null }, job) : null;
+    return { ...result, preferenceFit: fit, label: 'AI recommendation - decision support only' };
+  }
+
+  /**
+   * Career What-If Simulator (MASTER PROMPT §15): the student's CURRENT analysed CV + up to 10 skills they plan to
+   * learn, scored by the same OKF engine against one job. The AI Service works on a copy and stores nothing; this
+   * method writes nothing either. HR never sees it (no row, no event). Skills are dictionary ids, so a simulation
+   * cannot invent a certificate or a verified level.
+   */
+  async simulate(studentId: string, jobId: string, skillIds: number[]) {
+    const unique = [...new Set(skillIds)];
+    if (!unique.length || unique.length > 10) throw new BadRequestException('Chọn từ 1 đến 10 kỹ năng để mô phỏng.');
+    const profile = await this.profiles.get(studentId);
+    const cvVersionId = profile.cvSourceVersionId ?? await this.cvs.latestParsedVersionId(studentId);
+    if (!cvVersionId) return { status: 'NO_CV', hypothetical: true };
+    const skills = await this.skills.findActiveMany(unique);
+    if (skills.length !== unique.length) throw new BadRequestException('Có kỹ năng không tồn tại trong danh mục.');
+    const job = (await this.jobs.findPublicSummaries([jobId])).get(jobId);
+    if (!job || job.status !== 'PUBLISHED') throw new NotFoundException('Không tìm thấy tin tuyển dụng đang mở');
+    const res = await this.ai.post<Record<string, unknown>>('/internal/ai/simulate', {
+      cvVersionId, jobId, addSkills: skills.map((s) => ({ name: s.canonicalName, sector: s.sector })),
+    }, 20_000);
+    return { ...res, job, cvVersionId, label: 'Kết quả giả định - không phải điểm phù hợp chính thức' };
   }
 
   /** Latest successful OKF display score, or null when not computed yet (HR-06 sorting snapshot). */

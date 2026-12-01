@@ -59,7 +59,7 @@ function PendingJobCard({ job, onReject }: { job: PendingJob; onReject: () => vo
 
   function approve() {
     moderate.mutate(
-      { id: job.id, action: 'APPROVE' },
+      { id: job.id, action: 'APPROVE', contentHash: job.contentHash },
       { onSuccess: () => toast(`Đã duyệt và công bố tin "${job.title}".`, 'success'), onError: (e) => toast(e.message, 'danger') },
     );
   }
@@ -157,7 +157,7 @@ function RejectDialog({ job, onClose }: { job: PendingJob | null; onClose: () =>
     if (!job) return;
     if (!reason.trim()) return setError('Vui lòng nhập lý do để doanh nghiệp chỉnh sửa.');
     moderate.mutate(
-      { id: job.id, action: 'REJECT', reason: reason.trim() },
+      { id: job.id, action: 'REJECT', reason: reason.trim(), contentHash: job.contentHash },
       {
         onSuccess: () => {
           toast(`Đã từ chối tin "${job.title}".`, 'success');

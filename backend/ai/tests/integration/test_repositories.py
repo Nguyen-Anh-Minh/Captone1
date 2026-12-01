@@ -87,6 +87,7 @@ def test_claim_for_parsing_is_idempotent():
 
 def test_save_parsed_then_read_state_and_match_skills():
     from app.repositories import cv_repository
+    from app.repositories.database import fetchrow
 
     async def test(ids):
         parsed = {"sections": {"skills": "Python"}, "experience_months": 6}
@@ -94,7 +95,11 @@ def test_save_parsed_then_read_state_and_match_skills():
         await cv_repository.save_parsed(ids["version"], parsed, {ids["python"]: "Python"}, 70)
         await cv_repository.save_parsed(ids["version"], parsed, {ids["python"]: "Python"}, 70)  # re-run replaces skills
         assert await cv_repository.parse_state(ids["version"]) == ("PARSED", parsed)
-        assert await cv_repository.match_skills(ids["version"]) == [{"name": "Python", "proficiency": None, "level_source": "CV"}]
+        # okf-2 contract: also the skill's sector (domain criterion) and the CV line it was found in, which
+        # MatchingService only uses to tell an alias match and then drops (app/services/match_features.py).
+        python = await fetchrow("SELECT sector FROM skills WHERE canonical_name = 'Python'")
+        assert await cv_repository.match_skills(ids["version"]) == [
+            {"name": "Python", "proficiency": None, "level_source": "CV", "sector": python["sector"], "evidence": "Python"}]
         assert await cv_repository.parse_state(str(uuid.uuid4())) is None
 
     run(test)
@@ -102,14 +107,20 @@ def test_save_parsed_then_read_state_and_match_skills():
 
 def test_job_reads_only_published():
     from app.repositories import job_repository
-    from app.repositories.database import execute
+    from app.repositories.database import execute, fetchrow
 
     async def test(ids):
         job = await job_repository.published(ids["job"])
         assert job["content_hash"] == "h" * 64
         # v_ai_job_requirements (0018) also returns min_level (job_skills.min_proficiency, read by OKF); the
-        # fixture sets none, so it is NULL.
-        assert await job_repository.skills(ids["job"]) == [{"name": "Python", "requirement": "REQUIRED", "min_level": None}]
+        # fixture sets none, so it is NULL. okf-2 also returns the skill's sector (v_ai_skills, domain criterion).
+        python = await fetchrow("SELECT sector FROM skills WHERE canonical_name = 'Python'")
+        assert await job_repository.skills(ids["job"]) == [
+            {"name": "Python", "requirement": "REQUIRED", "min_level": None, "sector": python["sector"]}]
+        assert await job_repository.qualifications(ids["job"]) == []          # 0030 view exists, none declared
+        await execute("INSERT INTO job_qualifications (job_id, kind, name, requirement) VALUES (%s,'LICENSE','CCHN','REQUIRED')",
+                      ids["job"])
+        assert await job_repository.qualifications(ids["job"]) == [{"kind": "LICENSE", "name": "CCHN", "requirement": "REQUIRED"}]
         await execute("UPDATE job_postings SET status = 'CLOSED' WHERE id = %s", ids["job"])
         assert await job_repository.published(ids["job"]) is None
 

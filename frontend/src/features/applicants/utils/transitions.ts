@@ -1,4 +1,4 @@
-import type { HrTargetStatus } from '../types';
+import type { HrTargetStatus, InterviewMode, InterviewStatus } from '../types';
 
 /** Button labels per target status. Which buttons show comes from `allowedTransitions` (Core status machine). */
 export const ACTION_LABEL: Record<HrTargetStatus, string> = {
@@ -16,3 +16,15 @@ export const ACTION_TOAST: Record<HrTargetStatus, string> = {
 };
 
 export const INTERVIEW_ACTIVE = (status: string) => status === 'SCHEDULED' || status === 'RESCHEDULED';
+
+export const INTERVIEW_STATUS_LABEL: Record<InterviewStatus, string> = {
+  SCHEDULED: 'Đã hẹn',
+  RESCHEDULED: 'Đã đổi lịch',
+  CANCELLED: 'Đã huỷ',
+  DONE: 'Đã phỏng vấn',
+};
+
+export const INTERVIEW_MODE_LABEL: Record<InterviewMode, string> = { ONLINE: 'Online', ONSITE: 'Trực tiếp' };
+
+/** Applicant detail page; `jobId` keeps the back link on the same job. */
+export const applicantHref = (a: { id: string; jobId: string }) => `/employer/applicants/${a.id}?jobId=${a.jobId}`;

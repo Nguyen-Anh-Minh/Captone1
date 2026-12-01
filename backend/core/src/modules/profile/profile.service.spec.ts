@@ -32,10 +32,10 @@ describe('ProfileService', () => {
     profiles.findOneBy.mockResolvedValue({ userId: 'u1', headline: 'Dev' } as StudentProfile);
     studentSkills.find.mockResolvedValue([
       { studentId: 'u1', skillId: 3, proficiency: 4, years: '1.5', sourceCvVersionId: null,
-        skill: { id: 3, canonicalName: 'TypeScript' } } as StudentSkill,
+        skill: { id: 3, canonicalName: 'TypeScript', category: 'Language' } } as StudentSkill,
     ]);
     const out = await service.get('u1');
-    expect(out.skills).toEqual([{ id: 3, name: 'TypeScript', proficiency: 4, years: '1.5', sourceCvVersionId: null }]);
+    expect(out.skills).toEqual([{ id: 3, name: 'TypeScript', proficiency: 4, years: '1.5', sourceCvVersionId: null, category: 'Language' }]);
   });
 
   it('rejects unknown or inactive skills', async () => {
@@ -79,7 +79,7 @@ describe('ProfileService', () => {
       delete: jest.fn(), create: jest.fn((v) => v), save: jest.fn(async (rows) => { saved.push(rows); return rows; }),
     };
     const profileRepo = { findOneBy: jest.fn().mockResolvedValue({ userId: 'u1' }), save: jest.fn() };
-    const em = { getRepository: (e: unknown) => (e === StudentSkill ? skillRepo : profileRepo) };
+    const em = { getRepository: (e: unknown) => (e === StudentSkill ? skillRepo : profileRepo), query: jest.fn() };
     skills.isActive.mockResolvedValue(true);
     profiles.findOneBy.mockResolvedValue({ userId: 'u1' } as StudentProfile);
     studentSkills.find.mockResolvedValue([]);
@@ -94,6 +94,32 @@ describe('ProfileService', () => {
       expect.objectContaining({ skillId: 1, proficiency: null, proficiencySource: null, sourceCvVersionId: 'v2' }),
       expect.objectContaining({ skillId: 2, proficiency: 3, proficiencySource: 'LEGACY', sourceCvVersionId: 'v2' }),
     ]);
+    // Skill 2 is kept (updated in place); nothing to delete, and never a range delete by student only.
+    expect(skillRepo.delete).not.toHaveBeenCalled();
+    expect(em.query.mock.calls[0][0]).toMatch(/FROM student_profiles WHERE user_id = \? FOR UPDATE/);
+  });
+
+  it('CV sync deletes only the skills the new CV no longer lists, by exact key', async () => {
+    const skillRepo = {
+      findBy: jest.fn().mockResolvedValue([{ skillId: 2, proficiency: 3 }, { skillId: 7, proficiency: null }]),
+      delete: jest.fn(), create: jest.fn((v) => v), save: jest.fn(async (rows) => rows),
+    };
+    const profileRepo = { findOneBy: jest.fn().mockResolvedValue({ userId: 'u1' }), save: jest.fn() };
+    const em = { getRepository: (e: unknown) => (e === StudentSkill ? skillRepo : profileRepo), query: jest.fn() };
+    skills.isActive.mockResolvedValue(true);
+    profiles.findOneBy.mockResolvedValue({ userId: 'u1' } as StudentProfile);
+    studentSkills.find.mockResolvedValue([]);
+    const svc = new ProfileService(
+      profiles as unknown as Repository<StudentProfile>,
+      studentSkills as unknown as Repository<StudentSkill>,
+      skills as unknown as SkillsService,
+      { transaction: (fn: (m: unknown) => unknown) => fn(em) } as unknown as DataSource,
+    );
+    await svc.syncFromParsedCv('u1', 'v3', {}, [2, 9]);
+    expect(skillRepo.delete).toHaveBeenCalledTimes(1);
+    const where = skillRepo.delete.mock.calls[0][0];
+    expect(where.studentId).toBe('u1');
+    expect(where.skillId.value ?? where.skillId._value).toEqual([7]);
   });
 
   it('only removes the skill of the current student', async () => {
@@ -108,5 +134,56 @@ describe('ProfileService', () => {
       .mockResolvedValueOnce({ userId: 'u1', aiConsentAt: new Date() } as StudentProfile);
     expect(await service.hasAiConsent('u1')).toBe(false);
     expect(await service.hasAiConsent('u1')).toBe(true);
+  });
+});
+
+describe('ProfileService — Skill Passport link', () => {
+  const make = (current: Partial<StudentProfile> | null) => {
+    let stored: Partial<StudentProfile> = { userId: 'u1', ...(current ?? {}) };
+    const qb = {
+      innerJoin: jest.fn().mockReturnThis(), where: jest.fn().mockReturnThis(), andWhere: jest.fn().mockReturnThis(),
+      getOne: jest.fn().mockResolvedValue(null),
+    };
+    const profiles = {
+      findOne: jest.fn(async () => stored),
+      update: jest.fn(async (_w: unknown, patch: Partial<StudentProfile>) => { stored = { ...stored, ...patch }; }),
+      createQueryBuilder: jest.fn(() => qb),
+    };
+    const svc = new ProfileService(profiles as unknown as Repository<StudentProfile>, {} as Repository<StudentSkill>, {} as SkillsService, {} as DataSource);
+    return { svc, profiles, qb, get: () => stored };
+  };
+
+  it('turning on creates a link; turning on again keeps it and only updates options; regenerate changes it', async () => {
+    const { svc, get } = make(null);
+    const first = await svc.setPublic('u1', true, { expiresInDays: 30 });
+    expect(first.slug).toBeTruthy();
+    expect(first.expiresAt!.getTime()).toBeGreaterThan(Date.now() + 29 * 86_400_000);
+    expect(first.scope).toEqual({ cvSkills: true, education: false, experience: false, certifications: false });
+    const again = await svc.setPublic('u1', true, { scope: { cvSkills: false, education: true, experience: false, certifications: true } });
+    expect(again.slug).toBe(first.slug);
+    expect(again.scope.education).toBe(true);
+    expect(get().publicExpiresAt).toEqual(first.expiresAt); // expiry kept when not given
+    const fresh = await svc.setPublic('u1', true, { regenerate: true, expiresInDays: 0 });
+    expect(fresh.slug).not.toBe(first.slug);
+    expect(fresh.expiresAt).toBeNull();
+  });
+
+  it('turning off clears link, expiry and scope', async () => {
+    const { svc, get } = make({ publicSlug: 'abc', publicExpiresAt: new Date(), publicScope: { cvSkills: true, education: true, experience: true, certifications: true } });
+    const off = await svc.setPublic('u1', false);
+    expect(off.enabled).toBe(false);
+    expect(get()).toMatchObject({ publicSlug: null, publicExpiresAt: null, publicScope: null });
+  });
+
+  it('reports an expired link', async () => {
+    const { svc } = make({ publicSlug: 'abc', publicExpiresAt: new Date(Date.now() - 1000) });
+    expect((await svc.publicSetting('u1')).expired).toBe(true);
+  });
+
+  it('a link resolves only for an ACTIVE, not deleted account and before its expiry', async () => {
+    const { svc, qb } = make(null);
+    await svc.findByPublicSlug('abc');
+    expect(qb.innerJoin.mock.calls[0][2]).toMatch(/u\.status = 'ACTIVE' AND u\.deleted_at IS NULL/);
+    expect(qb.andWhere.mock.calls[0][0]).toMatch(/public_expires_at IS NULL OR p\.public_expires_at > UTC_TIMESTAMP/);
   });
 });

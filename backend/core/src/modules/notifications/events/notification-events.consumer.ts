@@ -8,6 +8,12 @@ export interface CvParsedEvent { cvVersionId: string; status: 'PARSED' | 'FAILED
 export interface ApplicationStatusChangedEvent { eventId: string; applicationId: string; to: string; }
 
 /** Event-driven notifications (ST-18): turns RabbitMQ events into user notifications. */
+/** Candidate-facing labels of application statuses (same wording as the web). */
+const APPLICATION_STATUS_VI: Record<string, string> = {
+  SUBMITTED: 'Đã nộp', UNDER_REVIEW: 'Đang xử lý', INTERVIEW: 'Mời phỏng vấn', ACCEPTED: 'Đã nhận', REJECTED: 'Từ chối',
+  WITHDRAWN: 'Đã rút',
+};
+
 @Injectable()
 export class NotificationEventsConsumer implements OnApplicationBootstrap {
   constructor(
@@ -36,8 +42,8 @@ export class NotificationEventsConsumer implements OnApplicationBootstrap {
     if (parsed) await this.cvs.syncParsedProfile(e.cvVersionId);
     await this.notifications.notify({
       userId: found.studentId, type: 'CV_PARSED',
-      title: parsed ? 'Your CV has been analysed' : 'CV analysis failed',
-      body: parsed ? `"${v.cv.name}" v${v.versionNo} is ready.` : 'Please check the file and upload it again.',
+      title: parsed ? 'CV của bạn đã được phân tích' : 'Phân tích CV không thành công',
+      body: parsed ? `"${v.cv.name}" phiên bản ${v.versionNo} đã sẵn sàng.` : 'Hãy kiểm tra lại file và tải lên lần nữa.',
       link: '/student/cv', dedupeKey: `cv-parsed:${v.id}:${e.status}`,
     });
   }
@@ -46,8 +52,8 @@ export class NotificationEventsConsumer implements OnApplicationBootstrap {
     const a = await this.applications.findWithJob(e.applicationId);
     if (!a) return;
     await this.notifications.notify({
-      userId: a.studentId, type: 'APPLICATION_STATUS', title: 'Application updated',
-      body: `Your application for "${a.job.title}" is now ${e.to}.`, link: '/applications',
+      userId: a.studentId, type: 'APPLICATION_STATUS', title: 'Đơn ứng tuyển có cập nhật',
+      body: `Đơn ứng tuyển "${a.job.title}" chuyển sang: ${APPLICATION_STATUS_VI[e.to] ?? e.to}.`, link: '/applications',
       dedupeKey: `app:${a.id}:${e.to}:${e.eventId}`,
     });
   }

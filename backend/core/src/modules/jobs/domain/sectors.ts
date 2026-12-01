@@ -1,5 +1,7 @@
 /**
  * Sectors (ADR-0008, BUSINESS_RULES §3a). Pure: no Nest or TypeORM imports.
+ * Since migration 0031 the list lives in table `industries` (Admin adds industries without code change);
+ * SECTORS below is only the fallback when that table cannot be read.
  * The platform serves every sector; a CV is matched against jobs of its own sector(s) only, so a doctor's CV is never
  * ranked against IT jobs. The sector names are also the job fields employers pick (migration 0028 maps older fields).
  */

@@ -4,13 +4,14 @@ import { usePathname, useRouter } from 'next/navigation';
 import { MapPin, Search } from 'lucide-react';
 
 /**
- * Navy job-search band under the header, as on every inner page of the Figma file.
- * Not on the home page (search sits in the hero) nor on /jobs (that page owns its own band and filters).
+ * Navy job-search band under the header — only where searching jobs is the context: job detail pages (/jobs/:id).
+ * Not on the home page (search sits in the hero), /jobs (own search and filters), nor on profile, CV, applications,
+ * career, roadmap, assessments, assistant pages, where it was an unrelated blue bar (Candidate redesign 2026-11-28).
  */
 export function ScSearchBand() {
   const pathname = usePathname();
   const router = useRouter();
-  if (pathname === '/' || pathname === '/jobs') return null;
+  if (!pathname.startsWith('/jobs/')) return null;
 
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

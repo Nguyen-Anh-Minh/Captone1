@@ -21,7 +21,7 @@ from ..repositories import cv_repository
 from ..repositories.ai_log_repository import log_ai
 from ..services import cv_highlights
 from ..services.assessment_bank import BankTooWeak, generate_bank
-from ..services.cv_parser import CvParseError, ats_score, extract_text, parse_cv
+from ..services.cv_parser import PARSER_VERSION, CvParseError, ats_score, extract_text, parse_cv
 from ..services.learning_plan import MODEL_TAG as PLAN_MODEL_TAG, generate_plan
 from ..services.skill_normalizer import skill_dictionary
 from .retry import PermanentError, is_transient
@@ -110,7 +110,8 @@ async def handle_cv_uploaded(event: dict[str, Any], publish: Publish) -> None:
 async def _same_dictionary(source_version_id: str) -> bool:
     """True when the earlier parse was made with the current skill dictionary (cv_parser stores its fingerprint)."""
     state = await cv_repository.parse_state(source_version_id)
-    return bool(state) and state[1].get("dictionary") == (await skill_dictionary()).fingerprint
+    return (bool(state) and state[1].get("dictionary") == (await skill_dictionary()).fingerprint
+            and state[1].get("parser") == PARSER_VERSION)  # a parser fix (multi-column PDFs) must be picked up too
 
 
 async def give_up_cv_uploaded(event: dict[str, Any], exc: BaseException, publish: Publish) -> None:

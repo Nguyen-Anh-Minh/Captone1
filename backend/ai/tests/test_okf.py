@@ -19,9 +19,12 @@ RELATIONS = [
 
 
 def payload(cv_skills, job_skills, relations=RELATIONS, exp=(0, 0)):
+    # okf-2 contract: experience is given as read periods (DATED) or as the CV stating none (NONE_DECLARED).
+    entries = [{"start": 2020 * 12, "stop": 2020 * 12 + exp[0], "text": "React developer"}] if exp[0] else []
     return {
         "candidate": {"skills": [{"name": n, "proficiency": lv, "level_source": src} for n, lv, src in cv_skills],
-                      "experience_months": exp[0], "education": [], "text": "công nghệ thông tin"},
+                      "experience_months": exp[0], "education": [], "text": "công nghệ thông tin",
+                      "experience_state": "DATED" if exp[0] else "NONE_DECLARED", "experience_entries": entries},
         "job": {"skills": [{"name": n, "requirement": r, "min_level": m} for n, r, m in job_skills],
                 "experience_months": exp[1], "field": "Công nghệ thông tin", "text": ""},
         "relations": relations,
@@ -36,8 +39,12 @@ def factor(out, skill):
 
 
 def test_direct_assessed_match_scores_full_with_high_confidence():
+    # okf-2: the skills criterion is full; the overall score is not 1.0 here because this fixture gives no evidence
+    # for the domain criterion (no skill sectors, no education), which okf-2 treats as [0, 1], not as a pass.
     out = match(payload([("React", 3, "ASSESSED"), ("JavaScript", 3, "ASSESSED")], REACT_JOB))
-    assert out["score"] == 1.0 and out["confidence"] == 1.0
+    skills = next(c for c in out["criteria"] if c["criterion"] == "skills")
+    assert skills["low"] == skills["high"] == 1.0 and skills["status"] == "SATISFIED"
+    assert out["score_high"] == 1.0 and out["confidence"] == 1.0 and out["eligibility"] == "REQUIREMENTS_MET"
     assert out["matched_skills"] == ["React", "JavaScript"] and out["version"] == VERSION
 
 
@@ -72,7 +79,9 @@ def test_missing_required_skill_cannot_be_bought_back_with_extras():
     job = [("React", "REQUIRED", 2), ("Docker", "REQUIRED", 2)] + [(f"Extra{i}", "PREFERRED", 1) for i in range(6)]
     cv = [("React", 3, "ASSESSED")] + [(f"Extra{i}", 3, "ASSESSED") for i in range(6)]
     out = match(payload(cv, job))
-    assert any(f["type"] == "penalty" for f in out["factors"])
+    # okf-2 reports the missing hard requirement as eligibility instead of subtracting penalty points.
+    assert out["eligibility"] != "REQUIREMENTS_MET" and "Docker" in out["missing_skills"]
+    assert any("Docker" in r for r in out["eligibility_reasons"])
     assert out["score"] < match(payload([("React", 3, "ASSESSED"), ("Docker", 2, "ASSESSED")], job[:2]))["score"]
 
 

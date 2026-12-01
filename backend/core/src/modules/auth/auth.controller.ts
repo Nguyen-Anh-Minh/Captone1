@@ -4,6 +4,7 @@ import { UsersService } from '../users/users.service';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import { RefreshDto } from './dto/refresh.dto';
+import { ForgotPasswordDto, ResetPasswordDto } from './dto/password-reset.dto';
 import { RegisterDto } from './dto/register.dto';
 import { ResendVerificationDto, VerifyEmailDto } from './dto/verify-email.dto';
 
@@ -24,6 +25,14 @@ export class AuthController {
   /** Always 204, whether or not the email exists (no account enumeration). */
   @Public() @Post('resend-verification') @HttpCode(204)
   async resendVerification(@Body() dto: ResendVerificationDto) { await this.auth.resendVerification(dto.email); }
+
+  /** ST-23: always 204 (no account enumeration); the link is e-mailed when the account can use it. */
+  @Public() @Post('forgot-password') @HttpCode(204)
+  async forgotPassword(@Body() dto: ForgotPasswordDto) { await this.auth.requestPasswordReset(dto.email); }
+
+  /** ST-23: one-time token from the link + new password; every session of the account is signed out. */
+  @Public() @Post('reset-password') @HttpCode(204)
+  async resetPassword(@Body() dto: ResetPasswordDto) { await this.auth.resetPassword(dto.token, dto.password); }
 
   @Public() @Post('refresh') @HttpCode(200)
   refresh(@Body() dto: RefreshDto) { return this.auth.refresh(dto.refreshToken); }

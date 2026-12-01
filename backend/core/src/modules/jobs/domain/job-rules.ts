@@ -8,7 +8,9 @@ export interface JobContent {
   description: string;
   requirements: string;
   experienceMonths?: number | null;
-  skills: { skillId: number; requirement: string }[];
+  field?: string;
+  skills: { skillId: number; requirement: string; minProficiency?: number | null }[];
+  qualifications?: { kind: string; name: string; requirement: string }[];
 }
 
 /** Changes whenever JD text or skills change -> invalidates cached OKF results (Design §3.4). */
@@ -17,9 +19,14 @@ export const JOB_TYPES = ['INTERNSHIP', 'FRESHER', 'PART_TIME', 'JUNIOR', 'MIDDL
 export type JobType = (typeof JOB_TYPES)[number];
 
 export function contentHash(job: JobContent): string {
-  const skills = [...job.skills].sort((a, b) => a.skillId - b.skillId).map((s) => `${s.skillId}:${s.requirement}`);
+  // Everything the match reads from the job is in the hash (ADR-06): a changed minimum level, field or
+  // qualification must not keep serving the score computed for the old requirements.
+  const skills = [...job.skills].sort((a, b) => a.skillId - b.skillId)
+    .map((s) => `${s.skillId}:${s.requirement}:${s.minProficiency ?? ''}`);
+  const quals = (job.qualifications ?? []).map((q) => `${q.kind}:${q.name.toLowerCase()}:${q.requirement}`).sort();
   return createHash('sha256')
-    .update(JSON.stringify([job.title, job.description, job.requirements, job.experienceMonths ?? 0, skills]))
+    .update(JSON.stringify([job.title, job.description, job.requirements, job.experienceMonths ?? 0, skills,
+      job.field ?? '', quals]))
     .digest('hex');
 }
 

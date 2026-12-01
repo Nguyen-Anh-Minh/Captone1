@@ -1,34 +1,8 @@
-import Link from 'next/link';
-import { Building2 } from 'lucide-react';
-import { ScFab } from '@/components/sc/fab';
-import { EmployerJobsPage } from '@/features/employer-jobs/components/employer-jobs-page';
-import { JobForm } from '@/features/employer-jobs/components/job-form';
-import { EmployerGreeting } from './greeting';
+import { EmployerDashboard } from '@/features/employer-dashboard/components/employer-dashboard';
 
-export const metadata = { title: 'Đăng tin tuyển dụng | Smart Career' };
+export const metadata = { title: 'Dashboard nhà tuyển dụng | Smart Career' };
 
-/**
- * FE-1 layout (UI Design Document v1.2, 2.1.15 "Xin chào, / Nhu cầu tuyển dụng") with FE-2 data:
- * the form posts to POST /companies/me/jobs and "Tin đã đăng" lists GET /companies/me/jobs.
- */
+/** HR Dashboard (MASTER PROMPT HR §7.1): replaces the old "post a job" home; the job form moved to /employer/jobs/new. */
 export default function Page() {
-  return (
-    <div className="mx-auto max-w-[1200px] px-4 pb-24 pt-8 sm:px-6">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <EmployerGreeting />
-          <p className="mt-1 text-sm text-sc-muted">
-            Cho hệ thống biết nhu cầu tuyển dụng của bạn để nhận gợi ý ứng viên phù hợp nhất.
-          </p>
-        </div>
-        <Link href="/employer/company" className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-sc-primary hover:underline">
-          <Building2 className="h-4 w-4" />
-          Thông tin công ty
-        </Link>
-      </div>
-      <JobForm />
-      <EmployerJobsPage />
-      <ScFab />
-    </div>
-  );
+  return <EmployerDashboard />;
 }

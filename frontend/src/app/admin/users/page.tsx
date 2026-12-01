@@ -1,13 +1,14 @@
-import { PageHeader } from '@/components/layout/page-header';
-import { UsersTable } from '@/features/admin-users/components/users-table';
+import { Suspense } from 'react';
+import { LoadingSkeleton } from '@/components/feedback/states';
+import { UsersAdmin } from '@/features/admin-users/components/users-admin';
 
-export const metadata = { title: 'Quản lý tài khoản | Smart Career' };
+export const metadata = { title: 'Quản lý người dùng | Smart Career' };
 
+/** useSearchParams (filters from dashboard links) needs a Suspense boundary in the App Router. */
 export default function Page() {
   return (
-    <div className="space-y-6">
-      <PageHeader title="Quản lý tài khoản" description="Tìm kiếm, duyệt, khoá hoặc mở khoá tài khoản người dùng." />
-      <UsersTable />
-    </div>
+    <Suspense fallback={<LoadingSkeleton rows={6} className="m-8 [&>div]:h-14" />}>
+      <UsersAdmin />
+    </Suspense>
   );
 }

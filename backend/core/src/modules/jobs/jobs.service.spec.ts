@@ -8,6 +8,7 @@ import { JobDto } from './dto/job.dto';
 import { Bookmark } from './entities/bookmark.entity';
 import { JobPosting } from './entities/job-posting.entity';
 import { JobsService } from './jobs.service';
+import { SECTORS } from './domain/sectors';
 
 const dto = (over: Partial<JobDto> = {}): JobDto => ({
   title: 'Intern', jobType: 'INTERNSHIP', field: 'IT', location: 'Da Nang', description: 'D', requirements: 'R',
@@ -21,6 +22,7 @@ describe('JobsService', () => {
   };
   let qb: Record<string, jest.Mock>;
   let txRepo: { update: jest.Mock; delete: jest.Mock; insert: jest.Mock };
+  let storedQualifications: jest.Mock;
   let companies: jest.Mocked<Pick<CompaniesService, 'findMine'>>;
   let enqueue: jest.SpyInstance;
   let service: JobsService;
@@ -39,9 +41,13 @@ describe('JobsService', () => {
     txRepo = { update: jest.fn(), delete: jest.fn(), insert: jest.fn() };
     companies = { findMine: jest.fn().mockResolvedValue({ id: 'c1' } as Company) };
     const em = { getRepository: () => txRepo } as unknown as EntityManager;
+    storedQualifications = jest.fn().mockResolvedValue([]);
     const ds = {
       transaction: (fn: (em: EntityManager) => unknown) => fn(em),
-      query: jest.fn().mockResolvedValue([{ sector: 'Công nghệ thông tin', jobCount: '12' }, { sector: 'Kinh doanh - Marketing', jobCount: '3' }]),
+      getRepository: () => ({ findBy: storedQualifications }),
+      query: jest.fn(async (sql: string) => (sql.includes('FROM industries')
+        ? SECTORS.map((name) => ({ name }))
+        : [{ sector: 'Công nghệ thông tin', jobCount: '12' }, { sector: 'Kinh doanh - Marketing', jobCount: '3' }])),
     } as unknown as DataSource;
     enqueue = jest.spyOn(outbox, 'enqueueEvent').mockResolvedValue(undefined);
     service = new JobsService(
@@ -78,6 +84,47 @@ describe('JobsService', () => {
     expect(enqueue).toHaveBeenCalledWith(expect.anything(), 'job.updated', { jobId: 'j1', contentHash: contentHash(dto()) });
   });
 
+  describe('qualifications (migration 0030)', () => {
+    const lic = { kind: 'LICENSE' as const, name: 'Chứng chỉ hành nghề', requirement: 'REQUIRED' as const };
+    beforeEach(() => {
+      jobs.findOneBy.mockResolvedValue({ id: 'j1', companyId: 'c1', status: 'PUBLISHED', contentHash: 'old' } as JobPosting);
+      storedQualifications.mockResolvedValue([{ ...lic, id: 7, jobId: 'j1' }]);
+    });
+
+    it('not sent: current ones are kept and still part of the content hash', async () => {
+      await service.update('u1', 'j1', dto());
+      expect(txRepo.delete).toHaveBeenCalledTimes(1); // job_skills only
+      expect(txRepo.update).toHaveBeenCalledWith('j1', expect.objectContaining({
+        contentHash: contentHash({ ...dto(), qualifications: [lic] }) }));
+    });
+
+    it('[] clears them', async () => {
+      await service.update('u1', 'j1', dto({ qualifications: [] }));
+      expect(txRepo.delete).toHaveBeenCalledTimes(2);
+      expect(txRepo.insert).toHaveBeenCalledTimes(1); // job_skills only, nothing to insert
+      expect(txRepo.update).toHaveBeenCalledWith('j1', expect.objectContaining({ contentHash: contentHash(dto()) }));
+    });
+
+    it('a new list is validated and replaces them in the same transaction', async () => {
+      const major = { kind: 'MAJOR' as const, name: ' Y đa khoa ', requirement: 'PREFERRED' as const };
+      await service.update('u1', 'j1', dto({ qualifications: [major] }));
+      expect(txRepo.insert).toHaveBeenLastCalledWith([{ ...major, name: 'Y đa khoa', jobId: 'j1' }]);
+      await expect(service.update('u1', 'j1', dto({ qualifications: [{ kind: 'DEGREE', name: 'Đại học', requirement: 'REQUIRED' }] })))
+        .rejects.toBeInstanceOf(UnprocessableEntityException);
+    });
+
+    it('create stores validated qualifications and hashes them', async () => {
+      const job = await service.create('u1', dto({ qualifications: [lic] }));
+      expect(job).toMatchObject({ qualifications: [lic], contentHash: contentHash({ ...dto(), qualifications: [lic] }) });
+    });
+
+    it('another company job cannot be changed', async () => {
+      jobs.findOneBy.mockResolvedValue({ id: 'j1', companyId: 'other' } as JobPosting);
+      await expect(service.update('u1', 'j1', dto({ qualifications: [] }))).rejects.toBeInstanceOf(ForbiddenException);
+      expect(txRepo.delete).not.toHaveBeenCalled();
+    });
+  });
+
   it('update of a PENDING job does not enqueue events', async () => {
     jobs.findOneBy.mockResolvedValue({ id: 'j1', companyId: 'c1', status: 'PENDING', contentHash: 'old' } as JobPosting);
     await service.update('u1', 'j1', dto());
@@ -111,7 +158,7 @@ describe('JobsService', () => {
     expect(h.totalJobs).toBe(15);
     expect(h.fields).toEqual([{ field: 'IT', jobCount: 12 }, { field: 'Logistics', jobCount: 3 }]);
     expect(h.topCompanies[0]).toMatchObject({ id: 'c1', openJobs: 5 });
-    // ADR-0008: all 10 sector groups are listed, busiest first, empty ones with 0.
+    // ADR-0008 / migration 0031: every active industry is listed, busiest first, empty ones with 0.
     expect(h.sectors).toHaveLength(10);
     expect(h.sectors.slice(0, 2)).toEqual([{ sector: 'Công nghệ thông tin', jobCount: 12 }, { sector: 'Kinh doanh - Marketing', jobCount: 3 }]);
     expect(h.sectors[2].jobCount).toBe(0);
@@ -119,12 +166,20 @@ describe('JobsService', () => {
 
   it('myJobs adds applicant counts, 0 for jobs without applications', async () => {
     jobs.find.mockResolvedValue([{ id: 'j1' }, { id: 'j2' }]);
-    jobs.manager.query.mockResolvedValue([{ jobId: 'j1', total: '4', fresh: '1' }]);
+    jobs.manager.query.mockResolvedValue([{ jobId: 'j1', total: '4', fresh: '1', goodFit: '2' }]);
     const list = await service.myJobs('u1');
-    expect(jobs.manager.query).toHaveBeenCalledWith(expect.stringContaining('FROM applications'), [['j1', 'j2']]);
+    expect(jobs.manager.query).toHaveBeenCalledWith(expect.stringContaining('FROM applications'), [70, ['j1', 'j2']]);
     expect(list).toEqual([
-      { id: 'j1', applicationCount: 4, newApplicationCount: 1 },
-      { id: 'j2', applicationCount: 0, newApplicationCount: 0 },
+      { id: 'j1', applicationCount: 4, newApplicationCount: 1, goodFitCount: 2 },
+      { id: 'j2', applicationCount: 0, newApplicationCount: 0, goodFitCount: 0 },
     ]);
+  });
+});
+
+describe('JobsService.industryNames', () => {
+  const svc = (query: jest.Mock) => new JobsService({ query } as never, {} as never, {} as never, {} as never);
+  it('reads the industries Admin manages, falls back to the shipped list when the table is missing', async () => {
+    expect(await svc(jest.fn().mockResolvedValue([{ name: 'Nông nghiệp' }])).industryNames()).toEqual(['Nông nghiệp']);
+    expect(await svc(jest.fn().mockRejectedValue(new Error('no table'))).industryNames()).toEqual([...SECTORS]);
   });
 });

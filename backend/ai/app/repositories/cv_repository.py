@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from ..adapters import cache
 from .database import dumps_json, execute, fetch, fetchrow, loads_json, transaction
 
 # Skills taken into the match: confirmed by the student or extracted with enough confidence.
@@ -17,9 +18,19 @@ async def claim_for_parsing(version_id: str) -> bool:
     return claimed > 0
 
 
+async def _delete_skills_if_any(cur, version_id: str) -> None:
+    """Deletes the version's cv_skills only when it has some (R-M0-03). A DELETE that matches no row still takes a gap
+    lock in InnoDB; two new versions next to each other in the index then both insert into that gap and deadlock
+    (seen when several CVs finished parsing at once). The version is claimed (PARSING) by this worker, so no other
+    writer adds rows between the check and the delete."""
+    await cur.execute("SELECT 1 FROM cv_skills WHERE cv_version_id = %s LIMIT 1", (version_id,))
+    if await cur.fetchone():
+        await cur.execute("DELETE FROM cv_skills WHERE cv_version_id = %s", (version_id,))
+
+
 async def save_parsed(version_id: str, parsed: dict[str, Any], skills: dict[int, str], ats: int) -> None:
     async with transaction() as cur:
-        await cur.execute("DELETE FROM cv_skills WHERE cv_version_id = %s", (version_id,))
+        await _delete_skills_if_any(cur, version_id)
         if skills:
             await cur.executemany(
                 "INSERT INTO cv_skills (cv_version_id, skill_id, evidence, confidence) VALUES (%s,%s,%s,%s)",
@@ -28,6 +39,7 @@ async def save_parsed(version_id: str, parsed: dict[str, Any], skills: dict[int,
             """UPDATE cv_versions SET parse_status = 'PARSED', parse_error = NULL, parsed_data = %s,
                       ats_score = %s, parsed_at = UTC_TIMESTAMP(3) WHERE id = %s""",
             (dumps_json(parsed), ats, version_id))
+    await cache.invalidate_highlights(version_id)
 
 
 async def release(version_id: str) -> None:
@@ -55,6 +67,7 @@ async def save_highlights(version_id: str, highlights: dict[str, Any]) -> None:
         "UPDATE cv_versions SET parsed_data = JSON_SET(parsed_data, '$.highlights', CAST(%s AS JSON), "
         "'$.highlightsStatus', 'READY') WHERE id = %s AND parse_status = 'PARSED'",
         dumps_json(highlights), version_id)
+    await cache.invalidate_highlights(version_id)
 
 
 async def set_highlights_status(version_id: str, status: str) -> None:
@@ -63,6 +76,7 @@ async def set_highlights_status(version_id: str, status: str) -> None:
         "UPDATE cv_versions SET parsed_data = JSON_SET(parsed_data, '$.highlightsStatus', %s) "
         "WHERE id = %s AND parse_status = 'PARSED'",
         status, version_id)
+    await cache.invalidate_highlights(version_id)
 
 
 async def owner_name(version_id: str) -> str | None:
@@ -89,7 +103,7 @@ async def reusable_parse(version_id: str) -> str | None:
 async def copy_parsed(target_id: str, source_id: str) -> None:
     """Re-uses the parse result (sections, masked copy, highlights, skills) of an identical earlier upload."""
     async with transaction() as cur:
-        await cur.execute("DELETE FROM cv_skills WHERE cv_version_id = %s", (target_id,))
+        await _delete_skills_if_any(cur, target_id)
         await cur.execute(
             """INSERT INTO cv_skills (cv_version_id, skill_id, evidence, confidence)
                SELECT %s, skill_id, evidence, confidence FROM cv_skills WHERE cv_version_id = %s""",
@@ -127,7 +141,7 @@ async def match_skills(version_id: str) -> list[dict[str, Any]]:
     """CV skills with the best known level for OKF: the latest graded assessment taken since the student's
     current CV was created (ASSESSED), else the student's own level (DECLARED), else none (CV)."""
     rows = await fetch(
-        """SELECT s.canonical_name AS name, d.level AS declared,
+        """SELECT s.canonical_name AS name, s.sector, cs.evidence, d.level AS declared,
                   (SELECT CONCAT(a.level, ':', IF(a.unreviewed, 'U', 'R'))
                      FROM v_ai_assessed_levels a
                     WHERE a.student_id = o.student_id AND a.skill_id = cs.skill_id AND a.graded_at >= o.cv_created_at
@@ -138,7 +152,9 @@ async def match_skills(version_id: str) -> list[dict[str, Any]]:
              LEFT JOIN v_ai_declared_levels d ON d.student_id = o.student_id AND d.skill_id = cs.skill_id
             WHERE cs.cv_version_id = %s AND (cs.confirmed_by_user OR COALESCE(cs.confidence, 1) >= %s)""",
         version_id, MIN_SKILL_CONFIDENCE)
-    return [with_level(r) for r in rows]
+    # `evidence` (the CV line the skill was found in) is only used by MatchingService to tell an alias match and is
+    # dropped there; it never reaches OKF, the cache or a response.
+    return [{**with_level(r), "sector": r.get("sector"), "evidence": r.get("evidence")} for r in rows]
 
 
 def with_level(row: dict[str, Any]) -> dict[str, Any]:

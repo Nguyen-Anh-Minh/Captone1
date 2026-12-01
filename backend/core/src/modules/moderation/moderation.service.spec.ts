@@ -1,4 +1,5 @@
-import { NotFoundException, UnprocessableEntityException } from '@nestjs/common';
+import { AuditService } from '../audit/audit.service';
+import { ConflictException, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { DataSource, EntityManager } from 'typeorm';
 import * as outbox from '../../infrastructure/messaging/outbox';
 import { AuthService } from '../auth/auth.service';
@@ -25,7 +26,7 @@ describe('ModerationService', () => {
   const repo = (entity: unknown) => repos.get(entity)!;
 
   beforeEach(() => {
-    repos = new Map([User, Company, JobPosting, ModerationRecord].map((e) => [e, { update: jest.fn(), insert: jest.fn() }]));
+    repos = new Map([User, Company, JobPosting, ModerationRecord].map((e) => [e, { update: jest.fn().mockResolvedValue({ affected: 1 }), insert: jest.fn() }]));
     const em = { getRepository: (e: unknown) => repo(e) } as unknown as EntityManager;
     const ds = { transaction: (fn: (em: EntityManager) => unknown) => fn(em) } as unknown as DataSource;
     auth = { revokeAll: jest.fn() };
@@ -41,6 +42,7 @@ describe('ModerationService', () => {
       jobs as unknown as JobsService,
       notifications as unknown as NotificationsService,
       companies as unknown as CompaniesService,
+      { record: jest.fn() } as unknown as AuditService,
     );
   });
 
@@ -81,7 +83,7 @@ describe('ModerationService', () => {
     it('APPROVE publishes, records, enqueues job.published and notifies the employer', async () => {
       jobs.findWithCompany.mockResolvedValue(pending);
       await service.moderateJob('admin', 'j1', { action: 'APPROVE' });
-      expect(repo(JobPosting).update).toHaveBeenCalledWith('j1', { status: 'PUBLISHED', publishedAt: expect.any(Date) });
+      expect(repo(JobPosting).update).toHaveBeenCalledWith({ id: 'j1', status: 'PENDING' }, { status: 'PUBLISHED', publishedAt: expect.any(Date) });
       expect(enqueue).toHaveBeenCalledWith(expect.anything(), 'job.published', { jobId: 'j1', contentHash: 'h' });
       expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ userId: 'hr1', title: 'Job posting approved' }));
     });
@@ -89,8 +91,17 @@ describe('ModerationService', () => {
     it('REJECT does not publish an event', async () => {
       jobs.findWithCompany.mockResolvedValue(pending);
       await service.moderateJob('admin', 'j1', { action: 'REJECT', reason: 'missing salary' });
-      expect(repo(JobPosting).update).toHaveBeenCalledWith('j1', { status: 'REJECTED' });
+      expect(repo(JobPosting).update).toHaveBeenCalledWith({ id: 'j1', status: 'PENDING' }, { status: 'REJECTED' });
       expect(enqueue).not.toHaveBeenCalled();
+    });
+
+    it('decides only the version the admin read; a second decision or an HR edit in between → 409, nothing sent', async () => {
+      jobs.findWithCompany.mockResolvedValue(pending);
+      repo(JobPosting).update.mockResolvedValueOnce({ affected: 0 });
+      await expect(service.moderateJob('admin', 'j1', { action: 'APPROVE', contentHash: 'old' })).rejects.toBeInstanceOf(ConflictException);
+      expect(repo(JobPosting).update).toHaveBeenCalledWith({ id: 'j1', status: 'PENDING', contentHash: 'old' }, expect.anything());
+      expect(enqueue).not.toHaveBeenCalled();
+      expect(notifications.notify).not.toHaveBeenCalled();
     });
   });
 

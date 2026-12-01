@@ -15,6 +15,7 @@ import csv
 import json
 import sys
 
+from okf import legacy_v1
 from okf.engine import VERSION, match
 from okf.eval.metrics import precision_at_k, spearman
 
@@ -34,10 +35,11 @@ def evaluate(labels: list[dict], pairs: dict[str, dict], split: str) -> dict:
         if payload is None or not lab.get("score"):
             continue
         rows.append({"pair_id": lab["pair_id"], "job_id": lab["job_id"], "human": float(lab["score"]),
-                     "okf": match(payload)["score"], "baseline": overlap_baseline(payload)})
+                     "okf": match(payload)["score"], "legacy_v1": legacy_v1.match(payload)["score"],
+                     "baseline": overlap_baseline(payload)})
     human = [r["human"] for r in rows]
-    report = {"version": VERSION, "pairs": len(rows)}
-    for name in ("okf", "baseline"):
+    report = {"version": VERSION, "legacy_version": legacy_v1.VERSION, "pairs": len(rows)}
+    for name in ("okf", "legacy_v1", "baseline"):
         report[name] = {
             "spearman": spearman([r[name] for r in rows], human),
             "precision@2": precision_at_k([{**r, "model": r[name]} for r in rows]),

@@ -27,6 +27,17 @@ describe('job rules', () => {
     expect(contentHash({ ...content, skills: [{ skillId: 2, requirement: 'PREFERRED' }] })).not.toBe(contentHash(content));
   });
 
+  it('contentHash changes with everything matching reads: minimum level, field, qualifications (ADR-06)', () => {
+    const leveled = { ...content, skills: content.skills.map((s) => ({ ...s, minProficiency: 2 })) };
+    expect(contentHash({ ...leveled, skills: leveled.skills.map((s) => ({ ...s, minProficiency: 3 })) }))
+      .not.toBe(contentHash(leveled));
+    expect(contentHash({ ...content, field: 'Y tế - Dược' })).not.toBe(contentHash({ ...content, field: 'Công nghệ thông tin' }));
+    const lic = { kind: 'LICENSE', name: 'Chứng chỉ hành nghề', requirement: 'REQUIRED' };
+    expect(contentHash({ ...content, qualifications: [lic] })).not.toBe(contentHash(content));
+    expect(contentHash({ ...content, qualifications: [lic, { ...lic, kind: 'MAJOR', name: 'Y khoa' }] }))
+      .toBe(contentHash({ ...content, qualifications: [{ ...lic, kind: 'MAJOR', name: 'Y khoa' }, lic] }));
+  });
+
   it('needsUpdateEvent: only for a content change of a PUBLISHED job', () => {
     expect(needsUpdateEvent('PUBLISHED', 'a', 'b')).toBe(true);
     expect(needsUpdateEvent('PUBLISHED', 'a', 'a')).toBe(false);
