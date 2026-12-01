@@ -36,11 +36,16 @@ stateDiagram-v2
 
 ### 2a. Bảo vệ dữ liệu CV (2026-11-20, CV_PIPELINE_PLAN S1–S6)
 - Văn bản CV gửi cho LLM **chỉ** là bản đã che (`parsed_data.masked`): bỏ hẳn phần đầu CV, mục Thông tin cá nhân và Người tham chiếu; che email, SĐT, CCCD/CMND, link mạng xã hội/GitHub, ngày sinh, địa chỉ, tên người sau nhãn (người hướng dẫn, người tham chiếu…) và họ tên chủ CV (cả dạng không dấu, đảo thứ tự). LLM Gateway che thêm một lần.
-- `LLM_ALLOW_CV_CONTENT=false`: không gửi nội dung CV nào cho LLM (tóm tắt CV chỉ theo luật, trợ lý không nhận nội dung CV). Chỉ để `true` với dự án Gemini trả phí.
+- `LLM_ALLOW_CV_CONTENT=false`: không gửi nội dung CV nào cho LLM (tóm tắt CV chỉ theo luật, trợ lý không nhận nội dung CV). Chỉ để `true` với dự án Gemini trả phí. **Từ 2026-11-28 mã nguồn mặc định `false`** (thiếu biến = tắt): gói Gemini miễn phí cho phép người của Google đọc dữ liệu gửi lên; Luật BVDLCN 91/2025/QH15 + Nghị định 356/2025/NĐ-CP (hiệu lực 01/01/2026).
 - Tải lại đúng file cũ (cùng SHA-256, cùng sinh viên) → dùng lại kết quả đọc, không đọc lại / không gọi AI. Không bao giờ dùng chéo giữa sinh viên.
 - Mỗi link tải CV được ghi `cv_access_logs` (ai, vai trò, đơn nào); sinh viên xem được nhà tuyển dụng nào đã mở CV.
 - Thời hạn lưu: CV đã xoá quá `CV_RETENTION_DAYS` (mặc định 90) ngày → xoá file và văn bản trích (giữ dòng phiên bản cho lịch sử đơn), **trừ khi** còn đơn ứng tuyển dùng phiên bản đó chưa kết thúc hoặc thay đổi trong 90 ngày.
 - File: PDF đọc tối đa `CV_MAX_PDF_PAGES` (10) trang; PDF khoá mật khẩu/hỏng → `FAILED` với lý do rõ; DOCX phải đúng cấu trúc Word (xem FEATURE_MAP). Ảnh JPG/PNG và PDF không có lớp chữ → OCR Tesseract (`vie+eng`, tối đa `CV_OCR_MAX_PAGES` = 3 trang); đọc được dưới 200 ký tự → `FAILED` kèm hướng dẫn chụp lại. Ảnh không bao giờ gửi cho LLM.
+
+### 2c. Dữ liệu sinh viên tự khai (quyết định 2026-11-28)
+- Học vấn / kinh nghiệm / chứng chỉ sinh viên sửa và xác nhận (`cv_confirmed_data`) và câu trả lời cho yêu cầu còn thiếu (`student_gap_answers`: Tôi có / Đang học / Chưa có + ghi chú) **chỉ để hiển thị**, luôn ghi "tự khai, chưa xác minh". OKF không nhận các dữ liệu này; điểm và thứ hạng không đổi. Lý do: OKF dựa trên bằng chứng (mức tự khai `DECLARED` chỉ giới hạn mức trần, không nâng điểm sàn); tự khai tăng điểm sẽ bị lợi dụng và làm hỏng thứ hạng HR thấy.
+- Muốn tăng điểm: bổ sung vào CV rồi tải lại, hoặc làm bài đánh giá kỹ năng (mức `ASSESSED`).
+- HR chỉ thấy câu trả lời của sinh viên đã ứng tuyển vào tin của mình (trang chi tiết ứng viên), chỉ các yêu cầu còn thiếu của tin đó.
 
 ## 2b. Trình độ kỹ năng & đánh giá (module competency)
 Bốn loại dữ liệu tách riêng, không suy ra lẫn nhau:

@@ -1,6 +1,6 @@
 # Kế hoạch: Sinh viên xem lại, sửa và xác nhận dữ liệu đọc từ CV
 
-Trạng thái: **THIẾT KẾ, chưa làm** (2026-11-28). Phiên sau bắt đầu từ file này.
+Trạng thái: **ĐÃ LÀM** (2026-11-28, đợt 2). Quyết định §7: (1) OKF không dùng bản xác nhận — chỉ hiển thị; (2) không lưu lịch sử, chỉ `row_version`.
 
 ## 1. Vấn đề
 
@@ -34,8 +34,7 @@ cv_confirmed_data
 | Method | Route | Ghi chú |
 |---|---|---|
 | GET | `/students/me/cv-review` | `{ cvVersionId, ai: {...}, confirmed: {...} \| null, rowVersion, confirmedAt }` của CV hiện tại |
-| PUT | `/students/me/cv-review` | body `{ cvVersionId, rowVersion, data }`. Validate bằng DTO (giới hạn độ dài và số mục như schema AI). 409 khi lệch `rowVersion`. Lưu nháp. |
-| POST | `/students/me/cv-review/confirm` | đặt `confirmed_at`. Phát outbox `cv.confirmed` (tuỳ chọn, để OKF tính lại). |
+| PUT | `/students/me/cv-review` | body `{ cvVersionId, rowVersion, data, confirm }`. Validate bằng DTO (giới hạn độ dài và số mục như schema AI). 409 khi CV đã đổi hoặc lệch `rowVersion`. `confirm: false` = nháp (rút xác nhận cũ), `true` = xác nhận. Đã gộp POST confirm vào đây; không phát outbox vì OKF không dùng bản này. |
 
 - Kiểm tra quyền sở hữu: `cv_version_id` phải thuộc CV đang hoạt động của chính sinh viên (dùng lại `CvsService.owned`).
 - Không ghi nội dung CV vào log hay audit. Chỉ ghi `cvVersionId` và số mục.
@@ -43,10 +42,10 @@ cv_confirmed_data
 
 ## 5. Giao diện
 
-- Trang `/profile/cv-review`, hoặc nút "Xem lại & sửa" trong mục "Thông tin từ CV".
+- Trang `/student/profile/cv-review`; link "Xem lại & sửa" trong mục "Thông tin từ CV" của hồ sơ.
 - Hai cột: bên trái là AI đọc được (chỉ đọc), bên phải là form sửa. Mỗi mục có các thao tác thêm, xoá, sửa.
 - Nút "Lưu nháp" và "Xác nhận". Gắn nhãn "Đã xác nhận ngày …" hoặc "Chưa xác nhận".
-- HR xem hồ sơ: hiện nhãn nguồn dữ liệu (đã xác nhận hay AI đọc).
+- HR: hiện không có màn hình HR nào đọc highlights (chỉ hồ sơ sinh viên và trợ lý), nên chưa cần nhãn phía HR.
 
 ## 6. Kiểm thử
 
