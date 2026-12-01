@@ -107,14 +107,16 @@ def test_save_parsed_then_read_state_and_match_skills():
 
 def test_job_reads_only_published():
     from app.repositories import job_repository
-    from app.repositories.database import execute
+    from app.repositories.database import execute, fetchrow
 
     async def test(ids):
         job = await job_repository.published(ids["job"])
         assert job["content_hash"] == "h" * 64
         # v_ai_job_requirements (0018) also returns min_level (job_skills.min_proficiency, read by OKF); the
-        # fixture sets none, so it is NULL.
-        assert await job_repository.skills(ids["job"]) == [{"name": "Python", "requirement": "REQUIRED", "min_level": None}]
+        # fixture sets none, so it is NULL. okf-2 also returns the skill's sector (v_ai_skills, domain criterion).
+        python = await fetchrow("SELECT sector FROM skills WHERE canonical_name = 'Python'")
+        assert await job_repository.skills(ids["job"]) == [
+            {"name": "Python", "requirement": "REQUIRED", "min_level": None, "sector": python["sector"]}]
         assert await job_repository.qualifications(ids["job"]) == []          # 0030 view exists, none declared
         await execute("INSERT INTO job_qualifications (job_id, kind, name, requirement) VALUES (%s,'LICENSE','CCHN','REQUIRED')",
                       ids["job"])
