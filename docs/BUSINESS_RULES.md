@@ -47,6 +47,12 @@ stateDiagram-v2
 - Muốn tăng điểm: bổ sung vào CV rồi tải lại, hoặc làm bài đánh giá kỹ năng (mức `ASSESSED`).
 - HR chỉ thấy câu trả lời của sinh viên đã ứng tuyển vào tin của mình (trang chi tiết ứng viên), chỉ các yêu cầu còn thiếu của tin đó.
 
+### 2d. Nhiều tài khoản HR cho một doanh nghiệp (2026-11-28, migration 0038)
+- `company_members`: mỗi tài khoản HR thuộc tối đa 1 doanh nghiệp; OWNER = tài khoản đăng ký doanh nghiệp, MEMBER = đồng nghiệp được mời. Tối đa 10 tài khoản/doanh nghiệp.
+- Mọi thành viên quản lý tin, ứng viên, phỏng vấn của doanh nghiệp. Chỉ OWNER sửa hồ sơ công ty, mời và gỡ thành viên.
+- Mời: tạo tài khoản BUSINESS đang hoạt động + liên kết đặt mật khẩu (1 giờ, dùng 1 lần), như tài khoản Admin tạo. Gỡ: xoá khỏi doanh nghiệp, **khoá** tài khoản và thu hồi mọi phiên ngay. Cả hai ghi audit (`COMPANY_MEMBER_ADD/REMOVE`, vai trò BUSINESS).
+- Thông báo "có đơn ứng tuyển mới" và kết quả duyệt tin gửi tới mọi tài khoản HR đang hoạt động của doanh nghiệp.
+
 ## 2b. Trình độ kỹ năng & đánh giá (module competency)
 Bốn loại dữ liệu tách riêng, không suy ra lẫn nhau:
 | Dữ liệu | Lưu ở | Ý nghĩa |

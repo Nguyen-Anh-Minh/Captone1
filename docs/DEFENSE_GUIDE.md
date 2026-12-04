@@ -68,7 +68,8 @@ sequenceDiagram
 | 2 | `/employer/jobs/new` | Tạo tin 7 bước, kỹ năng và bằng cấp có cấu trúc (để OKF chấm được). |
 | 3 | `/employer/applicants` → 1 ứng viên | **Phân tích mức phù hợp**: cùng giải thích với sinh viên; thứ hạng trong tin; phần "Ứng viên tự khai"; **Lịch sử xử lý**; đổi trạng thái, đặt lịch phỏng vấn. |
 | 4 | `/employer/ranking` | Xếp hạng theo tin + so sánh tối đa 3 ứng viên. AI chỉ hỗ trợ, không tự loại. |
-| 5 | `/employer/talent` | Tìm ứng viên ẩn danh (chỉ SV cho phép), tên chỉ hiện khi họ nhận lời mời/ứng tuyển. |
+| 5 | `/employer/company` | Mời đồng nghiệp làm tài khoản HR (tối đa 10); chỉ chủ doanh nghiệp mời/gỡ, gỡ = khoá + đăng xuất ngay. |
+| 6 | `/employer/talent` | Tìm ứng viên ẩn danh (chỉ SV cho phép), tên chỉ hiện khi họ nhận lời mời/ứng tuyển. |
 
 ### 2.3 Admin (`admin@sscip.local`) — 4 phút
 | Bước | Trang | Nói gì |
@@ -133,7 +134,6 @@ Nguồn: `E:\Capstone1\_check\admin-m1\*.log`, `E:\Capstone1\_check\cvperf*\`, `
 
 ## 7. Giới hạn hiện tại (nói trước nếu bị hỏi)
 - Chưa có nhà cung cấp email: link đặt lại mật khẩu chỉ hiện trong log Core (môi trường dev).
-- Mỗi doanh nghiệp một tài khoản HR.
 - `down` của migration 0032 không chạy được trên DB đã có CV phân tích (R-M0-04, có từ trước).
 - Gợi ý việc làm vẫn chậm hơn các API khác khi nhiều người cùng mở (~1,4 s với 10 người, một tiến trình AI).
 - Số liệu thị trường là dữ liệu của nền tảng (có dữ liệu demo), chưa có xu hướng theo thời gian.
