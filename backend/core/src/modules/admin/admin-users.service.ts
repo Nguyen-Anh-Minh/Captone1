@@ -42,7 +42,7 @@ const SORTS: Record<string, string> = {
 
 const ROW_SELECT = `u.id, u.email, u.full_name AS fullName, u.phone, u.role_id AS roleId, u.status, u.deleted_at AS deletedAt,
   u.email_verified_at AS emailVerifiedAt, u.last_login_at AS lastLoginAt, u.created_at AS createdAt,
-  (SELECT c.name FROM companies c WHERE c.owner_user_id = u.id ORDER BY c.created_at LIMIT 1) AS companyName`;
+  (SELECT c.name FROM company_members m JOIN companies c ON c.id = m.company_id WHERE m.user_id = u.id LIMIT 1) AS companyName`;
 
 const iso = (v: unknown): string | null => (v ? new Date(v as string).toISOString() : null);
 
@@ -122,7 +122,7 @@ export class AdminUsersService {
     const [counts] = await this.ds.query(`SELECT
         (SELECT COUNT(*) FROM cvs WHERE student_id = ? AND deleted_at IS NULL) AS cvs,
         (SELECT COUNT(*) FROM applications WHERE student_id = ?) AS applications,
-        (SELECT COUNT(*) FROM job_postings j JOIN companies c ON c.id = j.company_id WHERE c.owner_user_id = ?) AS jobs,
+        (SELECT COUNT(*) FROM job_postings j JOIN company_members m ON m.company_id = j.company_id WHERE m.user_id = ?) AS jobs,
         (SELECT COUNT(*) FROM refresh_tokens WHERE user_id = ? AND revoked_at IS NULL AND expires_at > UTC_TIMESTAMP(3)) AS activeSessions`,
     [id, id, id, id]);
     const history = await this.audit.search({ targetType: 'USER', targetId: id, page: 1, size: 20 });

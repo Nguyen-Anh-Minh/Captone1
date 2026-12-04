@@ -87,10 +87,17 @@ export class ApplicationsService {
       await em.getRepository(ApplicationStatusHistory).insert({ applicationId: a.id, fromStatus: null, toStatus: 'SUBMITTED', changedBy: studentId });
       return a;
     });
-    await this.notifications.notify({
-      userId: job.company.ownerUserId, type: 'NEW_APPLICATION', title: 'New application',
-      body: `A new candidate applied for "${job.title}".`, link: `/employer/applicants?jobId=${job.id}`,
-    });
+    // Every active HR account of the company (company_members, 0038); the owner at least.
+    const hr: { id: string }[] = await this.ds.query(
+      `SELECT u.id FROM company_members m JOIN users u ON u.id = m.user_id
+        WHERE m.company_id = ? AND u.status = 'ACTIVE' AND u.deleted_at IS NULL`, [job.companyId]);
+    const recipients = hr.length ? hr.map((r) => r.id) : [job.company.ownerUserId];
+    for (const userId of recipients) {
+      await this.notifications.notify({
+        userId, type: 'NEW_APPLICATION', title: 'New application',
+        body: `A new candidate applied for "${job.title}".`, link: `/employer/applicants?jobId=${job.id}`,
+      });
+    }
     return app;
   }
 

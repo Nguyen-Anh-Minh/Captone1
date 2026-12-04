@@ -50,7 +50,10 @@ describe('ApplicationsService', () => {
       insert: jest.fn(), update: jest.fn().mockResolvedValue({ affected: 1 }),
     };
     const em = { getRepository: () => txRepo } as unknown as EntityManager;
-    const ds = { transaction: (fn: (em: EntityManager) => unknown) => fn(em) } as unknown as DataSource;
+    const ds = {
+      transaction: (fn: (em: EntityManager) => unknown) => fn(em),
+      query: jest.fn().mockResolvedValue([{ id: 'hr1' }, { id: 'hr2' }]),
+    } as unknown as DataSource;
     enqueue = jest.spyOn(outbox, 'enqueueEvent').mockResolvedValue(undefined);
     service = new ApplicationsService(
       ds,
@@ -91,6 +94,7 @@ describe('ApplicationsService', () => {
       expect(app).toMatchObject({ id: 'a1', status: 'SUBMITTED', matchScore: 82, coverLetter: null });
       expect(txRepo.insert).toHaveBeenCalledWith({ applicationId: 'a1', fromStatus: null, toStatus: 'SUBMITTED', changedBy: 's1' });
       expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ userId: 'hr1', type: 'NEW_APPLICATION' }));
+      expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ userId: 'hr2', type: 'NEW_APPLICATION' })); // every HR of the company
     });
   });
 

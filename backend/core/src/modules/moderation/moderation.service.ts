@@ -98,10 +98,14 @@ export class ModerationService {
       // AI Service extracts skills/embeds the JD; SearchSync indexes it (SYS-03, SYS-06).
       if (approve) await enqueueEvent(em, 'job.published', { jobId, contentHash: job.contentHash });
     });
-    await this.notifications.notify({
-      userId: job.company.ownerUserId, type: 'MODERATION',
-      title: approve ? 'Job posting approved' : 'Job posting rejected',
-      body: approve ? `"${job.title}" is now public.` : `"${job.title}" was rejected: ${dto.reason}`,
-    });
+    // Every active HR account of the company (company_members, 0038); the owner at least.
+    const members = await this.companies.memberIds(job.companyId);
+    for (const userId of members.length ? members : [job.company.ownerUserId]) {
+      await this.notifications.notify({
+        userId, type: 'MODERATION',
+        title: approve ? 'Job posting approved' : 'Job posting rejected',
+        body: approve ? `"${job.title}" is now public.` : `"${job.title}" was rejected: ${dto.reason}`,
+      });
+    }
   }
 }

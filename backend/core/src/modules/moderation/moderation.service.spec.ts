@@ -19,7 +19,7 @@ describe('ModerationService', () => {
   let users: jest.Mocked<Pick<UsersService, 'findById'>>;
   let jobs: jest.Mocked<Pick<JobsService, 'findWithCompany' | 'listPending'>>;
   let notifications: jest.Mocked<Pick<NotificationsService, 'notify'>>;
-  let companies: jest.Mocked<Pick<CompaniesService, 'findById'>>;
+  let companies: jest.Mocked<Pick<CompaniesService, 'findById' | 'memberIds'>>;
   let enqueue: jest.SpyInstance;
   let service: ModerationService;
 
@@ -33,7 +33,7 @@ describe('ModerationService', () => {
     users = { findById: jest.fn() };
     jobs = { findWithCompany: jest.fn(), listPending: jest.fn() };
     notifications = { notify: jest.fn() };
-    companies = { findById: jest.fn() };
+    companies = { findById: jest.fn(), memberIds: jest.fn().mockResolvedValue([]) };
     enqueue = jest.spyOn(outbox, 'enqueueEvent').mockResolvedValue(undefined);
     service = new ModerationService(
       ds,
