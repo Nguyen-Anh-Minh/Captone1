@@ -10,6 +10,7 @@ import { ScCard } from '@/components/sc/card';
 import { ScInput, ScTextarea } from '@/components/sc/field';
 import { ScPageTitle } from '@/components/sc/page';
 import { useCvReview, useSaveCvReview, type ReviewedCv } from '../api/cv-review-api';
+import { regroupExperience } from '../utils/cv-lines';
 
 type Edu = ReviewedCv['education'][number];
 type Exp = ReviewedCv['experience'][number];
@@ -45,7 +46,10 @@ export function CvReviewPage() {
   // Start from the saved copy, else the AI reading; reset when the CV version or the saved row changes.
   useEffect(() => {
     if (!r?.cvVersionId) return;
-    setDraft(structuredClone(r.saved ?? r.ai ?? EMPTY));
+    // No saved copy yet: pre-fill from the AI reading, with line-per-item experience regrouped into jobs (same words,
+    // utils/cv-lines.ts) so the student corrects 1 job instead of deleting 9 broken lines. The student still confirms.
+    const start = r.saved ?? (r.ai ? { ...r.ai, experience: regroupExperience(r.ai.experience) } : EMPTY);
+    setDraft(structuredClone(start));
     setDirty(false);
   }, [r?.cvVersionId, r?.rowVersion]); // eslint-disable-line react-hooks/exhaustive-deps
 

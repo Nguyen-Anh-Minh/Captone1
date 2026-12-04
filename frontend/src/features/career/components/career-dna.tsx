@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Dna as DnaIcon, FlaskConical, Share2 } from 'lucide-react';
+import { Check, Dna as DnaIcon, FlaskConical, Share2 } from 'lucide-react';
 import { EmptyState, ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
@@ -55,22 +55,41 @@ export function CareerDna({ onSimulate }: { onSimulate: (skillIds: number[]) => 
           {dom.groups.length === 0 ? <p className="text-[13px] text-sc-muted">Kỹ năng được gắn ở cấp lĩnh vực, chưa thuộc chuyên môn cụ thể.</p> : (
             <div className="grid gap-3 md:grid-cols-2">
               {dom.groups.map((g) => (
-                <div key={g.nodeId} className="rounded-xl border border-sc-line p-4">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="font-semibold text-sc-ink">{g.name}</p>
-                      <p className="text-[12px] text-sc-muted">{KIND[g.kind]} · {formatNumber(g.openJobs)} tin đang mở cần kỹ năng nhóm này</p>
+                <div key={g.nodeId} className="rounded-xl bg-slate-50 p-4 ring-1 ring-slate-100 transition-shadow duration-std hover:shadow-subtle">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-slate-900">{g.name}</p>
+                      <p className="text-[12px] text-slate-500">{KIND[g.kind]} · {formatNumber(g.openJobs)} tin đang mở</p>
                     </div>
+                    <span className="shrink-0 text-[13px] font-semibold text-slate-700">
+                      {g.ownedSkills.length}/{g.ownedSkills.length + g.missingSkills.length}
+                    </span>
                   </div>
-                  <p className="mt-3 text-[12px] font-semibold text-sc-muted">Bạn đã có</p>
-                  <div className="mt-1 flex flex-wrap gap-1.5">{g.ownedSkills.map((s) => <span key={s.skillId} className="rounded-full bg-sc-success-bg px-2.5 py-0.5 text-[12px] font-semibold text-sc-success-text">{s.name}</span>)}</div>
+                  {/* Share of this group's asked skills the student has (counts only, no score). */}
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
+                    <div className="h-full rounded-full bg-sc-success-text transition-[width] duration-smooth ease-sc-out"
+                      style={{ width: `${(g.ownedSkills.length / Math.max(1, g.ownedSkills.length + g.missingSkills.length)) * 100}%` }} />
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {g.ownedSkills.map((s) => (
+                      <span key={s.skillId} className="inline-flex items-center gap-1 rounded-md bg-sc-success-bg/70 px-2 py-0.5 text-[12px] font-medium text-sc-success-text">
+                        <Check className="h-3 w-3" aria-hidden="true" />{s.name}
+                      </span>
+                    ))}
+                  </div>
                   {g.missingSkills.length > 0 && (
                     <>
-                      <p className="mt-3 text-[12px] font-semibold text-sc-muted">Cần bổ sung (theo số tin yêu cầu)</p>
-                      <div className="mt-1 flex flex-wrap gap-1.5">{g.missingSkills.map((s) => <span key={s.skillId} className="rounded-full bg-sc-error-bg px-2.5 py-0.5 text-[12px] font-semibold text-sc-danger-text">{s.name} · {s.jobs}</span>)}</div>
+                      <p className="mt-3 text-[12px] font-medium text-slate-500">Cần bổ sung · số tin yêu cầu</p>
+                      <div className="mt-1 flex flex-wrap gap-1.5">
+                        {g.missingSkills.map((s) => (
+                          <span key={s.skillId} className="rounded-md bg-white px-2 py-0.5 text-[12px] font-medium text-slate-700 ring-1 ring-slate-200">
+                            {s.name} <span className="text-slate-400">{s.jobs}</span>
+                          </span>
+                        ))}
+                      </div>
                       <button type="button" onClick={() => onSimulate(g.missingSkills.slice(0, 3).map((s) => s.skillId))}
-                        className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-sc-primary hover:underline">
-                        <FlaskConical className="h-4 w-4" /> Mô phỏng nếu học {g.missingSkills.slice(0, 3).map((s) => s.name).join(', ')}
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-lg px-2 py-1 -ml-2 text-[13px] font-semibold text-sc-primary transition-colors duration-fast hover:bg-sc-info-bg">
+                        <FlaskConical className="h-4 w-4" aria-hidden="true" /> Mô phỏng nếu học {g.missingSkills.slice(0, 3).map((s) => s.name).join(', ')}
                       </button>
                     </>
                   )}

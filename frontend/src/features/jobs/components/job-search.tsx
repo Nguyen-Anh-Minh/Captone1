@@ -23,7 +23,6 @@ import { scoreTone } from '@/utils/tone';
 import { cn } from '@/utils/cn';
 import { useToast } from '@/components/feedback/toast';
 import { ScButton } from '@/components/sc/button';
-import { ScChip } from '@/components/sc/chip';
 import { ScFab } from '@/components/sc/fab';
 import { LoadingSkeleton, SkeletonItem } from '@/components/feedback/states';
 import { CandidateTabs } from '@/components/sc/candidate-tabs';
@@ -217,7 +216,9 @@ export function JobSearch() {
 
         {tab === 'all' && (
         <div className="animate-fade-in">
-        <div className="mt-5 flex flex-wrap items-center gap-2.5">
+        {/* Thanh lọc (cùng bố cục cũ, gom vào một khung): sắp xếp / loại việc / phân trang, rồi một hàng nhóm ngành cuộn ngang. */}
+        <div className="mt-5 rounded-2xl bg-white p-3 shadow-subtle ring-1 ring-slate-200 sm:p-4">
+        <div className="flex flex-wrap items-center gap-2.5">
           <label className="relative inline-flex h-10 items-center gap-2 rounded-[10px] border border-slate-200 bg-white pl-3.5 pr-9 text-[14px]">
             <SlidersHorizontal className="h-4 w-4 text-slate-500" aria-hidden="true" />
             <span className="text-slate-500">Sắp xếp</span>
@@ -257,19 +258,19 @@ export function JobSearch() {
           <Pager page={page} totalPages={totalPages} onPage={setPage} className="ml-auto" />
         </div>
 
-        {/* Lọc nhanh theo nhóm ngành (ADR-0008): đủ 10 nhóm, kể cả nhóm chưa có tin */}
+        {/* Lọc nhanh theo nhóm ngành (ADR-0008): một hàng cuộn ngang thay vì 2 dòng chip */}
         {(home.data?.sectors ?? []).length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-2">
-            {(home.data?.sectors ?? []).map((f) => (
-              <ScChip
-                key={f.sector}
-                label={`${f.sector} (${f.jobCount})`}
-                selected={sector === f.sector}
-                onSelect={() => setParam('sector', sector === f.sector ? null : f.sector)}
-              />
-            ))}
+          <div className="relative mt-3 border-t border-slate-100 pt-3">
+            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]" role="group" aria-label="Lọc theo nhóm ngành">
+              <SectorChip label="Tất cả ngành" selected={!sector} onSelect={() => setParam('sector', null)} />
+              {(home.data?.sectors ?? []).map((f) => (
+                <SectorChip key={f.sector} label={f.sector} count={f.jobCount} selected={sector === f.sector}
+                  onSelect={() => setParam('sector', sector === f.sector ? null : f.sector)} />
+              ))}
+            </div>
           </div>
         )}
+        </div>
 
         {isStudent && rec.data?.cvVersionId && recItems.length > 0 && (
           <button type="button" onClick={() => setTab('match')}
@@ -289,7 +290,7 @@ export function JobSearch() {
 
         <div className="mt-5">
           {query.isPending && (
-            <div className="grid grid-cols-1 gap-x-10 gap-y-4 md:grid-cols-2" aria-busy="true">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2" aria-busy="true">
               {Array.from({ length: PAGE_SIZE }, (_, i) => <SkeletonItem key={i} className="h-[148px] w-full rounded-2xl" />)}
             </div>
           )}
@@ -315,7 +316,7 @@ export function JobSearch() {
           )}
 
           {query.isSuccess && visible.length > 0 && (
-            <div className="grid grid-cols-1 gap-x-10 gap-y-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {visible.map((job, i) => (
                 <div key={job.id} className="animate-fade-up" style={{ animationDelay: `${Math.min(i, 5) * 40}ms` }}>
                   <ScJobCard
@@ -405,5 +406,17 @@ function MatchSummary({ best, tiers, total, gaps, demand }: {
         <p className="mt-2 text-[12px] text-slate-500">Tính trên {total} việc khớp nhất với CV hiện tại (OKF). % đã học là tiến độ bạn tự đánh dấu trong lộ trình, không phải độ phù hợp.</p>
       </div>
     </section>
+  );
+}
+
+/** Sector filter chip: label + job count, one selected state (navy). */
+function SectorChip({ label, count, selected, onSelect }: { label: string; count?: number; selected: boolean; onSelect: () => void }) {
+  return (
+    <button type="button" aria-pressed={selected} onClick={onSelect}
+      className={cn('inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium transition-colors duration-fast',
+        selected ? 'bg-sc-primary text-white' : 'bg-slate-100 text-slate-700 hover:bg-sc-info-bg hover:text-sc-primary')}>
+      {label}
+      {count !== undefined && <span className={cn('text-[12px] tabular-nums', selected ? 'text-white/75' : 'text-slate-400')}>{count.toLocaleString('vi-VN')}</span>}
+    </button>
   );
 }

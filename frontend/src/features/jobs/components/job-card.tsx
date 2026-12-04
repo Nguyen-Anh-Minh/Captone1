@@ -7,7 +7,7 @@ import { companyLogo, fitScale } from '@/config/figma-assets';
 import { toneOf } from '@/utils/tone';
 import { CompanyLogoImg } from '@/components/sc/logo';
 import type { JobSummary } from '../types';
-import { JOB_TYPE_LABEL, formatSalary } from '../utils/format';
+import { JOB_TYPE_LABEL, formatSalary, formatSalaryShort } from '../utils/format';
 
 const JOB_TYPE_TONE: Record<JobSummary['jobType'], string> = {
   INTERNSHIP: 'bg-sc-info-bg text-sc-title',
@@ -44,14 +44,14 @@ export function ScJobCard({
   const isNew = job.publishedAt ? Date.now() - new Date(job.publishedAt).getTime() < 3 * 86_400_000 : false;
 
   return (
-    <div className="group relative flex h-full items-stretch gap-4 rounded-2xl border border-sc-input-line/40 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-sc-input-line hover:shadow-[0_8px_24px_rgba(21,49,120,0.10)]">
-      <Link href={`/jobs/${job.id}`} className="flex w-[88px] shrink-0 items-center justify-center" tabIndex={-1} aria-hidden="true">
+    <div className="group relative flex h-full items-stretch gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-subtle transition-[transform,box-shadow,border-color] duration-std ease-sc-out hover:-translate-y-0.5 hover:border-sc-input-line/60 hover:shadow-card active:translate-y-0">
+      <Link href={`/jobs/${job.id}`} className="flex h-[72px] w-[88px] shrink-0 items-center justify-center self-center overflow-hidden rounded-xl bg-white ring-1 ring-slate-100" tabIndex={-1} aria-hidden="true">
         {figmaLogo ? (
           <FigmaImage image={figmaLogo} scale={fitScale(figmaLogo, 64, 44)} />
         ) : job.company.logoUrl ? (
           <CompanyLogoImg src={job.company.logoUrl} alt="" className="h-[60px] w-[88px]" />
         ) : (
-          <span className={`flex h-12 w-12 items-center justify-center rounded-xl text-[13px] font-bold ${toneOf(job.company.name)}`}>
+          <span className={`flex h-full w-full items-center justify-center text-[15px] font-bold ${toneOf(job.company.name)}`}>
             {abbr || 'SC'}
           </span>
         )}
@@ -59,9 +59,10 @@ export function ScJobCard({
 
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-3">
-          <Link href={`/jobs/${job.id}`} className="min-w-0">
+          {/* The title link covers the whole card (after:inset-0); the save button sits above it. */}
+          <Link href={`/jobs/${job.id}`} className="min-w-0 outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-sc-primary">
             <span className="flex items-center gap-2">
-              <span className="truncate text-[16px] font-bold text-sc-title group-hover:underline">{job.title}</span>
+              <span className="truncate text-[16px] font-bold text-sc-title transition-colors duration-fast group-hover:text-sc-primary">{job.title}</span>
               {isNew && <span className="shrink-0 rounded-full bg-sc-success-bg px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sc-success-text">Mới</span>}
             </span>
             <span className="mt-0.5 block truncate text-[12px] text-sc-muted">{job.company.name}</span>
@@ -76,7 +77,7 @@ export function ScJobCard({
 
         <div className="mt-3 flex items-center justify-between gap-3">
           <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1">
-            <span className="text-[15px] font-bold text-sc-primary">{formatSalary(job)}</span>
+            <span className="text-[15px] font-bold text-sc-primary" title={formatSalary(job)}>{formatSalaryShort(job)}</span>
             <span className="inline-flex items-center gap-1 text-[13px] text-sc-chip-text">
               <MapPin className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
               {job.isRemote ? 'Remote' : job.location || 'Việt Nam'}
@@ -89,7 +90,7 @@ export function ScJobCard({
               aria-label={favored ? 'Bỏ lưu việc làm' : 'Lưu việc làm'}
               aria-pressed={favored}
               onClick={() => onToggleFavorite(job.id)}
-              className="-m-1 shrink-0 rounded-full p-1 text-sc-primary transition-colors hover:text-sc-danger-text"
+              className="relative z-10 -m-1 shrink-0 rounded-full p-1.5 text-sc-primary transition-[color,background-color,transform] duration-fast hover:bg-sc-error-bg hover:text-sc-danger-text active:scale-90"
             >
               <Heart className={favored ? 'h-[18px] w-[18px] fill-sc-danger-text text-sc-danger-text' : 'h-[18px] w-[18px]'} strokeWidth={1.8} />
             </button>
