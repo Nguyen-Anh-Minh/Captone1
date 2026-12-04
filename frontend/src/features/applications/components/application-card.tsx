@@ -7,6 +7,7 @@ import { FigmaImage } from '@/components/ui/figma-image';
 import { companyLogo, fitScale } from '@/config/figma-assets';
 import { ScStepper } from '@/components/sc/stepper';
 import { formatDate, formatSalaryRange } from '@/utils/format';
+import { formatSalaryShort } from '@/features/jobs/utils/format';
 import { applicationBadgeKind } from '@/utils/status-kind';
 import type { MyApplication } from '../types';
 import { companyInitials, latestNote, stepperStep } from '../utils/status';
@@ -23,16 +24,18 @@ export function ApplicationCard({ application: app, onWithdraw }: Props) {
   const location = app.job.isRemote ? `${app.job.location} · Remote` : app.job.location;
 
   return (
-    <div className="rounded-2xl border border-sc-input-line/25 bg-white p-5">
+    <article className="rounded-2xl bg-white p-5 shadow-subtle ring-1 ring-slate-200 transition-shadow duration-std ease-sc-out hover:shadow-card sm:p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 items-start gap-4">
           <CompanyMark name={app.job.company.name} />
           <div className="min-w-0">
-            <h3 className="truncate text-[16px] font-bold text-sc-title">{app.job.title}</h3>
-            <p className="mt-0.5 flex flex-wrap gap-x-5 gap-y-0.5 text-[12px] text-sc-muted">
-              <span>{app.job.company.name}</span>
+            <h3 className="truncate text-[16px] font-semibold text-slate-900">
+              <Link href={`/jobs/${app.job.id}`} className="hover:text-sc-primary">{app.job.title}</Link>
+            </h3>
+            <p className="mt-0.5 truncate text-[14px] text-slate-600">{app.job.company.name}</p>
+            <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 text-[13px] text-slate-500">
               <span>{location}</span>
-              <span>{formatSalaryRange(app.job.salaryMin, app.job.salaryMax)}</span>
+              <span title={formatSalaryRange(app.job.salaryMin, app.job.salaryMax)}>{formatSalaryShort({ salaryMin: app.job.salaryMin, salaryMax: app.job.salaryMax })}</span>
               <span>Nộp ngày {formatDate(app.appliedAt)}</span>
             </p>
           </div>
@@ -45,29 +48,27 @@ export function ApplicationCard({ application: app, onWithdraw }: Props) {
         </div>
       </div>
 
-      {step != null && <ScStepper currentStep={step} failed={app.status === 'REJECTED'} className="mx-auto mt-5 max-w-[640px]" />}
+      {step != null && <ScStepper currentStep={step} failed={app.status === 'REJECTED'} className="mx-auto mt-6 max-w-[720px]" />}
 
       {note && (
-        <p className={`mt-4 whitespace-pre-line rounded-[8px] px-4 py-2.5 text-[13px] leading-relaxed text-sc-ink ${app.status === 'REJECTED' ? 'bg-sc-error-bg/60' : 'bg-sc-info-bg'}`}>
+        <p className={`mt-5 whitespace-pre-line rounded-xl px-4 py-3 text-[14px] leading-relaxed text-slate-700 ${app.status === 'REJECTED' ? 'bg-sc-error-bg/60' : 'bg-slate-50'}`}>
           {note}
         </p>
       )}
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Link href={`/jobs/${app.job.id}`} className="inline-flex h-8 items-center rounded-full border border-sc-line px-4 text-[13px] text-sc-muted transition-colors hover:border-sc-primary hover:text-sc-primary">
-          Xem chi tiết
-        </Link>
+      <div className="mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-4">
         {app.canWithdraw && (
-          <button
-            type="button"
-            onClick={() => onWithdraw(app)}
-            className="inline-flex h-8 items-center rounded-full border border-sc-line px-4 text-[13px] text-sc-muted transition-colors hover:border-sc-danger-text hover:text-sc-danger-text"
-          >
+          <button type="button" onClick={() => onWithdraw(app)}
+            className="inline-flex h-9 items-center rounded-lg px-3 text-[13px] font-medium text-slate-500 transition-colors duration-fast hover:bg-sc-error-bg hover:text-sc-danger-text">
             Rút đơn
           </button>
         )}
+        <Link href={`/jobs/${app.job.id}`}
+          className="inline-flex h-9 items-center rounded-lg border border-slate-200 px-4 text-[13px] font-semibold text-slate-700 transition-colors duration-fast hover:border-sc-primary hover:text-sc-primary">
+          Xem tin tuyển dụng
+        </Link>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -76,7 +77,7 @@ function CompanyMark({ name }: { name: string }) {
   const logo = companyLogo(name);
   if (logo) return <span className="flex h-12 w-16 shrink-0 items-center justify-center"><FigmaImage image={logo} scale={fitScale(logo, 64, 44)} /></span>;
   return (
-    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sc-surface text-[12px] font-bold text-sc-primary">
+    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-sc-info-bg text-[13px] font-bold text-sc-primary">
       {companyInitials(name)}
     </span>
   );

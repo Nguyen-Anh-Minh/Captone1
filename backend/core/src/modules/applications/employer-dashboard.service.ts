@@ -22,7 +22,7 @@ export class EmployerDashboardService {
   private async company(hrUserId: string): Promise<CompanyRow> {
     const [c]: CompanyRow[] = await this.ds.query(
       `SELECT id, name, logo_url AS logoUrl, industry, verification_status AS verificationStatus
-         FROM companies WHERE owner_user_id = ?`, [hrUserId]);
+         FROM companies WHERE id = (SELECT company_id FROM company_members WHERE user_id = ?)`, [hrUserId]);
     if (!c) throw new NotFoundException('Tài khoản chưa có hồ sơ công ty.');
     return c;
   }

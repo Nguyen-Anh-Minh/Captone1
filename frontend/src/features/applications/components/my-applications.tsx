@@ -5,7 +5,6 @@ import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { useToast } from '@/components/feedback/toast';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
-import { ScStat } from '@/components/sc/page';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { cn } from '@/utils/cn';
 import { CandidateTabs } from '@/components/sc/candidate-tabs';
@@ -22,12 +21,6 @@ const TABS: { key: ApplicationFilter; label: string }[] = [
   { key: 'REJECTED', label: 'Từ chối' },
 ];
 
-const STATS: { key: ApplicationFilter; label: string }[] = [
-  { key: 'ALL', label: 'Tổng đơn đã nộp' },
-  { key: 'PROCESSING', label: 'Đang xử lý' },
-  { key: 'INTERVIEW', label: 'Mời phỏng vấn' },
-  { key: 'ACCEPTED', label: 'Đã nhận' },
-];
 
 /** "Đơn ứng tuyển của tôi" (UI Design Document v1.2, 2.1.13) on GET /applications/me. */
 export function MyApplications() {
@@ -57,13 +50,10 @@ export function MyApplications() {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-        {STATS.map((s) => <ScStat key={s.key} label={s.label} value={counts[s.key]} />)}
-      </div>
-
+      {/* Counts live on the tabs (the 4 stat cards repeated them); no card around the list (no card in card). */}
       <MyInterviews />
 
-      <ScCard className="mt-6 p-5 sm:p-6">
+      <div className="mt-6">
       <CandidateTabs label="Lọc đơn ứng tuyển" value={filter} onChange={setFilter}
         tabs={TABS.map((t) => ({ key: t.key, label: t.label, count: counts[t.key] }))} />
 
@@ -75,8 +65,8 @@ export function MyApplications() {
         ))}
 
         {visible.length === 0 && (
-          <ScCard className="p-8 text-center">
-            <p className="text-[15px] font-bold text-sc-ink">
+          <ScCard className="p-10 text-center">
+            <p className="text-[15px] font-semibold text-slate-900">
               {apps.length === 0 ? 'Bạn chưa nộp đơn ứng tuyển nào' : 'Chưa có đơn nào ở trạng thái này'}
             </p>
             <p className="mt-1 text-xs text-sc-muted">Khám phá việc làm và nộp đơn ngay hôm nay.</p>
@@ -86,7 +76,7 @@ export function MyApplications() {
           </ScCard>
         )}
       </div>
-      </ScCard>
+      </div>
 
       <ConfirmDialog
         open={pending !== null}

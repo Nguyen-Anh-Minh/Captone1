@@ -7,6 +7,7 @@ import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { ScCard } from '@/components/sc/card';
 import { useCvHighlights } from '../api/profile-api';
 import type { CvHighlights } from '../types';
+import { joinWrappedLines, regroupExperience } from '../utils/cv-lines';
 
 /**
  * Main column of the profile: what the CURRENT CV says, one card per section (about, projects, experience,
@@ -75,7 +76,12 @@ function ReviewBar({ confirmedAt }: { confirmedAt: string | null }) {
   );
 }
 
-function HighlightsCards({ h, ownSummary }: { h: CvHighlights; ownSummary: string | null }) {
+function HighlightsCards({ h: shown, ownSummary }: { h: CvHighlights; ownSummary: string | null }) {
+  // Line-by-line reading (AI layout off): regroup wrapped lines for display only, words unchanged (utils/cv-lines.ts).
+  const h: CvHighlights = shown.source === 'RULES'
+    ? { ...shown, experience: regroupExperience(shown.experience), achievements: joinWrappedLines(shown.achievements),
+      activities: joinWrappedLines(shown.activities) }
+    : shown;
   const about = ownSummary || h.summary;
   return (
     <div className="space-y-5">
@@ -110,8 +116,8 @@ function HighlightsCards({ h, ownSummary }: { h: CvHighlights; ownSummary: strin
       {h.experience.length > 0 && (
         <Section icon={<Briefcase className="h-[18px] w-[18px]" />} title="Kinh nghiệm" count={h.experience.length}>
           <ol className="relative space-y-5 border-l border-sc-line pl-5">
-            {h.experience.map((x) => (
-              <li key={`${x.role}-${x.organization}-${x.period}`} className="relative">
+            {h.experience.map((x, i) => (
+              <li key={`${i}-${x.role}`} className="relative">
                 <span className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-sc-primary" aria-hidden="true" />
                 <p className="text-[15px] font-bold text-sc-ink">{x.role}</p>
                 <p className="text-[13px] text-sc-muted">{[x.organization, x.period].filter(Boolean).join(' · ')}</p>

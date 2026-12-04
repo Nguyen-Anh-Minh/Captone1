@@ -228,8 +228,8 @@ export function ScPublicHeader({
         <nav className={cn('border-t border-sc-line bg-white px-4 py-3 shadow-sm xl:hidden', candidate && 'animate-fade-in')} aria-label="Menu di động">
           {candidate ? (
             <div className="mx-auto grid max-w-3xl grid-cols-2 gap-1 sm:grid-cols-4">
-              {nav.map((item) => {
-                const on = isCurrentPath(pathname, item.href);
+              {nav.flatMap((item) => item.children ?? [item]).map((item) => {
+                const on = pathname === item.href || isCurrentPath(pathname, item.href);
                 return (
                   <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} aria-current={on ? 'page' : undefined}
                     className={cn('rounded-lg px-3 py-2.5 text-[14px] transition-colors duration-fast',

@@ -11,6 +11,8 @@ const SECONDARY = new Set(['/roadmap', '/assessments', '/assistant']);
 
 export function isCurrentPath(pathname: string, href: string) {
   if (pathname === href) return true;
+  // "Hồ sơ" covers the whole Profile & CV workspace (CV page included).
+  if (href === '/student/profile' && pathname.startsWith('/student/cv')) return true;
   if (href === '/employer') return false;
   return pathname.startsWith(`${href}/`);
 }
@@ -81,7 +83,9 @@ export function CandidateNav({ items, pathname, overlay }: { items: NavItem[]; p
 
   return (
     <nav ref={navRef} className="relative hidden h-full min-w-0 flex-1 items-center justify-center gap-1 xl:flex" aria-label="Menu chính">
-      {primary.map((i) => link(i))}
+      {primary.map((i) => (i.children?.length
+        ? <HoverMenu key={i.href} item={i} on={active?.href === i.href} pathname={pathname} overlay={overlay} />
+        : link(i)))}
       {/* Less frequent items under "Thêm": 8 items do not fit beside the logo in the 1200 px container. */}
       {secondary.length > 0 && (
         <div ref={moreRef} className="relative">
@@ -123,5 +127,65 @@ export function CandidateNav({ items, pathname, overlay }: { items: NavItem[]; p
         style={{ width: bar?.w ?? 0, transform: `translateX(${bar?.x ?? 0}px)` }}
       />
     </nav>
+  );
+}
+
+/**
+ * A header item with sub-pages ("Hồ sơ & CV" → Hồ sơ, CV): opens on hover (desktop), on click and on keyboard
+ * (Enter / ArrowDown); Escape or leaving closes it. The item itself does not navigate, its entries do.
+ */
+function HoverMenu({ item, on, pathname, overlay }: { item: NavItem; on: boolean; pathname: string; overlay: boolean }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const show = () => { clearTimeout(timer.current); setOpen(true); };
+  const hide = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(false), 120); };
+
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: PointerEvent) => { if (e.target instanceof Node && !ref.current?.contains(e.target)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', esc); };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative" onMouseEnter={show} onMouseLeave={hide}>
+      <button
+        type="button"
+        data-active={on || undefined}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        onClick={() => setOpen((o) => !o)}
+        onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); } }}
+        className={cn(
+          'inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-[14px] font-medium transition-colors duration-fast',
+          overlay ? 'text-white/85 hover:bg-white/10' : on ? 'font-semibold text-sc-primary' : 'text-slate-600 hover:bg-slate-100 hover:text-sc-primary',
+        )}
+      >
+        {item.label}
+        <ChevronDown className={cn('h-4 w-4 transition-transform duration-std ease-sc-out', open && 'rotate-180')} aria-hidden="true" />
+      </button>
+      {open && (
+        // pt-2 keeps the pointer inside the hover area between the button and the menu
+        <div className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2">
+          <div role="menu" className="w-72 animate-pop-in rounded-xl border border-slate-200 bg-white p-1.5 shadow-popover">
+            {item.children!.map((c) => {
+              const cur = pathname === c.href || pathname.startsWith(`${c.href}/`);
+              return (
+                <Link key={c.href} href={c.href} role="menuitem" aria-current={cur ? 'page' : undefined}
+                  className={cn('block rounded-lg px-3 py-2.5 transition-colors duration-fast',
+                    cur ? 'bg-sc-info-bg' : 'hover:bg-slate-100')}>
+                  <span className={cn('block text-[14px] font-semibold', cur ? 'text-sc-primary' : 'text-slate-900')}>{c.label}</span>
+                  {c.description && <span className="mt-0.5 block text-[12px] text-slate-500">{c.description}</span>}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

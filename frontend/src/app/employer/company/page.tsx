@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { CompanyForm } from '@/features/company/components/company-form';
+import { CompanyMembersPanel } from '@/features/company/components/company-members';
 
 export const metadata = { title: 'Thông tin công ty | Smart Career' };
 
@@ -13,6 +14,9 @@ export default function Page() {
       </Link>
       <h1 className="mb-6 mt-3 text-[26px] font-bold text-sc-primary">Thông tin công ty</h1>
       <CompanyForm />
+      <div className="mt-6">
+        <CompanyMembersPanel />
+      </div>
     </div>
   );
 }

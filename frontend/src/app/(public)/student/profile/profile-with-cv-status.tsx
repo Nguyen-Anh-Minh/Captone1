@@ -43,8 +43,8 @@ export function ProfileWithCvStatus() {
       identity={me.data ? { name: me.data.fullName, email: me.data.email } : undefined}
     />
     {/* Sharing settings: below the profile instead of above the hero, where they pushed the page down. */}
-    <section className="mx-auto mt-2 max-w-[1200px] px-4 pb-20 sm:px-6" aria-label="Chia sẻ hồ sơ">
-      <h2 className="text-[20px] font-bold text-sc-primary">Chia sẻ hồ sơ với nhà tuyển dụng</h2>
+    <section id="rieng-tu" className="mt-8 scroll-mt-24 pb-20" aria-label="Quyền riêng tư">
+      <h2 className="text-[20px] font-bold text-slate-900">Quyền riêng tư &amp; chia sẻ hồ sơ</h2>
       <p className="mt-1 text-[13px] text-sc-muted">Bạn quyết định ai được thấy gì; tắt bất cứ lúc nào.</p>
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <DiscoverableToggle value={profile.data?.discoverable ?? false} hasParsedCv={hasParsedCv} />

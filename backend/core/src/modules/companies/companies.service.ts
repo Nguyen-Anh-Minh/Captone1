@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CompanyQuery } from './dto/company-query.dto';
@@ -11,15 +11,38 @@ export interface CompanyListItem extends Company { ownerEmail: string; ownerName
 export class CompaniesService {
   constructor(@InjectRepository(Company) private readonly companies: Repository<Company>) {}
 
-  /** The company owned by an employer account (created at registration). */
+  /**
+   * The company of an HR account: the one it registered (OWNER) or was invited to (MEMBER), via company_members
+   * (migration 0038). Every HR feature goes through here, so all members of a company see and manage its jobs.
+   */
   async findMine(userId: string): Promise<Company> {
-    const company = await this.companies.findOneBy({ ownerUserId: userId });
-    if (!company) throw new NotFoundException('Company not found');
-    return company;
+    return (await this.membership(userId)).company;
   }
 
+  /** The account's company and its role in it; 404 when the account belongs to none (e.g. removed by the owner). */
+  async membership(userId: string): Promise<{ company: Company; role: 'OWNER' | 'MEMBER' }> {
+    const row = await this.companies.createQueryBuilder('c')
+      .innerJoin('company_members', 'm', 'm.company_id = c.id')
+      .addSelect('m.role', 'memberRole')
+      .where('m.user_id = :userId', { userId })
+      .getRawAndEntities();
+    const company = row.entities[0];
+    if (!company) throw new NotFoundException('Company not found');
+    return { company, role: row.raw[0].memberRole === 'OWNER' ? 'OWNER' : 'MEMBER' };
+  }
+
+  /** Active HR accounts of a company (notifications to "the company" go to all of them). */
+  async memberIds(companyId: string): Promise<string[]> {
+    const rows: { id: string }[] = await this.companies.manager.query(
+      `SELECT u.id FROM company_members m JOIN users u ON u.id = m.user_id
+        WHERE m.company_id = ? AND u.status = 'ACTIVE' AND u.deleted_at IS NULL`, [companyId]);
+    return rows.map((r) => r.id);
+  }
+
+  /** Only the owner edits the company profile (members manage jobs and applicants). */
   async updateMine(userId: string, dto: CompanyDto): Promise<Company> {
-    const company = await this.findMine(userId);
+    const { company, role } = await this.membership(userId);
+    if (role !== 'OWNER') throw new ForbiddenException('Chỉ tài khoản chủ doanh nghiệp được sửa hồ sơ công ty.');
     // Saving the profile answers an Admin's "request more information" (MASTER PROMPT §22.5).
     await this.companies.update(company.id, { ...dto, infoRequestedAt: null, infoRequestNote: null });
     return this.findMine(userId);

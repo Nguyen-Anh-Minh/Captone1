@@ -64,7 +64,9 @@ export class AuthService {
       if (role === RoleCode.STUDENT) await em.getRepository(StudentProfile).insert({ userId: saved.id });
       if (role === RoleCode.BUSINESS) {
         const name = dto.companyName?.trim() || saved.fullName;
-        await em.getRepository(Company).insert({ ownerUserId: saved.id, name, verificationStatus: 'PENDING' });
+        const { identifiers } = await em.getRepository(Company).insert({ ownerUserId: saved.id, name, verificationStatus: 'PENDING' });
+        // The registering account is the company's OWNER (company_members, migration 0038).
+        await em.query("INSERT INTO company_members (user_id, company_id, role) VALUES (?, ?, 'OWNER')", [saved.id, identifiers[0].id]);
       }
       return { user: saved, token: await this.newEmailToken(em, saved.id) };
     });

@@ -172,3 +172,11 @@ animation `pop-in` (menu, popover), `fade-in` (đổi tab), `fade-up`/`page-in` 
 
 Quy tắc: chỉ animate `transform`/`opacity` (và `width` của thanh chỉ báo); không quá 300 ms cho tương tác; menu đóng bằng Esc và click ra ngoài;
 `prefers-reduced-motion: reduce` rút mọi animation về gần 0 (khai báo trong `globals.css`, phạm vi `.sc-candidate`). Focus hiện viền 2 px #2563EB.
+
+## 19. HR — Tài khoản HR của công ty (`/employer/company`)
+| Vùng | Nội dung | API |
+|---|---|---|
+| Danh sách | Họ tên, email, ngày tham gia, nhãn Chủ doanh nghiệp / Đã khoá, "(bạn)"; x/10 tài khoản | `GET /companies/me/members` |
+| Mời (chỉ chủ) | Họ tên + email → tạo tài khoản + gửi liên kết đặt mật khẩu; khoá form khi đủ 10 | `POST /companies/me/members` |
+| Gỡ (chỉ chủ, không gỡ chủ) | Hộp xác nhận nêu rõ: tài khoản bị khoá và đăng xuất ngay, dữ liệu công ty giữ nguyên | `DELETE /companies/me/members/:userId` |
+| Hồ sơ công ty | Thành viên (không phải chủ) xem được nhưng không có nút Lưu | `GET/PUT /companies/me` (`myRole`) |

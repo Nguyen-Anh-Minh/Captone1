@@ -22,6 +22,8 @@ export const AUDIT_ACTION_LABEL: Record<string, string> = {
   COMPANY_SUSPEND: 'Tạm ngưng doanh nghiệp',
   COMPANY_UNSUSPEND: 'Mở lại doanh nghiệp',
   CV_PARSE_RETRY: 'Cho đọc lại CV',
+  COMPANY_MEMBER_ADD: 'Doanh nghiệp mời tài khoản HR',
+  COMPANY_MEMBER_REMOVE: 'Doanh nghiệp gỡ tài khoản HR',
 };
 
 export const AUDIT_TARGET_LABEL: Record<string, string> = {

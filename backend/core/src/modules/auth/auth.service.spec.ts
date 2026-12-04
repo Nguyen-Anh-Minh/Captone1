@@ -21,6 +21,7 @@ describe('AuthService', () => {
   let authTokens: jest.Mocked<Pick<Repository<AuthToken>, 'findOne'>>;
   let mail: { send: jest.Mock };
   /** Repositories handed out inside ds.transaction, keyed by entity. */
+  let emQuery: jest.Mock;
   let txRepos: Map<unknown, { save: jest.Mock; create: jest.Mock; insert: jest.Mock; update: jest.Mock }>;
   let service: AuthService;
   let passwordHash: string;
@@ -51,11 +52,12 @@ describe('AuthService', () => {
       [User, StudentProfile, Company, AuthToken].map((e) => [e, {
         create: jest.fn((v) => v),
         save: jest.fn(async (v) => ({ id: 'new-user', ...v })),
-        insert: jest.fn(),
+        insert: jest.fn().mockResolvedValue({ identifiers: [{ id: 'new-company' }] }),
         update: jest.fn(),
       }]),
     );
-    const em = { getRepository: (e: unknown) => txRepos.get(e) } as unknown as EntityManager;
+    emQuery = jest.fn();
+    const em = { getRepository: (e: unknown) => txRepos.get(e), query: emQuery } as unknown as EntityManager;
     const ds = { transaction: (fn: (m: EntityManager) => unknown) => fn(em) } as unknown as DataSource;
     service = new AuthService(
       ds,
@@ -92,6 +94,8 @@ describe('AuthService', () => {
       expect(repo(Company).insert).toHaveBeenCalledWith({
         ownerUserId: 'new-user', name: 'FPT Software', verificationStatus: 'PENDING',
       });
+      // The registering account is the company's OWNER (company_members, 0038).
+      expect(emQuery).toHaveBeenCalledWith(expect.stringMatching(/INSERT INTO company_members .*'OWNER'/), ['new-user', 'new-company']);
     });
 
     it('names the company after the account when companyName is omitted', async () => {

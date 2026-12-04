@@ -108,9 +108,13 @@ function CompanyEditor({ company }: { company: Company }) {
         <ScField label="Giới thiệu công ty" htmlFor="company-description">
           <ScTextarea id="company-description" rows={5} value={values.description} onChange={(e) => set('description', e.target.value)} />
         </ScField>
-        <ScButton type="submit" disabled={update.isPending}>
-          {update.isPending ? 'Đang lưu…' : 'Lưu thông tin'}
-        </ScButton>
+        {company.myRole === 'MEMBER' ? (
+          <p className="text-[13px] text-sc-muted">Chỉ tài khoản chủ doanh nghiệp sửa được hồ sơ công ty.</p>
+        ) : (
+          <ScButton type="submit" disabled={update.isPending}>
+            {update.isPending ? 'Đang lưu…' : 'Lưu thông tin'}
+          </ScButton>
+        )}
       </form>
     </ScCard>
     <CompanyPreview values={values} />

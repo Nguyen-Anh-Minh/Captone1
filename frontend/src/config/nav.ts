@@ -3,6 +3,8 @@ import type { Role } from '@/types/role';
 export interface NavItem {
   href: string;
   label: string;
+  /** Sub-items shown in a hover / click menu under this item (candidate header only). */
+  children?: { href: string; label: string; description?: string }[];
 }
 
 /** Sidebar menu per portal (FEATURE_MAP). Items are added when their feature is built. */
@@ -11,8 +13,13 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
     title: 'Sinh viên',
     items: [
       { href: '/jobs', label: 'Việc làm' },
-      { href: '/student/cv', label: 'Tải CV' },
-      { href: '/student/profile', label: 'Hồ sơ' },
+      {
+        href: '/student/profile', label: 'Hồ sơ & CV',
+        children: [
+          { href: '/student/profile', label: 'Hồ sơ', description: 'Thông tin, kinh nghiệm, kỹ năng, nguyện vọng' },
+          { href: '/student/cv', label: 'CV', description: 'Tải lên, kết quả phân tích, lịch sử xem CV' },
+        ],
+      },
       { href: '/career', label: 'Bản đồ nghề nghiệp' },
       { href: '/roadmap', label: 'Lộ trình học' },
       { href: '/assessments', label: 'Đánh giá kỹ năng' },
