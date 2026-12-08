@@ -1,0 +1,78 @@
+$kind: http-request
+name: GET /jobs
+description: |-
+  **Quyền:** Công khai, không cần đăng nhập
+  **Mã thành công:** 200
+
+  **Query** (`JobQuery`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `q` | string | không | IsString; MaxLength(100) |  |
+  | `field` | string | không | IsString; MaxLength(120) |  |
+  | `sector` | string | không | IsString; MaxLength(64) | Sector group (ADR-0008): matches every field mapped to it, e.g. "Công nghệ thông tin" also finds "Thiết bị di động". |
+  | `location` | string | không | IsString; MaxLength(150) |  |
+  | `jobType` | string | không | một trong: INTERNSHIP, FRESHER, PART_TIME, JUNIOR, MIDDLE, SENIOR |  |
+  | `salaryMin` | number | không | IsInt; Min(0) | Jobs paying at least this much (salary_max >= salaryMin). Jobs without a salary are excluded. |
+  | `salaryMax` | number | không | IsInt; Min(0) | Jobs starting at most at this salary (salary_min <= salaryMax). |
+  | `companyId` | string | không | IsUUID |  |
+  | `sort` | 'newest' / 'salary' | không | một trong: newest, salary |  |
+  | `page` |  | không | IsInt; Min(1) |  |
+  | `size` |  | không | IsInt; Min(1); Max(50) |  |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+url: "{{baseUrl}}/jobs"
+method: GET
+queryParams:
+  - key: q
+    value: python
+    disabled: true
+    description: (tuỳ chọn) IsString; MaxLength(100)
+  - key: field
+    value: Công nghệ thông tin
+    disabled: true
+    description: (tuỳ chọn) IsString; MaxLength(120)
+  - key: sector
+    value: Công nghệ thông tin
+    disabled: true
+    description: '(tuỳ chọn) Sector group (ADR-0008): matches every field mapped to it, e.g. "Công nghệ thông tin" also finds "Thiết bị di động".'
+  - key: location
+    value: Đà Nẵng
+    disabled: true
+    description: (tuỳ chọn) IsString; MaxLength(150)
+  - key: jobType
+    value: INTERNSHIP
+    disabled: true
+    description: "(tuỳ chọn) một trong: INTERNSHIP, FRESHER, PART_TIME, JUNIOR, MIDDLE, SENIOR"
+  - key: salaryMin
+    value: "10000000"
+    disabled: true
+    description: (tuỳ chọn) Jobs paying at least this much (salary_max >= salaryMin). Jobs without a salary are excluded.
+  - key: salaryMax
+    value: "15000000"
+    disabled: true
+    description: (tuỳ chọn) Jobs starting at most at this salary (salary_min <= salaryMax).
+  - key: companyId
+    value: 00000000-0000-4000-8000-000000000000
+    disabled: true
+    description: (tuỳ chọn) IsUUID
+  - key: sort
+    value: newest
+    disabled: true
+    description: "(tuỳ chọn) một trong: newest, salary"
+  - key: page
+    value: "1"
+    disabled: true
+    description: (tuỳ chọn) IsInt; Min(1)
+  - key: size
+    value: "20"
+    disabled: true
+    description: (tuỳ chọn) IsInt; Min(1); Max(50)
+auth:
+  type: noauth
+examples: ./.resources/GET -jobs.resources/examples
+order: 2000

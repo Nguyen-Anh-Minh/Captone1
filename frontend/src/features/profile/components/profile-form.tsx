@@ -1,36 +1,58 @@
 'use client';
 
-import type { FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useToast } from '@/components/feedback/toast';
 import { ScButton } from '@/components/sc/button';
-import { Field, Input, Textarea } from '@/components/ui/field';
+import { Field, Input, Select, Textarea } from '@/components/ui/field';
 import { useUpdateProfile } from '../api/profile-api';
-import type { ProfileInput, StudentProfile } from '../types';
+import {
+  CAREER_LEVEL_LABEL, EMPLOYMENT_TYPE_LABEL, type CareerLevel, type EmploymentType, type ProfileInput, type StudentProfile,
+} from '../types';
 import { SectorOptions } from '@/components/sc/sector-options';
 import { SECTOR_LIST_ID } from '@/config/sectors';
 
 const SUMMARY_MAX = 4000;
+const MILLION = 1_000_000;
+
+/** "15" or "15,5" (triệu) -> 15 500 000 VND; empty -> null; anything else -> undefined (invalid). */
+function millions(raw: string): number | null | undefined {
+  const t = raw.trim().replace(',', '.');
+  if (!t) return null;
+  const n = Number(t);
+  return Number.isFinite(n) && n >= 0 && n <= 2000 ? Math.round(n * MILLION) : undefined;
+}
+const toMillions = (v: number | null | undefined) => (v == null ? '' : String(v / MILLION).replace('.', ','));
 
 /** Career goals form, shown inside the "Mong muốn công việc" card when the student edits it. */
 export function ProfileForm({ profile, onDone }: { profile: StudentProfile; onDone?: () => void }) {
   const update = useUpdateProfile();
   const toast = useToast();
+  const [salaryError, setSalaryError] = useState<string | undefined>();
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
+    const min = millions(text(form, 'salaryMin'));
+    const max = millions(text(form, 'salaryMax'));
+    if (min === undefined || max === undefined) { setSalaryError('Nhập mức lương bằng số (đơn vị triệu đồng), từ 0 đến 2000.'); return; }
+    if (min != null && max != null && max < min) { setSalaryError('Mức lương tối đa phải lớn hơn hoặc bằng mức lương tối thiểu.'); return; }
+    setSalaryError(undefined);
     const input: ProfileInput = {
       headline: text(form, 'headline'),
       field: text(form, 'field'),
       location: text(form, 'location'),
       summary: text(form, 'summary'),
+      desiredSalaryMin: min,
+      desiredSalaryMax: max,
+      careerLevel: (text(form, 'careerLevel') || null) as CareerLevel | null,
+      employmentType: (text(form, 'employmentType') || null) as EmploymentType | null,
     };
     update.mutate(input, {
       onSuccess: () => {
         toast('Đã cập nhật hồ sơ thành công', 'success');
         onDone?.();
       },
-      onError: (error) => toast(error.message, 'danger'),
+      onError: (error) => { toast(error.message, 'danger'); if (/lương/i.test(error.message)) setSalaryError(error.message); },
     });
   }
 
@@ -66,6 +88,34 @@ export function ProfileForm({ profile, onDone }: { profile: StudentProfile; onDo
             maxLength={120}
             placeholder="VD: Đà Nẵng / Từ xa"
           />
+        </Field>
+      </div>
+
+      <fieldset className="min-w-0 space-y-2">
+        <legend className="text-sm font-medium text-slate-700">Mức lương mong muốn (triệu đồng/tháng)</legend>
+        <div className="grid grid-cols-2 gap-3">
+          <Input id="salaryMin" name="salaryMin" inputMode="decimal" defaultValue={toMillions(profile.desiredSalaryMin)}
+            placeholder="Từ, VD: 10" aria-label="Lương tối thiểu (triệu đồng)" aria-invalid={Boolean(salaryError)}
+            aria-describedby={salaryError ? 'salary-error' : undefined} />
+          <Input id="salaryMax" name="salaryMax" inputMode="decimal" defaultValue={toMillions(profile.desiredSalaryMax)}
+            placeholder="Đến, VD: 15" aria-label="Lương tối đa (triệu đồng)" aria-invalid={Boolean(salaryError)}
+            aria-describedby={salaryError ? 'salary-error' : undefined} />
+        </div>
+        {salaryError && <p id="salary-error" role="alert" className="text-xs font-medium text-danger">{salaryError}</p>}
+      </fieldset>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field label="Cấp bậc mong muốn" id="careerLevel">
+          <Select id="careerLevel" name="careerLevel" defaultValue={profile.careerLevel ?? ''}>
+            <option value="">Chưa chọn</option>
+            {(Object.keys(CAREER_LEVEL_LABEL) as CareerLevel[]).map((k) => <option key={k} value={k}>{CAREER_LEVEL_LABEL[k]}</option>)}
+          </Select>
+        </Field>
+        <Field label="Hình thức làm việc" id="employmentType">
+          <Select id="employmentType" name="employmentType" defaultValue={profile.employmentType ?? ''}>
+            <option value="">Chưa chọn</option>
+            {(Object.keys(EMPLOYMENT_TYPE_LABEL) as EmploymentType[]).map((k) => <option key={k} value={k}>{EMPLOYMENT_TYPE_LABEL[k]}</option>)}
+          </Select>
         </Field>
       </div>
 

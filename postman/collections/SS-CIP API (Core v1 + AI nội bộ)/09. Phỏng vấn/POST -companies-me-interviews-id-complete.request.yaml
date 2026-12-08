@@ -1,0 +1,23 @@
+$kind: http-request
+name: POST /companies/me/interviews/:id/complete
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 201
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Đầu ra (đọc từ code `InterviewsService.complete`):** kiểu `Promise<Interview>`
+  - `return this.interviews.findOneByOrFail({ id })`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/companies/me/interviews/:id/complete"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{interviewId}}"
+    description: "Pipe: ParseUUIDPipe"
+examples: ./.resources/POST -companies-me-interviews-id-complete.resources/examples
+order: 5000

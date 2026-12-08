@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Compass, Sparkles } from 'lucide-react';
+import { Compass, Sparkles, Star } from 'lucide-react';
 import { SkeletonItem } from '@/components/feedback/states';
 import { ScEligibilityBadge, ScMatchScore } from '@/components/sc/match-explanation';
 import { ScPreferenceFit } from '@/components/sc/preference-fit';
@@ -65,23 +65,32 @@ export function RecommendedJobs({ enabled, show = 'all' }: { enabled: boolean; s
         Xếp theo mức độ phù hợp giữa CV hiện tại và yêu cầu của từng tin. Nguyện vọng của bạn không làm thay đổi điểm này.
       </p>
       {sectors.length > 0 && <SectorLine sectors={sectors} source={query.data.sectorSource ?? null} />}
-      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+      {/* grid-cols-1 + min-w-0: a long title is truncated instead of widening the track (overflowed to 521 px at 375 px). */}
+      <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {query.data.items.slice(0, show === 'top' ? 10 : 6).map((r, i) => (
-          <li key={r.job.id}>
-            <Link href={`/jobs/${r.job.id}`} className="flex items-center justify-between gap-3 rounded-xl border border-sc-line p-3 transition-all hover:-translate-y-0.5 hover:border-sc-primary hover:shadow-[0_6px_18px_rgba(21,49,120,0.08)]">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sc-primary text-[12px] font-bold text-white">{i + 1}</span>
+          <li key={r.job.id} className="min-w-0">
+            {/* Not enough CV data: no provisional bar or colour, the badge says "chưa đủ dữ liệu" (same rule as ScMatchScore). */}
+            <Link href={`/jobs/${r.job.id}`} className={`flex items-center justify-between gap-3 rounded-xl border p-3 transition-all hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(21,49,120,0.08)] ${
+              r.dataSufficiency === 'INSUFFICIENT' ? 'border-sc-line hover:border-sc-primary' : 'border-amber-200 bg-gradient-to-br from-amber-50/70 to-white hover:border-amber-400'}`}>
+              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold ${
+                r.dataSufficiency === 'INSUFFICIENT' ? 'bg-sc-primary text-white' : 'bg-gradient-to-br from-amber-300 to-yellow-400 text-amber-950'}`}>{i + 1}</span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[14px] font-semibold text-sc-ink">{r.job.title}</span>
+                <span className="flex min-w-0 items-center gap-1.5">
+                  {r.dataSufficiency !== 'INSUFFICIENT' && <Star className="h-3.5 w-3.5 shrink-0 fill-amber-400 text-amber-500" aria-label="Phù hợp CV" />}
+                  <span className="truncate text-[14px] font-semibold text-sc-ink">{r.job.title}</span>
+                </span>
                 <span className="block truncate text-[12px] text-sc-muted">
                   {r.job.companyName}{r.missingSkills.length ? ` · còn thiếu: ${r.missingSkills.slice(0, 2).join(', ')}` : ''}
                 </span>
                 <ScEligibilityBadge status={r.eligibilityStatus ?? null} className="mt-1 text-[11px]" />
                 <ScPreferenceFit fit={r.preferenceFit} compact className="mt-1" />
-                <span className="mt-1.5 block h-1 w-full overflow-hidden rounded-full bg-sc-line">
-                  <span className={`block h-full rounded-full ${scoreTone(r.score).bar}`} style={{ width: `${Math.max(0, Math.min(100, r.score))}%` }} />
-                </span>
+                {r.dataSufficiency !== 'INSUFFICIENT' && (
+                  <span className="mt-1.5 block h-1 w-full overflow-hidden rounded-full bg-sc-line">
+                    <span className={`block h-full rounded-full ${scoreTone(r.overallScore ?? r.score).bar}`} style={{ width: `${Math.max(0, Math.min(100, r.overallScore ?? r.score))}%` }} />
+                  </span>
+                )}
               </span>
-              <span className={`shrink-0 rounded-full px-2.5 py-1 ${scoreTone(r.score).pill}`}>
+              <span className={`shrink-0 rounded-full px-2.5 py-1 ${r.dataSufficiency === 'INSUFFICIENT' ? 'bg-slate-100 text-slate-600' : scoreTone(r.overallScore ?? r.score).pill}`}>
                 <ScMatchScore compact score={r.overallScore ?? r.score} sufficiency={r.dataSufficiency ?? null} />
               </span>
             </Link>
@@ -109,9 +118,9 @@ function AdjacentJobs({ items }: { items: AdjacentJob[] }) {
       <p className="mt-1 text-[12px] text-sc-muted">
         Những việc này cùng lĩnh vực với hồ sơ của bạn nhưng còn thiếu kỹ năng bắt buộc. % là độ phù hợp hiện tại, không được cộng thêm.
       </p>
-      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+      <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {items.map((r) => (
-          <li key={r.job.id} className="rounded-xl border border-sc-line p-3">
+          <li key={r.job.id} className="min-w-0 rounded-xl border border-sc-line p-3">
             <div className="flex items-start justify-between gap-3">
               <Link href={`/jobs/${r.job.id}`} className="min-w-0 hover:underline">
                 <span className="block truncate text-[14px] font-semibold text-sc-ink">{r.job.title}</span>

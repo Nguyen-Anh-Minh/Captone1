@@ -16,11 +16,12 @@ import {
 } from 'lucide-react';
 import { useAppliedJobIds, useBookmarkIds, useCvOptions, useJob, useJobs, useMatch, useToggleBookmark } from '../api/jobs-api';
 import type { MatchResult } from '../types';
-import { JOB_TYPE_LABEL, formatSalary } from '../utils/format';
+import { JOB_TYPE_LABEL, datasetName, formatSalary, displayLocation, jobDeadline, unlistText } from '../utils/format';
 import { stripLegacyLevel } from '../utils/legacy-level';
 import { ApplyDialog } from './apply-dialog';
 import { useSessionRole } from '@/hooks/use-session-role';
 import { useToast } from '@/components/feedback/toast';
+import { MatchFeedback } from './match-feedback';
 import { ScMatchBadge } from '@/components/sc/badge';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
@@ -28,7 +29,7 @@ import { ScChip } from '@/components/sc/chip';
 import { ScFab } from '@/components/sc/fab';
 import { ScDonut } from '@/components/sc/donut';
 import {
-  groupSkills, ScEligibilityBadge, ScMatchScore, ScQualificationList, ScSkillGroups, SKILL_TONE, skillTone,
+  groupSkills, ScEligibilityBadge, ScMatchScore, ScBonusList, ScQualificationList, ScSkillGroups, SKILL_TONE, skillTone,
 } from '@/components/sc/match-explanation';
 import { ScPreferenceFit } from '@/components/sc/preference-fit';
 import { GapAnswersPanel } from '@/features/profile/components/gap-answers-panel';
@@ -50,7 +51,7 @@ import { CompanyLogoImg } from '@/components/sc/logo';
 
 function toLines(text: string | null | undefined): string[] {
   if (!text) return [];
-  return stripLegacyLevel(text)
+  return stripLegacyLevel(unlistText(text))
     .split(/\r?\n|•|;/)
     .map((s) => s.replace(/^[-*\d.)\s]+/, '').trim())
     .filter(Boolean);
@@ -132,9 +133,10 @@ export function JobDetailView({ jobId }: { jobId: string }) {
     { title: 'Yêu cầu ứng viên', lines: toLines(data.requirements) },
     { title: 'Quyền lợi', lines: toLines(data.benefits) },
   ].filter((sec) => sec.lines.length > 0);
+  const deadline = jobDeadline(data.expiresAt);
   const facts = [
     formatSalary(data),
-    data.isRemote ? 'Remote' : data.location || 'Việt Nam',
+    data.isRemote ? 'Remote' : displayLocation(data.location) || 'Việt Nam',
     data.experienceMonths ? `${Math.round(data.experienceMonths / 12) || '<1'} năm kinh nghiệm` : null,
     JOB_TYPE_LABEL[data.jobType],
   ].filter((f): f is string => Boolean(f));
@@ -156,8 +158,20 @@ export function JobDetailView({ jobId }: { jobId: string }) {
             </div>
             <p className="mt-1 flex flex-wrap gap-x-6 gap-y-1 text-[14px] text-sc-muted">
               <span>{data.company.name}</span>
-              {data.publishedAt && <span>Đăng {new Date(data.publishedAt).toLocaleDateString('vi-VN')}</span>}
+              {data.publishedAt && <span>{data.origin === 'DATASET' ? 'Nhập vào SCIP' : 'Đăng'} {new Date(data.publishedAt).toLocaleDateString('vi-VN')}</span>}
+              {deadline && (
+                <span className={deadline.daysLeft <= 3 ? 'font-semibold text-sc-danger-text' : undefined}>
+                  Hạn nộp: hết ngày {deadline.lastDay}{deadline.daysLeft <= 3 ? ` (${deadline.label.toLowerCase()})` : ''}
+                </span>
+              )}
             </p>
+            {data.origin === 'DATASET' && (
+              <p className="mt-2 rounded-lg bg-sc-info-bg px-3 py-2 text-[12px] text-sc-title">
+                Nguồn: bộ dữ liệu công khai <b>{datasetName(data.sourceName)}</b>
+                {data.sourceRow != null && <> · bản ghi số <b>{data.sourceRow}</b> trong tệp gốc</>}.
+                {' '}Bộ dữ liệu không công bố tên doanh nghiệp nên tin chỉ dùng để so khớp kỹ năng và xem nhu cầu thị trường; không ứng tuyển qua SCIP.
+              </p>
+            )}
             <div className="mt-3 flex flex-wrap gap-2">
               {facts.map((f, i) => (
                 <span key={f} className="inline-flex items-center gap-1 rounded-full bg-sc-info-bg px-3 py-1 text-[12px] font-semibold text-sc-primary">
@@ -171,9 +185,18 @@ export function JobDetailView({ jobId }: { jobId: string }) {
             <ScButton variant="outline" onClick={toggleSave} aria-pressed={saved} leftIcon={<Heart className={`h-4 w-4 ${saved ? 'fill-current' : ''}`} />}>
               {saved ? 'Đã lưu' : 'Lưu tin'}
             </ScButton>
-            <ScButton variant="primary" onClick={startApply} disabled={hasApplied || (isStudent && appliedJobs.isPending)}>
-              {hasApplied ? 'Đã ứng tuyển' : isStudent && appliedJobs.isPending ? 'Đang kiểm tra…' : 'Ứng tuyển ngay'}
-            </ScButton>
+            {data.origin === 'DATASET' ? (
+              data.sourceUrl ? (
+                <a href={data.sourceUrl} target="_blank" rel="noreferrer noopener"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-sc-primary px-4 py-2 text-[14px] font-semibold text-sc-primary hover:bg-sc-info-bg">
+                  {data.sourceRow != null ? 'Mở bản ghi gốc' : 'Xem nguồn dữ liệu'} <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : null
+            ) : (
+              <ScButton variant="primary" onClick={startApply} disabled={hasApplied || (isStudent && appliedJobs.isPending)}>
+                {hasApplied ? 'Đã ứng tuyển' : isStudent && appliedJobs.isPending ? 'Đang kiểm tra…' : 'Ứng tuyển ngay'}
+              </ScButton>
+            )}
           </div>
         </div>
       </ScCard>
@@ -218,13 +241,13 @@ export function JobDetailView({ jobId }: { jobId: string }) {
             </ScCard>
           )}
 
-          <ApplySteps hasApplied={hasApplied} />
+          {data.origin !== 'DATASET' && <ApplySteps hasApplied={hasApplied} />}
         </div>
 
         <aside className="space-y-6">
           <ScCard className="p-6">
             <h2 className="text-[18px] font-bold text-sc-primary">Độ phù hợp với hồ sơ của bạn</h2>
-            <MatchPanel isStudent={isStudent} hasCv={Boolean(latestCv)} cvLoading={cvs.isPending && isStudent} match={match.data} matchError={match.error?.message} requiredCount={skills.length} />
+            <MatchPanel jobId={data.id} isStudent={isStudent} hasCv={Boolean(latestCv)} cvLoading={cvs.isPending && isStudent} match={match.data} matchError={match.error?.message} requiredCount={skills.length} />
             <ScButton variant="outline" fullWidth href="/roadmap" className="mt-5">Xem lộ trình học</ScButton>
             {isStudent && latestCv && <ScButton variant="outline" fullWidth href={`/career?tab=simulate&jobId=${data.id}`} className="mt-2">Mô phỏng nếu học thêm kỹ năng</ScButton>}
           </ScCard>
@@ -337,7 +360,9 @@ function MatchPanel({
   match,
   matchError,
   requiredCount,
+  jobId,
 }: {
+  jobId: string;
   isStudent: boolean;
   hasCv: boolean;
   cvLoading: boolean;
@@ -369,7 +394,7 @@ function MatchPanel({
       </p>
     );
   }
-  if (match.criteria?.length) return <MatchExplanationPanel match={match} />;
+  if (match.criteria?.length) return <MatchExplanationPanel match={match} jobId={jobId} />;
   // Older AI Service (okf-1): keep the previous view.
   return (
     <div className="mt-4 space-y-4">
@@ -388,7 +413,7 @@ function MatchPanel({
 type SuccessMatch = Extract<MatchResult, { status: 'SUCCESS' }>;
 
 /** One score, skills in three colour groups, degree / licence requirements apart (MASTER PROMPT ADDENDUM §9). */
-function MatchExplanationPanel({ match }: { match: SuccessMatch }) {
+function MatchExplanationPanel({ match, jobId }: { match: SuccessMatch; jobId: string }) {
   const groups = groupSkills(match.criteria);
   return (
     <div className="mt-4 space-y-4">
@@ -399,6 +424,7 @@ function MatchExplanationPanel({ match }: { match: SuccessMatch }) {
       </div>
       <ScSkillGroups groups={groups} />
       <ScQualificationList criteria={match.criteria} />
+      <ScBonusList bonus={match.bonus} />
       <GapAnswersPanel criteria={match.criteria} />
       {match.preferenceFit && (
         <div className="space-y-1.5 border-t border-sc-line pt-3">
@@ -406,6 +432,7 @@ function MatchExplanationPanel({ match }: { match: SuccessMatch }) {
           <ScPreferenceFit fit={match.preferenceFit} />
         </div>
       )}
+      <MatchFeedback jobId={jobId} />
       <p className="text-[12px] text-sc-chip-text">{match.label ?? 'Gợi ý của AI — chỉ để tham khảo.'} Quyết định tuyển dụng do nhà tuyển dụng đưa ra.</p>
     </div>
   );

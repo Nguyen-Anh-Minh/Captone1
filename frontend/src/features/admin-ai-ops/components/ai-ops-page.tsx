@@ -11,6 +11,7 @@ import { ScPage, ScPageTitle, ScPanel } from '@/components/sc/page';
 import { cn } from '@/utils/cn';
 import { formatDateTime, formatNumber } from '@/utils/format';
 import { useAiOps, useOkfConfig, useRetryCvParse, type AiOpsOverview } from '../api/ai-ops-api';
+import { AiModelRegistryPanel, MatchFeedbackPanel } from './ai-governance';
 
 const STATUS_LABEL: Record<string, string> = { UPLOADED: 'Chờ đọc', PARSING: 'Đang đọc', PARSED: 'Đã đọc', FAILED: 'Lỗi' };
 const HIGHLIGHT_LABEL: Record<string, string> = {
@@ -167,6 +168,10 @@ function Body({ d }: { d: AiOpsOverview }) {
       </div>
 
       <OkfConfigPanel />
+
+      <AiModelRegistryPanel />
+
+      <MatchFeedbackPanel days={d.days} />
 
       <ScPanel title="Hàng đợi" description="Số việc đang chờ và số việc lỗi hẳn (DLQ) của từng hàng đợi">
         <table className="w-full text-[13px]">

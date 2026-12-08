@@ -1,0 +1,45 @@
+$kind: http-request
+name: POST /admin/knowledge/skills
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 201
+
+  **Body (JSON)** (`SkillDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `name` | string | **có** | IsString; MinLength(1); MaxLength(120) |  |
+  | `category` | string | không | một trong: Domain, Tool, Framework, Language, Soft skill, Cloud |  |
+  | `industry` | string / null | không | IsString; MaxLength(100) | null = useful in every industry. |
+  | `aliases` | string[] | không | IsArray; ArrayMaxSize(30); IsString({ each: true }); MaxLength(120, { each: true }) |  |
+  | `nodeIds` | number[] | không | IsArray; ArrayMaxSize(30); IsInt({ each: true }) |  |
+
+
+  **Đầu ra (đọc từ code `KnowledgeService.createSkill`):**
+  - `return this.ds.transaction(async (em) => { await this.assertTermFree(em, dto.name, null); await this.industryExists(em, dto.industry ?? null); const r = await em.query(`INSERT INTO skills (canonical_name, category, sector, is_active, source, reviewed_at) VALUES (?, ?`
+  - `return { id }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/knowledge/skills"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Tên mẫu",
+      "category": "Domain",
+      "industry": "Công nghệ thông tin",
+      "aliases": [
+        "string"
+      ],
+      "nodeIds": [
+        1
+      ]
+    }
+examples: ./.resources/POST -admin-knowledge-skills.resources/examples
+order: 11000

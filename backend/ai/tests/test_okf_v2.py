@@ -1,4 +1,4 @@
-"""okf-2.0.0: one test per criterion and principle (okf/engine.py docstring), plus the real 48% case.
+"""okf-2.x (2.0 criteria, 2.1 relevance + negated credentials): one test per criterion and principle (okf/engine.py docstring), plus the real 48% case.
 Synthetic data only. Expected numbers are recomputed here from the documented weights, so a change of formula
 shows up as a failing test instead of a silently different score."""
 from __future__ import annotations
@@ -267,6 +267,24 @@ def test_certification_structured():
     absent = match(payload([], [], quals=lic))
     assert crit(absent, "certification")["items"][0]["status"] == "UNKNOWN"
     assert absent["eligibility"] == "INSUFFICIENT_DATA"                  # never assumed met, never "has none"
+
+
+
+def test_negated_certificate_is_not_counted():
+    """okf-2.1: "chưa có chứng chỉ X" is not evidence of X; an affirmed mention on another line still is."""
+    ielts = [{"kind": "CERTIFICATION", "name": "IELTS", "requirement": "REQUIRED"}]
+    neg = match(payload([], [], certs="Chưa có chứng chỉ IELTS, đang ôn thi", quals=ielts))
+    assert crit(neg, "certification")["items"][0]["status"] == "UNKNOWN"
+    neg_en = match(payload([], [], text="Certificates: none yet, without IELTS", quals=ielts))
+    assert crit(neg_en, "certification")["items"][0]["status"] == "UNKNOWN"
+    mixed = match(payload([], [], certs="Chưa có chứng chỉ TOEIC\nIELTS 6.5 (2025)", quals=ielts))
+    assert crit(mixed, "certification")["items"][0]["status"] == "VERIFICATION_REQUIRED"
+    after_stop = match(payload([], [], certs="Chưa có TOEIC nhưng đã có IELTS 7.0", quals=ielts))
+    assert crit(after_stop, "certification")["items"][0]["status"] == "VERIFICATION_REQUIRED"
+
+
+def test_version_is_2_2():
+    assert match(payload([], []))["version"] == "okf-2.2.0"
 
 
 # ---------------------------------------------------------------- domain

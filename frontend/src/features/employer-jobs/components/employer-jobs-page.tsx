@@ -14,6 +14,7 @@ import { ScPage, ScPageTitle } from '@/components/sc/page';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { cn } from '@/utils/cn';
 import { formatDate } from '@/utils/format';
+import { lastDayOf } from '../utils/job-form';
 import { useCloseJob, useMyJobs } from '../api/employer-jobs-api';
 import { JOB_TYPE_LABEL, type EmployerJob, type JobStatus } from '../types';
 
@@ -162,7 +163,9 @@ function JobRow({ job: j, onClose }: { job: EmployerJob; onClose: () => void }) 
       </td>
       <td className="px-3 py-3 text-center"><b className={cn('text-[15px]', (j.goodFitCount ?? 0) > 0 ? 'text-sc-success-text' : 'text-sc-muted')}>{j.goodFitCount ?? 0}</b></td>
       <td className="whitespace-nowrap px-3 py-3 text-sc-ink">{j.publishedAt ? formatDate(j.publishedAt) : <span className="text-sc-muted">Chưa đăng</span>}</td>
-      <td className={cn('whitespace-nowrap px-3 py-3', expired ? 'text-sc-danger-text' : 'text-sc-ink')}>{j.expiresAt ? formatDate(j.expiresAt) : '—'}</td>
+      <td className={cn('whitespace-nowrap px-3 py-3', expired ? 'text-sc-danger-text' : 'text-sc-ink')}>{j.expiresAt
+        ? <span title="Ứng viên nộp được đến hết ngày này">{lastDayOf(j.expiresAt).split('-').reverse().join('/')}{expired && j.status === 'PUBLISHED' ? ' · hết hạn' : ''}</span>
+        : '—'}</td>
       <td className="px-3 py-3"><ScBadge kind={STATUS_KIND[j.status]} icon={null}>{statusLabel('job', j.status)}</ScBadge></td>
       <td className="px-4 py-3">
         <div className="flex justify-end gap-0.5">

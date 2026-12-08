@@ -8,18 +8,30 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from typing import Any
 
 import redis.asyncio as aioredis
 
 from ..config import settings
 
-_redis = aioredis.from_url(settings.redis_url, decode_responses=True)
+# Short timeouts: a cache must never be slower than recomputing. TC-REL-FAULT-001 (06/12): with Redis stopped, one
+# /recommend tried ~100 cache reads that each waited for a connection and the request hit Core's 30 s timeout.
+_redis = aioredis.from_url(settings.redis_url, decode_responses=True, socket_connect_timeout=0.5, socket_timeout=0.5)
 log = logging.getLogger("cache")
+# After a failure the cache is bypassed for BYPASS_S seconds instead of failing again on every key.
+BYPASS_S = 15.0
+_down_until = 0.0
 
 
 def _skip(op: str, exc: Exception) -> None:
-    log.warning("Redis unavailable, cache %s skipped: %s", op, type(exc).__name__)
+    global _down_until
+    _down_until = time.monotonic() + BYPASS_S
+    log.warning("Redis unavailable, cache %s skipped for %ss: %s", op, BYPASS_S, type(exc).__name__)
+
+
+def _bypassed() -> bool:
+    return time.monotonic() < _down_until
 
 
 def match_key(cv_version_id: str, job_id: str, content_hash: str, model_version: str = "unknown") -> str:
@@ -31,6 +43,8 @@ def match_key(cv_version_id: str, job_id: str, content_hash: str, model_version:
 
 
 async def get_match(key: str) -> dict[str, Any] | None:
+    if _bypassed():
+        return None
     try:
         cached = await _redis.get(key)
     except Exception as exc:
@@ -40,6 +54,8 @@ async def get_match(key: str) -> dict[str, Any] | None:
 
 
 async def set_match(key: str, result: dict[str, Any]) -> None:
+    if _bypassed():
+        return
     try:
         await _redis.set(key, json.dumps(result), ex=settings.match_cache_ttl)
     except Exception as exc:
@@ -65,6 +81,8 @@ def highlights_key(cv_version_id: str) -> str:
 
 
 async def get_highlights(cv_version_id: str) -> dict[str, Any] | None:
+    if _bypassed():
+        return None
     try:
         cached = await _redis.get(highlights_key(cv_version_id))
     except Exception as exc:
@@ -74,6 +92,8 @@ async def get_highlights(cv_version_id: str) -> dict[str, Any] | None:
 
 
 async def set_highlights(cv_version_id: str, answer: dict[str, Any]) -> None:
+    if _bypassed():
+        return
     try:
         await _redis.set(highlights_key(cv_version_id), json.dumps(answer), ex=HIGHLIGHTS_TTL_S)
     except Exception as exc:

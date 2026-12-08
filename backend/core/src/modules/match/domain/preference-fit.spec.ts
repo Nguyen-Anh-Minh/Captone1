@@ -20,11 +20,20 @@ describe('preferenceFit', () => {
 
   it('nothing to compare → UNKNOWN, never a guess', () => {
     const r = preferenceFit({ location: null, field: ' ' }, { location: 'Hà Nội', isRemote: false, field: 'Công nghệ thông tin' });
-    expect(r).toEqual({ location: 'UNKNOWN', field: 'UNKNOWN', wanted: { location: null, field: null } });
+    expect(r).toEqual({ location: 'UNKNOWN', field: 'UNKNOWN', salary: 'UNKNOWN', wanted: { location: null, field: null, salaryMin: null } });
   });
 
   it('field: exact sector, case and diacritics insensitive', () => {
     expect(preferenceFit(want, { location: null, isRemote: false, field: 'công nghệ thông tin' }).field).toBe('MATCH');
     expect(preferenceFit(want, { location: null, isRemote: false, field: 'Kế toán - Tài chính' }).field).toBe('OTHER');
+  });
+
+  it('salary (TC-UM-17): the job top vs the desired minimum; no data → UNKNOWN', () => {
+    const job = { location: null, isRemote: false, field: null };
+    expect(preferenceFit({ ...want, salaryMin: 12_000_000 }, { ...job, salaryMin: 8_000_000, salaryMax: 15_000_000 }).salary).toBe('MATCH');
+    expect(preferenceFit({ ...want, salaryMin: 12_000_000 }, { ...job, salaryMin: 6_000_000, salaryMax: 10_000_000 }).salary).toBe('BELOW');
+    expect(preferenceFit({ ...want, salaryMin: 12_000_000 }, { ...job, salaryMin: 12_000_000, salaryMax: null }).salary).toBe('MATCH');
+    expect(preferenceFit({ ...want, salaryMin: 12_000_000 }, { ...job, salaryMin: null, salaryMax: null }).salary).toBe('UNKNOWN');
+    expect(preferenceFit(want, { ...job, salaryMin: 8_000_000, salaryMax: 15_000_000 }).salary).toBe('UNKNOWN');
   });
 });

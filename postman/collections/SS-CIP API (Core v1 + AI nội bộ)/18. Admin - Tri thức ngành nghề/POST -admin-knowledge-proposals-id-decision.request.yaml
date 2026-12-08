@@ -1,0 +1,52 @@
+$kind: http-request
+name: POST /admin/knowledge/proposals/:id/decision
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 201
+
+  **Path params:** `id` (Pipe: ParseIntPipe)
+
+  **Body (JSON)** (`ProposalDecisionDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `decision` | 'APPROVE_ALIAS' / 'APPROVE_SKILL' / 'REJECT' | **có** | một trong: APPROVE_ALIAS, APPROVE_SKILL, REJECT |  |
+  | `skillId` | number | không | IsInt | APPROVE_ALIAS: the skill the term is another name of. |
+  | `industry` | string / null | không | IsString; MaxLength(100) | APPROVE_SKILL: industry (null = every industry), category, optional relation to an existing skill. |
+  | `category` | string | không | một trong: Domain, Tool, Framework, Language, Soft skill, Cloud |  |
+  | `relatedSkillId` | number | không | IsInt |  |
+  | `relation` | (typeof RELATION_TYPES)[number] | không | một trong: IMPLIES, SIMILAR, PREREQUISITE |  |
+  | `weight` | number | không | IsNumber; Min(0.05); Max(1) |  |
+
+
+  **Đầu ra (đọc từ code `KnowledgeService.decideProposal`):**
+  - `return this.ds.transaction(async (em) => { const [p] = await em.query('SELECT * FROM knowledge_proposals WHERE id = ? FOR UPDATE', [id]); if (!p) throw new NotFoundException(); if (p.status !== 'PENDING') throw new ConflictException('Đề xuất đã được xử lý.'); let cre`
+  - `return { id, ...created }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/knowledge/proposals/:id/decision"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{proposalId}}"
+    description: "Pipe: ParseIntPipe"
+body:
+  type: json
+  content: |-
+    {
+      "decision": "APPROVE_ALIAS",
+      "skillId": 1,
+      "industry": "Công nghệ thông tin",
+      "category": "Domain",
+      "relatedSkillId": 1,
+      "relation": "IMPLIES",
+      "weight": 0.8
+    }
+examples: ./.resources/POST -admin-knowledge-proposals-id-decision.resources/examples
+order: 24000

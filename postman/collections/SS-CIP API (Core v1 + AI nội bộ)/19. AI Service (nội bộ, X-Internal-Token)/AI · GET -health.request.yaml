@@ -1,0 +1,11 @@
+$kind: http-request
+name: AI · GET /health
+description: |-
+  Kiểm tra AI Service.
+
+  **Chỉ dùng nội bộ:** Core gọi qua mạng Docker (`http://ai:8000`); cổng 8000 không mở ra máy host. Muốn gọi từ Postman phải tự map cổng tạm thời. Thiếu/sai `X-Internal-Token` → 401.
+url: "{{aiBaseUrl}}/health"
+method: GET
+auth:
+  type: noauth
+order: 1000

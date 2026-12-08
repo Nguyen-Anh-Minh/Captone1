@@ -1,0 +1,19 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/industries"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "name": "Công nghệ thông tin",
+          "nameEn": "Information Technology"
+        }
+      ]
+order: 1000

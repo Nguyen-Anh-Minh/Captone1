@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/knowledge/audit"
+  method: GET
+  queryParams:
+    - key: entity
+      value: string
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(30)
+    - key: entityId
+      value: string
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(64)
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "FORBIDDEN",
+        "message": "Forbidden resource"
+      }
+order: 3000

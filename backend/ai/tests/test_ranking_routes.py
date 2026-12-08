@@ -87,3 +87,34 @@ def test_recommend_with_a_cv_not_parsed_yet_returns_nothing(monkeypatch):
     monkeypatch.setattr(employer.matching, "cv_context", cv_context)
     out = asyncio.run(employer.recommend(employer.RecommendRequest(cvVersionId="cv", sectors=["x"])))
     assert out == {"cvVersionId": "cv", "results": [], "adjacent": []}
+
+
+def test_recommend_leaves_jobs_with_too_little_evidence_out_of_the_list(monkeypatch):
+    wire(monkeypatch, {("cv", "ok"): result(0.5), ("cv", "thin"): result(0.9, sufficiency="INSUFFICIENT")})
+
+    async def open_job_ids(limit, sectors=None):
+        return ["ok", "thin"]
+
+    async def no_adjacent(cv, rest):
+        return [r["jobId"] for r in rest]
+    monkeypatch.setattr(employer.job_repository, "open_job_ids", open_job_ids)
+    monkeypatch.setattr(employer, "_adjacent", no_adjacent)
+    out = asyncio.run(employer.recommend(employer.RecommendRequest(cvVersionId="cv", sectors=["x"])))
+    assert [r["jobId"] for r in out["results"]] == ["ok"]                       # a higher score is not enough
+    assert out["adjacent"] == ["thin"]
+
+
+def test_recommendation_pool_keeps_a_share_for_jobs_posted_on_scip(monkeypatch):
+    from app.repositories import job_repository
+    calls = []
+
+    async def fake_fetch(sql, *args):
+        calls.append((sql, args))
+        if "<> 'DATASET'" in sql:
+            return [{"id": "p1"}, {"id": "p2"}]                                   # fewer SCIP jobs than their share
+        return [{"id": f"d{i}"} for i in range(args[-1])]
+    monkeypatch.setattr(job_repository, "fetch", fake_fetch)
+    ids = asyncio.run(job_repository.open_job_ids(10, ["IT"]))
+    assert ids[:2] == ["p1", "p2"]
+    assert calls[0][1][-1] == 6 and calls[1][1][-1] == 8                         # unused share goes to datasets
+    assert len(ids) == 10 and all("j.sector IN (%s)" in sql for sql, _ in calls)

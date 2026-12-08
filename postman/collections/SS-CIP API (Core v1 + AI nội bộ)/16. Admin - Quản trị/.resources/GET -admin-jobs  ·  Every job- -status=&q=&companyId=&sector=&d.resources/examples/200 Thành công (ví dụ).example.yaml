@@ -1,0 +1,84 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/jobs"
+  method: GET
+  queryParams:
+    - key: q
+      value: python
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(120)
+    - key: status
+      value: DRAFT
+      disabled: true
+      description: "(tuỳ chọn) một trong: DRAFT, PENDING, PUBLISHED, OPEN, EXPIRED, REJECTED, CLOSED"
+    - key: companyId
+      value: 00000000-0000-4000-8000-000000000000
+      disabled: true
+      description: (tuỳ chọn) IsUUID
+    - key: sector
+      value: Công nghệ thông tin
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(64)
+    - key: duplicates
+      value: "true"
+      disabled: true
+      description: (tuỳ chọn) IsBoolean
+    - key: sort
+      value: createdAt
+      disabled: true
+      description: "(tuỳ chọn) một trong: createdAt, publishedAt, title, applications"
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+    - key: size
+      value: "20"
+      disabled: true
+      description: "(tuỳ chọn) một trong: 10, 20, 50"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "id": "9e35b6c2-0efe-499b-940a-0afdf161279a",
+            "title": "Lập trình viên Python",
+            "status": "PUBLISHED",
+            "field": "Công nghệ thông tin",
+            "sector": "Công nghệ thông tin",
+            "location": "Đà Nẵng",
+            "jobType": "MIDDLE",
+            "salaryMin": 15000000,
+            "salaryMax": 25000000,
+            "createdAt": "2026-11-27T03:02:27.181Z",
+            "updatedAt": "2026-11-27T03:02:53.000Z",
+            "publishedAt": "2026-11-27T03:02:53.005Z",
+            "expiresAt": null,
+            "company": {
+              "id": "6dd1be34-2713-4c0c-a04c-7e9209d3c7d6",
+              "name": "Sao Việt Software",
+              "suspended": false
+            },
+            "applications": 0,
+            "skills": 1,
+            "duplicates": 0,
+            "quality": [
+              "SHORT_DESCRIPTION",
+              "SHORT_REQUIREMENTS"
+            ]
+          }
+        ],
+        "total": 416,
+        "page": 1,
+        "size": 20,
+        "counts": {
+          "CLOSED": 1,
+          "PUBLISHED": 415
+        }
+      }
+order: 1000

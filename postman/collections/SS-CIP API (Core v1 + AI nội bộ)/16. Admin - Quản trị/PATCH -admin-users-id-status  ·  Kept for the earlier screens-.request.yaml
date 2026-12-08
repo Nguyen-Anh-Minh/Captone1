@@ -1,0 +1,43 @@
+$kind: http-request
+name: "PATCH /admin/users/:id/status  ·  Kept for the earlier screens: APPROVE / LOCK / UNLOCK now go…"
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  Kept for the earlier screens: APPROVE / LOCK / UNLOCK now go through the same protected use cases.
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Body (JSON)** (`ModerateUserDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `action` | 'APPROVE' / 'LOCK' / 'UNLOCK' | **có** | một trong: APPROVE, LOCK, UNLOCK |  |
+  | `reason` | string | không | IsString; MaxLength(500) |  |
+
+
+  **Đầu ra (đọc từ code `AdminUsersService.approve`):**
+  - `return this.detail(id)`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/users/:id/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: "Pipe: ParseUUIDPipe"
+body:
+  type: json
+  content: |-
+    {
+      "action": "APPROVE",
+      "reason": "Lý do (tối thiểu vài ký tự)"
+    }
+examples: ./.resources/PATCH -admin-users-id-status  ·  Kept for the earlier screens-.resources/examples
+order: 13000

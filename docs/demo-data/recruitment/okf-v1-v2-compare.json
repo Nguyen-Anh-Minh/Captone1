@@ -12,8 +12,8 @@
    "ndcg_at_10": 0.843,
    "mrr": 1.0,
    "top5_with_unevidenced_required_skill": 3,
-   "latency_ms_p50": 0.555,
-   "latency_ms_p95": 0.663
+   "latency_ms_p50": 0.519,
+   "latency_ms_p95": 0.569
   },
   "personas": {
    "android_dev": {
@@ -415,14 +415,14 @@
   }
  },
  "v2": {
-  "version": "okf-2.0.0",
+  "version": "okf-2.1.0",
   "mean": {
    "p_at_5": 0.983,
    "ndcg_at_10": 0.914,
    "mrr": 1.0,
    "top5_with_unevidenced_required_skill": 2,
-   "latency_ms_p50": 0.671,
-   "latency_ms_p95": 1.243
+   "latency_ms_p50": 0.62,
+   "latency_ms_p95": 0.684
   },
   "personas": {
    "android_dev": {
@@ -967,4 +967,4 @@
    }
   }
  }
-}
+}

@@ -7,6 +7,7 @@ Chỉ tạo tài khoản test mới; không xoá dữ liệu, không sửa code 
 |---|---|
 | `career-intelligence-smoke.mjs` | Đọc CV, OKF okf-2, xếp hạng HR, RBAC (CV giả lập) |
 | `api-latency.mjs` | **TC-PERF-API-001** (M10): p50/p95/max từng API (công khai, sinh viên, admin nếu có `ADMIN_EMAIL`/`ADMIN_PASSWORD`), tuần tự và 10 đồng thời, lần đầu (cache rỗng) tách riêng; thời gian tải CV → đọc xong. Tạo 1 tài khoản test mới với CV hư cấu. Chạy: `E:\Capstone1\_check\sscip-perf.cmd` |
+| `ai-stages.sql` | **M10**: p50/p95/max từng giai đoạn AI (CV_PARSE, MATCH tính mới / cache hit, RECOMMEND) từ `ai_activity_logs`, 30 ngày gần nhất, chỉ đọc. `sscip-perf.cmd` chạy kèm |
 | `cv-upload-concurrent.mjs` | **TC-CV-CONCURRENT-001**: 10 CV tải lên đồng thời. A = 1 sinh viên, 10 phiên bản vào cùng 1 CV; B = 10 sinh viên, mỗi người 1 CV. Ghi thời gian upload, thời gian AI xử lý (server `parsed_at − uploaded_at`), toàn vẹn dữ liệu (số phiên bản, `version_no` trùng, checksum từng file, chặn đọc chéo người dùng), matching sau xử lý, độ sâu hàng đợi |
 
 ## Chạy TC-CV-CONCURRENT-001

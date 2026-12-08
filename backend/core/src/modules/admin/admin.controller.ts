@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Header, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, HttpCode, Param, ParseIntPipe, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
 import { AuthUser, CurrentUser, Roles } from '../../common/auth';
 import { ModerateCompanyDto } from '../moderation/dto/moderate-company.dto';
 import { ModerateJobDto } from '../moderation/dto/moderate-job.dto';
@@ -18,6 +18,8 @@ import {
 } from './dto/admin-users.dto';
 import { AiOpsQuery, StatsQuery } from './dto/stats-query.dto';
 import { AdminAiOpsService } from './admin-ai-ops.service';
+import { AdminAiGovernanceService } from './admin-ai-governance.service';
+import { CreateAiModelDto } from './dto/ai-models.dto';
 
 /** Queues declared by the AI Service (backend/ai/app/consumers/handlers.py) and by Core consumers. */
 const MONITORED_QUEUES = [
@@ -38,6 +40,7 @@ export class AdminController {
     private readonly reports: AdminStatsService,
     private readonly messaging: MessagingService,
     private readonly aiOps: AdminAiOpsService,
+    private readonly governance: AdminAiGovernanceService,
   ) {}
 
   // ---------------------------------------------------------------- users (MASTER PROMPT §22.4)
@@ -186,4 +189,17 @@ export class AdminController {
   /** Put a FAILED (or stuck UPLOADED) CV version back on the parse queue; audited CV_PARSE_RETRY. */
   @Post('ai-ops/cv-versions/:id/retry') @HttpCode(202)
   retryCvParse(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string) { return this.aiOps.retryParse(u, id); }
+
+  /** TC-AI-08: approved AI models / prompt versions + models the logs show running (30 days). */
+  @Get('ai-ops/models') aiModels() { return this.governance.listModels(); }
+
+  /** Register a provider / model / version / prompt version combination; 409 if it already exists; audited. */
+  @Post('ai-ops/models')
+  registerAiModel(@CurrentUser() u: AuthUser, @Body() dto: CreateAiModelDto) { return this.governance.createModel(u, dto); }
+
+  @Post('ai-ops/models/:id/retire') @HttpCode(200)
+  retireAiModel(@CurrentUser() u: AuthUser, @Param('id', ParseIntPipe) id: number) { return this.governance.retireModel(u, id); }
+
+  /** TC-JB-11: students' feedback on match scores (counts per rating, latest 20). */
+  @Get('ai-ops/match-feedback') matchFeedback(@Query() q: AiOpsQuery) { return this.governance.matchFeedback(q.days); }
 }

@@ -3,21 +3,24 @@
 Branch `feature/career-intelligence-platform` (from `main` a4eeb52). Progress and checkpoints:
 `docs/IMPLEMENTATION_PROGRESS.md`. Order follows MASTER PROMPT §54; each milestone is tested before the next.
 
-| # | Milestone | Priority | Status |
+| # | Milestone | Priority | Status (2026-12-06) |
 |---|---|---|---|
-| M1 | Universal CV parser: multi-column PDF layout, multi-sector headings, month-level experience periods, parser version for re-parse | P0 | DONE (tests + real-file probe) |
-| M2 | 48 % investigation, OKF okf-2.0.0 (criteria, ranges, eligibility, coverage, no assumed levels, no penalty) | P0 | DONE (tests, benchmark vs okf-1.1) |
-| M3 | Structured job qualifications (degree, major, certification, licence) — migration 0030, Core API | P0 | DONE backend; HR wizard step 5 DONE (2026-11-27) |
-| M4 | Unified match explanation (Student = HR), explanation persisted in `match_results.explanation`, HR insufficient-data group | P0/P1 | DONE |
-| M5 | Matching visualization (job detail, recommendations, HR ranking + comparison) | P1 | DONE (type-check + unit tests; browser check pending rebuild) |
-| M6 | Audit documents (system, student, HR, admin, AI matching, database, security) | P0 | PARTIAL: AI matching done; others pending |
-| M7 | HR: qualifications in job form, candidate detail analysis, ATS pipeline + notes + audit log, dashboard | P1/P2 | PARTIAL: dashboard, jobs table, 7-step wizard, ATS Kanban/table (note → status history), AI ranking + compare, interview list (2026-11-27). candidate-detail analysis panel + status history (2026-11-28). HR actions traced by `application_status_history` (who/when/note) and `cv_access_logs` (CV opened); no separate HR audit screen; interview week calendar with overlap warning; several HR accounts per company (0038) |
-| M8 | Student: edit/confirm extracted facts (no overwrite on re-parse), skill-gap answers, preference fit separate | P1 | PARTIAL (2026-11-28): review/confirm education, experience, certifications (0035, `/student/profile/cv-review`); career map (DNA, mobility, radar, what-if). preference fit shown apart from the score; Skill Passport (expiry, shared sections, new link; 0036); skill-gap answers (0037, self-declared, never scored). DONE except real-system check |
-| M9 | Admin Control Center: user management (lock/unlock, soft delete, sessions), taxonomy management, matching config versions, AI ops, audit | P1/P2 | PARTIAL (2026-11-28): layout, dashboard, user CRUD, audit log, session revocation, company suspend/request-info, all-jobs management, AI ops/monitoring (`/admin/ai-ops`). taxonomy management already in `/admin/knowledge`. matching config: read-only OKF configuration panel on `/admin/ai-ops` (version, weights, confidence, rules, ontology hash; changes = new OKF version, never runtime). DONE |
-| M10 | Performance measurement (p50/p95 per stage) and optimisation | P3 | TODO |
-| M11 | Real benchmark with independent labels | P2 | BLOCKED on labels (MATCHING_BENCHMARK.md §4) |
+| M1 | Universal CV parser: multi-column PDF layout, multi-sector headings, month-level experience periods, negated skills, parser version for re-parse | P0 | DONE — PARSER_VERSION 4 (2026-12-06: "chưa dùng" cue). Open, moved to Parser V5: scanned and multi-page two-column CVs |
+| M2 | 48 % investigation, OKF okf-2 (criteria, ranges, eligibility, coverage, no assumed levels, no penalty, experience relevance, negated credentials) | P0 | DONE — okf-2.1.0 (2026-12-06), SCORING_METHODOLOGY §3a/§3b, `test_okf_relevance.py`; benchmark re-run, no regression |
+| M3 | Structured job qualifications (degree, major, certification, licence) — migration 0030, Core API, HR wizard step 5 | P0 | DONE |
+| M4 | Unified match explanation (Student = HR), persisted in `match_results.explanation`, HR insufficient-data group | P0/P1 | DONE |
+| M5 | Matching visualization (job detail, recommendations, HR ranking + comparison) | P1 | DONE — union of criteria in compare; no provisional bar when data is insufficient (2026-12-06) |
+| M6 | Audit documents | P0 | DONE — `docs/audit/`: SYSTEM, STUDENT_PORTAL, HR_PORTAL, ADMIN_PORTAL, AI_MATCHING, DATABASE, SECURITY, REAL_WEBSITE_VERIFICATION |
+| M7 | HR portal: dashboard, 7-step wizard, ATS (Kanban/table, status history), AI ranking + compare, candidate analysis, interview week calendar, several HR per company (0038) | P1/P2 | DONE — open outside scope: server-side job drafts (TC-JB-17) |
+| M8 | Student: confirm extracted facts (0035), career map, Skill Passport (0036), skill-gap answers (0037), preference fit apart | P1 | DONE — checked on the browser (test case run 12/03) |
+| M9 | Admin Control Center: users, companies, jobs, moderation, knowledge, AI ops, read-only OKF config, audit log | P1/P2 | DONE — OKF config now also shows `relevanceRules` |
+| M10 | Performance measurement (p50/p95) and optimisation | P3 | DONE — `docs/evaluation/PERFORMANCE_REPORT.md` (3 optimisations measured before/after; API table 2026-12-06 and 11-28, CV-pipeline stages, p50/p95 per AI stage from `ai_activity_logs`). Open: PF-02 connection drops right after deploy (re-measure) |
+| M11 | Real benchmark with independent labels | P2 | READY, waiting for labels (rater: Tô Chính Nguyên, team member → report as "nhãn do nhóm tự chấm theo quy trình chấm mù") — tooling + one-click commands in `docs/evaluation/M11_REAL_BENCHMARK_RUNBOOK.md`; no accuracy figure may be quoted before it runs |
 
 ## Checkpoint 2 — 2026-11-27 (session stopped on request; nothing committed)
+
+> Historical record. Every "IN PROGRESS / NOT TESTED" item and open issue 1–3, 7 below was finished by 2026-12-06
+> (see the table above); issues 4–6 are tracked in `docs/audit/` (SP-12, DB-13).
 
 ### Done and verified
 | Item | Evidence |

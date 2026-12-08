@@ -76,5 +76,6 @@ def candidate_features(masked: dict[str, str], fallback_text: str, parsed: dict[
         "education": [],  # structured education is not extracted yet; education_text carries the evidence
         "education_text": masked.get("education", ""),
         "certification_text": masked.get("certifications", ""),
+        "projects_text": masked.get("projects", ""),
         "text": "\n".join(masked.values()) if masked else fallback_text,
     }

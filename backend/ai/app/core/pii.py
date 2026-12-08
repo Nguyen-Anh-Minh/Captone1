@@ -57,7 +57,7 @@ _PATTERNS = [
     # Full dates of birth (dd/mm/yyyy, year up to 2010). Study and work periods are mm/yyyy and stay.
     (re.compile(r"\b(?:0?[1-9]|[12]\d|3[01])[/.-](?:0?[1-9]|1[0-2])[/.-](?:19\d{2}|200\d|2010)\b"), "[DATE]"),
     # Street addresses: "số 12 đường ...", "12/3 Nguyễn Văn Linh, phường ..., quận ...".
-    (re.compile(r"(?i)\b(?:số|so|sn)\s*\d+[\w/]*\s*,?\s*(?:đường|duong|phố|pho|ngõ|ngo|hẻm|hem|kiệt|kiet)\b[^\n;]*"),
+    (re.compile(r"(?i)\b(?:số nhà|so nha|số|so|sn)\s*\d+[\w/]*\s*,?\s*(?:đường|duong|phố|pho|ngõ|ngo|hẻm|hem|kiệt|kiet)\b[^\n;]*"),
      "[ADDRESS]"),
     (re.compile(r"(?i)\b(?:phường|phuong|p\.|xã|thị trấn|thi tran)\s*[^\n,;]{1,40},\s*(?:quận|quan|q\.|huyện|huyen|"
                 r"thị xã|thi xa|tp\.?|thành phố|thanh pho)\s*[^\n;]{1,60}"), "[ADDRESS]"),

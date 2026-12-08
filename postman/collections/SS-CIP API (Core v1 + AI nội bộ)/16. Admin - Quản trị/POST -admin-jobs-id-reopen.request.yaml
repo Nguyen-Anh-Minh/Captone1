@@ -1,0 +1,39 @@
+$kind: http-request
+name: POST /admin/jobs/:id/reopen
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Body (JSON)** (`JobVersionDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `updatedAt` | string | **có** | IsISO8601 |  |
+
+
+  **Đầu ra (đọc từ code `AdminJobsService.reopen`):**
+  - `return this.detail(id)`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/jobs/:id/reopen"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{jobId}}"
+    description: "Pipe: ParseUUIDPipe"
+body:
+  type: json
+  content: |-
+    {
+      "updatedAt": "2026-12-20T09:00:00.000Z"
+    }
+examples: ./.resources/POST -admin-jobs-id-reopen.resources/examples
+order: 29000

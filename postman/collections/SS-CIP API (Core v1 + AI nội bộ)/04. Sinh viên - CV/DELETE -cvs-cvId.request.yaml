@@ -1,0 +1,24 @@
+$kind: http-request
+name: DELETE /cvs/:cvId
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 204
+
+  **Path params:** `cvId` (Pipe: ParseUUIDPipe)
+
+  **Đầu ra (đọc từ code `CvsService.remove`):** kiểu `Promise<void>`
+
+  Không có body (204 No Content).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/cvs/:cvId"
+method: DELETE
+pathVariables:
+  - key: cvId
+    value: "{{cvId}}"
+    description: "Pipe: ParseUUIDPipe"
+examples: ./.resources/DELETE -cvs-cvId.resources/examples
+order: 9000

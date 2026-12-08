@@ -119,7 +119,7 @@ export class EmployerDashboardService {
       })),
       topCandidates: topCandidates.map((c: Record<string, unknown>) => ({ ...c, matchScore: num(c.matchScore) })),
       activity,
-      label: 'AI recommendation - decision support only',
+      label: 'Gợi ý của AI — chỉ để tham khảo.',
     };
   }
 

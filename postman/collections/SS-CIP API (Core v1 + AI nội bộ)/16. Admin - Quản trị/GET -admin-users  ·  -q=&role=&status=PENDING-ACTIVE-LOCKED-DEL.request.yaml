@@ -1,0 +1,70 @@
+$kind: http-request
+name: GET /admin/users  ·  ?q=&role=&status=PENDING|ACTIVE|LOCKED|DELETED&createdFrom=&…
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  ?q=&role=&status=PENDING|ACTIVE|LOCKED|DELETED&createdFrom=&createdTo=&sort=&order=&page=&size=10|20|50
+
+  **Query** (`AdminUserListQuery`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `q` | string | không | IsString; MaxLength(120) |  |
+  | `role` | RoleCode | không | một trong: STUDENT, BUSINESS, ADMIN |  |
+  | `status` | 'PENDING' / 'ACTIVE' / 'LOCKED' / 'DELETED' | không | một trong: PENDING, ACTIVE, LOCKED, DELETED |  |
+  | `createdFrom` | string | không | Matches(DAY) |  |
+  | `createdTo` | string | không | Matches(DAY) |  |
+  | `sort` | 'createdAt' / 'fullName' / 'email' / 'lastLoginAt' | không | một trong: createdAt, fullName, email, lastLoginAt |  |
+  | `order` | 'asc' / 'desc' | không | một trong: asc, desc |  |
+  | `page` |  | không | IsInt; Min(1) |  |
+  | `size` |  | không | một trong: 10, 20, 50 |  |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/users"
+method: GET
+queryParams:
+  - key: q
+    value: python
+    disabled: true
+    description: (tuỳ chọn) IsString; MaxLength(120)
+  - key: role
+    value: STUDENT
+    disabled: true
+    description: "(tuỳ chọn) một trong: STUDENT, BUSINESS, ADMIN"
+  - key: status
+    value: PENDING
+    disabled: true
+    description: "(tuỳ chọn) một trong: PENDING, ACTIVE, LOCKED, DELETED"
+  - key: createdFrom
+    value: abc
+    disabled: true
+    description: (tuỳ chọn) Matches(DAY)
+  - key: createdTo
+    value: abc
+    disabled: true
+    description: (tuỳ chọn) Matches(DAY)
+  - key: sort
+    value: createdAt
+    disabled: true
+    description: "(tuỳ chọn) một trong: createdAt, fullName, email, lastLoginAt"
+  - key: order
+    value: asc
+    disabled: true
+    description: "(tuỳ chọn) một trong: asc, desc"
+  - key: page
+    value: "1"
+    disabled: true
+    description: (tuỳ chọn) IsInt; Min(1)
+  - key: size
+    value: "20"
+    disabled: true
+    description: "(tuỳ chọn) một trong: 10, 20, 50"
+examples: ./.resources/GET -admin-users  ·  -q=&role=&status=PENDING-ACTIVE-LOCKED-DEL.resources/examples
+order: 1000

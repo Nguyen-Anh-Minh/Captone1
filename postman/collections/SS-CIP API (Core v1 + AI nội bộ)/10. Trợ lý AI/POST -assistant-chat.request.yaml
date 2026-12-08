@@ -1,0 +1,33 @@
+$kind: http-request
+name: POST /assistant/chat
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 201
+
+  **Body (JSON)** (`ChatDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `message` | string | **có** | IsString; MinLength(1); MaxLength(1000) |  |
+  | `conversationId` | string | không | IsUUID |  |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi minh hoạ theo code service).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/assistant/chat"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "message": "Việc làm nào phù hợp với CV của tôi?",
+      "conversationId": "00000000-0000-4000-8000-000000000000"
+    }
+examples: ./.resources/POST -assistant-chat.resources/examples
+order: 1000

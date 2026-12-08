@@ -72,6 +72,8 @@ export class ApplicationsService {
     const job = await this.jobs.findWithCompany(dto.jobId);
     if (!job) throw new NotFoundException('Job not found');
     if (!isJobOpen(job)) throw new UnprocessableEntityException('Job is not accepting applications');
+    // Migration 0040: a real posting from a public dataset has no employer on SCIP; candidates apply at the source.
+    if (job.origin === 'DATASET') throw new UnprocessableEntityException('Tin này lấy từ dữ liệu tuyển dụng công khai; hãy ứng tuyển tại nguồn gốc của tin.');
       const cv = await this.cvs.findVersionWithOwner(dto.cvVersionId, true);
     if (!cv || cv.studentId !== studentId) throw new ForbiddenException('CV version not owned');
     if (await this.apps.exist({ where: { studentId, jobId: dto.jobId } })) throw new ConflictException('Already applied');
@@ -94,8 +96,8 @@ export class ApplicationsService {
     const recipients = hr.length ? hr.map((r) => r.id) : [job.company.ownerUserId];
     for (const userId of recipients) {
       await this.notifications.notify({
-        userId, type: 'NEW_APPLICATION', title: 'New application',
-        body: `A new candidate applied for "${job.title}".`, link: `/employer/applicants?jobId=${job.id}`,
+        userId, type: 'NEW_APPLICATION', title: 'Có hồ sơ ứng tuyển mới',
+        body: `Một ứng viên vừa ứng tuyển vào "${job.title}".`, link: `/employer/applicants?jobId=${job.id}`,
       });
     }
     return app;

@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/knowledge/audit"
+  method: GET
+  queryParams:
+    - key: entity
+      value: string
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(30)
+    - key: entityId
+      value: string
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(64)
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 186,
+          "entity": "skill_relation",
+          "entityId": "25",
+          "action": "UPDATE",
+          "beforeData": {
+            "weight": "0.80"
+          },
+          "afterData": {
+            "weight": 0.85
+          },
+          "createdAt": "2026-12-01T00:00:00.000Z",
+          "actor": "admin@sscip.local"
+        }
+      ]
+order: 1000

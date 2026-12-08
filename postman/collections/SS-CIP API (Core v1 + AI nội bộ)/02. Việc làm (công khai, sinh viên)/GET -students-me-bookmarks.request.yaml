@@ -1,0 +1,16 @@
+$kind: http-request
+name: GET /students/me/bookmarks
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 200
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/students/me/bookmarks"
+method: GET
+examples: ./.resources/GET -students-me-bookmarks.resources/examples
+order: 4000

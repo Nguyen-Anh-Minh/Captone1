@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 
-from .api.routes import assessment, assistant, cv, employer, health, learning_plan, match
+from .api.routes import assessment, assistant, cv, employer, health, learning_plan, market, match
 from .consumers.runner import run_consumers
 from .core.logging import configure_logging, request_id, use_request_id
 
@@ -38,3 +38,4 @@ app.include_router(assistant.router)
 app.include_router(assessment.router)
 app.include_router(learning_plan.router)
 app.include_router(employer.router)
+app.include_router(market.router)

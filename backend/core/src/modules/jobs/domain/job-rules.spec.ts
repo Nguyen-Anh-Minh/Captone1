@@ -1,4 +1,4 @@
-import { contentHash, isJobOpen, isSalaryRangeValid, needsUpdateEvent } from './job-rules';
+import { contentHash, isJobOpen, isSalaryRangeValid, jobDeadline, needsUpdateEvent } from './job-rules';
 
 const content = { title: 'Intern', description: 'D', requirements: 'R', skills: [{ skillId: 2, requirement: 'REQUIRED' }, { skillId: 1, requirement: 'PREFERRED' }] };
 
@@ -42,5 +42,19 @@ describe('job rules', () => {
     expect(needsUpdateEvent('PUBLISHED', 'a', 'b')).toBe(true);
     expect(needsUpdateEvent('PUBLISHED', 'a', 'a')).toBe(false);
     expect(needsUpdateEvent('PENDING', 'a', 'b')).toBe(false);
+  });
+
+  it('closes a job at the end of the chosen day in Vietnam (s43)', () => {
+    const now = new Date('2026-12-08T05:00:00Z'); // 12:00 in Vietnam
+    expect(jobDeadline('2026-12-10', now)).toEqual(new Date('2026-12-10T17:00:00Z')); // 11/12 00:00 Vietnam
+    expect(jobDeadline('2026-12-08', now)).toEqual(new Date('2026-12-08T17:00:00Z')); // today is allowed
+    expect(jobDeadline(undefined, now)).toEqual(new Date('2027-01-07T17:00:00Z'));    // default: 30 days
+    expect(jobDeadline('2026-12-07', now)).toBe('Hạn nộp phải từ hôm nay trở đi.');
+    expect(typeof jobDeadline('2028-01-01', now)).toBe('string');
+    expect(typeof jobDeadline('abc', now)).toBe('string');
+    // 23:30 on 08/12 in Vietnam is still 08/12 there although UTC already says 08/12 16:30
+    expect(jobDeadline('2026-12-08', new Date('2026-12-08T16:30:00Z'))).toEqual(new Date('2026-12-08T17:00:00Z'));
+    expect(isJobOpen({ status: 'PUBLISHED', expiresAt: jobDeadline('2026-12-10', now) as Date }, new Date('2026-12-10T16:59:00Z'))).toBe(true);
+    expect(isJobOpen({ status: 'PUBLISHED', expiresAt: jobDeadline('2026-12-10', now) as Date }, new Date('2026-12-10T17:00:00Z'))).toBe(false);
   });
 });

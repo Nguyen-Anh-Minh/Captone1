@@ -1,4 +1,4 @@
-import type { DataSufficiency, EligibilityStatus, MatchCriterion, MatchRequirement } from '@/types/match';
+import type { DataSufficiency, EligibilityStatus, MatchCriterion, MatchExplanation, MatchRequirement } from '@/types/match';
 import { cn } from '@/utils/cn';
 
 /**
@@ -120,8 +120,8 @@ export function ScQualificationList({ criteria }: { criteria: MatchCriterion[] |
 
 const ELIGIBILITY: Record<EligibilityStatus, { label: string; className: string }> = {
   REQUIREMENTS_MET: { label: 'Đáp ứng yêu cầu bắt buộc', className: 'bg-sc-success-bg text-sc-success-text border-sc-success-text/40' },
-  VERIFICATION_REQUIRED: { label: 'Cần bổ sung thông tin cho yêu cầu bắt buộc', className: 'bg-sc-match-bg text-sc-match-text border-sc-match-text/30' },
-  INSUFFICIENT_DATA: { label: 'Cần bổ sung thông tin cho yêu cầu bắt buộc', className: 'bg-sc-match-bg text-sc-match-text border-sc-match-text/30' },
+  VERIFICATION_REQUIRED: { label: 'Cần xác minh yêu cầu bắt buộc', className: 'bg-sc-match-bg text-sc-match-text border-sc-match-text/30' },
+  INSUFFICIENT_DATA: { label: 'Chưa có bằng chứng cho yêu cầu bắt buộc', className: 'bg-sc-match-bg text-sc-match-text border-sc-match-text/30' },
   REQUIREMENTS_NOT_MET: { label: 'Chưa đáp ứng yêu cầu bắt buộc', className: 'bg-sc-error-bg text-sc-danger-text border-sc-danger-text/40' },
 };
 
@@ -142,5 +142,25 @@ export function ScSkillCounts({ groups, className }: { groups: SkillGroups; clas
         </span>
       ))}
     </span>
+  );
+}
+
+/** okf-2.2: extra points on top of the fit score (experience, projects, certificates). Nothing shown when there are none. */
+export function ScBonusList({ bonus }: { bonus: MatchExplanation['bonus'] | undefined }) {
+  if (!bonus || !bonus.items.length) return null;
+  return (
+    <div>
+      <p className="text-[13px] font-semibold text-sc-ink">
+        Điểm cộng <span className="font-normal text-sc-muted">(+{Math.round(bonus.points * 100)} điểm, tối đa +{Math.round(bonus.cap * 100)}; không có thì không bị trừ)</span>
+      </p>
+      <ul className="mt-1.5 space-y-1">
+        {bonus.items.map((i) => (
+          <li key={i.reason} className="flex items-start justify-between gap-2 text-[13px] text-sc-ink">
+            <span>{i.reason}</span>
+            <span className="shrink-0 rounded-full bg-sc-success-bg px-2 py-0.5 text-[11px] font-semibold text-sc-success-text">+{Math.round(i.points * 100)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

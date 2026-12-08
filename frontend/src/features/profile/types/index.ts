@@ -20,6 +20,11 @@ export interface StudentProfile {
   field: string | null;
   location: string | null;
   summary: string | null;
+  /** Preferences (TC-UM-17): VND per month; shown apart from the match score, never part of it. */
+  desiredSalaryMin?: number | null;
+  desiredSalaryMax?: number | null;
+  careerLevel?: CareerLevel | null;
+  employmentType?: EmploymentType | null;
   aiConsentAt: string | null;
   /** Employers may find this student in talent search (opt-in). */
   discoverable?: boolean;
@@ -31,7 +36,20 @@ export interface ProfileInput {
   field?: string;
   location?: string;
   summary?: string;
+  desiredSalaryMin?: number | null;
+  desiredSalaryMax?: number | null;
+  careerLevel?: CareerLevel | null;
+  employmentType?: EmploymentType | null;
 }
+
+export type CareerLevel = 'INTERN' | 'FRESHER' | 'JUNIOR' | 'MIDDLE' | 'SENIOR';
+export type EmploymentType = 'FULL_TIME' | 'PART_TIME' | 'INTERNSHIP' | 'FREELANCE';
+export const CAREER_LEVEL_LABEL: Record<CareerLevel, string> = {
+  INTERN: 'Thực tập sinh', FRESHER: 'Fresher', JUNIOR: 'Junior', MIDDLE: 'Middle', SENIOR: 'Senior',
+};
+export const EMPLOYMENT_TYPE_LABEL: Record<EmploymentType, string> = {
+  FULL_TIME: 'Toàn thời gian', PART_TIME: 'Bán thời gian', INTERNSHIP: 'Thực tập', FREELANCE: 'Tự do / dự án',
+};
 
 /** GET /students/me/cv-highlights — extracted from the CURRENT CV only; replaced when a new CV is analysed. */
 export interface CvHighlights {

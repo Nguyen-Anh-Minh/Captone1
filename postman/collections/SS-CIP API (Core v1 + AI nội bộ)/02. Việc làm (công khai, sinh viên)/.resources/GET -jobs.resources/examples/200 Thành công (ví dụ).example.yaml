@@ -1,0 +1,104 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/jobs"
+  method: GET
+  queryParams:
+    - key: q
+      value: python
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(100)
+    - key: field
+      value: Công nghệ thông tin
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(120)
+    - key: sector
+      value: Công nghệ thông tin
+      disabled: true
+      description: '(tuỳ chọn) Sector group (ADR-0008): matches every field mapped to it, e.g. "Công nghệ thông tin" also finds "Thiết bị di động".'
+    - key: location
+      value: Đà Nẵng
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(150)
+    - key: jobType
+      value: INTERNSHIP
+      disabled: true
+      description: "(tuỳ chọn) một trong: INTERNSHIP, FRESHER, PART_TIME, JUNIOR, MIDDLE, SENIOR"
+    - key: salaryMin
+      value: "10000000"
+      disabled: true
+      description: (tuỳ chọn) Jobs paying at least this much (salary_max >= salaryMin). Jobs without a salary are excluded.
+    - key: salaryMax
+      value: "15000000"
+      disabled: true
+      description: (tuỳ chọn) Jobs starting at most at this salary (salary_min <= salaryMax).
+    - key: companyId
+      value: 00000000-0000-4000-8000-000000000000
+      disabled: true
+      description: (tuỳ chọn) IsUUID
+    - key: sort
+      value: newest
+      disabled: true
+      description: "(tuỳ chọn) một trong: newest, salary"
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+    - key: size
+      value: "20"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1); Max(50)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "id": "158c3eda-c000-493d-9d13-7f0f0dd7daf0",
+            "companyId": "6dd1be34-2713-4c0c-a04c-7e9209d3c7d6",
+            "company": {
+              "id": "6dd1be34-2713-4c0c-a04c-7e9209d3c7d6",
+              "ownerUserId": "0b0cf254-69f1-4427-a3e0-150d2e2235a9",
+              "name": "Sao Việt Software",
+              "industry": "Công nghệ thông tin",
+              "sizeRange": "200-500",
+              "location": "Đà Nẵng",
+              "website": "https://saoviet.example.com",
+              "description": "Công ty phần mềm outsourcing cho thị trường Nhật Bản và Singapore.",
+              "logoUrl": null,
+              "verificationStatus": "VERIFIED",
+              "verifiedAt": "2026-11-06T01:35:49.564Z",
+              "suspendedAt": null,
+              "suspensionReason": null,
+              "infoRequestedAt": null,
+              "infoRequestNote": null,
+              "createdAt": "2026-11-06T01:35:49.564Z"
+            },
+            "title": "Thực tập sinh Python Backend",
+            "jobType": "INTERNSHIP",
+            "field": "Công nghệ thông tin",
+            "location": "Đà Nẵng",
+            "isRemote": false,
+            "salaryMin": 4000000,
+            "salaryMax": 6000000,
+            "description": "Sao Việt Software tuyển thực tập sinh python backend…",
+            "requirements": "Yêu cầu: Python, SQL. Sinh viên năm 3-4 hoặc mới tốt nghiệp…",
+            "benefits": "Phụ cấp, laptop, mentor 1-1, cơ hội lên chính thức.",
+            "experienceMonths": null,
+            "status": "PUBLISHED",
+            "contentHash": "***",
+            "publishedAt": "2026-11-06T13:45:26.966Z",
+            "expiresAt": "2027-01-05T01:35:49.412Z",
+            "createdAt": "2026-11-06T01:35:49.916Z",
+            "updatedAt": "2026-11-06T13:45:26.000Z"
+          }
+        ],
+        "total": 395,
+        "page": 1,
+        "size": 20
+      }
+order: 1000

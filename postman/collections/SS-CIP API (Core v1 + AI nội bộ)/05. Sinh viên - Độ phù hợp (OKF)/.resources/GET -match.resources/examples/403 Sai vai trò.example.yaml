@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/match?cvVersionId={{cvVersionId}}&jobId={{jobId}}"
+  method: GET
+  queryParams:
+    - key: cvVersionId
+      value: "{{cvVersionId}}"
+      description: string · ParseUUIDPipe
+    - key: jobId
+      value: "{{jobId}}"
+      description: string · ParseUUIDPipe
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "FORBIDDEN",
+        "message": "Forbidden resource"
+      }
+order: 3000

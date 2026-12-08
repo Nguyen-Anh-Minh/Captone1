@@ -4,6 +4,14 @@ import { RoleCode } from '../users/entities/user.entity';
 import { JobQuery } from './dto/job-query.dto';
 import { JobsService } from './jobs.service';
 
+/** Company fields a public job page may show; owner, moderation notes and suspension reason stay internal. */
+const PUBLIC_COMPANY = ['id', 'name', 'industry', 'sizeRange', 'location', 'website', 'description', 'logoUrl', 'verificationStatus'] as const;
+export function publicJob<T extends { company?: object | null }>(job: T): T {
+  if (!job.company) return job;
+  const c = job.company as Record<string, unknown>;
+  return { ...job, company: Object.fromEntries(PUBLIC_COMPANY.filter((k) => k in c).map((k) => [k, c[k]])) };
+}
+
 /** Public job board + student bookmarks. */
 @Controller()
 export class JobsController {
@@ -12,10 +20,15 @@ export class JobsController {
   /** Figma "Trang chủ": job count per field + TOP companies. */
   @Public() @Get('home/summary') home() { return this.svc.homeSummary(); }
 
-  @Public() @Get('jobs') search(@Query() q: JobQuery) { return this.svc.search(q); }
-  @Public() @Get('jobs/:id') detail(@Param('id', ParseUUIDPipe) id: string) { return this.svc.detail(id); }
+  @Public() @Get('jobs') async search(@Query() q: JobQuery) {
+    const page = await this.svc.search(q);
+    return { ...page, items: page.items.map(publicJob) };
+  }
+  @Public() @Get('jobs/:id') async detail(@Param('id', ParseUUIDPipe) id: string) { return publicJob(await this.svc.detail(id)); }
 
-  @Roles(RoleCode.STUDENT) @Get('students/me/bookmarks') saved(@CurrentUser() u: AuthUser) { return this.svc.savedJobs(u.id); }
+  @Roles(RoleCode.STUDENT) @Get('students/me/bookmarks') async saved(@CurrentUser() u: AuthUser) {
+    return (await this.svc.savedJobs(u.id)).map(publicJob);
+  }
   @Roles(RoleCode.STUDENT) @Post('jobs/:id/bookmark') @HttpCode(204)
   addBookmark(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string) { return this.svc.bookmark(u.id, id, true); }
   @Roles(RoleCode.STUDENT) @Delete('jobs/:id/bookmark') @HttpCode(204)

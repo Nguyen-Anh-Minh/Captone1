@@ -1,0 +1,36 @@
+$kind: http-request
+name: POST /auth/resend-verification  ·  Always 204, whether or not the email exists (no account enum…
+description: |-
+  **Quyền:** Công khai, không cần đăng nhập
+  **Mã thành công:** 204
+
+  Always 204, whether or not the email exists (no account enumeration).
+
+  **Body (JSON)** (`ResendVerificationDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `email` | string | **có** | IsEmail |  |
+
+
+  **Đầu ra (đọc từ code `AuthService.resendVerification`):**
+  - `return this.newEmailToken(em, user.id)`
+
+  Không có body (204 No Content).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+url: "{{baseUrl}}/auth/resend-verification"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "sv.test01@example.com"
+    }
+auth:
+  type: noauth
+examples: ./.resources/POST -auth-resend-verification  ·  Always 204, whether or not t.resources/examples
+order: 4000

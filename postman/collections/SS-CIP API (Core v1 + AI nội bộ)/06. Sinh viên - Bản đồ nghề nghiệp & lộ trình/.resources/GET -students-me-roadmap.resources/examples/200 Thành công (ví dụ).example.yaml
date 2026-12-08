@@ -1,0 +1,80 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/roadmap"
+  method: GET
+  queryParams:
+    - key: jobId
+      value: 00000000-0000-4000-8000-000000000000
+      disabled: true
+      description: (tuỳ chọn) Target job; omitted = every open job.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "title": "Lộ trình theo việc làm ngành Y tế - Dược",
+        "jobId": null,
+        "sectors": [
+          "Y tế - Dược"
+        ],
+        "hasCv": true,
+        "cvVersionId": "uuid",
+        "jobCount": 10,
+        "summary": {
+          "needsAssessment": 1,
+          "toLearn": 18,
+          "achieved": 0,
+          "inProgress": 0,
+          "ready": 0
+        },
+        "totalWeeks": 49,
+        "items": [
+          {
+            "skillId": 173,
+            "skillName": "Sơ cấp cứu",
+            "state": "NEEDS_ASSESSMENT",
+            "inCv": true,
+            "level": {
+              "status": "NOT_ASSESSED",
+              "source": "CV_DETECTED",
+              "value": null,
+              "confidence": null,
+              "assessedAt": null,
+              "attemptId": null
+            },
+            "targetLevel": 2,
+            "targetLevelSource": "JOB_REQUIREMENT",
+            "required": true,
+            "demandCount": 2,
+            "jobTitles": [
+              "Điều dưỡng viên"
+            ],
+            "priority": 1,
+            "progress": "NOT_STARTED",
+            "nextAction": "ASSESS",
+            "assessmentAvailable": true,
+            "estimatedHours": 20,
+            "weekFrom": null,
+            "weekTo": null,
+            "reason": "Cần cho: Điều dưỡng viên, Điều dưỡng viên (Fresher)",
+            "knowledge": {
+              "industry": "Y tế - Dược",
+              "group": "Cấp cứu",
+              "domain": "Y học lâm sàng",
+              "related": [
+                "Điều dưỡng"
+              ],
+              "prerequisites": [],
+              "jobCount": 2,
+              "companyCount": 2,
+              "requiredCount": 2,
+              "preferredCount": 0
+            }
+          }
+        ]
+      }
+order: 1000

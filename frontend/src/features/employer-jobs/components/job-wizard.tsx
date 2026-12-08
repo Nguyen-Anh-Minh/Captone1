@@ -12,16 +12,19 @@ import { SectorOptions } from '@/components/sc/sector-options';
 import { SECTOR_LIST_ID } from '@/config/sectors';
 import { cn } from '@/utils/cn';
 import { formatSalaryRange } from '@/utils/format';
-import { useAnalyzeJob, useSaveJob, useSkillCatalog, type JdAnalysis } from '../api/employer-jobs-api';
+import {
+  useAnalyzeJob, useDeleteJobDraft, useJobDraft, useSaveJob, useSaveJobDraft, useSkillCatalog, type JdAnalysis,
+} from '../api/employer-jobs-api';
 import {
   DEGREE_LABEL, DEGREE_LEVELS, JOB_TYPE_LABEL, MAX_JOB_QUALIFICATIONS, MAX_JOB_SKILLS, QUALIFICATION_KIND_LABEL,
   type JobQualification, type JobType, type QualificationKind, type SkillRequirement,
 } from '../types';
 import {
-  EMPTY_JOB_FORM, errorsForStep, firstStepWithError, toJobInput, validateJob, WIZARD_STEPS,
+  EMPTY_JOB_FORM, errorsForStep, firstStepWithError, MAX_JOB_DAYS, newJobForm, toJobInput, validateJob, vnDay, WIZARD_STEPS,
   type JobFormErrors, type JobFormValues,
 } from '../utils/job-form';
 
+/** Old browser-only draft (before TC-JB-17): still offered once, then moved to the server. */
 const DRAFT_KEY = 'sc.employer.jobDraft';
 
 interface Props {
@@ -34,27 +37,56 @@ interface Props {
 
 /**
  * Job wizard (MASTER PROMPT HR §7.4): 7 steps instead of one long form, with job qualifications (migration 0030).
- * Skill levels are not shown (MASTER PROMPT ADDENDUM §9); a level already stored on an older job is kept as is. A new job's draft is kept in this browser (Core has no draft status yet);
- * submitting sends the same JobDto as before.
+ * Skill levels are not shown (MASTER PROMPT ADDENDUM §9); a level already stored on an older job is kept as is. A new job's
+ * draft is kept on the server (one per HR account, TC-JB-17), so it can be continued from another browser; it is not a job
+ * until it is submitted (same JobDto as before).
  */
 export function JobWizard({ jobId, initial = EMPTY_JOB_FORM, heading }: Props) {
   const router = useRouter();
   const toast = useToast();
   const save = useSaveJob(jobId);
-  const [values, setValues] = useState<JobFormValues>(initial);
+  const [values, setValues] = useState<JobFormValues>(() => (initial === EMPTY_JOB_FORM ? newJobForm() : initial));
   const [errors, setErrors] = useState<JobFormErrors>({});
   const [step, setStep] = useState(0);
   const [reached, setReached] = useState(0);
-  const [draftFound, setDraftFound] = useState<JobFormValues | null>(null);
+  const isNew = !jobId && initial === EMPTY_JOB_FORM;
+  const serverDraft = useJobDraft(isNew);
+  const saveServerDraft = useSaveJobDraft();
+  const deleteServerDraft = useDeleteJobDraft();
+  const [draftFound, setDraftFound] = useState<{ values: JobFormValues; step: number; savedAt: string | null; local: boolean } | null>(null);
+  const [draftDismissed, setDraftDismissed] = useState(false);
 
-  // Offer the saved draft of a NEW job (never over an edit or a duplicated job).
+  // Offer the saved draft of a NEW job (never over an edit or a duplicated job): the server copy first, else an old
+  // browser-only draft.
   useEffect(() => {
-    if (jobId || initial !== EMPTY_JOB_FORM) return;
+    if (!isNew || draftDismissed || !serverDraft.isFetched) return;
+    if (serverDraft.data) {
+      setDraftFound({ values: { ...newJobForm(), ...(serverDraft.data.values as Partial<JobFormValues>) },
+        step: serverDraft.data.step ?? 0, savedAt: serverDraft.data.updatedAt, local: false });
+      return;
+    }
     try {
       const raw = localStorage.getItem(DRAFT_KEY);
-      if (raw) setDraftFound({ ...EMPTY_JOB_FORM, ...JSON.parse(raw) });
+      if (raw) setDraftFound({ values: { ...newJobForm(), ...JSON.parse(raw) }, step: 0, savedAt: null, local: true });
     } catch { /* storage unavailable or corrupt draft */ }
-  }, [jobId, initial]);
+  }, [isNew, draftDismissed, serverDraft.isFetched, serverDraft.data]);
+
+  function resumeDraft() {
+    if (!draftFound) return;
+    setValues(draftFound.values);
+    const target = Math.min(draftFound.step, WIZARD_STEPS.length - 1);
+    setStep(target);
+    setReached(target);
+    setDraftFound(null);
+    setDraftDismissed(true);
+  }
+
+  function discardDraft() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
+    if (draftFound && !draftFound.local) deleteServerDraft.mutate();
+    setDraftFound(null);
+    setDraftDismissed(true);
+  }
 
   function set<K extends keyof JobFormValues>(key: K, value: JobFormValues[K]) {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -62,12 +94,14 @@ export function JobWizard({ jobId, initial = EMPTY_JOB_FORM, heading }: Props) {
   }
 
   function saveDraft() {
-    try {
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(values));
-      toast('Đã lưu bản nháp trên trình duyệt này.', 'success');
-    } catch {
-      toast('Trình duyệt không cho lưu bản nháp.', 'danger');
-    }
+    saveServerDraft.mutate({ values: values as unknown as Record<string, unknown>, step }, {
+      onSuccess: () => {
+        try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
+        setDraftDismissed(true);
+        toast('Đã lưu bản nháp. Bạn có thể mở tiếp trên máy hoặc trình duyệt khác.', 'success');
+      },
+      onError: (err) => toast(err.message, 'danger'),
+    });
   }
 
   function goTo(target: number) {
@@ -85,9 +119,15 @@ export function JobWizard({ jobId, initial = EMPTY_JOB_FORM, heading }: Props) {
     setErrors(found);
     const bad = firstStepWithError(found);
     if (bad >= 0) { setStep(bad); toast('Còn thông tin chưa hợp lệ ở bước ' + (bad + 1) + '.', 'danger'); return; }
-    save.mutate(toJobInput(values), {
+    const input = toJobInput(values);
+    // Editing: an unchanged deadline is not re-sent, so fixing a typo in an expired job is not blocked by its old date.
+    if (jobId && values.deadline === initial.deadline) delete input.expiresAt;
+    save.mutate(input, {
       onSuccess: () => {
-        if (!jobId) { try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ } }
+        if (!jobId) {
+          try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
+          if (isNew) deleteServerDraft.mutate();
+        }
         toast(jobId ? 'Đã lưu thay đổi tin tuyển dụng.' : 'Đã gửi tin tuyển dụng, đang chờ Admin duyệt.', 'success');
         router.push('/employer/jobs');
       },
@@ -105,19 +145,23 @@ export function JobWizard({ jobId, initial = EMPTY_JOB_FORM, heading }: Props) {
           <p className="mt-1 text-[14px] text-sc-muted">Bước {step + 1}/{WIZARD_STEPS.length}: {WIZARD_STEPS[step]}</p>
         </div>
         {!jobId && (
-          <ScButton variant="outline" onClick={saveDraft} leftIcon={<Save className="h-4 w-4" />}>Lưu bản nháp</ScButton>
+          <ScButton variant="outline" onClick={saveDraft} disabled={saveServerDraft.isPending} leftIcon={<Save className="h-4 w-4" />}>
+            {saveServerDraft.isPending ? 'Đang lưu…' : 'Lưu bản nháp'}
+          </ScButton>
         )}
       </div>
 
       {draftFound && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sc-input-line/40 bg-sc-info-bg px-4 py-3 text-[14px] text-sc-primary">
-          <span>Có bản nháp &quot;{draftFound.title || 'chưa đặt tên'}&quot; đã lưu trên trình duyệt này.</span>
+          <span>
+            Có bản nháp &quot;{draftFound.values.title || 'chưa đặt tên'}&quot;
+            {draftFound.local
+              ? ' đã lưu trên trình duyệt này.'
+              : ` lưu lúc ${draftFound.savedAt ? new Date(draftFound.savedAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : ''} (bước ${draftFound.step + 1}).`}
+          </span>
           <span className="flex gap-2">
-            <ScButton className="h-8 px-3 text-[13px]" onClick={() => { setValues(draftFound); setDraftFound(null); }}>Tiếp tục bản nháp</ScButton>
-            <ScButton variant="outline" className="h-8 px-3 text-[13px]" onClick={() => {
-              try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
-              setDraftFound(null);
-            }}>Bỏ nháp</ScButton>
+            <ScButton className="h-8 px-3 text-[13px]" onClick={resumeDraft}>Tiếp tục bản nháp</ScButton>
+            <ScButton variant="outline" className="h-8 px-3 text-[13px]" onClick={discardDraft}>Bỏ nháp</ScButton>
           </span>
         </div>
       )}
@@ -210,6 +254,7 @@ export function JobWizard({ jobId, initial = EMPTY_JOB_FORM, heading }: Props) {
               <Stat label="Kỹ năng ưu tiên" value={values.skills.filter((s) => s.requirement === 'PREFERRED').length} />
               <Stat label="Bằng cấp/chứng chỉ" value={values.qualifications.length} />
               <Stat label="Kinh nghiệm (tháng)" value={values.experienceMonths || '0'} />
+              <Stat label="Hạn nộp" value={values.deadline ? values.deadline.split('-').reverse().join('/') : '—'} />
             </dl>
           </ScCard>
           <div className="rounded-2xl border border-dashed border-sc-input-line/50 bg-white p-4 text-[12px] leading-relaxed text-sc-muted">
@@ -270,6 +315,11 @@ function StepInfo({ values, errors, set }: {
         </Labeled>
         <Labeled label="Địa điểm làm việc" id="location" error={errors.location}>
           <ScInput id="location" value={values.location} placeholder="VD: Đà Nẵng" onChange={(e) => set('location', e.target.value)} />
+        </Labeled>
+        <Labeled label="Hạn nộp hồ sơ" id="deadline" error={errors.deadline}>
+          <ScInput id="deadline" type="date" value={values.deadline} min={vnDay(0)} max={vnDay(MAX_JOB_DAYS)}
+            onChange={(e) => set('deadline', e.target.value)} />
+          <p className="mt-1 text-[12px] text-sc-muted">Ứng viên nộp được đến hết ngày này; sau đó tin tự ẩn khỏi danh sách và gợi ý.</p>
         </Labeled>
       </div>
       <label className="mt-4 inline-flex cursor-pointer items-center gap-2 text-sm text-sc-ink">

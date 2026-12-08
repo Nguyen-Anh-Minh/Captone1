@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 2357211a-c975-4962-8e21-e4e2c0d1b108
+
+cloudResources:
+  collections:
+    ../postman/collections/SS-CIP API (Core v1 + AI nội bộ): 1bf2e57e-4844-4cff-a8d0-3d227d985bdd
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

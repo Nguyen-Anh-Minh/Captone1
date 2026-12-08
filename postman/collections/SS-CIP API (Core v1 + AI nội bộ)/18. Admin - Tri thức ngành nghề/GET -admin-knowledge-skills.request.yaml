@@ -1,0 +1,53 @@
+$kind: http-request
+name: GET /admin/knowledge/skills
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Query** (`SkillQuery`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `q` | string | không | IsString; MaxLength(100) |  |
+  | `industry` | string | không | IsString; MaxLength(100) | Industry name; `none` = skills of every industry (sector NULL). |
+  | `source` | string | không | một trong: SEED, CURATED_AI, ADMIN |  |
+  | `filter` | string | không | một trong: unreviewed, unclassified, inactive |  |
+  | `page` | number | không | IsInt; Min(1) |  |
+  | `size` | number | không | IsInt; Min(1); Max(200) |  |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/knowledge/skills"
+method: GET
+queryParams:
+  - key: q
+    value: python
+    disabled: true
+    description: (tuỳ chọn) IsString; MaxLength(100)
+  - key: industry
+    value: Công nghệ thông tin
+    disabled: true
+    description: (tuỳ chọn) Industry name; `none` = skills of every industry (sector NULL).
+  - key: source
+    value: SEED
+    disabled: true
+    description: "(tuỳ chọn) một trong: SEED, CURATED_AI, ADMIN"
+  - key: filter
+    value: unreviewed
+    disabled: true
+    description: "(tuỳ chọn) một trong: unreviewed, unclassified, inactive"
+  - key: page
+    value: "1"
+    disabled: true
+    description: (tuỳ chọn) IsInt; Min(1)
+  - key: size
+    value: "20"
+    disabled: true
+    description: (tuỳ chọn) IsInt; Min(1); Max(200)
+examples: ./.resources/GET -admin-knowledge-skills.resources/examples
+order: 10000

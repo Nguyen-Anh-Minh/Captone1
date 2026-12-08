@@ -1,0 +1,39 @@
+$kind: http-request
+name: PUT /students/me/roadmap/skills/:skillId/progress
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 200
+
+  **Path params:** `skillId` (Pipe: ParseIntPipe)
+
+  **Body (JSON)** (`UpdateProgressDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `status` | LearningStatus | **có** | một trong: NOT_STARTED, IN_PROGRESS, READY |  |
+
+
+  **Đầu ra (đọc từ code `CompetencyService.setProgress`):**
+  - `return { skillId, status }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/students/me/roadmap/skills/:skillId/progress"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: skillId
+    value: "{{skillId}}"
+    description: "Pipe: ParseIntPipe"
+body:
+  type: json
+  content: |-
+    {
+      "status": "NOT_STARTED"
+    }
+examples: ./.resources/PUT -students-me-roadmap-skills-skillId-progress.resources/examples
+order: 5000

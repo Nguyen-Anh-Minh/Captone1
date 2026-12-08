@@ -1,0 +1,41 @@
+$kind: http-request
+name: PATCH /applications/:id/status
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Body (JSON)** (`ChangeStatusDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `toStatus` | ApplicationStatus | **có** | một trong: UNDER_REVIEW, INTERVIEW, ACCEPTED, REJECTED |  |
+  | `note` | string | không | IsString; MaxLength(500) |  |
+
+
+  **Đầu ra (đọc từ code `ApplicationsService.changeStatus`):**
+  - `return this.apps.findOneBy({ id })`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/applications/:id/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{applicationId}}"
+    description: "Pipe: ParseUUIDPipe"
+body:
+  type: json
+  content: |-
+    {
+      "toStatus": "UNDER_REVIEW",
+      "note": "Ghi chú"
+    }
+examples: ./.resources/PATCH -applications-id-status.resources/examples
+order: 8000

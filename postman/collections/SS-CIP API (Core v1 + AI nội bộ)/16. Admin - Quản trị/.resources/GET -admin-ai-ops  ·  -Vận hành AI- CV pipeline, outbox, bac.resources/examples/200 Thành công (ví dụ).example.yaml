@@ -1,0 +1,96 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/ai-ops"
+  method: GET
+  queryParams:
+    - key: days
+      value: "7"
+      disabled: true
+      description: "(tuỳ chọn) Window of the AI operations page: CV uploads, background jobs and LLM calls of the last N days."
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "days": 7,
+        "stuckAfterMinutes": 15,
+        "cv": {
+          "uploads": 43,
+          "byStatus": {
+            "UPLOADED": 0,
+            "PARSING": 0,
+            "PARSED": 43,
+            "FAILED": 0
+          },
+          "failureRate": 0,
+          "stuck": 0,
+          "parseMs": {
+            "samples": 43,
+            "p50": 6871,
+            "p95": 14077,
+            "max": 14122
+          },
+          "highlights": {
+            "SKIPPED": 40,
+            "READY": 3
+          },
+          "problems": []
+        },
+        "outbox": {
+          "pending": 0,
+          "oldestPendingAt": null,
+          "maxAttempts": 0,
+          "sentLast24h": 5
+        },
+        "aiJobs": {
+          "byType": {
+            "ASSESSMENT_BANK": {
+              "PENDING": 0,
+              "DONE": 13,
+              "FAILED": 1
+            }
+          },
+          "recentFailures": [
+            {
+              "type": "ASSESSMENT_BANK",
+              "refKey": "111",
+              "error": "Không tìm thấy model Gemini trong LLM_MODEL (404)…",
+              "createdAt": "2026-12-01T00:00:00.000Z"
+            }
+          ]
+        },
+        "llm": [
+          {
+            "model": "gemini-…|assessment-bank@1",
+            "calls": 20,
+            "failed": 0,
+            "tokensIn": 5894,
+            "tokensOut": 75671,
+            "costUsd": 0
+          }
+        ],
+        "errors": [
+          {
+            "type": "ASSESSMENT_BANK",
+            "code": "LLM_PROVIDER_ERROR",
+            "count": 1
+          }
+        ],
+        "aiService": {
+          "ok": true,
+          "latencyMs": 38,
+          "detail": "ok"
+        },
+        "queues": [
+          {
+            "queue": "ai.cv-uploaded",
+            "ready": 0,
+            "dead": 0
+          }
+        ]
+      }
+order: 1000

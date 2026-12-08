@@ -56,6 +56,7 @@ class OkfCandidate(BaseModel):
     education: list[dict[str, Any]] = Field(default_factory=list)
     education_text: str = ""                        # PII-masked education section
     certification_text: str = ""                    # PII-masked certifications section
+    projects_text: str = ""                         # PII-masked projects section (okf-2.2 bonus)
     text: str = ""                                  # PII-masked CV text
 
 
@@ -106,3 +107,5 @@ class OkfOutput(BaseModel):
     partial_skills: list[str] | None = None
     unverified_skills: list[str] | None = None
     method: dict[str, Any] | None = None
+    base_score: float | None = None                 # okf-2.2: score before the bonus
+    bonus: dict[str, Any] | None = None             # okf-2.2: {points, cap, items[{kind, points, reason}]}

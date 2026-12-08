@@ -1,0 +1,23 @@
+$kind: http-request
+name: POST /admin/users/:id/approve
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Đầu ra (đọc từ code `AdminUsersService.approve`):**
+  - `return this.detail(id)`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/users/:id/approve"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: "Pipe: ParseUUIDPipe"
+examples: ./.resources/POST -admin-users-id-approve.resources/examples
+order: 9000

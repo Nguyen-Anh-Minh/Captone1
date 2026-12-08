@@ -1,0 +1,40 @@
+$kind: http-request
+name: POST /admin/users/bulk  ·  At most 50 accounts; one result per account.
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  At most 50 accounts; one result per account.
+
+  **Body (JSON)** (`BulkUsersDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `ids` | string[] | **có** | IsArray; ArrayMinSize(1); ArrayMaxSize(50); IsUUID('all', { each: true }) |  |
+  | `action` | BulkUserAction | **có** | một trong: LOCK, UNLOCK, DELETE, RESTORE |  |
+  | `reason` | string | không | IsString; IsNotEmpty; MaxLength(500) |  |
+
+
+  **Đầu ra (đọc từ code `AdminUsersService.bulk`):**
+  - `return { action, total: unique.length, succeeded: results.filter((r) => r.ok).length, results }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/users/bulk"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ids": [
+        "00000000-0000-4000-8000-000000000000"
+      ],
+      "action": "LOCK",
+      "reason": "Lý do (tối thiểu vài ký tự)"
+    }
+examples: ./.resources/POST -admin-users-bulk  ·  At most 50 accounts; one result per.resources/examples
+order: 4000

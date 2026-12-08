@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import {
-  ArrayMaxSize, IsArray, IsBoolean, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min, ValidateNested,
+  ArrayMaxSize, IsArray, IsBoolean, IsDateString, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min, ValidateNested,
 } from 'class-validator';
 import { JOB_TYPES, type JobType } from '../domain/job-rules';
 import { QUALIFICATION_KINDS, type QualificationKind } from '../domain/qualifications';
@@ -33,4 +33,7 @@ export class JobDto {
   /** Degree / major / certification / licence requirements (optional, migration 0030). */
   @IsOptional() @IsArray() @ArrayMaxSize(15) @ValidateNested({ each: true }) @Type(() => JobQualificationDto)
   qualifications?: JobQualificationDto[];
+  /** Application deadline, YYYY-MM-DD (s43): the job is open until the end of that day, Vietnam time, then disappears
+   *  from lists and recommendations by itself. Omitted on a new job: 30 days. Omitted on an edit: unchanged. */
+  @IsOptional() @IsDateString() expiresAt?: string;
 }

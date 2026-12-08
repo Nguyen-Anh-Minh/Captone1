@@ -1,0 +1,24 @@
+$kind: http-request
+name: GET /admin/knowledge/export
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Query:** `format` (bắt buộc)
+
+  **Đầu ra (đọc từ code `KnowledgeService.exportAll`):**
+  - `return { filename: 'skills.csv', contentType: 'text/csv; charset=utf-8', body: ' ' + toCsv(['name', 'category', 'industry', 'aliases', 'nodes', 'source'], skillRows) }`
+  - `return { filename: 'knowledge-base.json', contentType: 'application/json; charset=utf-8', body }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/knowledge/export?format="
+method: GET
+queryParams:
+  - key: format
+    value: ""
+    description: string
+examples: ./.resources/GET -admin-knowledge-export.resources/examples
+order: 25000

@@ -146,7 +146,7 @@ function CandidateProfile({ applicant: a }: { applicant: Detail }) {
             <div className="flex flex-wrap gap-1.5">
               {a.profile.skills.map((s) => (
                 <ScBadge key={s.id} kind="match" icon={null}>
-                  {s.name} · mức {s.proficiency}
+                  {s.name}{s.proficiency != null ? ` · mức ${s.proficiency}` : ''}
                 </ScBadge>
               ))}
             </div>

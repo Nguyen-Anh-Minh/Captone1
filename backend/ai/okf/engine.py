@@ -22,6 +22,10 @@ Principles (each one is a test in tests/test_okf_v2.py):
   * Hard requirements are reported as `eligibility`, separately from the score: no penalty points, nothing counted
     twice, and a high score can never hide a missing requirement.
   * Candidate preferences are NOT an input: this is professional fit only (preference fit is computed by Core).
+  * okf-2.2 bonus: evidence a CV shows beyond the job's scored requirements (work or internship experience when the job
+    does not require any, projects that use the job's skills, recognised certificates the job did not declare as
+    structured requirements) adds at most BONUS_CAP. A CV without them loses nothing, and nothing already scored by a
+    criterion is added again.
 """
 from __future__ import annotations
 
@@ -30,7 +34,8 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
-VERSION = "okf-2.0.0"
+VERSION = "okf-2.2.0"  # 2.1: relevant vs unrelated experience; negated credentials not counted. 2.2: capped bonus
+#                        (work/internship experience, projects using the job's skills, recognised certificates), never a penalty
 
 # Baseline weights for evaluation, not an industry standard (SCORING_METHODOLOGY.md §3). Assessment has no weight of
 # its own: it verifies levels inside "skills" (no double counting); its 10% of the brief went to "domain".
@@ -76,7 +81,7 @@ _STOP = {"va", "cac", "cua", "cho", "voi", "tai", "the", "and", "for", "with", "
 # Same negation rule as app/services/cv_parser.NEGATED_CLAUSE (this package cannot import the app; test_negation
 # checks both stay identical): "chưa có chứng chỉ IELTS" is not evidence of IELTS.
 _NEGATION_CUES = (
-    r"chua co|chua tung|chua biet|chua lam|chua su dung|chua thanh thao|khong co|khong biet|khong su dung|"
+    r"chua co|chua tung|chua biet|chua lam|chua su dung|chua dung|chua thanh thao|khong co|khong biet|khong su dung|"
     r"khong thanh thao|khong ranh|no experience|no knowledge|not familiar|never used|never worked|lack of|"
     r"do not know|don t know|without")
 _CLAUSE_STOPS = r"nhung|tuy nhien|ma|song|con|but|however|yet|though|although|whereas|while"
@@ -508,7 +513,9 @@ def _certification(cand: dict[str, Any], job: dict[str, Any], quals: list[dict[s
         why = ("Hệ thống chưa có dữ liệu yêu cầu chứng chỉ có cấu trúc" if quals is None
                else "Tin không yêu cầu chứng chỉ/giấy phép")
         return _criterion("certification", NOT_APPLICABLE, reason=why, limitation=quals is None)
-    text = _key((cand.get("certification_text") or "") + "\n" + (cand.get("text") or ""))
+    # Negated clauses removed first ("chưa có chứng chỉ IELTS" is not an IELTS certificate); clauses end at a line
+    # break, so each line is cleaned on its own before the text is joined.
+    text = " ".join(_affirmed((cand.get("certification_text") or "") + "\n" + (cand.get("text") or "")).split())
     items = []
     for q in wanted:
         weight = WEIGHT_REQUIRED if q["requirement"] == "REQUIRED" else WEIGHT_PREFERRED
@@ -555,6 +562,73 @@ def _domain(cand: dict[str, Any], job: dict[str, Any], quals: list[dict[str, Any
     status = SATISFIED if value >= 0.999 else (NOT_SATISFIED if value == 0 else PARTIAL)
     return _criterion("domain", status, value, value, len(signals) / 3, "; ".join(t for t, _ in signals),
                       signals=[{"label": t, "value": round(v, 4)} for t, v in signals])
+
+
+# ---------------------------------------------------------------- bonus (okf-2.2)
+
+# Heuristic points, NOT validated weights (SCORING_METHODOLOGY.md §3c): shown in `method` and in every reason.
+BONUS_CAP = 0.10
+BONUS_POINTS = {"experience_direct": 0.04, "experience_partial": 0.03, "experience_any": 0.01,
+                "project_two_skills": 0.03, "project_one_skill": 0.02,
+                "certificate_asked": 0.03, "certificate_other": 0.01, "certificate_cap": 0.04}
+# Recognised certificates: key -> (label, folded patterns). Language and office/IT certificates Vietnamese employers ask for.
+CERTIFICATES = {
+    "ielts": ("IELTS", [r"ielts"]), "toeic": ("TOEIC", [r"toeic"]), "toefl": ("TOEFL", [r"toefl"]),
+    "jlpt": ("JLPT", [r"jlpt", r"nang luc tieng nhat"]), "hsk": ("HSK", [r"hsk"]), "topik": ("TOPIK", [r"topik"]),
+    "mos": ("MOS", [r"mos", r"microsoft office specialist"]), "ic3": ("IC3", [r"ic3"]),
+    "vstep": ("VSTEP", [r"vstep"]), "aws": ("AWS Certified", [r"aws certified"]), "ccna": ("CCNA", [r"ccna"]),
+    "pmp": ("PMP", [r"pmp"]), "acca": ("ACCA", [r"acca"]), "cfa": ("CFA", [r"cfa"]),
+}
+_INTERNSHIP = re.compile(r"\b(thuc tap|intern|internship|trainee)\b")
+
+
+def _found(text: str, patterns: list[str]) -> bool:
+    return any(re.search(rf"(?<![a-z0-9]){p}(?![a-z0-9])", text) for p in patterns)
+
+
+def _bonus(cand: dict[str, Any], job: dict[str, Any], quals: list[dict[str, Any]] | None,
+           experience: dict[str, Any]) -> dict[str, Any]:
+    """Points added on top of the fit score (0..BONUS_CAP). Each item carries its reason; absent evidence adds 0."""
+    p, items = BONUS_POINTS, []
+    # 1. Work / internship experience, only when the job does not score experience itself (no double counting).
+    if experience["status"] == NOT_APPLICABLE and experience.get("entries"):
+        m = experience.get("months") or {}
+        kind = "thực tập" if all(_INTERNSHIP.search(_key(e.get("text") or "")) for e in cand.get("experience_entries") or []) \
+            else "kinh nghiệm làm việc/thực tập"
+        if m.get(DIRECT_RELEVANCE):
+            items.append(("experience", p["experience_direct"], f"Có {m[DIRECT_RELEVANCE]} tháng {kind} liên quan trực tiếp"))
+        elif m.get(PARTIAL_RELEVANCE):
+            items.append(("experience", p["experience_partial"], f"Có {m[PARTIAL_RELEVANCE]} tháng {kind} liên quan một phần"))
+        elif experience.get("total"):
+            items.append(("experience", p["experience_any"], f"Có {experience['total']} tháng {kind} thực tế"))
+    # 2. Projects that use the job's skills (the projects section only, negated clauses removed).
+    projects = _key(_affirmed(cand.get("projects_text") or ""))
+    if projects:
+        used = [js["name"] for js in job.get("skills", []) if _has_phrase(projects, js["name"])]
+        if len(used) >= 2:
+            items.append(("projects", p["project_two_skills"], f"Dự án trong CV dùng {', '.join(used[:4])}"))
+        elif used:
+            items.append(("projects", p["project_one_skill"], f"Dự án trong CV dùng {used[0]}"))
+    # 3. Recognised certificates written in the CV (negated clauses removed). One the job declares as a structured
+    #    requirement is already scored by the certification criterion and is skipped here.
+    cv_text = " ".join(_affirmed((cand.get("certification_text") or "") + "\n" + (cand.get("text") or "")).split())
+    job_text = _key((job.get("title") or "") + " " + (job.get("text") or ""))
+    structured = _key(" ".join(q["name"] for q in quals or [] if q["kind"] in ("CERTIFICATION", "LICENSE")))
+    cert_points = 0.0
+    for label, patterns in CERTIFICATES.values():
+        if not _found(cv_text, patterns) or _found(structured, patterns):
+            continue
+        asked = _found(job_text, patterns)
+        pts = p["certificate_asked"] if asked else p["certificate_other"]
+        pts = min(pts, p["certificate_cap"] - cert_points)
+        if pts <= 0:
+            continue
+        cert_points += pts
+        items.append(("certificate", pts, f"CV ghi {label}" + (" (tin có nhắc tới)" if asked else "")
+                      + ", chưa xác minh với nơi cấp"))
+    total = min(BONUS_CAP, sum(pts for _, pts, _ in items))
+    return {"points": round(total, 4), "cap": BONUS_CAP,
+            "items": [{"kind": k, "points": round(pts, 4), "reason": why} for k, pts, why in items]}
 
 
 # ---------------------------------------------------------------- eligibility
@@ -649,6 +723,7 @@ def match(payload: dict[str, Any]) -> dict[str, Any]:
     observed_w = sum(CRITERIA_WEIGHTS[c["criterion"]] for c in applicable if not c["nodata"])
     observed = (sum(CRITERIA_WEIGHTS[c["criterion"]] * c["provisional"] for c in applicable if not c["nodata"])
                 / observed_w) if observed_w else None
+    bonus = _bonus(cand, job, quals, experience)
     eligibility, reasons = _eligibility(reqs, criteria, readable)
     if not readable or coverage < SUFFICIENCY[0]:
         sufficiency = "INSUFFICIENT"   # the UI shows "not enough data", not a percentage
@@ -668,12 +743,17 @@ def match(payload: dict[str, Any]) -> dict[str, Any]:
                 "requiredLevel": r["requiredLevel"], "requirement": r["requirement"]} for r in reqs]
     factors += [{"type": c["criterion"], "label": c["reason"], "value": c["provisional"], "status": c["status"]}
                 for c in criteria.values() if c["criterion"] != "skills"]
+    factors += [{"type": "bonus", "label": f"+{round(i['points'] * 100)} điểm: {i['reason']}", "value": i["points"],
+                 "status": "BONUS"} for i in bonus["items"]]
+    plus = bonus["points"]
     limitations = [c["reason"] for c in criteria.values() if c.get("limitation")]
     return {
-        "score": round(max(0.0, min(1.0, provisional)), 4),       # Professional Fit Score (ranking)
+        "score": round(max(0.0, min(1.0, provisional + plus)), 4),  # Professional Fit Score + bonus (ranking)
         "scale_max": 1.0,
-        "score_low": round(low, 4),
-        "score_high": round(high, 4),
+        "score_low": round(min(1.0, low + plus), 4),
+        "score_high": round(min(1.0, high + plus), 4),
+        "base_score": round(max(0.0, min(1.0, provisional)), 4),   # before the bonus
+        "bonus": bonus,
         "observed_score": round(observed, 4) if observed is not None else None,
         "evidence_coverage": round(coverage, 4),
         "data_sufficiency": sufficiency,
@@ -682,7 +762,8 @@ def match(payload: dict[str, Any]) -> dict[str, Any]:
         "criteria": list(criteria.values()),
         "limitations": limitations,
         "method": {"weights": CRITERIA_WEIGHTS, "presenceShare": PRESENCE_SHARE, "unverifiedPrior": UNVERIFIED_PRIOR,
-                   "requiredWeight": WEIGHT_REQUIRED, "preferredWeight": WEIGHT_PREFERRED},
+                   "requiredWeight": WEIGHT_REQUIRED, "preferredWeight": WEIGHT_PREFERRED,
+                   "relevanceRules": RELEVANCE_RULES, "bonusPoints": BONUS_POINTS, "bonusCap": BONUS_CAP},
         # Compatibility lists (okf-1.x consumers). The status of each requirement is in criteria[skills].items.
         "matched_skills": [r["skill"] for r in reqs if r["matchType"] in ("EXACT_MATCH", "ALIAS_MATCH")
                            and r["status"] != NOT_SATISFIED],

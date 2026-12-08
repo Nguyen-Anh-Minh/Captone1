@@ -1,0 +1,32 @@
++------------------+-----------+-------+--------+--------+--------+
+| stage            | path      | n     | p50_ms | p95_ms | max_ms |
++------------------+-----------+-------+--------+--------+--------+
+| ASSESSMENT_BANK  | computed  |    89 |  21733 |  67312 | 112502 |
+| ASSESSMENT_SOLVE | computed  |    81 |  55028 | 146522 | 240679 |
+| ASSISTANT_CHAT   | computed  |    25 |   2094 |  12275 |  15752 |
+| CV_HIGHLIGHTS    | computed  |    45 |  17666 |  46566 |  57083 |
+| CV_PARSE         | computed  |   110 |   1950 |   7686 |  23417 |
+| CV_PARSE         | cache hit |    15 |    146 |    954 |    954 |
+| LEARNING_PLAN    | computed  |    10 |   6942 |  23745 |  23745 |
+| MATCH            | computed  |  4140 |     43 |    319 |   7693 |
+| MATCH            | cache hit | 16440 |     11 |    183 |   8301 |
+| RECOMMEND        | computed  |   218 |    212 |   1616 |  19841 |
++------------------+-----------+-------+--------+--------+--------+
++------------------+---------+-------+
+| stage            | status  | n     |
++------------------+---------+-------+
+| ASSESSMENT_BANK  | FAILED  |    19 |
+| ASSESSMENT_BANK  | SUCCESS |    89 |
+| ASSESSMENT_SOLVE | FAILED  |     2 |
+| ASSESSMENT_SOLVE | SUCCESS |    81 |
+| ASSISTANT_CHAT   | FAILED  |     2 |
+| ASSISTANT_CHAT   | SUCCESS |    25 |
+| CV_HIGHLIGHTS    | FAILED  |     3 |
+| CV_HIGHLIGHTS    | SUCCESS |    45 |
+| CV_PARSE         | SUCCESS |   125 |
+| LEARNING_PLAN    | FAILED  |     5 |
+| LEARNING_PLAN    | SUCCESS |    10 |
+| MATCH            | FAILED  |   118 |
+| MATCH            | SUCCESS | 20580 |
+| RECOMMEND        | SUCCESS |   218 |
++------------------+---------+-------+

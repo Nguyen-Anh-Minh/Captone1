@@ -1,0 +1,18 @@
+$kind: http-request
+name: GET /companies/me  ·  The company of this HR account, with the account's role in i…
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 200
+
+  The company of this HR account, with the account's role in it (OWNER / MEMBER).
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+url: "{{baseUrl}}/companies/me"
+method: GET
+examples: ./.resources/GET -companies-me  ·  The company of this HR account, with the.resources/examples
+order: 1000

@@ -26,12 +26,12 @@ export function PublicProfileView({ slug }: { slug: string }) {
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="text-[18px] font-bold text-sc-primary">Kỹ năng đã xác thực</h2>
+        <h2 className="text-[17px] font-semibold text-slate-900">Kỹ năng đã xác thực</h2>
         <p className="mt-1 text-[13px] text-slate-500">Kỹ năng đã qua bài kiểm tra kiến thức trên Smart Career (chỉ tính bộ câu do người soạn hoặc đã được admin duyệt). Không phải chứng chỉ nghề nghiệp.</p>
         {p.verifiedSkills.length === 0 ? (
           <p className="mt-3 text-[14px] text-slate-500">Chưa có kỹ năng nào được xác thực.</p>
         ) : (
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {p.verifiedSkills.map((s) => (
               <li key={s.name} className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2">
                 <span className="inline-flex items-center gap-2 font-semibold text-slate-900">
@@ -46,7 +46,7 @@ export function PublicProfileView({ slug }: { slug: string }) {
 
       {p.cvSkills.length > 0 && (
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-[18px] font-bold text-sc-primary">Kỹ năng có trong CV</h2>
+          <h2 className="text-[17px] font-semibold text-slate-900">Kỹ năng có trong CV</h2>
           <p className="mt-1 text-[13px] text-slate-500">Do hệ thống đọc từ CV, chưa được kiểm tra bằng bài đánh giá.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {p.cvSkills.map((s) => <span key={s} className="rounded-full border border-slate-200 px-3 py-1 text-[13px] text-slate-700">{s}</span>)}
@@ -55,7 +55,7 @@ export function PublicProfileView({ slug }: { slug: string }) {
       )}
       {(p.education?.length || p.experience?.length || p.certifications?.length) ? (
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-[18px] font-bold text-sc-primary">Thông tin từ CV do sinh viên xác nhận</h2>
+          <h2 className="text-[17px] font-semibold text-slate-900">Thông tin từ CV do sinh viên xác nhận</h2>
           <p className="mt-1 text-[13px] text-slate-500">
             Hệ thống đọc từ CV, sinh viên đã kiểm tra và xác nhận{p.confirmedAt ? ` ngày ${formatDate(p.confirmedAt)}` : ''}. Đây là thông tin tự khai, chưa được xác minh với nhà trường hay đơn vị cấp.
           </p>

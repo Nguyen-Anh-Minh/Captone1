@@ -1,0 +1,18 @@
+$kind: http-request
+name: POST /cvs/consent
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 204
+
+  **Đầu ra (đọc từ code `CvsService.giveConsent`):**
+  - `return this.profiles.giveAiConsent(studentId)`
+
+  Không có body (204 No Content).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/cvs/consent"
+method: POST
+examples: ./.resources/POST -cvs-consent.resources/examples
+order: 7000

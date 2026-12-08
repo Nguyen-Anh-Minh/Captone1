@@ -8,7 +8,7 @@ import { APPLICATION_STATUS_LABEL, ScBadge } from '@/components/sc/badge';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
 import {
-  groupSkills, ScEligibilityBadge, ScMatchScore, ScQualificationList, ScSkillCounts, ScSkillGroups, SKILL_TONE, skillTone,
+  groupSkills, ScEligibilityBadge, ScMatchScore, ScBonusList, ScQualificationList, ScSkillCounts, ScSkillGroups, SKILL_TONE, skillTone,
 } from '@/components/sc/match-explanation';
 import { ScPage, ScPageTitle } from '@/components/sc/page';
 import { cn } from '@/utils/cn';
@@ -148,6 +148,7 @@ function RankRow({ jobId, rank, item: a, expanded, onToggle, comparing, compareF
           <ScSkillGroups groups={groups} showEmpty />
           <div className="space-y-4">
             <ScQualificationList criteria={a.criteria} />
+            <ScBonusList bonus={a.bonus} />
             {a.eligibilityReasons.length > 0 && (
               <ul className="space-y-1 text-[12px] text-sc-ink">
                 {a.eligibilityReasons.map((r) => <li key={r} className="flex gap-1.5"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sc-muted" />{r}</li>)}

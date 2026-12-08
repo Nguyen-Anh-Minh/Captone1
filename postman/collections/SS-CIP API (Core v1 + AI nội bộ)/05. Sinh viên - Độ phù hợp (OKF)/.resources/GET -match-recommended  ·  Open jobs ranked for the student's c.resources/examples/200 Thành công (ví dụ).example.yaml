@@ -1,0 +1,72 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/match/recommended"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "cvVersionId": "uuid",
+        "items": [
+          {
+            "job": {
+              "id": "391506f8-4f82-4ff4-83ec-a5c9a301c02f",
+              "title": "Điều dưỡng viên",
+              "companyName": "Phòng khám & Nhà thuốc Phúc Care (Demo)",
+              "status": "PUBLISHED",
+              "location": "TP. Hồ Chí Minh",
+              "isRemote": false,
+              "field": "Y tế - Dược"
+            },
+            "preferenceFit": {
+              "location": "OTHER",
+              "field": "OTHER",
+              "wanted": {
+                "location": "Đà Nẵng",
+                "field": "Công nghệ thông tin"
+              }
+            },
+            "score": 39,
+            "confidence": 0.36,
+            "matchedSkills": [
+              "Sơ cấp cứu"
+            ],
+            "missingSkills": [
+              "Communication"
+            ],
+            "okfVersion": "okf-2.0.0",
+            "overallScore": 39,
+            "scoreRange": [
+              18,
+              52
+            ],
+            "observedScore": 34,
+            "evidenceCoverage": 0.2293,
+            "dataSufficiency": "INSUFFICIENT",
+            "eligibilityStatus": "INSUFFICIENT_DATA",
+            "eligibilityReasons": [
+              "Chưa có bằng chứng cho yêu cầu bắt buộc: Điều dưỡng…"
+            ],
+            "partialSkills": [
+              "Điều dưỡng"
+            ],
+            "unverifiedSkills": [
+              "Sơ cấp cứu"
+            ],
+            "jobVersion": "46ab7cbe…",
+            "calculatedAt": "2026-12-04T03:27:28+00:00"
+          }
+        ],
+        "adjacent": [],
+        "sectors": [
+          "Y tế - Dược"
+        ],
+        "sectorSource": "CV",
+        "label": "AI recommendation - decision support only"
+      }
+order: 1000

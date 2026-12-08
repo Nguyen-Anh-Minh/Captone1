@@ -151,6 +151,12 @@ describe('JobsService', () => {
     expect(r).toEqual({ items: [], total: 0, page: 2, size: 10 });
   });
 
+  it('search "newest" lists SCIP postings before imported dataset postings', async () => {
+    await service.search({ page: 1, size: 10 });
+    expect(qb.orderBy).toHaveBeenCalledWith('j.origin', 'DESC');
+    expect(qb.addOrderBy).toHaveBeenCalledWith('j.publishedAt', 'DESC');
+  });
+
   it('homeSummary converts counts to numbers and totals the fields', async () => {
     qb.getRawMany.mockResolvedValueOnce([{ field: 'IT', jobCount: '12' }, { field: 'Logistics', jobCount: '3' }])
       .mockResolvedValueOnce([{ id: 'c1', name: 'Sao Viet', logoUrl: null, industry: 'IT', location: 'Da Nang', openJobs: '5' }]);

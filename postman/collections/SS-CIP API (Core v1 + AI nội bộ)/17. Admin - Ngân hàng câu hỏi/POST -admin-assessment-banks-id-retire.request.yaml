@@ -1,0 +1,23 @@
+$kind: http-request
+name: POST /admin/assessment-banks/:id/retire
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 201
+
+  **Path params:** `id` (Pipe: ParseIntPipe)
+
+  **Đầu ra (đọc từ code `BankReviewService.retire`):**
+  - `return { id, status: 'RETIRED' }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/assessment-banks/:id/retire"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{bankId}}"
+    description: "Pipe: ParseIntPipe"
+examples: ./.resources/POST -admin-assessment-banks-id-retire.resources/examples
+order: 4000

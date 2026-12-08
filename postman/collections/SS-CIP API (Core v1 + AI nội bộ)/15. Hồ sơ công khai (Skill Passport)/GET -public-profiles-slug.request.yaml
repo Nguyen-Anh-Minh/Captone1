@@ -1,0 +1,21 @@
+$kind: http-request
+name: GET /public/profiles/:slug
+description: |-
+  **Quyền:** Công khai, không cần đăng nhập
+  **Mã thành công:** 200
+
+  **Path params:** `slug`
+
+  **Đầu ra (đọc từ code `PublicProfileService.view`):**
+  - `return { fullName: user?.fullName ?? '', headline: profile.headline, field: profile.field, location: profile.location, summary: profile.summary, verifiedSkills: verified.map(({ name, level, verifiedAt }) => ({ name, level, verifiedAt })), cvSkills, education: scope.e`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/public/profiles/:slug"
+method: GET
+pathVariables:
+  slug: "{{publicSlug}}"
+auth:
+  type: noauth
+order: 1000

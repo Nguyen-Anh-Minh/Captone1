@@ -1,0 +1,40 @@
+$kind: http-request
+name: POST /admin/companies/:id/suspend
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Body (JSON)** (`CompanyNoteDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `reason` | string | **có** | IsString; IsNotEmpty; MaxLength(500) |  |
+
+
+  **Đầu ra (đọc từ code `AdminCompaniesService.suspend`):**
+  - `return { ...c, closed: jobs.length }`
+  - `return this.detail(id)`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/companies/:id/suspend"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{companyId}}"
+    description: "Pipe: ParseUUIDPipe"
+body:
+  type: json
+  content: |-
+    {
+      "reason": "Lý do (tối thiểu vài ký tự)"
+    }
+examples: ./.resources/POST -admin-companies-id-suspend.resources/examples
+order: 19000

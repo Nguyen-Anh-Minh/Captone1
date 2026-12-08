@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/cvs/:cvId/versions/:versionId/extracted-skills"
+  method: GET
+  pathVariables:
+    - key: cvId
+      value: "{{cvId}}"
+      description: "Pipe: ParseUUIDPipe"
+    - key: versionId
+      value: "{{versionId}}"
+      description: "Pipe: ParseUUIDPipe"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "versionId": "uuid",
+        "status": "PARSED",
+        "skills": [
+          {
+            "id": 21,
+            "name": "English",
+            "confidence": 0.9,
+            "evidence": "<dòng trong CV>",
+            "proficiency": null
+          }
+        ]
+      }
+order: 1000

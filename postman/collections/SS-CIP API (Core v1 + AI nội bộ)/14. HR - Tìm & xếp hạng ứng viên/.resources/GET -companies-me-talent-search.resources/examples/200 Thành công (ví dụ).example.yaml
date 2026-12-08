@@ -1,0 +1,44 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/companies/me/talent/search?q=python"
+  method: GET
+  queryParams:
+    - key: q
+      value: python
+      description: (bắt buộc) Keyword, job title, profession, skill or tool, in Vietnamese (with or without accents) or English.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "query": "Python",
+        "recognised": true,
+        "resolved": {
+          "skills": [
+            "Python"
+          ],
+          "nodes": []
+        },
+        "groups": {
+          "DIRECT": [],
+          "RELATED": [
+            {
+              "ref": "c_9f2a…",
+              "matched": [],
+              "related": [
+                "Django"
+              ],
+              "transferable": [],
+              "alias": "Ứng viên #1"
+            }
+          ],
+          "TRANSFERABLE": [],
+          "INSUFFICIENT": []
+        },
+        "poolSize": 8
+      }
+order: 1000

@@ -1,0 +1,62 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/jobs"
+  method: GET
+  queryParams:
+    - key: q
+      value: python
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(100)
+    - key: field
+      value: Công nghệ thông tin
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(120)
+    - key: sector
+      value: Công nghệ thông tin
+      disabled: true
+      description: '(tuỳ chọn) Sector group (ADR-0008): matches every field mapped to it, e.g. "Công nghệ thông tin" also finds "Thiết bị di động".'
+    - key: location
+      value: Đà Nẵng
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(150)
+    - key: jobType
+      value: INTERNSHIP
+      disabled: true
+      description: "(tuỳ chọn) một trong: INTERNSHIP, FRESHER, PART_TIME, JUNIOR, MIDDLE, SENIOR"
+    - key: salaryMin
+      value: "10000000"
+      disabled: true
+      description: (tuỳ chọn) Jobs paying at least this much (salary_max >= salaryMin). Jobs without a salary are excluded.
+    - key: salaryMax
+      value: "15000000"
+      disabled: true
+      description: (tuỳ chọn) Jobs starting at most at this salary (salary_min <= salaryMax).
+    - key: companyId
+      value: 00000000-0000-4000-8000-000000000000
+      disabled: true
+      description: (tuỳ chọn) IsUUID
+    - key: sort
+      value: newest
+      disabled: true
+      description: "(tuỳ chọn) một trong: newest, salary"
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+    - key: size
+      value: "20"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1); Max(50)
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "BAD_REQUEST",
+        "message": "property x should not exist; title should not be empty"
+      }
+order: 2000

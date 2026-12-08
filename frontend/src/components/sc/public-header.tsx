@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
@@ -9,6 +9,7 @@ import { PORTAL_NAV } from '@/config/nav';
 import { getSession, setSession, type Session } from '@/lib/auth/session';
 import { ROLE_HOME, type Role } from '@/types/role';
 import { cn } from '@/utils/cn';
+import { useMenuKeys } from './use-menu-keys';
 import { CandidateNav } from './candidate-nav';
 
 export type Portal = 'candidate' | 'employer' | 'admin';
@@ -20,7 +21,7 @@ const ROLE_PORTAL: Record<Role, Portal> = {
 };
 
 const AVATAR_LABEL: Record<Role, string> = {
-  STUDENT: 'SV',
+  STUDENT: 'UV', // ứng viên (candidate), not "sinh viên"
   BUSINESS: 'HR',
   ADMIN: 'AD',
 };
@@ -92,6 +93,8 @@ export function ScPublicHeader({
   const currentPortal = session ? ROLE_PORTAL[session.role] : portal;
   // Candidate Portal redesign (2026-11-28) applies to the candidate menu only; HR / Admin keep their header as is.
   const candidate = currentPortal === 'candidate';
+  const closeAccount = useCallback(() => setAccountOpen(false), []);
+  useMenuKeys(accountRef, candidate && accountOpen, closeAccount);
   const nav = PORTAL_NAV[
     currentPortal === 'candidate' ? 'STUDENT' : currentPortal === 'employer' ? 'BUSINESS' : 'ADMIN'
   ].items;
@@ -169,6 +172,8 @@ export function ScPublicHeader({
               <button
                 type="button"
                 onClick={() => setAccountOpen((open) => !open)}
+                onKeyDown={(e) => { if (candidate && e.key === 'ArrowDown') { e.preventDefault(); setAccountOpen(true); } }}
+                aria-haspopup="menu"
                 aria-label="Mở menu tài khoản"
                 aria-expanded={accountOpen}
                 className={cn(
@@ -186,6 +191,7 @@ export function ScPublicHeader({
                   </div>
                   <Link
                     href={ROLE_HOME[session.role]}
+                    role="menuitem"
                     onClick={() => setAccountOpen(false)}
                     className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-sc-ink transition-colors hover:bg-sc-surface hover:text-sc-primary"
                   >
@@ -193,6 +199,7 @@ export function ScPublicHeader({
                   </Link>
                   <button
                     type="button"
+                    role="menuitem"
                     onClick={handleLogout}
                     disabled={loggingOut}
                     className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-sc-danger-text transition-colors hover:bg-rose-50"

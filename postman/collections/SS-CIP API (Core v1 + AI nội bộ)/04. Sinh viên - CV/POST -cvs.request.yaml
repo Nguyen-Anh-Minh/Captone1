@@ -1,0 +1,31 @@
+$kind: http-request
+name: POST /cvs
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 201
+
+  **Body (JSON)** (`CreateCvDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `name` | string | **có** | IsString; IsNotEmpty; MaxLength(120) |  |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi minh hoạ theo code service).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/cvs"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Tên mẫu"
+    }
+examples: ./.resources/POST -cvs.resources/examples
+order: 6000

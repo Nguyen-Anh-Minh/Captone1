@@ -1,0 +1,23 @@
+$kind: http-request
+name: DELETE /companies/me/members/:userId
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 200
+
+  **Path params:** `userId` (Pipe: ParseUUIDPipe)
+
+  **Đầu ra (đọc từ code `CompanyMembersService.remove`):**
+  - `return { removed: memberId }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/companies/me/members/:userId"
+method: DELETE
+pathVariables:
+  - key: userId
+    value: "{{userId}}"
+    description: "Pipe: ParseUUIDPipe"
+examples: ./.resources/DELETE -companies-me-members-userId.resources/examples
+order: 5000

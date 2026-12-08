@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/assessment-banks/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "{{bankId}}"
+      description: "Pipe: ParseIntPipe"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": 81,
+        "skill": "Sơ cấp cứu",
+        "status": "DRAFT",
+        "origin": "AI_GENERATED",
+        "reviewedAt": null,
+        "questions": [
+          {
+            "id": 1200,
+            "level": 1,
+            "competency": "Kiến thức cơ bản về Sơ cấp cứu",
+            "type": "MCQ",
+            "prompt": "Khi phát hiện một nạn nhân ngất xỉu nhưng vẫn còn thở bình thường…?",
+            "codeSnippet": null,
+            "options": [
+              {
+                "key": "A",
+                "text": "Đặt nạn nhân nằm ngửa, kê cao đầu"
+              },
+              {
+                "key": "B",
+                "text": "Đặt nạn nhân nằm nghiêng an toàn và theo dõi"
+              }
+            ],
+            "answerKey": "B",
+            "status": "ACTIVE"
+          }
+        ]
+      }
+order: 1000

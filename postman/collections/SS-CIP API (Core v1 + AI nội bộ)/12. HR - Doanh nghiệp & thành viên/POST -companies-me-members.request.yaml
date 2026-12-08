@@ -1,0 +1,33 @@
+$kind: http-request
+name: POST /companies/me/members
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 201
+
+  **Body (JSON)** (`InviteMemberDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `email` | string | **có** | IsEmail; MaxLength(254) |  |
+  | `fullName` | string | **có** | IsString; IsNotEmpty; MaxLength(120) |  |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi minh hoạ theo code service).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+url: "{{baseUrl}}/companies/me/members"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "sv.test01@example.com",
+      "fullName": "Nguyễn Văn A"
+    }
+examples: ./.resources/POST -companies-me-members.resources/examples
+order: 4000

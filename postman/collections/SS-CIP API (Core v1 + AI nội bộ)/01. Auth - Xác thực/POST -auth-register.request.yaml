@@ -1,0 +1,39 @@
+$kind: http-request
+name: POST /auth/register
+description: |-
+  **Quyền:** Công khai, không cần đăng nhập
+  **Mã thành công:** 201
+
+  **Body (JSON)** (`RegisterDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `email` | string | **có** | IsEmail |  |
+  | `password` | string | **có** | IsString; MinLength(8); MaxLength(72) |  |
+  | `fullName` | string | **có** | IsString; IsNotEmpty; MaxLength(150) |  |
+  | `role` | 'STUDENT' / 'BUSINESS' | **có** | một trong: STUDENT, BUSINESS |  |
+  | `companyName` | string | không | IsString; IsNotEmpty; MaxLength(200) | BUSINESS only; the account's full name is used when omitted. |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi minh hoạ theo code service).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "sv.test01@example.com",
+      "password": "Test@1234",
+      "fullName": "Nguyễn Văn A",
+      "role": "STUDENT",
+      "companyName": "string"
+    }
+auth:
+  type: noauth
+examples: ./.resources/POST -auth-register.resources/examples
+order: 1000

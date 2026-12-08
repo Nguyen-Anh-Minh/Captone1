@@ -1,0 +1,41 @@
+$kind: http-request
+name: DELETE /admin/users/:id  ·  Soft delete (restorable).
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  Soft delete (restorable).
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Body (JSON)** (`DeleteUserDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `reason` | string | không | IsString; MaxLength(500) |  |
+
+
+  **Đầu ra (đọc từ code `AdminUsersService.softDelete`):**
+  - `return this.denied(actor, 'USER_DELETE', id, async () => { await this.ds.transaction(async (em) => { this.selfGuard(actor, id, 'xoá'); const user = await this.lockTarget(em, id); if (user.deletedAt) throw new ConflictException('Tài khoản đã bị xoá trước đó.'); if (us`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/users/:id"
+method: DELETE
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: "Pipe: ParseUUIDPipe"
+body:
+  type: json
+  content: |-
+    {
+      "reason": "Lý do (tối thiểu vài ký tự)"
+    }
+examples: ./.resources/DELETE -admin-users-id  ·  Soft delete (restorable)-.resources/examples
+order: 10000

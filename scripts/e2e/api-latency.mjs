@@ -35,7 +35,7 @@ const FICTIONAL_CV_DOCX = 'UEsDBBQAAAAIAPNCfF3MVIwQ4QAAAJwBAAATAAAAW0NvbnRlbnRfV
 const log = (...a) => console.log(new Date().toISOString().slice(11, 23), ...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function api(token, method, path, { json, form } = {}) {
+export async function api(token, method, path, { json, form } = {}) {
   const t0 = performance.now();
   try {
     const res = await fetch(BASE + path, {
@@ -80,8 +80,8 @@ async function measure(name, call) {
   return row;
 }
 
-async function student() {
-  const email = `perf.${STAMP}@sscip.local`;
+export async function student(prefix = 'perf') {
+  const email = `${prefix}.${STAMP}@sscip.local`;
   const reg = await api(null, 'POST', '/auth/register', { json: { email, password: PASSWORD, fullName: 'Perf Test', role: 'STUDENT' } });
   if (![200, 201].includes(reg.status)) throw new Error(`register: HTTP ${reg.status}`);
   const login = await api(null, 'POST', '/auth/login', { json: { email, password: PASSWORD } });
@@ -110,7 +110,7 @@ async function student() {
     if (p.body?.cvSourceVersionId === up.body.versionId) break;
     await sleep(500);
   }
-  return { email, token, versionId: up.body.versionId, uploadMs: Math.round(up.ms), parsedMs, parseStatus: status };
+  return { email, token, cvId: cv.body.id, versionId: up.body.versionId, uploadMs: Math.round(up.ms), parsedMs, parseStatus: status };
 }
 
 async function main() {

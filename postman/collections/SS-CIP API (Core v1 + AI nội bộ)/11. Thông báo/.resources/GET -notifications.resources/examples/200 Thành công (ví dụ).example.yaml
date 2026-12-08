@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/notifications"
+  method: GET
+  queryParams:
+    - key: unread
+      value: "true"
+      disabled: true
+      description: string
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "c027b911-e6f7-4b15-b7fc-d2a44fee9fa5",
+          "userId": "7ed91d76-5334-4cf5-8b2e-dbfcceeb0a3f",
+          "type": "CV_PARSED",
+          "title": "CV của bạn đã được phân tích",
+          "body": "\"CV của tôi\" phiên bản 1 đã sẵn sàng.",
+          "link": "/student/cv",
+          "dedupeKey": "cv-parsed:28aa0b7f-…:PARSED",
+          "readAt": null,
+          "createdAt": "2026-12-04T03:26:57.046Z"
+        }
+      ]
+order: 1000

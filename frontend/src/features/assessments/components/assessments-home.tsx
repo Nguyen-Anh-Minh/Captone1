@@ -34,34 +34,44 @@ export function AssessmentsHome({ focusSkillId }: { focusSkillId: number | null 
 
   return (
     <div className="space-y-6">
-      {/* Tổng quan (cùng kiểu thẻ "Lộ trình học kỹ năng" của Figma) */}
-      <ScCard className="p-6">
-        <h1 className="text-[22px] font-bold text-sc-primary">Kiểm tra kiến thức kỹ năng</h1>
-        <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center">
-          <ScDonut value={pct} size={96} strokeWidth={11} />
-          <div className="space-y-1 text-[14px]">
-            <p className="text-[16px] font-bold text-sc-primary">Đã kiểm tra {assessed}/{rows.length} kỹ năng trong CV</p>
-            <p className="text-sc-ink">
-              Làm bài kiểm tra kiến thức để biết chủ đề nào đã hiểu tốt và chủ đề nào cần ôn tập. Kết quả không phải chứng chỉ nghề nghiệp.
-            </p>
-            <p className="text-[12px] text-sc-muted">{DISCLAIMER}</p>
-          </div>
+      {/* Tổng quan: % đã kiểm tra + 2 con số, một dòng giải thích (Candidate redesign 2026-12-06) */}
+      <section className="flex flex-col gap-5 rounded-2xl bg-white p-6 shadow-subtle ring-1 ring-slate-200 sm:flex-row sm:items-center">
+        <ScDonut value={pct} size={88} strokeWidth={10} />
+        <div className="min-w-0 flex-1">
+          <h1 className="text-[22px] font-bold text-slate-900">Đánh giá kỹ năng</h1>
+          <p className="mt-1 text-[14px] leading-relaxed text-slate-600">
+            Làm bài kiểm tra ngắn để biết chủ đề nào đã vững, chủ đề nào cần ôn. Kết quả không phải chứng chỉ nghề nghiệp.
+          </p>
+          <p className="mt-1 text-[12px] text-slate-500">{DISCLAIMER}</p>
         </div>
-      </ScCard>
+        <dl className="grid shrink-0 grid-cols-2 gap-3 sm:w-[240px]">
+          <div className="rounded-xl bg-slate-50 px-4 py-3">
+            <dt className="text-[12px] text-slate-500">Đã kiểm tra</dt>
+            <dd className="text-[22px] font-bold leading-tight text-slate-900">{assessed}<span className="text-[14px] font-medium text-slate-400">/{rows.length}</span></dd>
+          </div>
+          <div className="rounded-xl bg-slate-50 px-4 py-3">
+            <dt className="text-[12px] text-slate-500">Chưa kiểm tra</dt>
+            <dd className="text-[22px] font-bold leading-tight text-slate-900">{rows.length - assessed}</dd>
+          </div>
+        </dl>
+      </section>
 
-      <ScCard className="p-5 sm:p-6">
-        <h2 className="text-[18px] font-bold text-sc-primary">Kỹ năng trong CV hiện tại</h2>
+      <ScCard className="overflow-hidden p-0">
+        <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
+          <h2 className="text-[17px] font-semibold text-slate-900">Kỹ năng trong CV hiện tại</h2>
+          <span className="text-[13px] text-slate-500">{rows.length} kỹ năng</span>
+        </div>
         {rows.length === 0 ? (
           <EmptyState
-            className="mt-4"
+            className="m-5"
             icon={<ClipboardCheck className="h-5 w-5" />}
             title={levels.data.cvVersionId ? 'CV hiện tại chưa có kỹ năng nhận diện được' : 'Chưa có CV đã phân tích'}
             description="Danh sách chỉ gồm kỹ năng trong CV mới nhất. Tải CV lên để hệ thống nhận diện kỹ năng, rồi quay lại đây để đánh giá."
             action={<ScButton href="/student/cv">Tải CV</ScButton>}
           />
         ) : (
-          <ul className="mt-4 space-y-3">
-            {rows.map((row, i) => <SkillRow key={row.skillId} row={row} index={i + 1} focused={row.skillId === focusSkillId} />)}
+          <ul className="divide-y divide-slate-100">
+            {rows.map((row) => <SkillRow key={row.skillId} row={row} focused={row.skillId === focusSkillId} />)}
           </ul>
         )}
       </ScCard>
@@ -82,7 +92,7 @@ function AttemptHistory({ currentSkillIds }: { currentSkillIds: Set<number> }) {
 
   return (
     <ScCard className="p-5 sm:p-6">
-      <h2 className="text-[18px] font-bold text-sc-primary">Lịch sử đánh giá</h2>
+      <h2 className="text-[17px] font-semibold text-slate-900">Lịch sử làm bài</h2>
       {history.isPending ? (
         <LoadingSkeleton rows={2} className="mt-3" />
       ) : history.isError ? (
@@ -92,35 +102,23 @@ function AttemptHistory({ currentSkillIds }: { currentSkillIds: Set<number> }) {
           {shown.length === 0 ? (
             <p className="mt-2 text-sm text-sc-muted">Chưa có bài đánh giá nào cho kỹ năng trong CV hiện tại.</p>
           ) : (
-            <div className="mt-3 overflow-x-auto rounded-xl border border-sc-line">
-              <table className="w-full text-left text-[14px]">
-                <thead className="bg-sc-page text-[12px] text-sc-muted">
-                  <tr>
-                    <th className="px-4 py-2 font-semibold">Kỹ năng</th>
-                    <th className="px-4 py-2 font-semibold">Bắt đầu</th>
-                    <th className="px-4 py-2 font-semibold">Kết quả</th>
-                    <th className="px-4 py-2" />
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-sc-line">
-                  {shown.map((a) => (
-                    <tr key={a.id}>
-                      <td className="px-4 py-2 font-semibold text-sc-ink">
-                        {a.skillName}
-                        {!currentSkillIds.has(a.skillId) && <span className="ml-1 text-xs font-normal text-sc-muted">(không còn trong CV)</span>}
-                      </td>
-                      <td className="px-4 py-2 text-sc-muted">{formatDateTime(a.startedAt)}</td>
-                      <td className="px-4 py-2">{resultText(a)}</td>
-                      <td className="px-4 py-2 text-right">
-                        <ScButton variant="outline" className="px-3 py-1.5 text-xs" href={`/assessments/${a.id}`}>
-                          {a.status === 'IN_PROGRESS' ? 'Tiếp tục' : 'Xem'}
-                        </ScButton>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ul className="mt-3 divide-y divide-slate-100">
+              {shown.map((a) => (
+                <li key={a.id} className="flex items-center gap-3 py-3">
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[14px] font-semibold text-slate-900">
+                      {a.skillName}
+                      {!currentSkillIds.has(a.skillId) && <span className="ml-1 text-[12px] font-normal text-slate-500">(không còn trong CV)</span>}
+                    </span>
+                    <span className="block text-[12px] text-slate-500">{formatDateTime(a.startedAt)}</span>
+                  </span>
+                  <span className={cn('shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold', resultTone(a))}>{resultText(a)}</span>
+                  <ScButton variant="outline" className="h-8 shrink-0 px-3 text-[12px]" href={`/assessments/${a.id}`}>
+                    {a.status === 'IN_PROGRESS' ? 'Tiếp tục' : 'Xem'}
+                  </ScButton>
+                </li>
+              ))}
+            </ul>
           )}
           {hidden > 0 && (
             <button type="button" className="mt-2 text-xs font-semibold text-sc-primary hover:underline" onClick={() => setShowAll((v) => !v)}>
@@ -133,13 +131,19 @@ function AttemptHistory({ currentSkillIds }: { currentSkillIds: Set<number> }) {
   );
 }
 
+function resultTone(a: AttemptSummary): string {
+  if (a.status === 'IN_PROGRESS') return 'bg-sc-info-bg text-sc-primary';
+  if (a.status === 'EXPIRED' || a.result !== 'ASSESSED') return 'bg-slate-100 text-slate-600';
+  return 'bg-sc-success-bg text-sc-success-text';
+}
+
 function resultText(a: AttemptSummary): string {
   if (a.status === 'EXPIRED') return 'Hết giờ';
   if (a.status === 'IN_PROGRESS') return 'Đang làm';
   return a.result === 'ASSESSED' ? `Điểm ${Math.round((a.score ?? 0) * 100)}%` : 'Chưa đủ dữ liệu';
 }
 
-function SkillRow({ row, index, focused }: { row: Row; index: number; focused: boolean }) {
+function SkillRow({ row, focused }: { row: Row; focused: boolean }) {
   const router = useRouter();
   const toast = useToast();
   const start = useStartAssessment();
@@ -153,30 +157,27 @@ function SkillRow({ row, index, focused }: { row: Row; index: number; focused: b
   }
 
   return (
-    <li className={cn('flex flex-col gap-3 rounded-xl border px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between', focused ? 'border-sc-input-line bg-sc-info-bg/40' : 'border-sc-line')}>
-      <div className="flex min-w-0 items-center gap-4">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sc-primary text-[13px] font-bold text-white">{index}</span>
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[16px] font-bold text-sc-title">{row.skillName}</span>
-            <SkillLevelBadge level={row.level} />
-          </div>
-          <p className="mt-0.5 text-[12px] text-sc-muted">
-            Có trong CV hiện tại
-            {row.assessmentAvailable ? '' : ' · chưa có bài đánh giá cho kỹ năng này'}
-            {start.isPending && ' · Lần đầu với kỹ năng này: AI đang soạn và tự kiểm tra câu hỏi ở nền (khoảng 1–3 phút; nếu rời trang, lần sau bấm lại là vào bài ngay)'}
-          </p>
+    <li className={cn('flex flex-col gap-3 px-5 py-4 transition-colors duration-fast sm:flex-row sm:items-center sm:justify-between sm:px-6',
+      focused ? 'bg-sc-info-bg/50' : 'hover:bg-slate-50/70')}>
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[15px] font-semibold text-slate-900">{row.skillName}</span>
+          <SkillLevelBadge level={row.level} />
         </div>
+        <p className="mt-0.5 text-[12px] text-slate-500">
+          {row.assessmentAvailable ? (assessed ? 'Đã có kết quả, có thể làm lại' : 'Có bài kiểm tra') : 'Chưa có bài kiểm tra cho kỹ năng này'}
+          {start.isPending && ' · AI đang soạn và tự kiểm tra câu hỏi (khoảng 1–3 phút; rời trang thì lần sau bấm lại là vào bài ngay)'}
+        </p>
       </div>
-      <div className="flex shrink-0 gap-2 sm:pl-4">
+      <div className="flex shrink-0 gap-2">
         {assessed && row.level.attemptId && (
           <ScButton variant="outline" className="h-9 px-4 text-[13px]" href={`/assessments/${row.level.attemptId}`}>
             Xem kết quả
           </ScButton>
         )}
         {row.assessmentAvailable && (
-          <ScButton className="h-9 px-4 text-[13px]" onClick={begin} disabled={start.isPending}>
-            {start.isPending ? 'Đang chuẩn bị bài…' : assessed ? 'Đánh giá lại' : 'Đánh giá kỹ năng'}
+          <ScButton variant={assessed ? 'outline' : 'primary'} className="h-9 px-4 text-[13px]" onClick={begin} disabled={start.isPending}>
+            {start.isPending ? 'Đang chuẩn bị bài…' : assessed ? 'Làm lại' : 'Làm bài'}
           </ScButton>
         )}
       </div>

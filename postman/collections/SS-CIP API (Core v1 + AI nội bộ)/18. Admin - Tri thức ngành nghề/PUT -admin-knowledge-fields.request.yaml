@@ -1,0 +1,35 @@
+$kind: http-request
+name: PUT /admin/knowledge/fields
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Body (JSON)** (`FieldIndustryDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `field` | string | **có** | IsString; MinLength(1); MaxLength(120) |  |
+  | `industry` | string | **có** | IsString; MaxLength(100) |  |
+
+
+  **Đầu ra (đọc từ code `KnowledgeService.setFieldIndustry`):**
+  - `return this.ds.transaction(async (em) => { await this.industryExists(em, dto.industry); const [before] = await em.query('SELECT * FROM job_field_sectors WHERE field = ?', [dto.field]); await em.query(`INSERT INTO job_field_sectors (field, sector) VALUES (?, ?) ON DUP`
+  - `return { field: dto.field, industry: dto.industry }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/knowledge/fields"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "field": "Công nghệ thông tin",
+      "industry": "Công nghệ thông tin"
+    }
+examples: ./.resources/PUT -admin-knowledge-fields.resources/examples
+order: 21000

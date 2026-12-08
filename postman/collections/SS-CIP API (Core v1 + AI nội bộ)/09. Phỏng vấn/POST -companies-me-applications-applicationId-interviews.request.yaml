@@ -1,0 +1,47 @@
+$kind: http-request
+name: POST /companies/me/applications/:applicationId/interviews
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 201
+
+  **Path params:** `applicationId` (Pipe: ParseUUIDPipe)
+
+  **Body (JSON)** (`ScheduleInterviewDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `scheduledAt` | Date | **có** | IsDate |  |
+  | `durationMin` | number | không | IsInt; Min(MIN_DURATION_MIN); Max(MAX_DURATION_MIN) |  |
+  | `mode` | InterviewMode | **có** | một trong: ONLINE, ONSITE |  |
+  | `locationOrLink` | string | **có** | IsString; IsNotEmpty; MaxLength(500) | Meeting link (ONLINE) or address (ONSITE). |
+  | `note` | string | không | IsString; MaxLength(1000) |  |
+
+
+  **Đầu ra (đọc từ code `InterviewsService.schedule`):** kiểu `Promise<Interview>`
+  - `return saved`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/companies/me/applications/:applicationId/interviews"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: applicationId
+    value: "{{applicationId}}"
+    description: "Pipe: ParseUUIDPipe"
+body:
+  type: json
+  content: |-
+    {
+      "scheduledAt": "2026-12-20T09:00:00.000Z",
+      "durationMin": 60,
+      "mode": "ONLINE",
+      "locationOrLink": "https://example.com",
+      "note": "Ghi chú"
+    }
+examples: ./.resources/POST -companies-me-applications-applicationId-interviews.resources/examples
+order: 1000

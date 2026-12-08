@@ -7,7 +7,7 @@ import { useToast } from '@/components/feedback/toast';
 import { ScButton } from '@/components/sc/button';
 import { ScInput } from '@/components/sc/field';
 import {
-  groupSkills, ScEligibilityBadge, ScMatchScore, ScQualificationList, ScSkillGroups, SKILL_TONE, skillTone,
+  groupSkills, ScEligibilityBadge, ScMatchScore, ScBonusList, ScQualificationList, ScSkillGroups, SKILL_TONE, skillTone,
 } from '@/components/sc/match-explanation';
 import { cn } from '@/utils/cn';
 import { scoreTone } from '@/utils/tone';
@@ -83,6 +83,7 @@ function CandidateCard({ jobId, c, picked, canPick, onPick }: { jobId: string; c
       <div className="mt-3 grid gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <ScSkillGroups groups={groups} />
         <ScQualificationList criteria={c.criteria} />
+        <ScBonusList bonus={c.bonus} />
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
         {!c.invitation && !c.applied && (

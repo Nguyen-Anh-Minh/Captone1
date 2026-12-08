@@ -1,0 +1,43 @@
+$kind: http-request
+name: POST /auth/login
+description: |-
+  **Quyền:** Công khai, không cần đăng nhập
+  **Mã thành công:** 200
+
+  **Body (JSON)** (`LoginDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `email` | string | **có** | IsEmail |  |
+  | `password` | string | **có** | IsString; IsNotEmpty |  |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi minh hoạ theo code service).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{loginEmail}}",
+      "password": "{{loginPassword}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 200) {
+        const b = pm.response.json();
+        pm.collectionVariables.set('accessToken', b.accessToken);
+        pm.collectionVariables.set('refreshToken', b.refreshToken);
+        pm.test('Đã lưu token vào biến collection', () => pm.expect(b.accessToken).to.be.a('string'));
+      }
+    language: text/javascript
+examples: ./.resources/POST -auth-login.resources/examples
+order: 2000

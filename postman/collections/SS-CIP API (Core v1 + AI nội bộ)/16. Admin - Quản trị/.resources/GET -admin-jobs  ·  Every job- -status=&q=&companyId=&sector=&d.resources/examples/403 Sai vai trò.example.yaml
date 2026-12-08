@@ -1,0 +1,50 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/jobs"
+  method: GET
+  queryParams:
+    - key: q
+      value: python
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(120)
+    - key: status
+      value: DRAFT
+      disabled: true
+      description: "(tuỳ chọn) một trong: DRAFT, PENDING, PUBLISHED, OPEN, EXPIRED, REJECTED, CLOSED"
+    - key: companyId
+      value: 00000000-0000-4000-8000-000000000000
+      disabled: true
+      description: (tuỳ chọn) IsUUID
+    - key: sector
+      value: Công nghệ thông tin
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(64)
+    - key: duplicates
+      value: "true"
+      disabled: true
+      description: (tuỳ chọn) IsBoolean
+    - key: sort
+      value: createdAt
+      disabled: true
+      description: "(tuỳ chọn) một trong: createdAt, publishedAt, title, applications"
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+    - key: size
+      value: "20"
+      disabled: true
+      description: "(tuỳ chọn) một trong: 10, 20, 50"
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "FORBIDDEN",
+        "message": "Forbidden resource"
+      }
+order: 3000

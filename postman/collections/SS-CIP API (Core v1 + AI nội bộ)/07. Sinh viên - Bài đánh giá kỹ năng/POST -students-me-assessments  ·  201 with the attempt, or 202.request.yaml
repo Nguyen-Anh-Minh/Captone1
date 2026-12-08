@@ -1,0 +1,36 @@
+$kind: http-request
+name: "POST /students/me/assessments  ·  201 with the attempt, or 202 `{ status: 'PREPARING', jobId }…"
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 201
+
+  201 with the attempt, or 202 `{ status: 'PREPARING', jobId }` while the AI bank of a new skill is generated.
+
+  **Body (JSON)** (`StartAssessmentDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `skillId` | number | **có** | IsInt; Min(1) |  |
+
+
+  **Đầu ra (đọc từ code `AssessmentService.start`):**
+  - `return { status: 'PENDING_REVIEW' as const }`
+  - `return this.requestBank(skillId, studentId)`
+  - `return running.id`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/students/me/assessments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "skillId": 1
+    }
+examples: ./.resources/POST -students-me-assessments  ·  201 with the attempt, or 202.resources/examples
+order: 2000

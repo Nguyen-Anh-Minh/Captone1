@@ -1,0 +1,44 @@
+﻿Requirement (from first test case of the PB item),Product Backlog ID,User Story,Acceptance Criteria,Implementation,Test Cases,Test Result (2026-12-03 run; retest 2026-12-06),Owner
+View AI analysis of a CV.,PB-AI01,— (out of scope in US v1.0),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,cv-highlights,TC-AI-03 TC-AI-04 TC-AI-10,1 Pending; 2 Pass | TC-AI-03: Pending (not implemented),NEED TEAM CONFIRMATION
+Register a new AI model and prompt version.,PB-AI05,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,admin/ai-ops/models (0039),TC-AI-08 TC-AI-11 TC-AI-12 TC-AI-13 TC-AI-14 TC-AD-21 TC-AD-22,1 Fail; 6 Pass | TC-AI-08: Pass 2026-12-06,NEED TEAM CONFIRMATION
+Ask the AI Career Assistant about suitable jobs.,PB-AI06,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,assistant/chat,TC-AI-05 TC-AI-06 TC-AI-07,3 Pass,NEED TEAM CONFIRMATION
+Personal data is masked before the LLM call.,PB-AI07,US-SY0x (NEED CONFIRMATION),See User Story US-SY0x (NEED CONFIRMATION) (v1.0),AI core/pii.py,TC-AI-01 TC-AI-02 TC-AI-09,3 Pass,NEED TEAM CONFIRMATION
+Apply for an open job.,PB-AP01,US-ST06,See User Story US-ST06 (v1.0),applications POST,TC-AP-01 TC-AP-02 TC-AP-03,3 Pass,NEED TEAM CONFIRMATION
+Track application status.,PB-AP02,US-ST07,See User Story US-ST07 (v1.0),applications/me,TC-AP-04 TC-AP-05 TC-AP-06,3 Pass,NEED TEAM CONFIRMATION
+Employer views applicants ranked by Match Score.,PB-AP03,"US-BU03, US-BU04",See User Story US-BU03 (v1.0),"companies/me/jobs/:id/ranking, applications",TC-AP-07 TC-AP-08 TC-AP-09 TC-AP-10 TC-AP-11 TC-AP-20 TC-AP-21 TC-AP-26,7 Pass; 1 Not run,NEED TEAM CONFIRMATION
+Schedule an interview.,PB-AP04,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,companies/me/interviews,TC-AP-12 TC-AP-13 TC-AP-14 TC-AP-15 TC-AP-22 TC-AP-23,6 Pass,NEED TEAM CONFIRMATION
+Search discoverable candidates.,PB-AP05,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,companies/me/talent/search (0020),TC-AP-16 TC-AP-17 TC-AP-18 TC-AP-24,4 Pass,NEED TEAM CONFIRMATION
+View the HR dashboard for different periods.,PB-AP06,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,companies/me/dashboard,TC-AP-19 TC-AP-25,2 Pass,NEED TEAM CONFIRMATION
+Upload a CV before accepting the AI processing notice.,PB-CV01,US-ST02,See User Story US-ST02 (v1.0),cvs: consent + upload,TC-CV-01 TC-CV-02 TC-CV-03 TC-CV-04 TC-CV-05 TC-CV-06,6 Pass,NEED TEAM CONFIRMATION
+Upload a new file to an existing CV.,PB-CV02,US-ST02,See User Story US-ST02 (v1.0),cvs: versions,TC-CV-07 TC-CV-08 TC-CV-09 TC-CV-10 TC-CV-11 TC-CV-25,6 Pass,NEED TEAM CONFIRMATION
+Check extracted CV information.,PB-CV03,US-ST02,See User Story US-ST02 (v1.0),cvs: extracted-skills,TC-CV-12 TC-CV-13 TC-CV-26,3 Pass,NEED TEAM CONFIRMATION
+Review and confirm extracted CV entries.,PB-CV04,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,students/me/cv-review (0035),TC-CV-16 TC-CV-19 TC-CV-20 TC-CV-22,1 Pending; 3 Pass | TC-CV-16: Not re-run,NEED TEAM CONFIRMATION
+View CV highlights.,PB-CV05,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,students/me/cv-highlights,TC-CV-17 TC-CV-18 TC-CV-21 TC-CV-23 TC-CV-24,5 Pass,NEED TEAM CONFIRMATION
+Upload a CV photo (OCR).,PB-CV06,US-ST02,See User Story US-ST02 (v1.0),AI ocr.py,TC-CV-14 TC-CV-15,2 Pass,NEED TEAM CONFIRMATION
+Approve a pending job posting.,PB-JB01,US-AD02,See User Story US-AD02 (v1.0),"admin/jobs approve, moderation",TC-AD-04 TC-AD-05,2 Pass,NEED TEAM CONFIRMATION
+Search jobs by keyword.,PB-JB02,US-ST03,See User Story US-ST03 (v1.0),GET /jobs,TC-JB-01 TC-JB-02 TC-JB-03 TC-JB-23 TC-JB-24 TC-JB-25 TC-JB-26,7 Pass,NEED TEAM CONFIRMATION
+View job details.,PB-JB03,US-ST03,See User Story US-ST03 (v1.0),GET /jobs/:id,TC-JB-04 TC-JB-05 TC-JB-21,3 Pass,NEED TEAM CONFIRMATION
+Save a job to favourites.,PB-JB04,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,jobs/:id/bookmark; /student/saved,TC-JB-06 TC-JB-07,2 Pass,NEED TEAM CONFIRMATION
+[PB-JB11] View Match Score for a job.,PB-JB05,US-ST04,See User Story US-ST04 (v1.0),GET /match; POST /match/feedback (0039),TC-JB-08 TC-JB-10 TC-JB-11 TC-JB-30 TC-JB-31,4 Pass; 1 Fail | TC-JB-11: Pass (API) 2026-12-06,NEED TEAM CONFIRMATION
+[PB-JB10] View recommended jobs.,PB-JB06,US-ST04,See User Story US-ST04 (v1.0),GET /match/recommended,TC-JB-12 TC-JB-14 TC-JB-22 TC-JB-29,4 Pass,NEED TEAM CONFIRMATION
+Create a job posting.,PB-JB07,US-BU02,See User Story US-BU02 (v1.0),companies/me/jobs; job-draft (0039),TC-JB-15 TC-JB-16 TC-JB-17 TC-JB-18 TC-JB-19,4 Pass; 1 Fail | TC-JB-17: Pass 2026-12-06,NEED TEAM CONFIRMATION
+Skills are suggested from the job description.,PB-JB08,US-BU02,See User Story US-BU02 (v1.0),companies/me/jobs/analyze,TC-JB-20,1 Pass,NEED TEAM CONFIRMATION
+CV sector overrides the profile field.,PB-JB10,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,match/recommended sector rule (ADR-0008),TC-JB-13 TC-JB-27,2 Pass,NEED TEAM CONFIRMATION
+Match Score is deterministic.,PB-JB11,US-ST04,See User Story US-ST04 (v1.0),OKF engine deterministic,TC-JB-09 TC-JB-28,2 Pass,NEED TEAM CONFIRMATION
+Suspend a company.,PB-JB12,US-AD02,See User Story US-AD02 (v1.0),admin/companies suspend,TC-AD-14 TC-AD-15 TC-AD-24,2 Pass; 1 Not run,NEED TEAM CONFIRMATION
+Analyze skill gap for a target job.,PB-SG01,US-ST05,See User Story US-ST05 (v1.0),students/me/roadmap,TC-SG-01 TC-SG-02 TC-SG-03,3 Pass,NEED TEAM CONFIRMATION
+Generate a learning plan for a missing skill.,PB-SG03,US-ST05,See User Story US-ST05 (v1.0),roadmap/skills/:id/plan,TC-SG-04 TC-SG-17,2 Pass,NEED TEAM CONFIRMATION
+Update learning progress.,PB-SG04,US-ST05,See User Story US-ST05 (v1.0),roadmap progress,TC-SG-05 TC-SG-18,2 Pass,NEED TEAM CONFIRMATION
+Start a skill assessment.,PB-SG05,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,students/me/assessments,TC-SG-06 TC-SG-07 TC-SG-08 TC-SG-09 TC-SG-10 TC-SG-19,6 Pass,NEED TEAM CONFIRMATION
+View the career map.,PB-SG06,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,students/me/career/*,TC-SG-11 TC-SG-12 TC-SG-13 TC-SG-14 TC-SG-15 TC-SG-16,6 Pass,NEED TEAM CONFIRMATION
+Register a Student account with valid data.,PB-UM01,US-GU02,See User Story US-GU02 (v1.0),auth: POST /auth/register,TC-UM-01 TC-UM-02 TC-UM-03 TC-UM-04 TC-UM-05,5 Pass,NEED TEAM CONFIRMATION
+Log in with correct e-mail and password.,PB-UM02,"US-RU01, US-RU02",See User Story US-RU01 (v1.0),"auth: /auth/login, refresh, logout",TC-UM-08 TC-UM-09 TC-UM-10 TC-UM-11 TC-UM-12 TC-UM-23,6 Pass,NEED TEAM CONFIRMATION
+"Update career profile (headline, field, location, summary).",PB-UM03,US-ST01,See User Story US-ST01 (v1.0),profile: GET/PUT /students/me/profile; migration 0039,TC-UM-16 TC-UM-17 TC-UM-27 TC-UM-28 TC-UM-29,4 Pass; 1 Fail | TC-UM-17: Pass (API) 2026-12-06,NEED TEAM CONFIRMATION
+Add a skill from the skill catalog.,PB-UM04,US-ST01,See User Story US-ST01 (v1.0),profile: PUT /students/me/skills/:id,TC-UM-18 TC-UM-19 TC-UM-20,3 Pass,NEED TEAM CONFIRMATION
+Student opens an employer page.,PB-UM05,"US-GU01, US-BU01",See User Story US-GU01 (v1.0),companies + public job pages,TC-UM-21 TC-UM-22 TC-UM-24 TC-UM-25 TC-UM-26 TC-UM-30 TC-UM-31 TC-UM-32 TC-UM-33,9 Pass,NEED TEAM CONFIRMATION
+Add an alias to a skill.,PB-UM06,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,admin/knowledge aliases,TC-AD-16 TC-AD-17,2 Pass,NEED TEAM CONFIRMATION
+Lock a user account with a reason.,PB-UM08,US-AD01,See User Story US-AD01 (v1.0),admin/users lock/unlock,TC-AD-06 TC-AD-07 TC-AD-08,3 Pass,NEED TEAM CONFIRMATION
+Verify e-mail with a valid link.,PB-UM09,US-GU02,See User Story US-GU02 (v1.0),auth/verify-email,TC-UM-06 TC-UM-07,2 Pass,NEED TEAM CONFIRMATION
+Company owner invites a colleague HR account.,PB-UM10,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,companies/me/members (0038),TC-UM-34 TC-UM-35 TC-UM-36 TC-UM-37 TC-UM-38 TC-UM-39 TC-AD-01 TC-AD-02 TC-AD-03,7 Pass; 2 Not run,NEED TEAM CONFIRMATION
+Soft delete and restore a user.,PB-UM11,US-AD01,See User Story US-AD01 (v1.0),admin/users delete/restore (0033),TC-AD-09 TC-AD-10 TC-AD-11 TC-AD-12 TC-AD-18 TC-AD-19 TC-AD-20 TC-AD-23,7 Pass; 1 Not run,NEED TEAM CONFIRMATION
+Request a password reset link.,PB-UM12,— (no US),Product Backlog document NOT AVAILABLE — AC taken from test case expected results,"auth/forgot-password, reset-password",TC-UM-13 TC-UM-14 TC-UM-15 TC-AD-13,4 Pass,NEED TEAM CONFIRMATION

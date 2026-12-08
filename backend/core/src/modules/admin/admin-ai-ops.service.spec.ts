@@ -19,6 +19,16 @@ describe('AdminAiOpsService', () => {
   });
   afterEach(() => enqueue.mockRestore());
 
+  it('health: AI answering but with queue consumers disconnected is not ok', async () => {
+    const svc = new AdminAiOpsService({} as DataSource, ai as unknown as AiClient, audit as unknown as AuditService);
+    ai.get.mockResolvedValueOnce({ status: 'degraded: queue consumers not connected' });
+    const h = await svc.health();
+    expect(h.ok).toBe(false);
+    expect(h.detail).toMatch(/degraded/);
+    ai.get.mockResolvedValueOnce({ status: 'ok' });
+    expect((await svc.health()).ok).toBe(true);
+  });
+
   it('percentile: nearest rank, null when empty', () => {
     expect(percentile([], 0.5)).toBeNull();
     expect(percentile([10, 20, 30, 40], 0.5)).toBe(20);

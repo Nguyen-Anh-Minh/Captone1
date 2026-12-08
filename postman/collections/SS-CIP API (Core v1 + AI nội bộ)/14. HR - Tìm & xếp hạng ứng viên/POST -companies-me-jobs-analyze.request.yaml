@@ -1,0 +1,36 @@
+$kind: http-request
+name: POST /companies/me/jobs/analyze
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 201
+
+  **Body (JSON)** (`AnalyzeJobDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `title` | string | **có** | IsString; MaxLength(200) |  |
+  | `description` | string | **có** | IsString; MaxLength(20000) |  |
+  | `requirements` | string | không | IsString; MaxLength(20000) |  |
+
+
+  **Đầu ra (đọc từ code `TalentService.analyzeJob`):**
+  - `return res`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+url: "{{baseUrl}}/companies/me/jobs/analyze"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Thực tập sinh Python Backend",
+      "description": "Mô tả",
+      "requirements": "Yêu cầu"
+    }
+examples: ./.resources/POST -companies-me-jobs-analyze.resources/examples
+order: 1000

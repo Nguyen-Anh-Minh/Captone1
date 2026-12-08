@@ -1,0 +1,18 @@
+%% AS-IS deployment: ONE Windows dev machine, Docker Desktop, docker-compose.yml (no cloud deployment exists)
+flowchart TB
+  subgraph PC[Máy dev Windows · Docker Desktop]
+    subgraph NET[Docker network sscip]
+      web[web :3000] --> core[core :3001]
+      core --> mysql[(mysql :3306)]
+      core --> minio[(minio :9000/9001)]
+      core --> rabbit[[rabbitmq :5672/15672]]
+      ai[ai :8000 không mở ra host] --> mysql
+      ai --> redis[(redis :6379)]
+      ai --> rabbit
+      ai --> minio
+      os[(opensearch :9200<br/>profile search — không chạy mặc định, không có code dùng)]
+    end
+    ollama[Ollama trên host :11434]
+  end
+  ai -->|host.docker.internal| ollama
+  ai -->|Internet| gemini[Gemini API]

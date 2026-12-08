@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/companies/:id/suspend"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "{{companyId}}"
+      description: "Pipe: ParseUUIDPipe"
+  body:
+    type: json
+    content: |-
+      {
+        "reason": "Lý do (tối thiểu vài ký tự)"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "BAD_REQUEST",
+        "message": "property x should not exist; title should not be empty"
+      }
+order: 1000

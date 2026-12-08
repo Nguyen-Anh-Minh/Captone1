@@ -1,0 +1,35 @@
+$kind: http-request
+name: POST /applications
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 201
+
+  **Body (JSON)** (`ApplyDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `jobId` | string | **có** | IsUUID |  |
+  | `cvVersionId` | string | **có** | IsUUID |  |
+  | `coverLetter` | string | không | IsString; MaxLength(4000) |  |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi minh hoạ theo code service).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/applications"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "jobId": "00000000-0000-4000-8000-000000000000",
+      "cvVersionId": "00000000-0000-4000-8000-000000000000",
+      "coverLetter": "Em mong muốn được thực tập tại quý công ty…"
+    }
+examples: ./.resources/POST -applications.resources/examples
+order: 1000

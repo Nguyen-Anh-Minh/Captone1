@@ -1,0 +1,32 @@
+$kind: http-request
+name: POST /auth/logout
+description: |-
+  **Quyền:** Mọi tài khoản đã đăng nhập
+  **Mã thành công:** 204
+
+  **Body (JSON)** (`RefreshDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `refreshToken` | string | **có** | IsString; IsNotEmpty |  |
+
+
+  **Đầu ra (đọc từ code `AuthService.logout`):**
+
+  Không có body (204 No Content).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+url: "{{baseUrl}}/auth/logout"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "refreshToken": "{{refreshToken}}"
+    }
+examples: ./.resources/POST -auth-logout.resources/examples
+order: 8000

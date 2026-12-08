@@ -1,0 +1,41 @@
+$kind: http-request
+name: POST /companies/me/jobs/:id/talent/:ref/invite
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 201
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe), `ref`
+
+  **Body (JSON)** (`InviteDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `message` | string | không | IsString; MaxLength(500) |  |
+
+
+  **Đầu ra (đọc từ code `TalentService.invite`):**
+  - `return { id: inv.id, status: inv.status }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/companies/me/jobs/:id/talent/:ref/invite"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{jobId}}"
+    description: "Pipe: ParseUUIDPipe"
+  - key: ref
+    value: "{{talentRef}}"
+body:
+  type: json
+  content: |-
+    {
+      "message": "Việc làm nào phù hợp với CV của tôi?"
+    }
+examples: ./.resources/POST -companies-me-jobs-id-talent-ref-invite.resources/examples
+order: 4000

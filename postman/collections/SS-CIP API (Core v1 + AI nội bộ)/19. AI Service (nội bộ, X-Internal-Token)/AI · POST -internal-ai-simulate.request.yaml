@@ -1,0 +1,30 @@
+$kind: http-request
+name: AI · POST /internal/ai/simulate
+description: |-
+  Mô phỏng điểm nếu học thêm kỹ năng (không lưu).
+
+  **Chỉ dùng nội bộ:** Core gọi qua mạng Docker (`http://ai:8000`); cổng 8000 không mở ra máy host. Muốn gọi từ Postman phải tự map cổng tạm thời. Thiếu/sai `X-Internal-Token` → 401.
+url: "{{aiBaseUrl}}/internal/ai/simulate"
+method: POST
+headers:
+  - key: X-Internal-Token
+    value: "{{internalToken}}"
+    description: INTERNAL_SERVICE_TOKEN trong .env (không commit)
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "cvVersionId": "00000000-0000-4000-8000-000000000000",
+      "jobId": "00000000-0000-4000-8000-000000000000",
+      "addSkills": [
+        {
+          "name": "string",
+          "sector": "string"
+        }
+      ]
+    }
+auth:
+  type: noauth
+order: 3000

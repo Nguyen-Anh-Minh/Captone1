@@ -1,0 +1,39 @@
+$kind: http-request
+name: POST /admin/knowledge/relations
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 201
+
+  **Body (JSON)** (`RelationDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `skillId` | number | **có** | IsInt |  |
+  | `relatedSkillId` | number | **có** | IsInt |  |
+  | `relation` | (typeof RELATION_TYPES)[number] | **có** | một trong: IMPLIES, SIMILAR, PREREQUISITE |  |
+  | `weight` | number | **có** | IsNumber; Min(0.05); Max(1) |  |
+
+
+  **Đầu ra (đọc từ code `KnowledgeService.createRelation`):**
+  - `return this.ds.transaction(async (em) => { const found = await em.query('SELECT id FROM skills WHERE id IN (?, ?)', [dto.skillId, dto.relatedSkillId]); if (found.length !== 2) throw new BadRequestException('Kỹ năng không tồn tại.'); const reverse = dto.relation === '`
+  - `return { id: r.insertId }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/knowledge/relations"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "skillId": 1,
+      "relatedSkillId": 1,
+      "relation": "IMPLIES",
+      "weight": 0.8
+    }
+examples: ./.resources/POST -admin-knowledge-relations.resources/examples
+order: 16000

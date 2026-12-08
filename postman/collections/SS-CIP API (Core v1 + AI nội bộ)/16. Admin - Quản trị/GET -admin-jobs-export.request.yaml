@@ -1,0 +1,63 @@
+$kind: http-request
+name: GET /admin/jobs/export
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200 · `'text/csv; charset=utf-8'`
+
+  **Query** (`AdminJobListQuery`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `q` | string | không | IsString; MaxLength(120) |  |
+  | `status` | string | không | một trong: DRAFT, PENDING, PUBLISHED, OPEN, EXPIRED, REJECTED, CLOSED |  |
+  | `companyId` | string | không | IsUUID |  |
+  | `sector` | string | không | IsString; MaxLength(64) |  |
+  | `duplicates` | boolean | không | IsBoolean |  |
+  | `sort` | string | không | một trong: createdAt, publishedAt, title, applications |  |
+  | `page` |  | không | IsInt; Min(1) |  |
+  | `size` |  | không | một trong: 10, 20, 50 |  |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/jobs/export"
+method: GET
+queryParams:
+  - key: q
+    value: python
+    disabled: true
+    description: (tuỳ chọn) IsString; MaxLength(120)
+  - key: status
+    value: DRAFT
+    disabled: true
+    description: "(tuỳ chọn) một trong: DRAFT, PENDING, PUBLISHED, OPEN, EXPIRED, REJECTED, CLOSED"
+  - key: companyId
+    value: 00000000-0000-4000-8000-000000000000
+    disabled: true
+    description: (tuỳ chọn) IsUUID
+  - key: sector
+    value: Công nghệ thông tin
+    disabled: true
+    description: (tuỳ chọn) IsString; MaxLength(64)
+  - key: duplicates
+    value: "true"
+    disabled: true
+    description: (tuỳ chọn) IsBoolean
+  - key: sort
+    value: createdAt
+    disabled: true
+    description: "(tuỳ chọn) một trong: createdAt, publishedAt, title, applications"
+  - key: page
+    value: "1"
+    disabled: true
+    description: (tuỳ chọn) IsInt; Min(1)
+  - key: size
+    value: "20"
+    disabled: true
+    description: "(tuỳ chọn) một trong: 10, 20, 50"
+examples: ./.resources/GET -admin-jobs-export.resources/examples
+order: 24000

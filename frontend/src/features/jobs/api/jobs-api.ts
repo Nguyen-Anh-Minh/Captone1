@@ -11,6 +11,8 @@ export const jobKeys = {
   detail: (id: string) => ['jobs', 'detail', id] as const,
   home: ['jobs', 'home-summary'] as const,
   bookmarks: ['jobs', 'bookmarks'] as const,
+  /** Under `bookmarks`, so saving / un-saving refreshes both. */
+  savedJobs: ['jobs', 'bookmarks', 'full'] as const,
   cvOptions: ['jobs', 'cv-options'] as const,
   match: (cvVersionId: string, jobId: string) => ['jobs', 'match', cvVersionId, jobId] as const,
   recommended: ['jobs', 'recommended'] as const,
@@ -54,6 +56,18 @@ export function useBookmarkIds(enabled: boolean) {
   return useQuery({
     queryKey: jobKeys.bookmarks,
     queryFn: async () => (await apiClient<{ id: string }[]>('/students/me/bookmarks')).map((j) => j.id),
+    enabled,
+  });
+}
+
+/** A saved job (GET /students/me/bookmarks): the job, its status (a closed job stays listed) and when it was saved. */
+export interface SavedJob extends JobSummary { status: string; expiresAt?: string | null; savedAt: string | null }
+
+/** The student's saved jobs, newest save first ("Việc đã lưu"). */
+export function useSavedJobs(enabled = true) {
+  return useQuery({
+    queryKey: jobKeys.savedJobs,
+    queryFn: () => apiClient<SavedJob[]>('/students/me/bookmarks'),
     enabled,
   });
 }
@@ -116,6 +130,27 @@ export function useMatch(cvVersionId: string | undefined, jobId: string) {
   });
 }
 
+export type MatchFeedbackRating = 'TOO_HIGH' | 'ABOUT_RIGHT' | 'TOO_LOW';
+export interface MatchFeedback { jobId: string; rating: MatchFeedbackRating; note: string | null; updatedAt: string }
+
+/** The student's feedback on the score of their current CV for this job (TC-JB-11), or null. */
+export function useMatchFeedback(jobId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ['match', 'feedback', jobId] as const,
+    queryFn: async () => (await apiClient<{ feedback: MatchFeedback | null }>(`/match/feedback?jobId=${jobId}`)).feedback,
+    enabled,
+  });
+}
+
+export function useSendMatchFeedback(jobId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { rating: MatchFeedbackRating; note?: string }) =>
+      apiClient<MatchFeedback>('/match/feedback', { method: 'POST', body: JSON.stringify({ jobId, ...body }) }),
+    onSuccess: (f) => queryClient.setQueryData(['match', 'feedback', jobId], f),
+  });
+}
+
 export function useApply() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -148,7 +183,16 @@ export function useSkillGaps(enabled: boolean, limit = 4) {
 
 /** Item of GET /match/recommended: an open job ranked by OKF for the student's current CV. */
 export interface RecommendedJob extends Partial<MatchExplanation> {
-  job: { id: string; title: string; companyName: string; status: string; location?: string; isRemote?: boolean; field?: string };
+  job: {
+    id: string; title: string; companyName: string; status: string; location?: string; isRemote?: boolean; field?: string;
+    /** Added 2026-12-06 (full card for the gold "phù hợp CV" jobs); absent on an older Core. */
+    salaryMin?: number | null; salaryMax?: number | null; jobType?: JobSummary['jobType']; publishedAt?: string | null;
+    companyId?: string; companyLogoUrl?: string | null;
+    /** Migration 0040: DATASET = real posting from a public dataset (shown with its source, no application on SCIP). */
+    origin?: 'PLATFORM' | 'DATASET'; sourceName?: string | null; sourceUrl?: string | null;
+    /** s43: application deadline (see JobSummary.expiresAt). */
+    expiresAt?: string | null;
+  };
   /** What the student wants vs the job; never part of the score. */
   preferenceFit?: PreferenceFit | null;
   score: number;
@@ -182,3 +226,21 @@ export function useRecommendedJobs(enabled: boolean) {
     staleTime: 5 * 60_000,
   });
 }
+
+/** Recommended jobs that count as "phù hợp CV" (gold star): scored with enough data, keyed by job id. */
+export function featuredJobs(items: RecommendedJob[] | undefined): Map<string, RecommendedJob> {
+  return new Map((items ?? []).filter((r) => r.dataSufficiency !== 'INSUFFICIENT').map((r) => [r.job.id, r]));
+}
+
+/** A recommended job as a list card (JobSummary); null when an older Core sent too few fields. */
+export function recommendedAsSummary(r: RecommendedJob): JobSummary | null {
+  const j = r.job;
+  if (!j.jobType) return null;
+  return {
+    id: j.id, title: j.title, jobType: j.jobType, field: j.field ?? '', location: j.location ?? '', isRemote: j.isRemote ?? false,
+    salaryMin: j.salaryMin ?? null, salaryMax: j.salaryMax ?? null, publishedAt: j.publishedAt ?? null,
+    company: { id: j.companyId ?? '', name: j.companyName, logoUrl: j.companyLogoUrl ?? null },
+    origin: j.origin ?? 'PLATFORM', sourceName: j.sourceName ?? null, sourceUrl: j.sourceUrl ?? null, expiresAt: j.expiresAt ?? null,
+  };
+}
+

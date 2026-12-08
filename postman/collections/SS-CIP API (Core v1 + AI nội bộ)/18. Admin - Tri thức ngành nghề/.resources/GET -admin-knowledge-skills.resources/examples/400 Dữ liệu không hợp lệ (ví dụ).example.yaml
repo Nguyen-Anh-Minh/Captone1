@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/knowledge/skills"
+  method: GET
+  queryParams:
+    - key: q
+      value: python
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(100)
+    - key: industry
+      value: Công nghệ thông tin
+      disabled: true
+      description: (tuỳ chọn) Industry name; `none` = skills of every industry (sector NULL).
+    - key: source
+      value: SEED
+      disabled: true
+      description: "(tuỳ chọn) một trong: SEED, CURATED_AI, ADMIN"
+    - key: filter
+      value: unreviewed
+      disabled: true
+      description: "(tuỳ chọn) một trong: unreviewed, unclassified, inactive"
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+    - key: size
+      value: "20"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1); Max(200)
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "BAD_REQUEST",
+        "message": "property x should not exist; title should not be empty"
+      }
+order: 2000

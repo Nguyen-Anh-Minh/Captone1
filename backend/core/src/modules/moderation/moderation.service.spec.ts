@@ -121,7 +121,7 @@ describe('ModerationService', () => {
       expect(repo(User).update).toHaveBeenCalledWith({ id: 'hr1', status: 'PENDING' }, { status: 'ACTIVE' });
       expect(repo(ModerationRecord).insert).toHaveBeenCalledWith(
         { adminId: 'admin', targetType: 'COMPANY', targetId: 'c1', action: 'APPROVE', reason: null });
-      expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ userId: 'hr1', title: 'Company verified' }));
+      expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ userId: 'hr1', title: 'Doanh nghiệp đã được xác minh' }));
     });
 
     it('REJECT marks REJECTED and leaves the owner account untouched', async () => {

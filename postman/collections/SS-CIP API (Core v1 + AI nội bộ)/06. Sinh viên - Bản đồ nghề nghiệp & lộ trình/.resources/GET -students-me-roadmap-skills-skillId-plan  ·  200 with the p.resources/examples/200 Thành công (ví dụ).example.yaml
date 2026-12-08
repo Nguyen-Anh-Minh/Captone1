@@ -1,0 +1,25 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/roadmap/skills/:skillId/plan?targetLevel=2"
+  method: GET
+  queryParams:
+    - key: targetLevel
+      value: "2"
+      description: (bắt buộc) IsInt; Min(1); Max(5)
+  pathVariables:
+    - key: skillId
+      value: "{{skillId}}"
+      description: "Pipe: ParseIntPipe"
+response:
+  statusCode: 202
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "status": "PREPARING",
+        "jobId": "1afa3ad0-7d8b-419f-8d2b-0d6b1afc55b7"
+      }
+order: 1000

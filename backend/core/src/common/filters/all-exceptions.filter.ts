@@ -9,7 +9,8 @@ export interface ApiErrorBody { code: string; message: string; }
 export class AllExceptionsFilter implements ExceptionFilter {
   private readonly log = new Logger(AllExceptionsFilter.name);
 
-  catch(exception: unknown, host: ArgumentsHost) {
+  catch(raw: unknown, host: ArgumentsHost) {
+    const exception = fromBodyParser(raw) ?? raw;
     const res = host.switchToHttp().getResponse<Response>();
     const status = exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
     const requestId = currentRequestId();
@@ -29,3 +30,18 @@ export function toBody(exception: unknown, status: number): ApiErrorBody {
   const message = Array.isArray(raw) ? raw.join('; ') : typeof raw === 'string' ? raw : exception.message;
   return { code: HttpStatus[status] ?? 'ERROR', message };
 }
+
+/**
+ * Errors thrown by Express' body parser before Nest sees the request (D-02): a body over the size limit was answered 500,
+ * malformed JSON too. They carry `type` ("entity.too.large", "entity.parse.failed", ...) and a 4xx `status`.
+ */
+export function fromBodyParser(exception: unknown): HttpException | null {
+  const e = exception as { type?: unknown; status?: unknown; statusCode?: unknown } | null;
+  if (!e || typeof e.type !== 'string' || !e.type.startsWith('entity.')) return null;
+  const status = Number(e.status ?? e.statusCode);
+  if (!Number.isInteger(status) || status < 400 || status >= 500) return null;
+  const message = e.type === 'entity.too.large' ? 'Dữ liệu gửi lên quá lớn.'
+    : e.type === 'entity.parse.failed' ? 'Dữ liệu gửi lên không đúng định dạng JSON.' : 'Dữ liệu gửi lên không hợp lệ.';
+  return new HttpException(message, status);
+}
+

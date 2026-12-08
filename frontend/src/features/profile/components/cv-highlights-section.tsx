@@ -152,7 +152,7 @@ function HighlightsCards({ h: shown, ownSummary }: { h: CvHighlights; ownSummary
       )}
 
       {(h.achievements.length > 0 || h.certifications.length > 0) && (
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {h.achievements.length > 0 && (
             <Section icon={<Award className="h-[18px] w-[18px]" />} title="Thành tích & giải thưởng">
               <BulletList items={h.achievements} />
@@ -167,7 +167,7 @@ function HighlightsCards({ h: shown, ownSummary }: { h: CvHighlights; ownSummary
       )}
 
       {(h.activities.length > 0 || h.languages.length > 0) && (
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {h.activities.length > 0 && (
             <Section icon={<Users className="h-[18px] w-[18px]" />} title="Hoạt động">
               <BulletList items={h.activities} />

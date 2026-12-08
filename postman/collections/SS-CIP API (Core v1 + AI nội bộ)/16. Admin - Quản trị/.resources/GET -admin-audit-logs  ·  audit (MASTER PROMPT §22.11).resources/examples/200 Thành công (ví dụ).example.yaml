@@ -1,0 +1,72 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/audit-logs"
+  method: GET
+  queryParams:
+    - key: action
+      value: string
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(40)
+    - key: targetType
+      value: USER
+      disabled: true
+      description: "(tuỳ chọn) một trong: USER, COMPANY, JOB, KNOWLEDGE, CV_VERSION"
+    - key: targetId
+      value: string
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(64)
+    - key: actorId
+      value: 00000000-0000-4000-8000-000000000000
+      disabled: true
+      description: (tuỳ chọn) IsUUID
+    - key: outcome
+      value: SUCCESS
+      disabled: true
+      description: "(tuỳ chọn) một trong: SUCCESS, DENIED, FAILED"
+    - key: from
+      value: abc
+      disabled: true
+      description: (tuỳ chọn) Matches(DAY)
+    - key: to
+      value: abc
+      disabled: true
+      description: (tuỳ chọn) Matches(DAY)
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+    - key: size
+      value: "20"
+      disabled: true
+      description: "(tuỳ chọn) một trong: 20, 50, 100"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "id": "29",
+            "actorId": "0b0cf254-69f1-4427-a3e0-150d2e2235a9",
+            "actorName": "Nguyễn Thu Hà",
+            "actorEmail": "hr@sscip.local",
+            "actorRole": "BUSINESS",
+            "action": "COMPANY_MEMBER_ADD",
+            "targetType": "USER",
+            "targetId": "b925088e-ed85-11f1-b9a6-7ad7e760df80",
+            "outcome": "SUCCESS",
+            "requestId": "33b95d02-0fa5-4da2-ae1e-0d752f54a491",
+            "summary": {
+              "email": "hr-member-test@sscip.local",
+              "companyId": "6dd1be34-2713-4c0c-a04c-7e9209d3c7d6"
+            },
+            "createdAt": "2026-12-01T12:50:01.808Z"
+          }
+        ],
+        "total": 33
+      }
+order: 1000

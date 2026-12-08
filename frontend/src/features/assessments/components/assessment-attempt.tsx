@@ -183,7 +183,7 @@ function GradedAttempt({ attempt }: { attempt: AssessmentAttempt }) {
       </ScCard>
 
       {topics.length > 0 && (
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <TopicList title="Chủ đề đã hiểu tốt" empty="Chưa có chủ đề nào đạt từ 60% trở lên." items={good} />
           <TopicList title="Chủ đề cần ôn tập" empty="Không có chủ đề nào dưới 60%." items={review} danger />
         </div>

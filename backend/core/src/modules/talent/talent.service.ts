@@ -107,7 +107,7 @@ export class TalentService {
    */
   async rankApplicants(hrUserId: string, jobId: string) {
     const pool = await this.applications.rankingPool(hrUserId, jobId);
-    if (!pool.length) return { jobId, items: [], insufficientData: [], unscored: [], label: 'AI recommendation - decision support only' };
+    if (!pool.length) return { jobId, items: [], insufficientData: [], unscored: [], label: 'Gợi ý của AI — chỉ để tham khảo.' };
     const res = await this.ai.post<{ results: AiTalentResult[]; insufficientData?: AiTalentResult[] }>('/internal/ai/talent', {
       jobId, candidates: pool.map((a) => ({ ref: a.id, cvVersionId: a.cvVersionId })),
     }, TALENT_TIMEOUT_MS);
@@ -133,7 +133,7 @@ export class TalentService {
       unscored: pool.filter((a) => !seen.has(a.id)).map((a) => ({
         applicationId: a.id, status: a.status, appliedAt: a.appliedAt, fullName: a.fullName, email: a.email, allowedTransitions: a.allowedTransitions,
       })),
-      label: 'AI recommendation - decision support only',
+      label: 'Gợi ý của AI — chỉ để tham khảo.',
     };
   }
 

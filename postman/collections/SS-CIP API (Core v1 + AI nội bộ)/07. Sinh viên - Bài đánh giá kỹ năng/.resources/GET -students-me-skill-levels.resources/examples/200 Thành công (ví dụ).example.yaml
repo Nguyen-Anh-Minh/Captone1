@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/skill-levels"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "cvVersionId": "uuid",
+        "skills": [
+          {
+            "skillId": 21,
+            "skillName": "English",
+            "level": {
+              "status": "NOT_ASSESSED",
+              "source": "CV_DETECTED",
+              "value": null,
+              "confidence": null,
+              "assessedAt": null,
+              "attemptId": null
+            },
+            "assessmentAvailable": true
+          }
+        ]
+      }
+order: 1000

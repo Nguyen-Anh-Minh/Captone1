@@ -1,0 +1,70 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/cvs"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "uuid",
+          "studentId": "uuid",
+          "name": "CV của tôi",
+          "isDefault": false,
+          "deletedAt": null,
+          "createdAt": "2026-12-01T00:00:00.000Z",
+          "versions": [
+            {
+              "id": "uuid",
+              "cvId": "uuid",
+              "versionNo": 1,
+              "mimeType": "application/pdf",
+              "fileSize": 267270,
+              "checksum": "sha256 hex",
+              "parseStatus": "PARSED",
+              "parseError": null,
+              "parsedData": {
+                "masked": {
+                  "skills": "<text>",
+                  "education": "<text>",
+                  "experience": "<text>",
+                  "certifications": "<text>"
+                },
+                "parser": "3",
+                "skills": [
+                  "Python"
+                ],
+                "raw_text": "<masked CV text>",
+                "sections": {
+                  "header": "<text>",
+                  "skills": "<text>",
+                  "education": "<text>",
+                  "experience": "<text>",
+                  "certifications": "<text>"
+                },
+                "structure": {
+                  "sections_found": [
+                    "skills",
+                    "education",
+                    "experience"
+                  ],
+                  "experience_dated": true
+                },
+                "dictionary": "347:973:347",
+                "highlightsStatus": "SKIPPED",
+                "experience_months": 12
+              },
+              "atsScore": 75,
+              "uploadedAt": "2026-12-01T00:00:00.000Z",
+              "parsedAt": "2026-12-01T00:00:00.000Z",
+              "purgedAt": null
+            }
+          ]
+        }
+      ]
+order: 1000

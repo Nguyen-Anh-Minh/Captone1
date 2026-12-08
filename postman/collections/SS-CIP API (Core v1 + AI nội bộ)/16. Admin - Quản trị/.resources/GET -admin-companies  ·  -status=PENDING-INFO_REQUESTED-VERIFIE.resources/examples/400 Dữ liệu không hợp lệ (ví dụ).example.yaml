@@ -1,0 +1,38 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/companies"
+  method: GET
+  queryParams:
+    - key: q
+      value: python
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(120)
+    - key: status
+      value: PENDING
+      disabled: true
+      description: "(tuỳ chọn) một trong: PENDING, INFO_REQUESTED, VERIFIED, REJECTED, SUSPENDED"
+    - key: sort
+      value: createdAt
+      disabled: true
+      description: "(tuỳ chọn) một trong: createdAt, name, openJobs"
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+    - key: size
+      value: "20"
+      disabled: true
+      description: "(tuỳ chọn) một trong: 10, 20, 50"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "BAD_REQUEST",
+        "message": "property x should not exist; title should not be empty"
+      }
+order: 2000

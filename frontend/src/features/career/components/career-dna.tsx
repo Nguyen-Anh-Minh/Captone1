@@ -53,7 +53,7 @@ export function CareerDna({ onSimulate }: { onSimulate: (skillIds: number[]) => 
         <ScPanel key={dom.id} title={dom.name} description={`${dom.ownedSkills} kỹ năng của bạn thuộc lĩnh vực này`}
           actions={<Link href={`/jobs?sector=${encodeURIComponent(current.name)}`} className="text-[13px] font-semibold text-sc-primary hover:underline">Việc làm trong ngành</Link>}>
           {dom.groups.length === 0 ? <p className="text-[13px] text-sc-muted">Kỹ năng được gắn ở cấp lĩnh vực, chưa thuộc chuyên môn cụ thể.</p> : (
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {dom.groups.map((g) => (
                 <div key={g.nodeId} className="rounded-xl bg-slate-50 p-4 ring-1 ring-slate-100 transition-shadow duration-std hover:shadow-subtle">
                   <div className="flex items-start justify-between gap-3">
@@ -100,7 +100,7 @@ export function CareerDna({ onSimulate }: { onSimulate: (skillIds: number[]) => 
         </ScPanel>
       ))}
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <ScPanel title="Kỹ năng dùng chung" description="Thuộc từ hai lĩnh vực trở lên: hữu ích khi chuyển hướng.">
           {d.shared.length === 0 ? <p className="text-[13px] text-sc-muted">Chưa có.</p> : (
             <div className="flex flex-wrap gap-1.5">{d.shared.map((s) => <span key={s.skillId} className="inline-flex items-center gap-1 rounded-full bg-sc-info-bg px-2.5 py-1 text-[12px] font-semibold text-sc-primary"><Share2 className="h-3 w-3" />{s.name} · {s.domains} lĩnh vực</span>)}</div>

@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/users/export"
+  method: GET
+  queryParams:
+    - key: q
+      value: python
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(120)
+    - key: role
+      value: STUDENT
+      disabled: true
+      description: "(tuỳ chọn) một trong: STUDENT, BUSINESS, ADMIN"
+    - key: status
+      value: PENDING
+      disabled: true
+      description: "(tuỳ chọn) một trong: PENDING, ACTIVE, LOCKED, DELETED"
+    - key: createdFrom
+      value: abc
+      disabled: true
+      description: (tuỳ chọn) Matches(DAY)
+    - key: createdTo
+      value: abc
+      disabled: true
+      description: (tuỳ chọn) Matches(DAY)
+    - key: sort
+      value: createdAt
+      disabled: true
+      description: "(tuỳ chọn) một trong: createdAt, fullName, email, lastLoginAt"
+    - key: order
+      value: asc
+      disabled: true
+      description: "(tuỳ chọn) một trong: asc, desc"
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+    - key: size
+      value: "20"
+      disabled: true
+      description: "(tuỳ chọn) một trong: 10, 20, 50"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/csv; charset=utf-8
+  body:
+    type: text
+    content: "id,email,ho_ten,vai_tro,trang_thai,da_xoa,email_xac_thuc,cong_ty,ngay_tao,dang_nhap_gan_nhat\r
+
+      \"b925088e-…\",\"hr-member-test@sscip.local\",…"
+order: 1000

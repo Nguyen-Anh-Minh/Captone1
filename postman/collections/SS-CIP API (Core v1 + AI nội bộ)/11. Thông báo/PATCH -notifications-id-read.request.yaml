@@ -1,0 +1,23 @@
+$kind: http-request
+name: PATCH /notifications/:id/read
+description: |-
+  **Quyền:** Mọi tài khoản đã đăng nhập
+  **Mã thành công:** 204
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Đầu ra (đọc từ code `NotificationsService.markRead`):**
+
+  Không có body (204 No Content).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/notifications/:id/read"
+method: PATCH
+pathVariables:
+  - key: id
+    value: "{{notificationId}}"
+    description: "Pipe: ParseUUIDPipe"
+examples: ./.resources/PATCH -notifications-id-read.resources/examples
+order: 4000
