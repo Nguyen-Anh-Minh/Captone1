@@ -1,0 +1,40 @@
+$kind: http-request
+name: POST /admin/knowledge/skills/:id/aliases
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 201
+
+  **Path params:** `id` (Pipe: ParseIntPipe)
+
+  **Body (JSON)** (`AliasDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `alias` | string | **có** | IsString; MinLength(1); MaxLength(120) |  |
+
+
+  **Đầu ra (đọc từ code `KnowledgeService.addAlias`):**
+  - `return this.ds.transaction(async (em) => { const [skill] = await em.query('SELECT id FROM skills WHERE id = ?', [skillId]); if (!skill) throw new NotFoundException(); await this.assertTermFree(em, dto.alias, skillId); const id = await this.insertAlias(em, skillId, dt`
+  - `return { id }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/knowledge/skills/:id/aliases"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{knowledgeSkillId}}"
+    description: "Pipe: ParseIntPipe"
+body:
+  type: json
+  content: |-
+    {
+      "alias": "py"
+    }
+examples: ./.resources/POST -admin-knowledge-skills-id-aliases.resources/examples
+order: 13000

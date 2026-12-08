@@ -1,0 +1,101 @@
+$kind: http-request
+name: "PUT /students/me/cv-review  ·  Save the corrected copy; `confirm: true` confirms it. 409 wh…"
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 200
+
+  Save the corrected copy; `confirm: true` confirms it. 409 when the CV changed or another tab saved first.
+
+  **Body (JSON)** (`SaveCvReviewDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `cvVersionId` | string | **có** | IsUUID('all') |  |
+  | `rowVersion` | number | **có** | IsInt; Min(0) | 0 when nothing was saved yet for this CV version; otherwise the rowVersion the edit started from. |
+  | `data` | CvReviewDataDto | **có** |  |  |
+  | `confirm` | boolean | **có** | IsBoolean | true = save and confirm; false = save as a draft (an earlier confirmation is withdrawn). |
+
+  **Phần tử lồng `CvReviewDataDto`** (`CvReviewDataDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `education` | ReviewEducationDto[] | **có** | IsArray; ArrayMaxSize(6) |  |
+  | `experience` | ReviewExperienceDto[] | **có** | IsArray; ArrayMaxSize(10) |  |
+  | `certifications` | ReviewCertificationDto[] | **có** | IsArray; ArrayMaxSize(12) |  |
+
+  **Phần tử lồng `ReviewEducationDto`** (`ReviewEducationDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `school` | string | **có** | IsString; IsNotEmpty; MaxLength(200) |  |
+  | `degree` | string / null | không | IsString; MaxLength(200) |  |
+  | `period` | string / null | không | IsString; MaxLength(60) |  |
+  | `gpa` | string / null | không | IsString; MaxLength(40) |  |
+
+  **Phần tử lồng `ReviewExperienceDto`** (`ReviewExperienceDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `role` | string | **có** | IsString; IsNotEmpty; MaxLength(200) |  |
+  | `organization` | string / null | không | IsString; MaxLength(200) |  |
+  | `period` | string / null | không | IsString; MaxLength(60) |  |
+  | `highlights` | string[] | **có** | IsArray; ArrayMaxSize(8); IsString({ each: true }); MaxLength(300, { each: true }) |  |
+
+  **Phần tử lồng `ReviewCertificationDto`** (`ReviewCertificationDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `name` | string | **có** | IsString; IsNotEmpty; MaxLength(200) |  |
+  | `issuer` | string / null | không | IsString; MaxLength(120) |  |
+  | `year` | string / null | không | IsString; MaxLength(20) |  |
+
+
+  **Đầu ra (đọc từ code `CvReviewService.save`):**
+  - `return { rowVersion: Number(after[0].row_version), confirmedAt: after[0].confirmed_at }`
+  - `return { cvVersionId: dto.cvVersionId, saved: data, ...out }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/students/me/cv-review"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "cvVersionId": "00000000-0000-4000-8000-000000000000",
+      "rowVersion": 1,
+      "data": {
+        "education": [
+          {
+            "school": "string",
+            "degree": "string",
+            "period": "string",
+            "gpa": "string"
+          }
+        ],
+        "experience": [
+          {
+            "role": "string",
+            "organization": "string",
+            "period": "string",
+            "highlights": [
+              "string"
+            ]
+          }
+        ],
+        "certifications": [
+          {
+            "name": "Tên mẫu",
+            "issuer": "string",
+            "year": "string"
+          }
+        ]
+      },
+      "confirm": true
+    }
+examples: ./.resources/PUT -students-me-cv-review  ·  Save the corrected copy; `confir.resources/examples
+order: 3000

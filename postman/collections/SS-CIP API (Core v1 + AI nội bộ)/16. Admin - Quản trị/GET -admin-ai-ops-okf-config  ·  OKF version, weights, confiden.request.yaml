@@ -1,0 +1,18 @@
+$kind: http-request
+name: GET /admin/ai-ops/okf-config  ·  OKF version, weights, confidence per source, relevance rules…
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  OKF version, weights, confidence per source, relevance rules, ontology version: read-only.
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/ai-ops/okf-config"
+method: GET
+examples: ./.resources/GET -admin-ai-ops-okf-config  ·  OKF version, weights, confiden.resources/examples
+order: 35000

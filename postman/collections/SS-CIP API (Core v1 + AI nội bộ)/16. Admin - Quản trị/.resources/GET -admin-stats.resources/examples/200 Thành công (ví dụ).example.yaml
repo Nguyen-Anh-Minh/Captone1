@@ -1,0 +1,85 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/stats"
+  method: GET
+  queryParams:
+    - key: days
+      value: "30"
+      disabled: true
+      description: (tuỳ chọn) Length of the daily series (new users, applications) for the dashboard charts.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "totalUsers": 106,
+        "students": 42,
+        "businesses": 63,
+        "admins": 1,
+        "activeUsers": 105,
+        "pendingUsers": 0,
+        "deletedUsers": 5,
+        "companies": 63,
+        "totalJobs": 416,
+        "cvParsed": 123,
+        "cvFailed": 0,
+        "cvProcessing": 0,
+        "assessments": 8,
+        "matches": 3087,
+        "publishedJobs": 415,
+        "pendingJobs": 0,
+        "applications": 10,
+        "cvUploads": 123,
+        "pendingCompanies": 46,
+        "verifiedCompanies": 17,
+        "lockedUsers": 1,
+        "upcomingInterviews": 0,
+        "period": {
+          "days": 7,
+          "newUsers": 12,
+          "newApplications": 0,
+          "cvUploads": 18,
+          "cvFailed": 0,
+          "jobsPublished": 0
+        },
+        "jobsBySector": [
+          {
+            "sector": "Công nghệ thông tin",
+            "total": 302
+          }
+        ],
+        "recentActivity": [
+          {
+            "action": "USER_EXPORT",
+            "targetType": "USER",
+            "targetId": null,
+            "outcome": "SUCCESS",
+            "actorName": "Administrator",
+            "createdAt": "2026-12-01T00:00:00.000Z"
+          }
+        ],
+        "applicationsByStatus": [
+          {
+            "status": "SUBMITTED",
+            "total": 3
+          }
+        ],
+        "jobsByField": [
+          {
+            "field": "Công nghệ thông tin",
+            "total": 222
+          }
+        ],
+        "daily": [
+          {
+            "day": "2026-11-28",
+            "newUsers": 11,
+            "newApplications": 0
+          }
+        ]
+      }
+order: 1000

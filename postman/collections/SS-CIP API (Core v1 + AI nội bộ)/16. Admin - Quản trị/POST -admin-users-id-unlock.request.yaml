@@ -1,0 +1,23 @@
+$kind: http-request
+name: POST /admin/users/:id/unlock
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Đầu ra (đọc từ code `AdminUsersService.unlock`):**
+  - `return this.denied(actor, 'USER_UNLOCK', id, async () => { await this.ds.transaction(async (em) => { const user = await this.lockTarget(em, id); if (user.deletedAt) throw new ConflictException('Tài khoản đã bị xoá. Khôi phục trước.'); if (user.status !== 'LOCKED') th`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/users/:id/unlock"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: "Pipe: ParseUUIDPipe"
+examples: ./.resources/POST -admin-users-id-unlock.resources/examples
+order: 8000

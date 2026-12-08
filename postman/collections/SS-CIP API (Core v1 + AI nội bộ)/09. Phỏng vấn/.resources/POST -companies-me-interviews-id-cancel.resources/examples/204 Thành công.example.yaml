@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/companies/me/interviews/:id/cancel"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "{{interviewId}}"
+      description: "Pipe: ParseUUIDPipe"
+  body:
+    type: json
+    content: |-
+      {
+        "reason": "Lý do (tối thiểu vài ký tự)"
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

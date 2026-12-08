@@ -1,5 +1,5 @@
 import { BadRequestException, HttpException, NotFoundException, ServiceUnavailableException, UnprocessableEntityException } from '@nestjs/common';
-import { toBody } from './all-exceptions.filter';
+import { fromBodyParser, toBody } from './all-exceptions.filter';
 
 describe('toBody', () => {
   it('uses the HTTP status name as code and keeps the message', () => {
@@ -29,3 +29,23 @@ describe('toBody', () => {
     expect(toBody(new HttpException('boom', 502), 502).code).toBe('INTERNAL_ERROR');
   });
 });
+
+describe('fromBodyParser (D-02)', () => {
+  it('turns a body over the size limit into 413, not 500', () => {
+    const e = fromBodyParser(Object.assign(new Error('request entity too large'), { type: 'entity.too.large', status: 413 }));
+    expect(e?.getStatus()).toBe(413);
+    expect(toBody(e, 413)).toEqual({ code: 'PAYLOAD_TOO_LARGE', message: 'Dữ liệu gửi lên quá lớn.' });
+  });
+
+  it('turns malformed JSON into 400', () => {
+    const e = fromBodyParser(Object.assign(new SyntaxError('Unexpected token'), { type: 'entity.parse.failed', status: 400 }));
+    expect(e?.getStatus()).toBe(400);
+  });
+
+  it('leaves every other error alone', () => {
+    expect(fromBodyParser(new Error('db down'))).toBeNull();
+    expect(fromBodyParser(Object.assign(new Error('x'), { type: 'entity.weird', status: 500 }))).toBeNull();
+    expect(fromBodyParser(null)).toBeNull();
+  });
+});
+

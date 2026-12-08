@@ -53,3 +53,20 @@ motion token §18 trong `UI_UX_DESIGN_SYSTEM.md`. Chưa đối chiếu với Fig
   khoảng cách 2 cột thẻ 40 → 16 px; thẻ: cả thẻ bấm được, khung logo cố định, lương gọn ("22 – 34,5 triệu", đủ số khi rê chuột), nút lưu có vùng bấm rõ.
 - Chi tiết việc: PO chọn bản trước → khôi phục `job-detail-view.tsx` về commit `b161a89` (s27).
 - Form "Xem lại dữ liệu CV": khi chưa có bản lưu, kinh nghiệm điền sẵn đã được gom dòng (cùng `utils/cv-lines.ts`).
+
+## Đợt hoàn thiện 2026-12-06 (s28)
+Đo tràn ngang tự động (iframe 375 / 768 / 1366 px, 14 trang ứng viên, bỏ qua lớp `overflow-x-clip` của khung ngoài):
+- Lỗi duy nhất: `/jobs?tab=match` ở 375 px, danh sách "Việc phù hợp" tràn tới 521 px (lưới `grid` không đặt cột, tiêu đề dài nới rộng ô). Sửa: `grid-cols-1` + `min-w-0`; thêm `grid-cols-1` cho 11 lưới cùng kiểu ở trang ứng viên.
+- Các trang còn lại: không phần tử nào vượt khung ở 375 / 768 / 1366 px.
+
+Design Extension (trang Figma không có):
+| Trang | Thay đổi |
+|---|---|
+| `/assessments` | Khối tổng quan (vòng %, 2 ô số), danh sách kỹ năng trong một thẻ (bỏ vòng số thứ tự), nút chính "Làm bài" / phụ "Làm lại", lịch sử dạng danh sách có nhãn kết quả màu |
+| `/assistant` | Giữ bố cục Figma; đầu khung chat có avatar trợ lý, bong bóng có avatar, hiệu ứng "đang trả lời" 3 chấm (tắt khi reduced-motion), gợi ý nhanh dạng danh sách nút |
+| `/career` › Hướng nghề nghiệp | Cùng kiểu thẻ Career DNA: nền xám nhạt, "đã có/tổng" + thanh, chip trung tính, cảnh báo giấy phép màu hổ phách, 2 nút hành động |
+| `/career` (thanh tab) | Cuộn ngang trên điện thoại thay vì xuống 2 dòng |
+| `/skill-trends` | Trước đây hiển thị số liệu cứng trong code (nhu cầu %, tăng trưởng, lương) không lấy từ hệ thống → chuyển hướng `/career?tab=radar` (dữ liệu thật từ tin đang mở). Không có menu nào dẫn tới trang cũ |
+| `/p/[slug]` | Tiêu đề mục cùng kiểu chữ trung tính |
+
+Bàn phím: `components/sc/use-menu-keys.ts` cho menu tài khoản (ứng viên), "Thêm", "Hồ sơ & CV": mở bằng ↓/Enter, ↑/↓ chuyển mục, Home/End, Esc đóng và trả focus về nút, Tab đóng. Menu "Hồ sơ & CV" mở bằng rê chuột không giành focus.

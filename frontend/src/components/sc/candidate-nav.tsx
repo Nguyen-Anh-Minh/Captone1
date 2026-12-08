@@ -1,18 +1,21 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import type { NavItem } from '@/config/nav';
 import { cn } from '@/utils/cn';
+import { useMenuKeys } from './use-menu-keys';
 
 /** Items under "Thêm" on desktop (all items are listed in the mobile menu). */
-const SECONDARY = new Set(['/roadmap', '/assessments', '/assistant']);
+const SECONDARY = new Set(['/skill-trends', '/roadmap', '/assessments', '/assistant']);
 
 export function isCurrentPath(pathname: string, href: string) {
   if (pathname === href) return true;
   // "Hồ sơ" covers the whole Profile & CV workspace (CV page included).
   if (href === '/student/profile' && pathname.startsWith('/student/cv')) return true;
+  // "Việc làm" covers the saved jobs list too.
+  if (href === '/jobs' && pathname.startsWith('/student/saved')) return true;
   if (href === '/employer') return false;
   return pathname.startsWith(`${href}/`);
 }
@@ -50,6 +53,8 @@ export function CandidateNav({ items, pathname, overlay }: { items: NavItem[]; p
   }, [pathname]);
 
   useEffect(() => { setMoreOpen(false); }, [pathname]);
+  const closeMore = useCallback(() => setMoreOpen(false), []);
+  useMenuKeys(moreRef, moreOpen, closeMore);
   useEffect(() => {
     if (!moreOpen) return;
     const outside = (e: PointerEvent) => { if (e.target instanceof Node && !moreRef.current?.contains(e.target)) setMoreOpen(false); };
@@ -95,6 +100,7 @@ export function CandidateNav({ items, pathname, overlay }: { items: NavItem[]; p
             aria-expanded={moreOpen}
             aria-haspopup="menu"
             onClick={() => setMoreOpen((o) => !o)}
+            onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setMoreOpen(true); } }}
             className={cn(
               'inline-flex h-10 items-center gap-1 rounded-lg px-3 text-[14px] font-medium transition-colors duration-fast',
               overlay ? 'text-white/85 hover:bg-white/10' : foldedActive ? 'font-semibold text-sc-primary' : 'text-slate-600 hover:bg-slate-100 hover:text-sc-primary',
@@ -136,9 +142,12 @@ export function CandidateNav({ items, pathname, overlay }: { items: NavItem[]; p
  */
 function HoverMenu({ item, on, pathname, overlay }: { item: NavItem; on: boolean; pathname: string; overlay: boolean }) {
   const [open, setOpen] = useState(false);
+  const [byKeys, setByKeys] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>();
-  const show = () => { clearTimeout(timer.current); setOpen(true); };
+  const close = useCallback(() => setOpen(false), []);
+  useMenuKeys(ref, open && byKeys, close);
+  const show = () => { clearTimeout(timer.current); setByKeys(false); setOpen(true); };
   const hide = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(false), 120); };
 
   useEffect(() => { setOpen(false); }, [pathname]);
@@ -158,8 +167,8 @@ function HoverMenu({ item, on, pathname, overlay }: { item: NavItem; on: boolean
         data-active={on || undefined}
         aria-expanded={open}
         aria-haspopup="menu"
-        onClick={() => setOpen((o) => !o)}
-        onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); } }}
+        onClick={() => { if (open && !byKeys) { setByKeys(true); return; } setByKeys(true); setOpen((o) => !o); }}
+        onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setByKeys(true); setOpen(true); } }}
         className={cn(
           'inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-[14px] font-medium transition-colors duration-fast',
           overlay ? 'text-white/85 hover:bg-white/10' : on ? 'font-semibold text-sc-primary' : 'text-slate-600 hover:bg-slate-100 hover:text-sc-primary',

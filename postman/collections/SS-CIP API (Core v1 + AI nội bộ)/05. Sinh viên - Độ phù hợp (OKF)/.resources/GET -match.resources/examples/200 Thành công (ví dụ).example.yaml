@@ -1,0 +1,137 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/match?cvVersionId={{cvVersionId}}&jobId={{jobId}}"
+  method: GET
+  queryParams:
+    - key: cvVersionId
+      value: "{{cvVersionId}}"
+      description: string · ParseUUIDPipe
+    - key: jobId
+      value: "{{jobId}}"
+      description: string · ParseUUIDPipe
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "status": "SUCCESS",
+        "okfScore": 0.3924,
+        "displayScore": 39,
+        "matchedSkills": [
+          "Sơ cấp cứu"
+        ],
+        "missingSkills": [
+          "Communication"
+        ],
+        "skillsSource": "okf",
+        "factors": [
+          {
+            "type": "skill_missing",
+            "label": "Communication: Chưa có bằng chứng trong CV",
+            "value": 0,
+            "low": 0,
+            "high": 0,
+            "status": "UNKNOWN",
+            "matchType": "NO_MATCH",
+            "skill": "Communication",
+            "via": null,
+            "path": null,
+            "levelSource": null,
+            "requiredLevel": 2,
+            "requirement": "PREFERRED"
+          }
+        ],
+        "confidence": 0.36,
+        "okfVersion": "okf-2.0.0",
+        "cvVersionId": "uuid",
+        "jobId": "391506f8-4f82-4ff4-83ec-a5c9a301c02f",
+        "jobVersion": "46ab7cbe…",
+        "algorithmVersion": "okf-2.0.0",
+        "overallScore": 39,
+        "scoreRange": [
+          18,
+          52
+        ],
+        "observedScore": 34,
+        "evidenceCoverage": 0.2293,
+        "dataSufficiency": "INSUFFICIENT",
+        "eligibilityStatus": "INSUFFICIENT_DATA",
+        "eligibilityReasons": [
+          "Chưa có bằng chứng cho yêu cầu bắt buộc: Điều dưỡng…"
+        ],
+        "criteria": [
+          {
+            "criterion": "skills",
+            "label": "Kỹ năng",
+            "status": "VERIFICATION_REQUIRED",
+            "low": 0.1711,
+            "high": 0.3421,
+            "coverage": 0.2632,
+            "reason": "0/5 kỹ năng đã xác minh đạt mức yêu cầu",
+            "items": [
+              {
+                "weight": 0.4,
+                "low": 0,
+                "high": 0,
+                "coverage": 0,
+                "status": "UNKNOWN",
+                "skill": "Communication",
+                "requirement": "PREFERRED",
+                "requiredLevel": 2,
+                "matchType": "NO_MATCH",
+                "via": null,
+                "path": null,
+                "level": null,
+                "levelSource": null,
+                "evidenceSource": null,
+                "reason": "Chưa có bằng chứng trong CV"
+              }
+            ],
+            "scored": true,
+            "nodata": false,
+            "weight": 0.4,
+            "effectiveWeight": 0.5333,
+            "provisional": 0.2566,
+            "contribution": 0.1368
+          }
+        ],
+        "partialSkills": [
+          "Điều dưỡng"
+        ],
+        "unverifiedSkills": [
+          "Sơ cấp cứu"
+        ],
+        "limitations": [
+          "Mô tả tin có nhắc tới chứng chỉ/giấy phép nhưng chưa khai báo…"
+        ],
+        "method": {
+          "weights": {
+            "skills": 0.4,
+            "experience": 0.25,
+            "education": 0.15,
+            "certification": 0.1,
+            "domain": 0.1,
+            "assessment": 0
+          },
+          "presenceShare": 0.5,
+          "unverifiedPrior": 0.5,
+          "requiredWeight": 1,
+          "preferredWeight": 0.4
+        },
+        "calculatedAt": "2026-12-04T03:27:28+00:00",
+        "matchId": "uuid",
+        "preferenceFit": {
+          "location": "OTHER",
+          "field": "OTHER",
+          "wanted": {
+            "location": "Đà Nẵng",
+            "field": "Công nghệ thông tin"
+          }
+        },
+        "label": "AI recommendation - decision support only"
+      }
+order: 1000

@@ -1,0 +1,38 @@
+$kind: http-request
+name: GET /admin/knowledge/audit
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Query** (`AuditQuery`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `entity` | string | không | IsString; MaxLength(30) |  |
+  | `entityId` | string | không | IsString; MaxLength(64) |  |
+  | `page` | number | không | IsInt; Min(1) |  |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/knowledge/audit"
+method: GET
+queryParams:
+  - key: entity
+    value: string
+    disabled: true
+    description: (tuỳ chọn) IsString; MaxLength(30)
+  - key: entityId
+    value: string
+    disabled: true
+    description: (tuỳ chọn) IsString; MaxLength(64)
+  - key: page
+    value: "1"
+    disabled: true
+    description: (tuỳ chọn) IsInt; Min(1)
+examples: ./.resources/GET -admin-knowledge-audit.resources/examples
+order: 27000

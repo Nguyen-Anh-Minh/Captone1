@@ -57,7 +57,8 @@ _DATE_RANGE = re.compile(
     r"(?:(\d{1,2})\s*[/.-]\s*)?((?:19|20)\d{2})\s*(?:[-–—]|đến|to)\s*"
     r"(?:(?:(\d{1,2})\s*[/.-]\s*)?((?:19|20)\d{2})|(present|now|current|nay|hiện tại|hiện nay))", re.I)
 # Bumped when parsing changes in a way that makes an older parse of the same file worth redoing.
-PARSER_VERSION = "3"  # 2: multi-column PDF layout, month-level experience periods; 3: negated skills not extracted
+PARSER_VERSION = "4"  # 2: multi-column PDF layout, month-level experience periods; 3: negated skills not extracted;
+# 4: "chưa dùng" is a negation cue too (same list as okf/engine.py)
 
 
 # Negation, on folded text (so "chưa có", "chua co" and English all match). A negated span starts at an explicit cue
@@ -66,7 +67,7 @@ PARSER_VERSION = "3"  # 2: multi-column PDF layout, month-level experience perio
 # ("chưa biết Java và SQL"). Not cues: "không chỉ"/"not only" (emphasis), "đang học"/"learning" (partial knowledge,
 # kept as presence; its level stays unknown anyway), "không ngừng" (continuously).
 _NEGATION_CUES = (
-    r"chua co|chua tung|chua biet|chua lam|chua su dung|chua thanh thao|khong co|khong biet|khong su dung|"
+    r"chua co|chua tung|chua biet|chua lam|chua su dung|chua dung|chua thanh thao|khong co|khong biet|khong su dung|"
     r"khong thanh thao|khong ranh|no experience|no knowledge|not familiar|never used|never worked|lack of|"
     r"do not know|don t know|without")
 _CLAUSE_STOPS = r"nhung|tuy nhien|ma|song|con|but|however|yet|though|although|whereas|while"
@@ -88,6 +89,32 @@ IMAGE_MIME_TYPES = ("image/jpeg", "image/png")
 MIN_TEXT_CHARS = 200
 
 
+def docx_text(document: Any) -> str:
+    """Text of a DOCX in reading order, tables included. Many Word CV templates put the contact block, skills or the
+    whole layout in tables; reading `paragraphs` alone skipped them (found by the 1,000-CV test, 08/12/2026).
+    A merged cell appears once per grid position in python-docx, so repeated cells of one row are kept once."""
+    from docx.table import Table
+    from docx.text.paragraph import Paragraph
+
+    def block(element: Any, parent: Any) -> list[str]:
+        out: list[str] = []
+        for child in element.iterchildren():
+            tag = child.tag.rsplit("}", 1)[-1]
+            if tag == "p":
+                out.append(Paragraph(child, parent).text)
+            elif tag == "tbl":
+                for row in Table(child, parent).rows:
+                    seen: set[int] = set()
+                    for cell in row.cells:
+                        if id(cell._tc) in seen:
+                            continue
+                        seen.add(id(cell._tc))
+                        out.extend(block(cell._tc, cell))
+        return out
+
+    return "\n".join(block(document.element.body, document))
+
+
 def extract_text(data: bytes, mime_type: str, max_pages: int | None = None) -> str:
     """Text of a PDF (first `max_pages` pages), a DOCX, or a JPG/PNG image (OCR, ADR-0007).
     A PDF without a text layer (scanned) falls back to OCR of its first pages.
@@ -105,7 +132,7 @@ def extract_text(data: bytes, mime_type: str, max_pages: int | None = None) -> s
                     return _enough(ocr.pdf_pages_to_text(pdf), from_ocr=True)
         else:
             import docx
-            text = "\n".join(p.text for p in docx.Document(io.BytesIO(data)).paragraphs)
+            text = docx_text(docx.Document(io.BytesIO(data)))
     except ocr.OcrError as exc:
         raise CvParseError(str(exc)) from exc
     except CvParseError:

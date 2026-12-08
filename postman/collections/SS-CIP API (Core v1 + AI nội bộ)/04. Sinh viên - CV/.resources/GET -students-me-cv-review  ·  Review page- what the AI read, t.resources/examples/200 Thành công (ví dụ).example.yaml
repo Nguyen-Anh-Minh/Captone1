@@ -1,0 +1,71 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/cv-review"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "cvVersionId": "uuid",
+        "status": "SKIPPED",
+        "ai": {
+          "education": [
+            {
+              "school": "Đại học Bách khoa",
+              "degree": "Kỹ sư CNTT",
+              "period": "2021 – 2025",
+              "gpa": "3.2/4"
+            }
+          ],
+          "experience": [
+            {
+              "role": "Front End Developer",
+              "organization": "Công ty ABC",
+              "period": "2024 – nay",
+              "highlights": [
+                "Phát triển giao diện React"
+              ]
+            }
+          ],
+          "certifications": []
+        },
+        "saved": null,
+        "rowVersion": 0,
+        "confirmedAt": null,
+        "previous": {
+          "data": {
+            "education": [
+              {
+                "school": "Đại học Bách khoa",
+                "degree": "Kỹ sư CNTT",
+                "period": "2021 – 2025",
+                "gpa": "3.2/4"
+              }
+            ],
+            "experience": [
+              {
+                "role": "Front End Developer",
+                "organization": "Công ty ABC",
+                "period": "2024 – nay",
+                "highlights": [
+                  "Phát triển giao diện React"
+                ]
+              }
+            ],
+            "certifications": [
+              {
+                "name": "TOEIC 750",
+                "year": "2024",
+                "issuer": "IIG"
+              }
+            ]
+          },
+          "confirmedAt": "2026-12-01T00:00:00.000Z"
+        }
+      }
+order: 1000

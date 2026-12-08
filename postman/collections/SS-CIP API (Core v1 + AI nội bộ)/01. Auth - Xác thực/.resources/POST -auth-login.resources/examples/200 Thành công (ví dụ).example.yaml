@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/auth/login"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "sv.test01@example.com",
+        "password": "Test@1234"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "accessToken": "eyJhbGciOi…",
+        "refreshToken": "9f2c…",
+        "role": "STUDENT"
+      }
+order: 1000

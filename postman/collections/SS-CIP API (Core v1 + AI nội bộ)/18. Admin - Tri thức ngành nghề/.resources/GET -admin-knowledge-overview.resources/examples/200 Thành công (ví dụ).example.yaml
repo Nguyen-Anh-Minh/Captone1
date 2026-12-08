@@ -1,0 +1,48 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/knowledge/overview"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "industries": [
+          {
+            "id": 1,
+            "name": "Công nghệ thông tin",
+            "nameEn": "Information Technology",
+            "requiresContentReview": false,
+            "isActive": true,
+            "displayOrder": 1,
+            "skills": 132,
+            "aliases": 160,
+            "relations": 203,
+            "nodes": 52,
+            "openJobs": 302,
+            "activeBanks": 46,
+            "banksAwaitingReview": 0
+          }
+        ],
+        "unclassifiedFields": [],
+        "pendingReview": {
+          "skills": 0,
+          "aliases": 192,
+          "relations": 0,
+          "nodes": 247,
+          "unclassifiedSkills": 12
+        },
+        "pendingProposals": 4,
+        "relationMeaning": {
+          "IMPLIES": {
+            "matchType": "RELATED_SKILL",
+            "label": "Kỹ năng liên quan",
+            "counts": "bằng chứng một phần, cần xác minh"
+          }
+        }
+      }
+order: 1000

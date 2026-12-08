@@ -1,0 +1,66 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/cvs/:cvId/versions/:versionId"
+  method: GET
+  pathVariables:
+    - key: cvId
+      value: "{{cvId}}"
+      description: "Pipe: ParseUUIDPipe"
+    - key: versionId
+      value: "{{versionId}}"
+      description: "Pipe: ParseUUIDPipe"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "uuid",
+        "cvId": "uuid",
+        "versionNo": 1,
+        "mimeType": "application/pdf",
+        "fileSize": 267270,
+        "checksum": "sha256 hex",
+        "parseStatus": "PARSED",
+        "parseError": null,
+        "parsedData": {
+          "masked": {
+            "skills": "<text>",
+            "education": "<text>",
+            "experience": "<text>",
+            "certifications": "<text>"
+          },
+          "parser": "3",
+          "skills": [
+            "Python"
+          ],
+          "raw_text": "<masked CV text>",
+          "sections": {
+            "header": "<text>",
+            "skills": "<text>",
+            "education": "<text>",
+            "experience": "<text>",
+            "certifications": "<text>"
+          },
+          "structure": {
+            "sections_found": [
+              "skills",
+              "education",
+              "experience"
+            ],
+            "experience_dated": true
+          },
+          "dictionary": "347:973:347",
+          "highlightsStatus": "SKIPPED",
+          "experience_months": 12
+        },
+        "atsScore": 75,
+        "uploadedAt": "2026-12-01T00:00:00.000Z",
+        "parsedAt": "2026-12-01T00:00:00.000Z",
+        "purgedAt": null,
+        "downloadUrl": "http://localhost:9000/…(signed URL, 5 phút)"
+      }
+order: 1000

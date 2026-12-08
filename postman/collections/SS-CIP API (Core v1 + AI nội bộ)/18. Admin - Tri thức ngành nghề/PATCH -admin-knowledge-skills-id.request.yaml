@@ -1,0 +1,50 @@
+$kind: http-request
+name: PATCH /admin/knowledge/skills/:id
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseIntPipe)
+
+  **Body (JSON)** (`UpdateSkillDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `name` | string | không | IsString; MinLength(1); MaxLength(120) |  |
+  | `category` | string | không | một trong: Domain, Tool, Framework, Language, Soft skill, Cloud |  |
+  | `industry` | string / null | không | IsString; MaxLength(100) |  |
+  | `isActive` | boolean | không | IsBoolean |  |
+  | `nodeIds` | number[] | không | IsArray; ArrayMaxSize(30); IsInt({ each: true }) |  |
+
+
+  **Đầu ra (đọc từ code `KnowledgeService.updateSkill`):**
+  - `return this.ds.transaction(async (em) => { const [before] = await em.query('SELECT * FROM skills WHERE id = ?', [id]); if (!before) throw new NotFoundException(); if (dto.name && foldKey(dto.name) !== foldKey(before.canonical_name)) await this.assertTermFree(em, dto.`
+  - `return { id }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/knowledge/skills/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{knowledgeSkillId}}"
+    description: "Pipe: ParseIntPipe"
+body:
+  type: json
+  content: |-
+    {
+      "name": "Tên mẫu",
+      "category": "Domain",
+      "industry": "Công nghệ thông tin",
+      "isActive": true,
+      "nodeIds": [
+        1
+      ]
+    }
+examples: ./.resources/PATCH -admin-knowledge-skills-id.resources/examples
+order: 12000

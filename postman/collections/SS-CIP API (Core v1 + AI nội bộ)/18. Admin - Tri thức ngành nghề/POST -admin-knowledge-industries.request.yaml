@@ -1,0 +1,41 @@
+$kind: http-request
+name: POST /admin/knowledge/industries
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 201
+
+  **Body (JSON)** (`IndustryDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `name` | string | **có** | IsString; MinLength(2); MaxLength(64) |  |
+  | `nameEn` | string | không | IsString; MaxLength(100) |  |
+  | `requiresContentReview` | boolean | không | IsBoolean |  |
+  | `isActive` | boolean | không | IsBoolean |  |
+  | `displayOrder` | number | không | IsInt; Min(0); Max(999) |  |
+
+
+  **Đầu ra (đọc từ code `KnowledgeService.createIndustry`):**
+  - `return this.ds.transaction(async (em) => { await this.unique(em, 'SELECT id FROM industries WHERE name = ?', [dto.name.trim()], 'Ngành đã tồn tại.'); const r = await em.query(`INSERT INTO industries (name, name_en, requires_content_review, is_active, display_order, s`
+  - `return { id: r.insertId }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/knowledge/industries"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Tên mẫu",
+      "nameEn": "string",
+      "requiresContentReview": true,
+      "isActive": true,
+      "displayOrder": 1
+    }
+examples: ./.resources/POST -admin-knowledge-industries.resources/examples
+order: 2000

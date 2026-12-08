@@ -72,8 +72,8 @@ export class ModerationService {
     });
     await this.notifications.notify({
       userId: company.ownerUserId, type: 'MODERATION',
-      title: approve ? 'Company verified' : 'Company verification rejected',
-      body: approve ? `"${company.name}" is verified. You can now post jobs.` : `"${company.name}" was rejected: ${dto.reason}`,
+      title: approve ? 'Doanh nghiệp đã được xác minh' : 'Doanh nghiệp chưa được xác minh',
+      body: approve ? `"${company.name}" đã được xác minh. Bạn có thể đăng tin tuyển dụng.` : `"${company.name}" bị từ chối: ${dto.reason}`,
     });
   }
 

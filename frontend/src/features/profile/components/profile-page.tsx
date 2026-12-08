@@ -9,7 +9,7 @@ import { ScCard } from '@/components/sc/card';
 import { ScDonut } from '@/components/sc/donut';
 import { FIGMA } from '@/config/figma-assets';
 import { useCvHighlights, useMyProfile } from '../api/profile-api';
-import type { StudentProfile } from '../types';
+import { CAREER_LEVEL_LABEL, EMPLOYMENT_TYPE_LABEL, type StudentProfile } from '../types';
 import { CvHighlightsColumn } from './cv-highlights-section';
 import { ProfileForm } from './profile-form';
 import { SkillsSection } from './skills-section';
@@ -113,6 +113,9 @@ export function ProfilePage({ hasParsedCv, sourceVersionId, identity, skillExtra
                 <Goal label="Vị trí" value={p.headline} />
                 <Goal label="Lĩnh vực" value={p.field} />
                 <Goal label="Địa điểm" value={p.location} />
+                <Goal label="Mức lương" value={salaryText(p.desiredSalaryMin, p.desiredSalaryMax)} />
+                <Goal label="Cấp bậc" value={p.careerLevel ? CAREER_LEVEL_LABEL[p.careerLevel] : null} />
+                <Goal label="Hình thức" value={p.employmentType ? EMPLOYMENT_TYPE_LABEL[p.employmentType] : null} />
                 {!p.headline && !p.field && !p.location && (
                   <p className="text-[13px] text-sc-muted">Cho hệ thống biết vị trí bạn muốn để gợi ý việc làm sát hơn.</p>
                 )}
@@ -182,6 +185,15 @@ function Completion({ checklist, percent }: { checklist: { label: string; done: 
       {open && <div className="animate-fade-in">{list}</div>}
     </ScCard>
   );
+}
+
+/** "10 – 15 triệu", "Từ 10 triệu", "Đến 15 triệu" or null. */
+function salaryText(min: number | null | undefined, max: number | null | undefined): string | null {
+  const m = (v: number) => `${(v / 1_000_000).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} triệu`;
+  if (min != null && max != null) return min === max ? m(min) : `${m(min).replace(' triệu', '')} – ${m(max)}`;
+  if (min != null) return `Từ ${m(min)}`;
+  if (max != null) return `Đến ${m(max)}`;
+  return null;
 }
 
 function Goal({ label, value }: { label: string; value: string | null }) {

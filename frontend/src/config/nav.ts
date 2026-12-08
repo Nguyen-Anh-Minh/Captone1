@@ -12,7 +12,14 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
   STUDENT: {
     title: 'Sinh viên',
     items: [
-      { href: '/jobs', label: 'Việc làm' },
+      {
+        href: '/jobs', label: 'Việc làm',
+        children: [
+          { href: '/jobs', label: 'Tìm việc làm', description: 'Tất cả tin đang mở, lọc theo ngành, nơi làm, cấp bậc' },
+          { href: '/jobs?tab=match', label: 'Việc phù hợp với CV', description: 'Xếp theo độ phù hợp với CV hiện tại của bạn' },
+          { href: '/student/saved', label: 'Việc đã lưu', description: 'Các tin bạn đã bấm lưu để xem lại' },
+        ],
+      },
       {
         href: '/student/profile', label: 'Hồ sơ & CV',
         children: [
@@ -21,6 +28,7 @@ export const PORTAL_NAV: Record<Role, { title: string; items: NavItem[] }> = {
         ],
       },
       { href: '/career', label: 'Bản đồ nghề nghiệp' },
+      { href: '/skill-trends', label: 'Xu hướng kỹ năng' },
       { href: '/roadmap', label: 'Lộ trình học' },
       { href: '/assessments', label: 'Đánh giá kỹ năng' },
       { href: '/applications', label: 'Đơn ứng tuyển' },

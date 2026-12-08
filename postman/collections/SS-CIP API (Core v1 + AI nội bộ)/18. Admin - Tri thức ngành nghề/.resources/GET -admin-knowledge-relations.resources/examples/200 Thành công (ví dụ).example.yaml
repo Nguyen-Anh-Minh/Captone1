@@ -1,0 +1,47 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/knowledge/relations"
+  method: GET
+  queryParams:
+    - key: skillId
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt
+    - key: q
+      value: python
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(100)
+    - key: filter
+      value: unreviewed
+      disabled: true
+      description: "(tuỳ chọn) một trong: unreviewed, cross-industry"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 25,
+          "relation": "IMPLIES",
+          "weight": 0.85,
+          "source": "SEED",
+          "reviewedAt": "2026-12-01T00:00:00.000Z",
+          "fromId": 52,
+          "fromName": ".NET",
+          "fromIndustry": "Công nghệ thông tin",
+          "toId": 5,
+          "toName": "C#",
+          "toIndustry": "Công nghệ thông tin",
+          "crossIndustry": false,
+          "meaning": {
+            "matchType": "RELATED_SKILL",
+            "label": "Kỹ năng liên quan",
+            "counts": "bằng chứng một phần, cần xác minh"
+          }
+        }
+      ]
+order: 1000

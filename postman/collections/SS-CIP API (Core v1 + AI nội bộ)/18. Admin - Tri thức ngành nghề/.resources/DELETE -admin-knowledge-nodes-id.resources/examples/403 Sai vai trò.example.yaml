@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/knowledge/nodes/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: "{{nodeId}}"
+      description: "Pipe: ParseIntPipe"
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "FORBIDDEN",
+        "message": "Forbidden resource"
+      }
+order: 1000

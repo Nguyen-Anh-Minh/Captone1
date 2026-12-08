@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/companies/me/applications"
+  method: GET
+  queryParams:
+    - key: jobId
+      value: 00000000-0000-4000-8000-000000000000
+      disabled: true
+      description: (tuỳ chọn) IsUUID
+    - key: status
+      value: SUBMITTED
+      disabled: true
+      description: "(tuỳ chọn) một trong: SUBMITTED, UNDER_REVIEW, INTERVIEW, ACCEPTED, REJECTED"
+    - key: q
+      value: python
+      disabled: true
+      description: (tuỳ chọn) Candidate name or email, or job title (contains, case-insensitive).
+    - key: sort
+      value: matchScore
+      disabled: true
+      description: "(tuỳ chọn) một trong: matchScore, appliedAt"
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+    - key: size
+      value: "20"
+      disabled: true
+      description: (tuỳ chọn) Up to 200 so the board can show every card of a job at once.
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "BAD_REQUEST",
+        "message": "property x should not exist; title should not be empty"
+      }
+order: 2000

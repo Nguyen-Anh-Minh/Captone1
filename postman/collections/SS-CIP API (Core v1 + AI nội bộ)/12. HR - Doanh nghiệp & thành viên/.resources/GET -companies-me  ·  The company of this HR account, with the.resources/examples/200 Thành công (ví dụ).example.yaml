@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/companies/me"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "6dd1be34-2713-4c0c-a04c-7e9209d3c7d6",
+        "ownerUserId": "0b0cf254-69f1-4427-a3e0-150d2e2235a9",
+        "name": "Sao Việt Software",
+        "industry": "Công nghệ thông tin",
+        "sizeRange": "200-500",
+        "location": "Đà Nẵng",
+        "website": "https://saoviet.example.com",
+        "description": "Công ty phần mềm outsourcing cho thị trường Nhật Bản và Singapore.",
+        "logoUrl": null,
+        "verificationStatus": "VERIFIED",
+        "verifiedAt": "2026-11-06T01:35:49.564Z",
+        "suspendedAt": null,
+        "suspensionReason": null,
+        "infoRequestedAt": null,
+        "infoRequestNote": null,
+        "createdAt": "2026-11-06T01:35:49.564Z",
+        "myRole": "OWNER"
+      }
+order: 1000

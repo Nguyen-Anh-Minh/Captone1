@@ -1,0 +1,74 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/knowledge/skills"
+  method: GET
+  queryParams:
+    - key: q
+      value: python
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(100)
+    - key: industry
+      value: Công nghệ thông tin
+      disabled: true
+      description: (tuỳ chọn) Industry name; `none` = skills of every industry (sector NULL).
+    - key: source
+      value: SEED
+      disabled: true
+      description: "(tuỳ chọn) một trong: SEED, CURATED_AI, ADMIN"
+    - key: filter
+      value: unreviewed
+      disabled: true
+      description: "(tuỳ chọn) một trong: unreviewed, unclassified, inactive"
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+    - key: size
+      value: "20"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1); Max(200)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "id": 52,
+            "name": ".NET",
+            "category": "Framework",
+            "industry": "Công nghệ thông tin",
+            "isActive": true,
+            "source": "SEED",
+            "reviewedAt": null,
+            "relationCount": 2,
+            "jobCount": 1,
+            "aliases": [
+              {
+                "id": 48,
+                "skillId": 52,
+                "alias": ".net core",
+                "source": "SEED",
+                "reviewedAt": null
+              }
+            ],
+            "nodes": [
+              {
+                "skillId": 52,
+                "id": 4,
+                "kind": "SPECIALIZATION",
+                "name": "Backend",
+                "industry": "Công nghệ thông tin"
+              }
+            ]
+          }
+        ],
+        "total": 347,
+        "page": 1,
+        "size": 50
+      }
+order: 1000

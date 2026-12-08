@@ -1,0 +1,55 @@
+$kind: http-request
+name: GET /companies/me/applications  ·  Every applicant of the company's jobs (ATS board / table), f…
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 200
+
+  Every applicant of the company's jobs (ATS board / table), filters and paging.
+
+  **Query** (`HrApplicationQuery`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `jobId` | string | không | IsUUID |  |
+  | `status` | string | không | một trong: SUBMITTED, UNDER_REVIEW, INTERVIEW, ACCEPTED, REJECTED |  |
+  | `q` | string | không | IsString; MaxLength(100) | Candidate name or email, or job title (contains, case-insensitive). |
+  | `sort` | 'matchScore' / 'appliedAt' | không | một trong: matchScore, appliedAt |  |
+  | `page` | number | không | IsInt; Min(1) |  |
+  | `size` | number | không | IsInt; Min(1); Max(200) | Up to 200 so the board can show every card of a job at once. |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+url: "{{baseUrl}}/companies/me/applications"
+method: GET
+queryParams:
+  - key: jobId
+    value: 00000000-0000-4000-8000-000000000000
+    disabled: true
+    description: (tuỳ chọn) IsUUID
+  - key: status
+    value: SUBMITTED
+    disabled: true
+    description: "(tuỳ chọn) một trong: SUBMITTED, UNDER_REVIEW, INTERVIEW, ACCEPTED, REJECTED"
+  - key: q
+    value: python
+    disabled: true
+    description: (tuỳ chọn) Candidate name or email, or job title (contains, case-insensitive).
+  - key: sort
+    value: matchScore
+    disabled: true
+    description: "(tuỳ chọn) một trong: matchScore, appliedAt"
+  - key: page
+    value: "1"
+    disabled: true
+    description: (tuỳ chọn) IsInt; Min(1)
+  - key: size
+    value: "20"
+    disabled: true
+    description: (tuỳ chọn) Up to 200 so the board can show every card of a job at once.
+examples: ./.resources/GET -companies-me-applications  ·  Every applicant of the compa.resources/examples
+order: 6000

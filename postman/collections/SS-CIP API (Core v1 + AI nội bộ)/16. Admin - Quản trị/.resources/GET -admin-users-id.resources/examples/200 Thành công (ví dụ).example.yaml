@@ -1,0 +1,59 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/users/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "{{userId}}"
+      description: "Pipe: ParseUUIDPipe"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "b925088e-ed85-11f1-b9a6-7ad7e760df80",
+        "email": "hr-member-test@sscip.local",
+        "fullName": "HR Thử Nghiệm",
+        "phone": null,
+        "role": "BUSINESS",
+        "roleId": 2,
+        "status": "LOCKED",
+        "deleted": false,
+        "deletedAt": null,
+        "emailVerified": false,
+        "lastLoginAt": null,
+        "createdAt": "2026-12-01T12:50:01.785Z",
+        "companyName": null,
+        "version": 2,
+        "counts": {
+          "cvs": 0,
+          "applications": 0,
+          "jobs": 0,
+          "activeSessions": 0
+        },
+        "history": [
+          {
+            "id": "29",
+            "actorId": "0b0cf254-69f1-4427-a3e0-150d2e2235a9",
+            "actorName": "Nguyễn Thu Hà",
+            "actorEmail": "hr@sscip.local",
+            "actorRole": "BUSINESS",
+            "action": "COMPANY_MEMBER_ADD",
+            "targetType": "USER",
+            "targetId": "b925088e-ed85-11f1-b9a6-7ad7e760df80",
+            "outcome": "SUCCESS",
+            "requestId": "33b95d02-0fa5-4da2-ae1e-0d752f54a491",
+            "summary": {
+              "email": "hr-member-test@sscip.local",
+              "companyId": "6dd1be34-2713-4c0c-a04c-7e9209d3c7d6"
+            },
+            "createdAt": "2026-12-01T12:50:01.808Z"
+          }
+        ],
+        "moderation": []
+      }
+order: 1000

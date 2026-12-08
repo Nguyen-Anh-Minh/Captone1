@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/cvs/:cvId"
+  method: DELETE
+  pathVariables:
+    - key: cvId
+      value: "{{cvId}}"
+      description: "Pipe: ParseUUIDPipe"
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

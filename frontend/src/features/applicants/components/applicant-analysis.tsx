@@ -6,7 +6,7 @@ import { APPLICATION_STATUS_LABEL } from '@/components/sc/badge';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
 import {
-  groupSkills, ScEligibilityBadge, ScMatchScore, ScQualificationList, ScSkillCounts, ScSkillGroups,
+  groupSkills, ScEligibilityBadge, ScMatchScore, ScBonusList, ScQualificationList, ScSkillCounts, ScSkillGroups,
 } from '@/components/sc/match-explanation';
 import { cn } from '@/utils/cn';
 import { scoreTone } from '@/utils/tone';
@@ -73,6 +73,7 @@ export function ApplicantAnalysis({ applicant: a }: { applicant: ApplicantDetail
             <ScSkillCounts groups={groups} />
             <ScSkillGroups groups={groups} showEmpty />
             <ScQualificationList criteria={item.criteria} />
+            <ScBonusList bonus={item.bonus} />
             <DeclaredAnswers applicant={a} criteria={item.criteria} />
             {item.eligibilityReasons.length > 0 && (
               <ul className="space-y-1 text-[13px] text-sc-ink">

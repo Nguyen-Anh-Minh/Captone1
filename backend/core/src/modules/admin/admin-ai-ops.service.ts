@@ -127,7 +127,9 @@ export class AdminAiOpsService {
     const started = Date.now();
     try {
       const res = await this.ai.get<Record<string, unknown>>('/health', 3000);
-      return { ok: true, latencyMs: Date.now() - started, detail: typeof res?.status === 'string' ? res.status : 'ok' };
+      // The AI answers 200 but reports "degraded: ..." when its queue consumers are not connected (06/12 incident).
+      const status = typeof res?.status === 'string' ? res.status : 'ok';
+      return { ok: status === 'ok', latencyMs: Date.now() - started, detail: status };
     } catch (e) {
       return { ok: false, latencyMs: null, detail: (e as Error).message?.slice(0, 200) ?? 'unreachable' };
     }

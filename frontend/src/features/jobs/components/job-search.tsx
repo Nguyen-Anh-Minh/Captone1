@@ -12,13 +12,14 @@ import {
   RefreshCw,
   Search,
   SlidersHorizontal,
+  Star,
   X,
 } from 'lucide-react';
 import { useBookmarkIds, useHomeSummary, useJobs, useSkillGaps, useToggleBookmark } from '../api/jobs-api';
 import type { JobSort, JobSummary, JobType } from '../types';
 import { useSessionRole } from '@/hooks/use-session-role';
 import { RecommendedJobs } from './recommended-jobs';
-import { useRecommendedJobs } from '../api/jobs-api';
+import { featuredJobs, recommendedAsSummary, useRecommendedJobs, type RecommendedJob } from '../api/jobs-api';
 import { scoreTone } from '@/utils/tone';
 import { cn } from '@/utils/cn';
 import { useToast } from '@/components/feedback/toast';
@@ -106,6 +107,8 @@ export function JobSearch() {
   const home = useHomeSummary();
   const rec = useRecommendedJobs(isStudent);
   const recItems = rec.data?.items ?? [];
+  /** Jobs that fit the current CV (scored with enough data): gold card + star wherever they appear in the list. */
+  const featured = featuredJobs(recItems);
   const best = recItems[0]?.score ?? null;
   const tiers = {
     strong: recItems.filter((r) => r.score >= 70).length,
@@ -195,7 +198,7 @@ export function JobSearch() {
               tabs={[
                 { key: 'all', label: 'Tất cả việc làm' },
                 { key: 'match', label: 'Phù hợp với CV', count: rec.data?.cvVersionId ? recItems.length : null },
-                { key: 'related', label: 'Cùng lĩnh vực', count: rec.data?.cvVersionId ? (rec.data?.adjacent ?? []).length : null },
+                { key: 'related', label: 'Cần học thêm', count: rec.data?.cvVersionId ? (rec.data?.adjacent ?? []).length : null },
               ]}
             />
           )}
@@ -272,15 +275,16 @@ export function JobSearch() {
         )}
         </div>
 
-        {isStudent && rec.data?.cvVersionId && recItems.length > 0 && (
-          <button type="button" onClick={() => setTab('match')}
-            className="mt-4 flex w-full items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 text-left shadow-subtle ring-1 ring-slate-200 transition-shadow duration-fast hover:shadow-card">
-            <span className="text-[14px] text-slate-700">
-              <b className="text-sc-primary">{recItems.length} việc</b> được xếp theo độ phù hợp với CV của bạn
-              {best != null && <> · cao nhất <b className="text-slate-900">{best}%</b></>}
-            </span>
-            <span className="shrink-0 text-[13px] font-semibold text-sc-primary">Xem →</span>
-          </button>
+        {isStudent && rec.data?.cvVersionId && featured.size > 0 && (
+          <FeaturedForYou
+            items={[...featured.values()]}
+            ranked={recItems.length}
+            showCards={page === 1 && active.length === 0}
+            best={best}
+            saved={bookmarks.data ?? []}
+            onToggleFavorite={toggleFavorite}
+            onSeeAll={() => setTab('match')}
+          />
         )}
         {!isStudent && (
           <p className="mt-4 rounded-xl bg-white px-4 py-3 text-[14px] text-slate-600 shadow-subtle ring-1 ring-slate-200">
@@ -316,13 +320,14 @@ export function JobSearch() {
           )}
 
           {query.isSuccess && visible.length > 0 && (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-4 gap-y-5 md:grid-cols-2">
               {visible.map((job, i) => (
                 <div key={job.id} className="animate-fade-up" style={{ animationDelay: `${Math.min(i, 5) * 40}ms` }}>
                   <ScJobCard
                     job={job}
                     favored={bookmarks.data?.includes(job.id) ?? false}
                     onToggleFavorite={toggleFavorite}
+                    featured={featured.has(job.id) ? { score: featured.get(job.id)!.overallScore ?? featured.get(job.id)!.score } : null}
                   />
                 </div>
               ))}
@@ -420,3 +425,59 @@ function SectorChip({ label, count, selected, onSelect }: { label: string; count
     </button>
   );
 }
+
+/**
+ * "Nổi bật cho bạn": jobs that fit the student's current CV, in gold with a star (same OKF result as the "Phù hợp với
+ * CV" tab; never a made-up score). Full cards on the first page without filters; a one-line reminder otherwise, since
+ * the same jobs are also starred inside the list below.
+ */
+function FeaturedForYou({ items, ranked, showCards, best, saved, onToggleFavorite, onSeeAll }: {
+  items: RecommendedJob[];
+  /** All ranked jobs (the "Phù hợp với CV" tab count); `items` are those scored with enough data. */
+  ranked: number;
+  showCards: boolean;
+  best: number | null;
+  saved: string[];
+  onToggleFavorite: (id: string) => void;
+  onSeeAll: () => void;
+}) {
+  // Jobs a candidate can apply to on SCIP come first; real dataset postings (apply at the source) follow. Each card keeps
+  // its own OKF score, so the order never hides a higher score: it is shown on the card.
+  const ordered = [...items].sort((a, b) => Number(a.job.origin === 'DATASET') - Number(b.job.origin === 'DATASET'));
+  const cards = ordered.slice(0, 4).map((r) => ({ r, job: recommendedAsSummary(r) })).filter((x) => x.job);
+  const header = (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex min-w-0 items-center gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 to-yellow-400 shadow-[0_4px_12px_rgba(217,119,6,0.3)]">
+          <Star className="h-5 w-5 fill-white text-white" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <h2 className="text-[17px] font-bold text-amber-950">Nổi bật cho bạn</h2>
+          <p className="text-[13px] text-amber-900/80">
+            {items.length} việc đủ dữ liệu để chấm{ranked > items.length && <> (trong {ranked} việc được xếp hạng)</>}{best != null && <> · cao nhất <b>{best}%</b></>}. Ưu tiên việc ứng tuyển được ngay trên SCIP; các việc này cũng được gắn
+            <Star className="mx-1 inline h-3.5 w-3.5 -translate-y-px fill-amber-400 text-amber-500" aria-label="ngôi sao" />trong danh sách bên dưới.
+          </p>
+        </div>
+      </div>
+      <button type="button" onClick={onSeeAll}
+        className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-white/80 px-3 text-[13px] font-semibold text-amber-900 ring-1 ring-amber-300 transition-colors duration-fast hover:bg-white">
+        Xem xếp hạng đầy đủ <ChevronRight className="h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
+  );
+  return (
+    <section aria-label="Việc làm nổi bật phù hợp với CV"
+      className="mt-4 rounded-2xl bg-gradient-to-br from-amber-50 via-yellow-50/60 to-white p-4 ring-1 ring-amber-200 sm:p-5">
+      {header}
+      {showCards && cards.length > 0 && (
+        <div className="mt-6 grid grid-cols-1 gap-x-4 gap-y-5 md:grid-cols-2">
+          {cards.map(({ r, job }) => (
+            <ScJobCard key={r.job.id} job={job!} featured={{ score: r.overallScore ?? r.score }}
+              favored={saved.includes(r.job.id)} onToggleFavorite={onToggleFavorite} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+

@@ -1,0 +1,47 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/profile"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "userId": "7ed91d76-5334-4cf5-8b2e-dbfcceeb0a3f",
+        "headline": "Sinh viên năm 4 ngành Công nghệ phần mềm",
+        "field": "Công nghệ thông tin",
+        "location": "Đà Nẵng",
+        "summary": "",
+        "cvFacts": {
+          "header": "<text>",
+          "skills": "<text>",
+          "education": "<text>",
+          "experience": "<text>",
+          "certifications": "<text>"
+        },
+        "cvSourceVersionId": "uuid",
+        "aiConsentAt": "2026-11-06T01:44:05.176Z",
+        "discoverable": true,
+        "discoverableAt": "2026-11-20T01:26:28.082Z",
+        "publicSlug": null,
+        "publicSince": null,
+        "publicExpiresAt": null,
+        "publicScope": null,
+        "updatedAt": "2026-12-04T03:26:57.000Z",
+        "skills": [
+          {
+            "id": 21,
+            "name": "English",
+            "proficiency": null,
+            "proficiencySource": null,
+            "years": null,
+            "sourceCvVersionId": "uuid",
+            "category": "Soft skill"
+          }
+        ]
+      }
+order: 1000

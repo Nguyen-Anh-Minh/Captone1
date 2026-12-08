@@ -25,6 +25,13 @@ export class JobPosting {
   @Column({ name: 'content_hash' }) contentHash: string;
   @Column({ name: 'published_at', type: 'datetime', precision: 3, nullable: true }) publishedAt: Date | null;
   @Column({ name: 'expires_at', type: 'datetime', precision: 3, nullable: true }) expiresAt: Date | null;
+  /** Migration 0040: PLATFORM = posted by an HR account; DATASET = real posting imported from a public dataset (read-only). */
+  @Column({ type: 'varchar', length: 16, default: 'PLATFORM' }) origin: 'PLATFORM' | 'DATASET';
+  @Column({ name: 'source_name', type: 'varchar', length: 120, nullable: true }) sourceName: string | null;
+  @Column({ name: 'source_ref', type: 'varchar', length: 160, nullable: true, select: false }) sourceRef: string | null;
+  @Column({ name: 'source_url', type: 'varchar', length: 500, nullable: true }) sourceUrl: string | null;
+  /** Migration 0042: 0-based row of the posting in the imported dataset file (provenance; null for SCIP postings). */
+  @Column({ name: 'source_row', type: 'int', unsigned: true, nullable: true }) sourceRow: number | null;
   @CreateDateColumn({ name: 'created_at', type: 'datetime', precision: 3 }) createdAt: Date;
   @UpdateDateColumn({ name: 'updated_at', type: 'datetime', precision: 3 }) updatedAt: Date;
   @OneToMany(() => JobSkill, (s) => s.job, { cascade: true }) skills: JobSkill[];

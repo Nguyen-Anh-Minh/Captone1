@@ -1,0 +1,25 @@
+$kind: http-request
+name: AI · POST /internal/ai/jd-analysis
+description: |-
+  Phân tích mô tả công việc, gợi ý kỹ năng.
+
+  **Chỉ dùng nội bộ:** Core gọi qua mạng Docker (`http://ai:8000`); cổng 8000 không mở ra máy host. Muốn gọi từ Postman phải tự map cổng tạm thời. Thiếu/sai `X-Internal-Token` → 401.
+url: "{{aiBaseUrl}}/internal/ai/jd-analysis"
+method: POST
+headers:
+  - key: X-Internal-Token
+    value: "{{internalToken}}"
+    description: INTERNAL_SERVICE_TOKEN trong .env (không commit)
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "string",
+      "description": "",
+      "requirements": ""
+    }
+auth:
+  type: noauth
+order: 12000

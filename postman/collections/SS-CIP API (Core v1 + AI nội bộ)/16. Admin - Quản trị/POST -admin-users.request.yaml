@@ -1,0 +1,38 @@
+$kind: http-request
+name: POST /admin/users
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 201
+
+  **Body (JSON)** (`CreateAdminUserDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `email` | string | **có** | IsEmail; MaxLength(255) |  |
+  | `fullName` | string | **có** | IsString; IsNotEmpty; MaxLength(150) |  |
+  | `phone` | string | không | IsString; MaxLength(20); Matches(/^[0-9+ ()-]*$/) |  |
+  | `role` | RoleCode.STUDENT / RoleCode.ADMIN | **có** | một trong: STUDENT, ADMIN |  |
+
+
+  **Đầu ra (đọc từ code `AdminUsersService.create`):**
+  - `return this.denied(actor, 'USER_CREATE', null, async () => { const id = await this.ds.transaction(async (em) => { const [exists] = await em.query('SELECT id FROM users WHERE email = ? FOR UPDATE', [email]); if (exists) throw new ConflictException('Email đã được sử dụ`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/users"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "sv.test01@example.com",
+      "fullName": "Nguyễn Văn A",
+      "phone": "abc",
+      "role": "STUDENT"
+    }
+examples: ./.resources/POST -admin-users.resources/examples
+order: 3000

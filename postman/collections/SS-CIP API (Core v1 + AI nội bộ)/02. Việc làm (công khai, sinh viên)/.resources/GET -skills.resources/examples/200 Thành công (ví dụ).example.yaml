@@ -1,0 +1,22 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/skills"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 52,
+          "canonicalName": ".NET",
+          "category": "Framework",
+          "isActive": true,
+          "sector": "Công nghệ thông tin"
+        }
+      ]
+order: 1000

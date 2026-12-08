@@ -41,11 +41,11 @@ export function CareerPage() {
   return (
     <div className="space-y-6">
       <ScPageTitle title="Bản đồ nghề nghiệp" description="Kỹ năng của bạn trên cây ngành nghề, kỹ năng thị trường đang cần, và điểm phù hợp giả định nếu học thêm." />
-      <div role="tablist" aria-label="Bản đồ nghề nghiệp" className="flex flex-wrap gap-2 border-b border-sc-line">
+      <div role="tablist" aria-label="Bản đồ nghề nghiệp" className="-mx-4 flex gap-1 overflow-x-auto border-b border-slate-200 px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
         {TABS.map(({ key, label, icon: Icon }) => (
           <button key={key} role="tab" type="button" aria-selected={tab === key} onClick={() => go(key)}
-            className={cn('-mb-px inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-[14px] font-semibold transition-colors',
-              tab === key ? 'border-sc-primary text-sc-primary' : 'border-transparent text-sc-muted hover:text-sc-primary')}>
+            className={cn('-mb-px inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-4 py-2.5 text-[14px] font-semibold transition-colors duration-fast',
+              tab === key ? 'border-sc-primary text-sc-primary' : 'border-transparent text-slate-500 hover:text-slate-900')}>
             <Icon className="h-4 w-4" aria-hidden="true" /> {label}
           </button>
         ))}

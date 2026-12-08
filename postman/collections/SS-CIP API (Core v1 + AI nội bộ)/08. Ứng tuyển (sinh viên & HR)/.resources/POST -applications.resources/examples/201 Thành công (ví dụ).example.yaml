@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/applications"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "jobId": "00000000-0000-4000-8000-000000000000",
+        "cvVersionId": "00000000-0000-4000-8000-000000000000",
+        "coverLetter": "Em mong muốn được thực tập tại quý công ty…"
+      }
+response:
+  statusCode: 201
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "uuid",
+        "studentId": "uuid",
+        "jobId": "158c3eda-c000-493d-9d13-7f0f0dd7daf0",
+        "cvVersionId": "uuid",
+        "coverLetter": "Em mong muốn được thực tập…",
+        "status": "SUBMITTED",
+        "matchScore": 62,
+        "appliedAt": "2026-12-01T00:00:00.000Z",
+        "updatedAt": "2026-12-01T00:00:00.000Z"
+      }
+order: 1000

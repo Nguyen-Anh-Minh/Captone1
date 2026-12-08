@@ -1,0 +1,40 @@
+$kind: http-request
+name: PATCH /admin/knowledge/relations/:id
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseIntPipe)
+
+  **Body (JSON)** (`UpdateRelationDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `weight` | number | **có** | IsNumber; Min(0.05); Max(1) |  |
+
+
+  **Đầu ra (đọc từ code `KnowledgeService.updateRelation`):**
+  - `return this.ds.transaction(async (em) => { const [before] = await em.query('SELECT * FROM skill_relations WHERE id = ?', [id]); if (!before) throw new NotFoundException(); await em.query('UPDATE skill_relations SET weight = ?, reviewed_at = CURRENT_TIMESTAMP(3) WHERE`
+  - `return { id }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/knowledge/relations/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{relationId}}"
+    description: "Pipe: ParseIntPipe"
+body:
+  type: json
+  content: |-
+    {
+      "weight": 0.8
+    }
+examples: ./.resources/PATCH -admin-knowledge-relations-id.resources/examples
+order: 17000

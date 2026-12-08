@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/knowledge/nodes"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "industryId": 1,
+        "parentId": 1,
+        "kind": "DOMAIN",
+        "name": "Tên mẫu",
+        "nameEn": "string",
+        "aliases": [
+          "string"
+        ],
+        "description": "Mô tả"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "BAD_REQUEST",
+        "message": "property x should not exist; title should not be empty"
+      }
+order: 1000

@@ -42,3 +42,25 @@ export function isSalaryRangeValid(min?: number | null, max?: number | null): bo
 export function needsUpdateEvent(status: JobStatus, oldHash: string, newHash: string): boolean {
   return status === 'PUBLISHED' && oldHash !== newHash;
 }
+
+/** Vietnam has no DST: UTC+7 all year. */
+const VN_OFFSET_MS = 7 * 3_600_000;
+export const DEFAULT_JOB_DAYS = 30;
+export const MAX_JOB_DAYS = 365;
+
+/**
+ * Deadline of a job (s43). `day` = YYYY-MM-DD chosen by HR: the job stays open through that whole day in Vietnam and
+ * closes at 00:00 of the next day (Vietnam time), stored in UTC. Omitted: DEFAULT_JOB_DAYS from today.
+ * Returns an error message instead of a date when the day is in the past or more than MAX_JOB_DAYS ahead.
+ */
+export function jobDeadline(day: string | undefined, now = new Date()): Date | string {
+  const todayVn = new Date(now.getTime() + VN_OFFSET_MS).toISOString().slice(0, 10);
+  const chosen = day ?? new Date(Date.parse(`${todayVn}T00:00:00Z`) + DEFAULT_JOB_DAYS * 86_400_000).toISOString().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}/.test(chosen) || Number.isNaN(Date.parse(`${chosen.slice(0, 10)}T00:00:00Z`))) return 'Hạn nộp không hợp lệ.';
+  const d = chosen.slice(0, 10);
+  if (d < todayVn) return 'Hạn nộp phải từ hôm nay trở đi.';
+  if (Date.parse(`${d}T00:00:00Z`) - Date.parse(`${todayVn}T00:00:00Z`) > MAX_JOB_DAYS * 86_400_000) {
+    return `Hạn nộp tối đa ${MAX_JOB_DAYS} ngày kể từ hôm nay.`;
+  }
+  return new Date(Date.parse(`${d}T00:00:00Z`) + 86_400_000 - VN_OFFSET_MS); // next day 00:00 in Vietnam, as UTC
+}

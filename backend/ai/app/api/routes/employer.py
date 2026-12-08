@@ -139,7 +139,10 @@ async def recommend(req: RecommendRequest):
     ranked.sort(key=lambda r: (-(r["okfScore"] or 0), -(r["evidenceCoverage"] or 0), r["jobId"]))
     # "Việc phù hợp" lists current fits only: a job whose hard requirements are known not to be met, or with no
     # evidenced overlap at all, is never used to fill the list; it can still appear under "cần học thêm".
-    fits = [r for r in ranked if r["eligibilityStatus"] != "REQUIREMENTS_NOT_MET" and r["matchedSkills"]]
+    # A job scored with too little evidence ("Chưa đủ dữ liệu", dataSufficiency INSUFFICIENT) is not a fit either: it
+    # cannot be ranked against the others, so it never takes a place in the list (s43).
+    fits = [r for r in ranked if r["eligibilityStatus"] != "REQUIREMENTS_NOT_MET" and r["matchedSkills"]
+            and r.get("dataSufficiency") != "INSUFFICIENT"]
     rest = [r for r in ranked if r not in fits[: req.limit]]
     return {"cvVersionId": req.cvVersionId, "results": fits[: req.limit],
             "adjacent": await _adjacent(req.cvVersionId, rest)}

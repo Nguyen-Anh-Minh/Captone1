@@ -45,6 +45,7 @@ class OkfAdapter:
                 education=cv.get("education") or [],
                 education_text=cv.get("education_text") or "",
                 certification_text=cv.get("certification_text") or "",
+                projects_text=cv.get("projects_text") or "",
                 text=cv.get("text") or "",
             ),
             job=OkfJob(

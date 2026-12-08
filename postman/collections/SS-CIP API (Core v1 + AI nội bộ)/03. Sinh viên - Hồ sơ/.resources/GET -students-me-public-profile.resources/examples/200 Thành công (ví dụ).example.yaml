@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/public-profile"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "enabled": false,
+        "slug": null,
+        "since": null,
+        "expiresAt": null,
+        "expired": false,
+        "scope": {
+          "cvSkills": true,
+          "education": false,
+          "experience": false,
+          "certifications": false
+        }
+      }
+order: 1000

@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/users/export"
+  method: GET
+  queryParams:
+    - key: q
+      value: python
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(120)
+    - key: role
+      value: STUDENT
+      disabled: true
+      description: "(tuỳ chọn) một trong: STUDENT, BUSINESS, ADMIN"
+    - key: status
+      value: PENDING
+      disabled: true
+      description: "(tuỳ chọn) một trong: PENDING, ACTIVE, LOCKED, DELETED"
+    - key: createdFrom
+      value: abc
+      disabled: true
+      description: (tuỳ chọn) Matches(DAY)
+    - key: createdTo
+      value: abc
+      disabled: true
+      description: (tuỳ chọn) Matches(DAY)
+    - key: sort
+      value: createdAt
+      disabled: true
+      description: "(tuỳ chọn) một trong: createdAt, fullName, email, lastLoginAt"
+    - key: order
+      value: asc
+      disabled: true
+      description: "(tuỳ chọn) một trong: asc, desc"
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+    - key: size
+      value: "20"
+      disabled: true
+      description: "(tuỳ chọn) một trong: 10, 20, 50"
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "FORBIDDEN",
+        "message": "Forbidden resource"
+      }
+order: 3000

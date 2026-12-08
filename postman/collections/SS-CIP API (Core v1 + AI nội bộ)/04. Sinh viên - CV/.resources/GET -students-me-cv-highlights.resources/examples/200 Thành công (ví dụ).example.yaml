@@ -1,0 +1,51 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/cv-highlights"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "cvVersionId": "uuid",
+        "status": "SKIPPED",
+        "highlights": {
+          "summary": null,
+          "gpa": null,
+          "education": [
+            {
+              "school": "Đại học Bách khoa",
+              "degree": "Kỹ sư CNTT",
+              "period": "2021 – 2025",
+              "gpa": "3.2/4"
+            }
+          ],
+          "experience": [
+            {
+              "role": "Front End Developer",
+              "organization": "Công ty ABC",
+              "period": "2024 – nay",
+              "highlights": [
+                "Phát triển giao diện React"
+              ]
+            }
+          ],
+          "projects": [],
+          "achievements": [],
+          "certifications": [],
+          "activities": [],
+          "languages": [],
+          "research": [],
+          "volunteer": [],
+          "source": "RULES"
+        },
+        "otherSkills": [
+          "string"
+        ],
+        "confirmedAt": null
+      }
+order: 1000

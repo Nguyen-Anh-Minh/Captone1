@@ -94,3 +94,17 @@
   approval and a verified backup.
 - Browser check of the new UI; `npm run build` of web/core inside Docker.
 - M6–M11 (see IMPLEMENTATION_PLAN.md).
+
+## 2026-12-06 — M1–M11 closed out (s29, not committed)
+
+**Changed**: `okf/engine.py` okf-2.1.0 (version bump → cache key; `_certification` ignores negated clauses;
+`method.relevanceRules`); `cv_parser.py` PARSER_VERSION 4 (shared cue list + "chưa dùng"); web
+`recommended-jobs.tsx` (no provisional bar/colour when `INSUFFICIENT`); tests `test_okf_relevance.py` (relevance per
+sector, Android ≠ iOS, prerequisite ≠ work, negation, month overlap, parser = engine cue list),
+`test_cv_negation.py`, `test_okf_v2.py` (negated certificate, version).
+**Docs**: M6 audit set in `docs/audit/`, `evaluation/PERFORMANCE_REPORT.md` (M10), `evaluation/M11_REAL_BENCHMARK_RUNBOOK.md`,
+SCORING_METHODOLOGY §3a/§3b, MATCHING_BENCHMARK re-run, IMPLEMENTATION_PLAN status table.
+**Verified here**: OKF/relevance 50 tests, parser 18 tests (dependencies stubbed), benchmark re-run (no change).
+**Not verified yet**: AI tests inside the AI image (pipeline step now also runs the new test files), web build,
+real-site check of okf-2.1.0.
+

@@ -14,6 +14,14 @@ export interface JobSummary {
   salaryMax: number | null;
   publishedAt: string | null;
   company: { id: string; name: string; logoUrl?: string | null };
+  /** PLATFORM = nhà tuyển dụng đăng trên SCIP; DATASET = tin thật từ bộ dữ liệu công khai (không ứng tuyển qua SCIP). */
+  origin?: 'PLATFORM' | 'DATASET';
+  sourceName?: string | null;
+  sourceUrl?: string | null;
+  /** s43: row number of the posting in the dataset file (0-based, as the dataset viewer counts it). */
+  sourceRow?: number | null;
+  /** s43: jobs stop being listed at this instant (00:00 Vietnam the day after the last day to apply); null = no deadline. */
+  expiresAt?: string | null;
 }
 
 export type JobSort = 'newest' | 'salary';
@@ -29,6 +37,7 @@ export interface JobQuery {
   salaryMin?: number;
   salaryMax?: number;
   companyId?: string;
+  origin?: 'PLATFORM' | 'DATASET';
   sort?: JobSort;
   page?: number;
   size?: number;

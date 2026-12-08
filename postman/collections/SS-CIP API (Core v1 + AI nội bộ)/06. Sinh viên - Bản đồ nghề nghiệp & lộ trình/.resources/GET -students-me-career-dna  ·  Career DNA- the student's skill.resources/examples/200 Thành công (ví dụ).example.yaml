@@ -1,0 +1,61 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/career/dna"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "empty": false,
+        "primaryIndustry": "Logistics - Chuỗi cung ứng",
+        "industries": [
+          {
+            "name": "Logistics - Chuỗi cung ứng",
+            "ownedSkills": 1,
+            "domains": [
+              {
+                "id": 141,
+                "name": "Xuất nhập khẩu",
+                "ownedSkills": 1,
+                "groups": [
+                  {
+                    "nodeId": 142,
+                    "name": "Chứng từ và hải quan",
+                    "kind": "SPECIALIZATION",
+                    "openJobs": 109,
+                    "ownedSkills": [
+                      {
+                        "skillId": 21,
+                        "name": "English"
+                      }
+                    ],
+                    "missingSkills": [
+                      {
+                        "skillId": 105,
+                        "name": "Import-Export",
+                        "jobs": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "shared": [
+          {
+            "skillId": 21,
+            "name": "English",
+            "domains": 3
+          }
+        ],
+        "unclassified": [],
+        "totalSkills": 2,
+        "note": "Bản đồ dựa trên kỹ năng hiện có trong hồ sơ và cây ngành nghề…"
+      }
+order: 1000

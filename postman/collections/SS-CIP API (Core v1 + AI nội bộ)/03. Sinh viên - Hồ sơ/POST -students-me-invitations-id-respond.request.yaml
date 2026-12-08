@@ -1,0 +1,39 @@
+$kind: http-request
+name: POST /students/me/invitations/:id/respond
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 201
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Body (JSON)** (`RespondDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `decision` | 'ACCEPTED' / 'DECLINED' | **có** | một trong: ACCEPTED, DECLINED |  |
+
+
+  **Đầu ra (đọc từ code `TalentService.respond`):**
+  - `return { id: inv.id, status: inv.status }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/students/me/invitations/:id/respond"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{invitationId}}"
+    description: "Pipe: ParseUUIDPipe"
+body:
+  type: json
+  content: |-
+    {
+      "decision": "ACCEPTED"
+    }
+examples: ./.resources/POST -students-me-invitations-id-respond.resources/examples
+order: 9000

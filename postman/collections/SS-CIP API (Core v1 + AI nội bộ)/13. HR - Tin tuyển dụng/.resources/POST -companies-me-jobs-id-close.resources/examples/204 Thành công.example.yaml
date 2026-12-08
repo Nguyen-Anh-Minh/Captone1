@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/companies/me/jobs/:id/close"
+  method: POST
+  pathVariables:
+    - key: id
+      value: "{{jobId}}"
+      description: "Pipe: ParseUUIDPipe"
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

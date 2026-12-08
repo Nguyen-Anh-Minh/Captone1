@@ -1,0 +1,24 @@
+$kind: http-request
+name: POST /jobs/:id/bookmark
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 204
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Đầu ra (đọc từ code `JobsService.bookmark`):**
+
+  Không có body (204 No Content).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/jobs/:id/bookmark"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{jobId}}"
+    description: "Pipe: ParseUUIDPipe"
+examples: ./.resources/POST -jobs-id-bookmark.resources/examples
+order: 5000

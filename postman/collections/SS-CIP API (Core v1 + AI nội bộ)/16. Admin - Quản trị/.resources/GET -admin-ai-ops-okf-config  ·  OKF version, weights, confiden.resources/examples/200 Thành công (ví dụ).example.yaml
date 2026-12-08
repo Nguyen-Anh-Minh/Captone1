@@ -1,0 +1,49 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/ai-ops/okf-config"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "mode": "python",
+        "adapterVersion": "okf-2.0.0",
+        "ontology": {
+          "hash": "***",
+          "relations": 419
+        },
+        "engine": {
+          "version": "okf-2.0.0",
+          "criteriaWeights": {
+            "skills": 0.4,
+            "experience": 0.25,
+            "education": 0.15,
+            "certification": 0.1,
+            "domain": 0.1,
+            "assessment": 0
+          },
+          "requirementWeights": {
+            "REQUIRED": 1,
+            "PREFERRED": 0.4
+          },
+          "presenceShare": 0.5,
+          "unverifiedPrior": 0.5,
+          "minDomainSkills": 3,
+          "sufficiency": {
+            "insufficientBelow": 0.25,
+            "limitedBelow": 0.6
+          },
+          "confidenceBySource": {
+            "ASSESSED": 1,
+            "ASSESSED_UNREVIEWED": 0.8,
+            "DECLARED": 0.6,
+            "CV": 0.4
+          }
+        }
+      }
+order: 1000

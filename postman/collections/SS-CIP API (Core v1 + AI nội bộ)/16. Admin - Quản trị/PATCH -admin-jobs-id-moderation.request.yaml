@@ -1,0 +1,42 @@
+$kind: http-request
+name: PATCH /admin/jobs/:id/moderation
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Body (JSON)** (`ModerateJobDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `action` | 'APPROVE' / 'REJECT' | **có** | một trong: APPROVE, REJECT |  |
+  | `reason` | string | không | IsString; MaxLength(500) |  |
+  | `contentHash` | string | không | IsString; MaxLength(128) | content_hash of the version the admin read: a decision on a job HR changed meanwhile is refused (409). |
+
+
+  **Đầu ra (đọc từ code `ModerationService.moderateJob`):**
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/jobs/:id/moderation"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{jobId}}"
+    description: "Pipe: ParseUUIDPipe"
+body:
+  type: json
+  content: |-
+    {
+      "action": "APPROVE",
+      "reason": "Lý do (tối thiểu vài ký tự)",
+      "contentHash": "string"
+    }
+examples: ./.resources/PATCH -admin-jobs-id-moderation.resources/examples
+order: 30000

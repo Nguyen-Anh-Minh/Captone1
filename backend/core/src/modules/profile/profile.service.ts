@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { randomBytes } from 'crypto';
 import { DataSource, In, Repository } from 'typeorm';
 import { SkillsService } from '../skills/skills.service';
+import { salaryRangeValid } from './domain/preferences';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { UpsertSkillDto } from './dto/upsert-skill.dto';
 import { PublicScope, StudentProfile } from './entities/student-profile.entity';
@@ -122,6 +123,14 @@ export class ProfileService {
   }
 
   async update(userId: string, dto: UpdateProfileDto) {
+    if (dto.desiredSalaryMin !== undefined || dto.desiredSalaryMax !== undefined) {
+      const stored = await this.profiles.findOne({ where: { userId }, select: ['userId', 'desiredSalaryMin', 'desiredSalaryMax'] });
+      const min = dto.desiredSalaryMin !== undefined ? dto.desiredSalaryMin : stored?.desiredSalaryMin ?? null;
+      const max = dto.desiredSalaryMax !== undefined ? dto.desiredSalaryMax : stored?.desiredSalaryMax ?? null;
+      if (!salaryRangeValid(min, max)) {
+        throw new BadRequestException('Mức lương tối đa phải lớn hơn hoặc bằng mức lương tối thiểu.');
+      }
+    }
     await this.profiles.update({ userId }, dto);
     return this.get(userId);
   }

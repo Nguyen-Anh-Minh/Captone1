@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/roadmap/skills/:skillId/jobs"
+  method: GET
+  pathVariables:
+    - key: skillId
+      value: "{{skillId}}"
+      description: "Pipe: ParseIntPipe"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "1db4dd13-562c-44e7-a92f-555446c1c294",
+          "title": "Điều dưỡng viên (Fresher)",
+          "location": "Đà Nẵng",
+          "jobType": "FRESHER",
+          "expiresAt": "2027-01-07T18:56:09.836Z",
+          "requirement": "REQUIRED",
+          "companyName": "Bệnh viện Đa khoa An Khang (Demo)",
+          "companyLogoUrl": null
+        }
+      ]
+order: 1000

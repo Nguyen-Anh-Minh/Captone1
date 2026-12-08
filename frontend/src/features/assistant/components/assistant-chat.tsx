@@ -1,10 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { Loader2, Send } from 'lucide-react';
+import { ArrowUpRight, Send, Sparkles } from 'lucide-react';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
-import { ScChip } from '@/components/sc/chip';
 import { cn } from '@/utils/cn';
 import { useAssistantChat } from '../api/assistant-api';
 import type { ChatMessage } from '../types';
@@ -77,12 +76,18 @@ export function AssistantChat({ sidebarTop }: { sidebarTop?: ReactNode }) {
       <aside className="space-y-5">
         {sidebarTop}
         <ScCard className="p-5">
-          <h2 className="text-[18px] font-bold text-sc-primary">Gợi ý nhanh</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <h2 className="text-[16px] font-semibold text-slate-900">Gợi ý nhanh</h2>
+          <ul className="mt-2 -mx-2">
             {QUICK_PROMPTS.map((p) => (
-              <ScChip key={p} label={p} onSelect={chat.isPending ? undefined : () => send(p)} />
+              <li key={p}>
+                <button type="button" disabled={chat.isPending} onClick={() => send(p)}
+                  className="group flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-[14px] text-slate-700 transition-colors duration-fast hover:bg-sc-info-bg hover:text-sc-primary disabled:opacity-50">
+                  {p}
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-300 transition-colors group-hover:text-sc-primary" aria-hidden="true" />
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
         </ScCard>
         <p className="px-1 text-[12px] leading-relaxed text-sc-muted">
           AI chỉ gợi ý, quyết định phụ thuộc vào bạn. Thông tin cá nhân (tên, SĐT, email…) được che trước khi gửi cho AI.
@@ -90,9 +95,15 @@ export function AssistantChat({ sidebarTop }: { sidebarTop?: ReactNode }) {
       </aside>
 
       <ScCard className="flex h-[calc(100vh-240px)] min-h-[560px] flex-col">
-        <header className="flex items-center gap-2.5 px-6 pb-2 pt-5">
-          <span className="h-3 w-3 rounded-full bg-sc-success-text" aria-hidden="true" />
-          <h1 className="text-[18px] font-bold text-sc-primary">Trợ lý AI</h1>
+        <header className="flex items-center gap-3 border-b border-slate-100 px-6 py-4">
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-sc-primary text-white" aria-hidden="true">
+            <Sparkles className="h-5 w-5" />
+            <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-sc-success-text" />
+          </span>
+          <div>
+            <h1 className="text-[17px] font-semibold text-slate-900">Trợ lý AI</h1>
+            <p className="text-[12px] text-slate-500">Kỹ năng, lộ trình học, CV, đơn ứng tuyển, phỏng vấn</p>
+          </div>
         </header>
 
         <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-6 py-3" aria-live="polite">
@@ -100,14 +111,18 @@ export function AssistantChat({ sidebarTop }: { sidebarTop?: ReactNode }) {
             <MessageBubble key={m.id} message={m} />
           ))}
           {chat.isPending && (
-            <div className="flex items-center gap-2 text-[13px] text-sc-muted">
-              <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.8} />
-              Trợ lý đang trả lời…
+            <div className="flex items-end gap-2" role="status" aria-label="Trợ lý đang trả lời">
+              <BotAvatar />
+              <span className="flex gap-1 rounded-2xl rounded-bl-md bg-slate-100 px-4 py-3" aria-hidden="true">
+                {[0, 150, 300].map((d) => (
+                  <span key={d} className="h-2 w-2 animate-bounce rounded-full bg-slate-400 motion-reduce:animate-none" style={{ animationDelay: `${d}ms` }} />
+                ))}
+              </span>
             </div>
           )}
         </div>
 
-        <form onSubmit={onSubmit} className="flex items-center gap-3 px-6 pb-6 pt-3">
+        <form onSubmit={onSubmit} className="flex items-center gap-3 border-t border-slate-100 px-6 pb-5 pt-4">
           <label htmlFor="assistant-input" className="sr-only">
             Nhập câu hỏi
           </label>
@@ -135,15 +150,24 @@ export function AssistantChat({ sidebarTop }: { sidebarTop?: ReactNode }) {
   );
 }
 
+function BotAvatar() {
+  return (
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sc-info-bg text-sc-primary" aria-hidden="true">
+      <Sparkles className="h-4 w-4" />
+    </span>
+  );
+}
+
 function MessageBubble({ message }: { message: ChatMessage }) {
   const mine = message.role === 'user';
   return (
-    <div className={cn('flex', mine ? 'justify-end' : 'justify-start')}>
+    <div className={cn('flex animate-fade-up items-end gap-2', mine ? 'justify-end' : 'justify-start')}>
+      {!mine && <BotAvatar />}
       <p
         className={cn(
           'max-w-[80%] whitespace-pre-line px-4 py-2.5 text-[14px] leading-relaxed',
           mine && 'rounded-2xl rounded-br-md bg-sc-primary text-white',
-          !mine && !message.system && 'rounded-2xl rounded-bl-md bg-sc-info-bg text-sc-ink',
+          !mine && !message.system && 'rounded-2xl rounded-bl-md bg-slate-100 text-slate-800',
           message.system && 'rounded-2xl border border-sc-error-bg bg-white text-sc-danger-text',
         )}
       >

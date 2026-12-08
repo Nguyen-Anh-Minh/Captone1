@@ -11,3 +11,6 @@ coverage/
 
 # Local backups (personal data)
 backups/
+
+# Local scratch (slide renders etc.)
+tmp/

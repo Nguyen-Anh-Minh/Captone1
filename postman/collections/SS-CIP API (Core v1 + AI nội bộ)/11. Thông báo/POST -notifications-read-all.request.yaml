@@ -1,0 +1,16 @@
+$kind: http-request
+name: POST /notifications/read-all
+description: |-
+  **Quyền:** Mọi tài khoản đã đăng nhập
+  **Mã thành công:** 204
+
+  **Đầu ra (đọc từ code `NotificationsService.markAllRead`):** kiểu `Promise<void>`
+
+  Không có body (204 No Content).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+url: "{{baseUrl}}/notifications/read-all"
+method: POST
+examples: ./.resources/POST -notifications-read-all.resources/examples
+order: 3000

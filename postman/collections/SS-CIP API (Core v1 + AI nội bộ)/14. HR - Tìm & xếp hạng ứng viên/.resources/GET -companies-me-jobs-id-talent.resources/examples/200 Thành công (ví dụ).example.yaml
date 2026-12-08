@@ -1,0 +1,107 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/companies/me/jobs/:id/talent"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "{{jobId}}"
+      description: "Pipe: ParseUUIDPipe"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "jobId": "uuid",
+        "items": [
+          {
+            "ref": "c_9f2a…",
+            "alias": "Ứng viên #1",
+            "score": 8,
+            "confidence": 0.3,
+            "matchedSkills": [],
+            "missingSkills": [
+              "Python"
+            ],
+            "factors": [
+              {
+                "type": "skill_missing",
+                "label": "Communication: Chưa có bằng chứng trong CV",
+                "value": 0,
+                "low": 0,
+                "high": 0,
+                "status": "UNKNOWN",
+                "matchType": "NO_MATCH",
+                "skill": "Communication",
+                "via": null,
+                "path": null,
+                "levelSource": null,
+                "requiredLevel": 2,
+                "requirement": "PREFERRED"
+              }
+            ],
+            "criteria": [
+              {
+                "criterion": "skills",
+                "label": "Kỹ năng",
+                "status": "VERIFICATION_REQUIRED",
+                "low": 0.1711,
+                "high": 0.3421,
+                "coverage": 0.2632,
+                "reason": "0/5 kỹ năng đã xác minh đạt mức yêu cầu",
+                "items": [
+                  {
+                    "weight": 0.4,
+                    "low": 0,
+                    "high": 0,
+                    "coverage": 0,
+                    "status": "UNKNOWN",
+                    "skill": "Communication",
+                    "requirement": "PREFERRED",
+                    "requiredLevel": 2,
+                    "matchType": "NO_MATCH",
+                    "via": null,
+                    "path": null,
+                    "level": null,
+                    "levelSource": null,
+                    "evidenceSource": null,
+                    "reason": "Chưa có bằng chứng trong CV"
+                  }
+                ],
+                "scored": true,
+                "nodata": false,
+                "weight": 0.4,
+                "effectiveWeight": 0.5333,
+                "provisional": 0.2566,
+                "contribution": 0.1368
+              }
+            ],
+            "limitations": [],
+            "okfVersion": "okf-2.0.0",
+            "overallScore": 8,
+            "scoreRange": [
+              8,
+              20
+            ],
+            "observedScore": 8,
+            "evidenceCoverage": 0.4722,
+            "dataSufficiency": "LIMITED",
+            "eligibilityStatus": "REQUIREMENTS_NOT_MET",
+            "eligibilityReasons": [
+              "Thiếu kỹ năng bắt buộc: Python"
+            ],
+            "partialSkills": [],
+            "unverifiedSkills": [],
+            "jobVersion": "…",
+            "calculatedAt": "2026-12-01T00:00:00.000Z",
+            "invitation": null,
+            "applied": false,
+            "identity": null
+          }
+        ],
+        "insufficientData": []
+      }
+order: 1000

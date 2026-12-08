@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/knowledge/proposals"
+  method: GET
+  queryParams:
+    - key: status
+      value: PENDING
+      disabled: true
+      description: string
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 5,
+          "kind": "SKILL",
+          "term": "Figma",
+          "occurrences": 1,
+          "origin": "HR_SEARCH",
+          "status": "PENDING",
+          "evidence": "Tìm ứng viên",
+          "createdAt": "2026-12-01T00:00:00.000Z",
+          "suggestedSkillId": null,
+          "suggestedSkill": null,
+          "suggestedIndustry": null
+        }
+      ]
+order: 1000

@@ -15,6 +15,8 @@ export class JobQuery {
   /** Jobs starting at most at this salary (salary_min <= salaryMax). */
   @IsOptional() @Type(() => Number) @IsInt() @Min(0) salaryMax?: number;
   @IsOptional() @IsUUID() companyId?: string;
+  /** PLATFORM = posted by an employer on SCIP; DATASET = real posting imported from a public dataset (migration 0040). */
+  @IsOptional() @IsIn(['PLATFORM', 'DATASET']) origin?: 'PLATFORM' | 'DATASET';
   @IsOptional() @IsIn(['newest', 'salary']) sort?: 'newest' | 'salary';
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) page = 1;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(50) size = 20;

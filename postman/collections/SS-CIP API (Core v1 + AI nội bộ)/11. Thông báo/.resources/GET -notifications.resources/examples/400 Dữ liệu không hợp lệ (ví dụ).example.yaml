@@ -1,0 +1,22 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/notifications"
+  method: GET
+  queryParams:
+    - key: unread
+      value: "true"
+      disabled: true
+      description: string
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "BAD_REQUEST",
+        "message": "property x should not exist; title should not be empty"
+      }
+order: 2000

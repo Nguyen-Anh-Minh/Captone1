@@ -24,11 +24,11 @@ export class AuthController {
 
   /** Always 204, whether or not the email exists (no account enumeration). */
   @Public() @Post('resend-verification') @HttpCode(204)
-  async resendVerification(@Body() dto: ResendVerificationDto) { await this.auth.resendVerification(dto.email); }
+  async resendVerification(@Body() dto: ResendVerificationDto, @Ip() ip: string) { await this.auth.resendVerification(dto.email, ip); }
 
   /** ST-23: always 204 (no account enumeration); the link is e-mailed when the account can use it. */
   @Public() @Post('forgot-password') @HttpCode(204)
-  async forgotPassword(@Body() dto: ForgotPasswordDto) { await this.auth.requestPasswordReset(dto.email); }
+  async forgotPassword(@Body() dto: ForgotPasswordDto, @Ip() ip: string) { await this.auth.requestPasswordReset(dto.email, ip); }
 
   /** ST-23: one-time token from the link + new password; every session of the account is signed out. */
   @Public() @Post('reset-password') @HttpCode(204)

@@ -1,0 +1,31 @@
+$kind: http-request
+name: DELETE /students/me/gap-answers
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 200
+
+  **Query** (`DeleteGapAnswerQuery`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `kind` | GapKind | **có** | một trong: SKILL, QUALIFICATION |  |
+  | `item` | string | **có** | IsString; IsNotEmpty; MaxLength(200) |  |
+
+
+  **Đầu ra (đọc từ code `GapAnswersService.remove`):** kiểu `Promise<GapAnswerView[]>`
+  - `return this.list(studentId)`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/students/me/gap-answers?kind=SKILL&item=TypeScript"
+method: DELETE
+queryParams:
+  - key: kind
+    value: SKILL
+    description: "(bắt buộc) một trong: SKILL, QUALIFICATION"
+  - key: item
+    value: TypeScript
+    description: (bắt buộc) IsString; IsNotEmpty; MaxLength(200)
+examples: ./.resources/DELETE -students-me-gap-answers.resources/examples
+order: 7000

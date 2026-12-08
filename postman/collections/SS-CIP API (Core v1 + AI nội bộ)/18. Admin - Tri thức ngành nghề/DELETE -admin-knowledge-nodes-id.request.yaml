@@ -1,0 +1,24 @@
+$kind: http-request
+name: DELETE /admin/knowledge/nodes/:id
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseIntPipe)
+
+  **Đầu ra (đọc từ code `KnowledgeService.deleteNode`):**
+  - `return this.ds.transaction(async (em) => { const [before] = await em.query('SELECT * FROM career_nodes WHERE id = ?', [id]); if (!before) throw new NotFoundException(); const [{ n }] = await em.query('SELECT COUNT(*) AS n FROM career_nodes WHERE parent_id = ?', [id])`
+  - `return { id, deleted: true }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/knowledge/nodes/:id"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{nodeId}}"
+    description: "Pipe: ParseIntPipe"
+examples: ./.resources/DELETE -admin-knowledge-nodes-id.resources/examples
+order: 7000

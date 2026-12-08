@@ -1,0 +1,105 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/companies/me/applications/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "{{applicationId}}"
+      description: "Pipe: ParseUUIDPipe"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "uuid",
+        "studentId": "uuid",
+        "jobId": "uuid",
+        "job": {
+          "id": "158c3eda-c000-493d-9d13-7f0f0dd7daf0",
+          "companyId": "6dd1be34-2713-4c0c-a04c-7e9209d3c7d6",
+          "title": "Thực tập sinh Python Backend",
+          "jobType": "INTERNSHIP",
+          "field": "Công nghệ thông tin",
+          "location": "Đà Nẵng",
+          "isRemote": false,
+          "salaryMin": 4000000,
+          "salaryMax": 6000000,
+          "description": "Sao Việt Software tuyển thực tập sinh python backend…",
+          "requirements": "Yêu cầu: Python, SQL. Sinh viên năm 3-4 hoặc mới tốt nghiệp…",
+          "benefits": "Phụ cấp, laptop, mentor 1-1, cơ hội lên chính thức.",
+          "experienceMonths": null,
+          "status": "PUBLISHED",
+          "contentHash": "***",
+          "publishedAt": "2026-11-06T13:45:26.966Z",
+          "expiresAt": "2027-01-05T01:35:49.412Z",
+          "createdAt": "2026-11-06T01:35:49.916Z",
+          "updatedAt": "2026-11-06T13:45:26.000Z"
+        },
+        "cvVersionId": "uuid",
+        "coverLetter": "string",
+        "status": "UNDER_REVIEW",
+        "matchScore": 75,
+        "appliedAt": "2026-12-01T00:00:00.000Z",
+        "updatedAt": "2026-12-01T00:00:00.000Z",
+        "candidate": {
+          "id": "uuid",
+          "fullName": "Trần Thị Mai",
+          "email": "student@sscip.local",
+          "phone": null
+        },
+        "profile": {
+          "headline": null,
+          "field": null,
+          "location": null,
+          "summary": null,
+          "skills": [
+            {
+              "id": 5,
+              "name": "React",
+              "proficiency": null,
+              "proficiencySource": null,
+              "years": null,
+              "sourceCvVersionId": "uuid",
+              "category": "Framework"
+            }
+          ]
+        },
+        "cv": {
+          "versionId": "uuid",
+          "name": "CV của tôi",
+          "versionNo": 1,
+          "parseStatus": "PARSED",
+          "downloadUrl": "(signed URL, 5 phút)"
+        },
+        "history": [
+          {
+            "id": 3,
+            "applicationId": "uuid",
+            "fromStatus": null,
+            "toStatus": "SUBMITTED",
+            "changedBy": "uuid",
+            "note": null,
+            "changedAt": "2026-12-01T00:00:00.000Z"
+          }
+        ],
+        "gapAnswers": [
+          {
+            "kind": "SKILL",
+            "item": "TypeScript",
+            "answer": "LEARNING",
+            "note": "Đang học khoá TS online",
+            "updatedAt": "2026-12-01T00:00:00.000Z"
+          }
+        ],
+        "allowedTransitions": [
+          "INTERVIEW",
+          "ACCEPTED",
+          "REJECTED"
+        ],
+        "scoreLabel": "Phù hợp tốt"
+      }
+order: 1000

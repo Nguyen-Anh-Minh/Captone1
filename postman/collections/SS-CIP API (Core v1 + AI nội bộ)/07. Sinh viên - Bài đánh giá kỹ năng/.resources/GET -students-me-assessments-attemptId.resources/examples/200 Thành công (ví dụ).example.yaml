@@ -1,0 +1,77 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/assessments/:attemptId"
+  method: GET
+  pathVariables:
+    - key: attemptId
+      value: "{{attemptId}}"
+      description: "Pipe: ParseUUIDPipe"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "01f559d9-cc5c-447d-8835-7a2efc1da44c",
+        "skillId": 27,
+        "skillName": "CSS",
+        "status": "GRADED",
+        "scoringVersion": "ai-skill27-r1",
+        "bankOrigin": "AI_GENERATED",
+        "bankReviewed": false,
+        "startedAt": "2026-12-04T03:21:10.119Z",
+        "expiresAt": "2026-12-04T03:51:10.102Z",
+        "gradedAt": "2026-12-04T03:21:31.102Z",
+        "result": "INSUFFICIENT_DATA",
+        "score": 0,
+        "assessedLevel": null,
+        "confidence": 0,
+        "breakdown": {
+          "levels": [
+            {
+              "max": 3,
+              "level": 1,
+              "earned": 0,
+              "passed": false,
+              "questions": 3
+            }
+          ],
+          "levelRule": "Đạt Level L khi mỗi nhóm câu hỏi từ Level 1 đến L đạt ít nhất…",
+          "competencies": [
+            {
+              "max": 3,
+              "code": "CO_BAN",
+              "name": "Kiến thức cơ bản CSS",
+              "level": 1,
+              "total": 3,
+              "earned": 0,
+              "answered": 0
+            }
+          ],
+          "answeredRatio": 0
+        },
+        "questions": [
+          {
+            "id": 240,
+            "type": "MCQ",
+            "competencyCode": "CO_BAN",
+            "competencyName": "Kiến thức cơ bản CSS",
+            "level": 1,
+            "prompt": "Thuộc tính nào trong CSS dùng để đổi màu chữ của một phần tử?",
+            "codeSnippet": null,
+            "options": [
+              {
+                "key": "A",
+                "text": "color"
+              }
+            ],
+            "maxPoints": 1,
+            "yourAnswer": null,
+            "correct": false
+          }
+        ]
+      }
+order: 1000

@@ -78,6 +78,11 @@ describe('ApplicationsService', () => {
       await expect(service.apply('s1', applyDto)).rejects.toBeInstanceOf(UnprocessableEntityException);
     });
 
+    it('rejects a real posting imported from a public dataset (422, apply at the source)', async () => {
+      jobs.findWithCompany.mockResolvedValueOnce({ ...openJob, origin: 'DATASET' } as JobPosting);
+      await expect(service.apply('s1', applyDto)).rejects.toThrow('nguồn gốc');
+    });
+
     it('rejects a CV version the student does not own (403)', async () => {
       cvs.findVersionWithOwner.mockResolvedValueOnce(null).mockResolvedValueOnce({ version: {} as CvVersion, studentId: 'other' });
       await expect(service.apply('s1', applyDto)).rejects.toBeInstanceOf(ForbiddenException);

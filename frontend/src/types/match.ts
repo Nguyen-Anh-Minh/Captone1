@@ -57,4 +57,8 @@ export interface MatchExplanation {
   unverifiedSkills: string[];
   jobVersion?: string | null;
   calculatedAt?: string | null;
+  /** okf-2.2: score before the bonus (0-100). */
+  baseScore?: number | null;
+  /** okf-2.2: extra points (0-1, at most `cap`) for experience, projects and certificates; never a penalty. */
+  bonus?: { points: number; cap: number; items: { kind: string; points: number; reason: string }[] } | null;
 }

@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, In, Repository } from 'typeorm';
 import { enqueueEvent } from '../../infrastructure/messaging/outbox';
 import { CompaniesService } from '../companies/companies.service';
-import { contentHash, isJobOpen, isSalaryRangeValid, needsUpdateEvent } from './domain/job-rules';
+import { contentHash, isJobOpen, isSalaryRangeValid, jobDeadline, needsUpdateEvent } from './domain/job-rules';
 import { GOOD_FIT_SCORE } from './domain/fit';
 import { pickSectors, SECTORS, StudentSectors } from './domain/sectors';
 import { JobQuery } from './dto/job-query.dto';
@@ -12,8 +12,12 @@ import { Bookmark } from './entities/bookmark.entity';
 import { JobPosting, JobQualification, JobSkill } from './entities/job-posting.entity';
 import { normalizeQualifications, type QualificationInput } from './domain/qualifications';
 
-/** SQL predicate of isJobOpen() for query builders aliased `j` (BUSINESS_RULES §9). */
-const OPEN_JOB_SQL = `(j.status = 'PUBLISHED' AND (j.expires_at IS NULL OR j.expires_at > UTC_TIMESTAMP(3)))`;
+/**
+ * SQL predicate of isJobOpen() for query builders aliased `j` (BUSINESS_RULES §9), plus (s46) the company rule: a job is
+ * shown only when its company is verified and not suspended (same rule as the AI view v_ai_open_jobs V5, migration 0043).
+ */
+const OPEN_JOB_SQL = `(j.status = 'PUBLISHED' AND (j.expires_at IS NULL OR j.expires_at > UTC_TIMESTAMP(3))
+  AND j.company_id IN (SELECT vc.id FROM companies vc WHERE vc.verification_status = 'VERIFIED' AND vc.suspended_at IS NULL))`;
 /** Sector of a job aliased `j` (ADR-0008, migration 0028): its field's sector group; an unmapped field is its own sector. */
 const JOB_SECTOR_SQL = 'COALESCE((SELECT fs.sector FROM job_field_sectors fs WHERE fs.field = j.field), j.field)';
 
@@ -45,6 +49,13 @@ function assertNotSuspended(company: { suspendedAt: Date | null; suspensionReaso
 
 export interface JobPublicSummary {
   id: string; title: string; companyName: string; status: string; location: string; isRemote: boolean; field: string;
+  salaryMin: number | null; salaryMax: number | null;
+  /** For a full job card next to the score (gold "phù hợp CV" cards). */
+  jobType: string; publishedAt: Date | null; companyId: string; companyLogoUrl: string | null;
+  /** Migration 0040: DATASET = real posting from a public dataset, shown with its source; nobody applies on SCIP. */
+  origin: 'PLATFORM' | 'DATASET'; sourceName: string | null; sourceUrl: string | null;
+  /** s43: application deadline shown on the card (null = none). */
+  expiresAt: Date | null;
 }
 
 @Injectable()
@@ -72,9 +83,11 @@ export class JobsService {
     if (q.salaryMin != null) qb.andWhere('j.salary_max >= :smin', { smin: q.salaryMin });
     if (q.salaryMax != null) qb.andWhere('j.salary_min <= :smax', { smax: q.salaryMax });
     if (q.companyId) qb.andWhere('j.company_id = :cid', { cid: q.companyId });
+    if (q.origin) qb.andWhere('j.origin = :origin', { origin: q.origin });
     // Property names (not column names) in orderBy: TypeORM requires them with skip/take + joins.
     if (q.sort === 'salary') qb.orderBy('j.salaryMax', 'DESC').addOrderBy('j.publishedAt', 'DESC');
-    else qb.orderBy('j.publishedAt', 'DESC');
+    // "Mới nhất": jobs posted on SCIP first; DATASET postings (publishedAt = import time) after them ('PLATFORM' > 'DATASET').
+    else qb.orderBy('j.origin', 'DESC').addOrderBy('j.publishedAt', 'DESC');
     const [items, total] = await qb.skip((q.page - 1) * q.size).take(q.size).getManyAndCount();
     return { items, total, page: q.page, size: q.size };
   }
@@ -114,7 +127,9 @@ export class JobsService {
     const job = await this.jobs.findOne({
       where: { id }, relations: { company: true, skills: { skill: true }, qualifications: true },
     });
-    if (!job || !isJobOpen(job)) throw new NotFoundException();
+    if (!job || !isJobOpen(job) || job.company?.verificationStatus !== 'VERIFIED' || job.company?.suspendedAt) {
+      throw new NotFoundException();
+    }
     return job;
   }
 
@@ -134,9 +149,10 @@ export class JobsService {
     assertNotSuspended(company);
     this.checkSalary(dto);
     const qualifications = this.checkQualifications(dto.qualifications ?? []);
-    const { skills, qualifications: _sent, ...fields } = dto;
+    const expiresAt = this.deadline(dto.expiresAt);
+    const { skills, qualifications: _sent, expiresAt: _day, ...fields } = dto;
     return this.jobs.save(this.jobs.create({
-      ...fields, companyId: company.id, isRemote: dto.isRemote ?? false, status: 'PENDING',
+      ...fields, expiresAt, companyId: company.id, isRemote: dto.isRemote ?? false, status: 'PENDING',
       contentHash: contentHash({ ...dto, qualifications }),
       skills: skills.map((s) => ({ skillId: s.skillId, requirement: s.requirement, minProficiency: s.minProficiency ?? null })),
       qualifications,
@@ -155,9 +171,11 @@ export class JobsService {
         .map((q) => ({ kind: q.kind, name: q.name, requirement: q.requirement }))
       : this.checkQualifications(dto.qualifications ?? []);
     const hash = contentHash({ ...dto, qualifications });
-    const { skills, qualifications: _sent, ...fields } = dto;
+    const { skills, qualifications: _sent, expiresAt: day, ...fields } = dto;
+    // Not sent: the deadline stays as it is (older form). Sent: a new deadline, checked like on create.
+    const deadline = day === undefined ? {} : { expiresAt: this.deadline(day) };
     await this.ds.transaction(async (em) => {
-      await em.getRepository(JobPosting).update(id, { ...fields, contentHash: hash });
+      await em.getRepository(JobPosting).update(id, { ...fields, ...deadline, contentHash: hash });
       await em.getRepository(JobSkill).delete({ jobId: id });
       await em.getRepository(JobSkill).insert(skills.map((s) => ({ jobId: id, skillId: s.skillId, requirement: s.requirement, minProficiency: s.minProficiency ?? null })));
       if (!keep) {
@@ -169,6 +187,13 @@ export class JobsService {
       if (needsUpdateEvent(job.status, job.contentHash, hash)) await enqueueEvent(em, 'job.updated', { jobId: id, contentHash: hash });
     });
     return this.jobs.findOne({ where: { id }, relations: { skills: { skill: true }, qualifications: true } });
+  }
+
+  /** HR deadline -> closing instant (domain/job-rules.ts jobDeadline); 422 with the reason when it is not allowed. */
+  private deadline(day: string | undefined): Date {
+    const d = jobDeadline(day);
+    if (typeof d === 'string') throw new UnprocessableEntityException(d);
+    return d;
   }
 
   async close(userId: string, id: string) {
@@ -185,9 +210,14 @@ export class JobsService {
     else await this.bookmarks.delete({ studentId, jobId });
   }
 
-  savedJobs(studentId: string) {
-    return this.jobs.createQueryBuilder('j').innerJoin(Bookmark, 'b', 'b.job_id = j.id AND b.student_id = :s', { s: studentId })
-      .innerJoinAndSelect('j.company', 'c').orderBy('b.created_at', 'DESC').getMany();
+  /** Saved jobs, newest save first, with when each was saved (the student's "Việc đã lưu"); closed jobs stay listed. */
+  async savedJobs(studentId: string) {
+    const { entities, raw } = await this.jobs.createQueryBuilder('j')
+      .innerJoin(Bookmark, 'b', 'b.job_id = j.id AND b.student_id = :s', { s: studentId })
+      .addSelect('b.created_at', 'saved_at')
+      .innerJoinAndSelect('j.company', 'c').orderBy('b.created_at', 'DESC').getRawAndEntities();
+    const savedAt = new Map((raw as { j_id: string; saved_at: Date }[]).map((r) => [r.j_id, r.saved_at]));
+    return entities.map((j) => ({ ...j, savedAt: savedAt.get(j.id) ?? null }));
   }
 
   /** Moderation queue, oldest first (AD-04). */
@@ -264,6 +294,9 @@ export class JobsService {
     const jobs = await this.jobs.find({ where: { id: In(ids) }, relations: { company: true } });
     return new Map(jobs.map((j) => [j.id, {
       id: j.id, title: j.title, companyName: j.company?.name ?? '', status: j.status, location: j.location, isRemote: j.isRemote, field: j.field,
+      salaryMin: j.salaryMin, salaryMax: j.salaryMax,
+      jobType: j.jobType, publishedAt: j.publishedAt, companyId: j.companyId, companyLogoUrl: j.company?.logoUrl ?? null,
+      origin: j.origin ?? 'PLATFORM', sourceName: j.sourceName ?? null, sourceUrl: j.sourceUrl ?? null, expiresAt: j.expiresAt ?? null,
     }]));
   }
 

@@ -13,6 +13,7 @@ import { ROLE_IDS, RoleCode, roleFromId, User } from '../users/entities/user.ent
 import { UsersService } from '../users/users.service';
 import { AccountStateService } from './account-state.service';
 import { LoginThrottle } from './domain/login-throttle';
+import { EmailRequestThrottle } from './domain/email-throttle';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { AuthToken, type AuthTokenPurpose } from './entities/auth-token.entity';
@@ -32,6 +33,8 @@ const verificationRequired = () => process.env.REQUIRE_EMAIL_VERIFICATION === 't
 @Injectable()
 export class AuthService {
   private readonly throttle = new LoginThrottle();
+  /** F-10: forgot-password and resend-verification are limited per address and per IP (silent drop, still 204). */
+  private readonly mailThrottle = new EmailRequestThrottle();
 
   constructor(
     private readonly ds: DataSource,
@@ -112,8 +115,10 @@ export class AuthService {
    * Sends a fresh link and voids the previous ones. Always succeeds from the caller's view,
    * so the endpoint does not reveal which emails are registered.
    */
-  async resendVerification(rawEmail: string) {
-    const user = await this.users.findByEmail(rawEmail.trim().toLowerCase());
+  async resendVerification(rawEmail: string, ip = '') {
+    const email = rawEmail.trim().toLowerCase();
+    if (!this.mailThrottle.allow(email, ip)) return;
+    const user = await this.users.findByEmail(email);
     if (!user || user.emailVerifiedAt || user.status === 'LOCKED') return;
     const token = await this.ds.transaction(async (em) => {
       await em.getRepository(AuthToken).update(
@@ -149,8 +154,10 @@ export class AuthService {
    * ST-23 "Quên mật khẩu". Always succeeds from the caller's view (no account enumeration). A link is sent only to an
    * existing, not deleted, not locked account, at most once per RESET_COOLDOWN_MS.
    */
-  async requestPasswordReset(rawEmail: string): Promise<void> {
-    const user = await this.users.findCredentials(rawEmail.trim().toLowerCase());
+  async requestPasswordReset(rawEmail: string, ip = ''): Promise<void> {
+    const email = rawEmail.trim().toLowerCase();
+    if (!this.mailThrottle.allow(email, ip)) return;
+    const user = await this.users.findCredentials(email);
     if (!user || user.deletedAt || user.status === 'LOCKED') return;
     await this.sendPasswordReset(user.id);
   }

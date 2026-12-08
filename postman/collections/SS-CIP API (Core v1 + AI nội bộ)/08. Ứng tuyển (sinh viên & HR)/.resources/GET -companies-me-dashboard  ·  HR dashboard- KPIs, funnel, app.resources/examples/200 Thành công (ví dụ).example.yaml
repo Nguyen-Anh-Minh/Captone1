@@ -1,0 +1,98 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/companies/me/dashboard"
+  method: GET
+  queryParams:
+    - key: days
+      value: "30"
+      disabled: true
+      description: (tuỳ chọn) IsInt
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "company": {
+          "id": "6dd1be34-2713-4c0c-a04c-7e9209d3c7d6",
+          "name": "Sao Việt Software",
+          "logoUrl": null,
+          "industry": "Công nghệ thông tin",
+          "verificationStatus": "VERIFIED"
+        },
+        "period": {
+          "days": 30,
+          "since": "2026-11-05T00:00:00.000Z"
+        },
+        "goodFitScore": 70,
+        "kpis": {
+          "openJobs": 9,
+          "pendingJobs": 0,
+          "totalJobs": 9,
+          "totalApplications": 7,
+          "newApplications": 7,
+          "goodFitApplications": 1,
+          "upcomingInterviews": 0,
+          "hired": 3,
+          "awaitingReview": 0
+        },
+        "byStatus": {
+          "UNDER_REVIEW": 2,
+          "REJECTED": 2,
+          "ACCEPTED": 3
+        },
+        "funnel": {
+          "applied": 7,
+          "reviewed": 7,
+          "interviewed": 1,
+          "hired": 3,
+          "rejected": 2
+        },
+        "timeline": [
+          {
+            "day": "2026-11-05",
+            "count": 0
+          }
+        ],
+        "upcomingInterviews": [],
+        "recentJobs": [
+          {
+            "id": "158c3eda-c000-493d-9d13-7f0f0dd7daf0",
+            "title": "Thực tập sinh Python Backend",
+            "field": "Công nghệ thông tin",
+            "status": "PUBLISHED",
+            "publishedAt": "2026-11-06T13:45:26.966Z",
+            "expiresAt": null,
+            "createdAt": "2026-11-06T01:35:49.916Z",
+            "applicationCount": 0,
+            "newApplicationCount": 0,
+            "goodFitCount": 0
+          }
+        ],
+        "topCandidates": [
+          {
+            "id": "uuid",
+            "status": "UNDER_REVIEW",
+            "matchScore": 50,
+            "appliedAt": "2026-12-01T00:00:00.000Z",
+            "fullName": "Trần Thị Mai",
+            "jobId": "uuid",
+            "jobTitle": "Thực tập sinh Frontend ReactJS"
+          }
+        ],
+        "activity": [
+          {
+            "kind": "STATUS",
+            "applicationId": "uuid",
+            "toStatus": "REJECTED",
+            "at": "2026-12-01T00:00:00.000Z",
+            "candidateName": "Nguyễn Văn A",
+            "jobTitle": "Fresher Java Spring Boot"
+          }
+        ],
+        "label": "AI recommendation - decision support only"
+      }
+order: 1000

@@ -1,0 +1,38 @@
+$kind: http-request
+name: GET /admin/knowledge/relations
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Query** (`RelationQuery`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `skillId` | number | không | IsInt |  |
+  | `q` | string | không | IsString; MaxLength(100) |  |
+  | `filter` | string | không | một trong: unreviewed, cross-industry |  |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/knowledge/relations"
+method: GET
+queryParams:
+  - key: skillId
+    value: "1"
+    disabled: true
+    description: (tuỳ chọn) IsInt
+  - key: q
+    value: python
+    disabled: true
+    description: (tuỳ chọn) IsString; MaxLength(100)
+  - key: filter
+    value: unreviewed
+    disabled: true
+    description: "(tuỳ chọn) một trong: unreviewed, cross-industry"
+examples: ./.resources/GET -admin-knowledge-relations.resources/examples
+order: 15000

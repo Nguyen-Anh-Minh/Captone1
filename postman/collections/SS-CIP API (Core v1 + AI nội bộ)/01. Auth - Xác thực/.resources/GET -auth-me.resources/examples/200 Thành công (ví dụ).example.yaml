@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/auth/me"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "7ed91d76-5334-4cf5-8b2e-dbfcceeb0a3f",
+        "email": "student@sscip.local",
+        "roleId": 1,
+        "fullName": "Trần Thị Mai",
+        "status": "ACTIVE",
+        "emailVerifiedAt": "2026-11-06T01:35:49.472Z"
+      }
+order: 1000

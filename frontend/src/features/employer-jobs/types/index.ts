@@ -71,6 +71,8 @@ export interface JobInput {
   skills: { skillId: number; requirement: SkillRequirement; minProficiency?: number }[];
   /** Not sent = keep; [] = clear; a list replaces them (Core JobsService.update). */
   qualifications?: JobQualification[];
+  /** s43: last day to apply, YYYY-MM-DD (Vietnam). Not sent = Core keeps it (edit) or uses 30 days (new). */
+  expiresAt?: string;
 }
 
 export interface CatalogSkill {

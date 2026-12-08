@@ -1,0 +1,78 @@
+$kind: http-request
+name: POST /admin/knowledge/import
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 201
+
+  **Body (JSON)** (`ImportDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `format` | 'json' / 'csv' | **có** | một trong: json, csv |  |
+  | `dryRun` | boolean | không | IsBoolean | true = report what would change, write nothing. |
+  | `csv` | string | không | IsString; MaxLength(2_000_000) | csv: columns name,category,industry,aliases (a/b),nodes (node names a/b). |
+  | `skills` | ImportSkill[] | không | IsArray; ArrayMaxSize(5000) |  |
+  | `relations` | ImportRelation[] | không | IsArray; ArrayMaxSize(5000) |  |
+
+  **Phần tử lồng `ImportSkill`** (`ImportSkill`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `name` | string | **có** | IsString; MinLength(1); MaxLength(120) |  |
+  | `category` | string | không | IsString |  |
+  | `industry` | string / null | không | IsString |  |
+  | `aliases` | string[] | không | IsArray; IsString({ each: true }) |  |
+  | `nodes` | string[] | không | IsArray; IsString({ each: true }) |  |
+
+  **Phần tử lồng `ImportRelation`** (`ImportRelation`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `from` | string | **có** | IsString |  |
+  | `to` | string | **có** | IsString |  |
+  | `relation` | (typeof RELATION_TYPES)[number] | **có** | một trong: IMPLIES, SIMILAR, PREREQUISITE |  |
+  | `weight` | number | **có** | IsNumber; Min(0.05); Max(1) |  |
+
+
+  **Đầu ra (đọc từ code `KnowledgeService.import`):**
+  - `return { dryRun: Boolean(dto.dryRun), ...report }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/knowledge/import"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "format": "json",
+      "dryRun": true,
+      "csv": "string",
+      "skills": [
+        {
+          "name": "Tên mẫu",
+          "category": "string",
+          "industry": "Công nghệ thông tin",
+          "aliases": [
+            "string"
+          ],
+          "nodes": [
+            "string"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "from": "string",
+          "to": "string",
+          "relation": "IMPLIES",
+          "weight": 0.8
+        }
+      ]
+    }
+examples: ./.resources/POST -admin-knowledge-import.resources/examples
+order: 26000

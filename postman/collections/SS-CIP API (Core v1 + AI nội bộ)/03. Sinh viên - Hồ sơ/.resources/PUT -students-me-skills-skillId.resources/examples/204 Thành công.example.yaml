@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/skills/:skillId"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: skillId
+      value: "{{skillId}}"
+      description: "Pipe: ParseIntPipe"
+  body:
+    type: json
+    content: |-
+      {
+        "proficiency": 1,
+        "years": 1
+      }
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

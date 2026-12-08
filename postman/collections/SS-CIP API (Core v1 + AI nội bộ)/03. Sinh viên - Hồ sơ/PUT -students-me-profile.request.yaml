@@ -1,0 +1,38 @@
+$kind: http-request
+name: PUT /students/me/profile
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 200
+
+  **Body (JSON)** (`UpdateProfileDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `headline` | string | không | IsString; MaxLength(200) |  |
+  | `field` | string | không | IsString; MaxLength(120) |  |
+  | `location` | string | không | IsString; MaxLength(120) |  |
+  | `summary` | string | không | IsString; MaxLength(4000) |  |
+
+
+  **Đầu ra (đọc từ code `ProfileService.update`):**
+  - `return this.get(userId)`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/students/me/profile"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "headline": "Sinh viên năm 4 ngành CNTT",
+      "field": "Công nghệ thông tin",
+      "location": "Đà Nẵng",
+      "summary": "Giới thiệu ngắn về bản thân"
+    }
+examples: ./.resources/PUT -students-me-profile.resources/examples
+order: 2000

@@ -1,0 +1,53 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/knowledge/industries/:id/tree"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "{{industryId}}"
+      description: "Pipe: ParseIntPipe"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 33,
+          "parentId": null,
+          "kind": "DOMAIN",
+          "name": "An ninh mạng",
+          "nameEn": "Cybersecurity",
+          "aliases": [
+            "bảo mật",
+            "security"
+          ],
+          "description": null,
+          "isActive": true,
+          "source": "CURATED_AI",
+          "reviewedAt": null,
+          "skillCount": 0,
+          "children": [
+            {
+              "id": 34,
+              "parentId": 33,
+              "kind": "SPECIALIZATION",
+              "name": "Bảo mật hệ thống",
+              "nameEn": "Security Operations",
+              "aliases": [
+                "soc"
+              ],
+              "description": null,
+              "isActive": true,
+              "source": "CURATED_AI",
+              "reviewedAt": null,
+              "skillCount": 4,
+              "children": []
+            }
+          ]
+        }
+      ]
+order: 1000

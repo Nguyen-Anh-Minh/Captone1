@@ -65,7 +65,7 @@ export function LearningPlanPanel({ skillId, skillName, targetLevel }: { skillId
         </ul>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <h4 className="text-xs font-bold uppercase tracking-wide text-sc-muted">Nguồn học gợi ý</h4>
           <ul className="mt-1 space-y-1 text-xs text-sc-ink">

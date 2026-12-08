@@ -1,0 +1,44 @@
+$kind: collection
+description: |-
+  API của Smart Career & Internship Platform, sinh tự động từ controller + DTO trong `backend/core` (NestJS) và `backend/ai` (FastAPI), nhánh feature/career-intelligence-platform, 04/12/2026.
+
+  **Bắt đầu:** đặt `loginEmail` / `loginPassword` (tài khoản mẫu xem README mục *Tài khoản mẫu*), chạy `01. Auth › POST /auth/login` → token tự lưu vào `accessToken`. Đổi tài khoản = đổi 2 biến rồi đăng nhập lại.
+
+  **Quy ước:** tiền tố `/api/v1`; xác thực `Authorization: Bearer {{accessToken}}` (đặt ở cấp collection); lỗi trả `{ code, message }`; ValidationPipe `whitelist + forbidNonWhitelisted` nên trường không khai báo sẽ bị 400.
+
+  **Ví dụ phản hồi:** request GET có ví dụ thật lấy từ hệ thống local (rút gọn mỗi mảng 1 phần tử; nội dung CV, e-mail ngoài @sscip.local và tên người thật đã thay bằng giá trị mẫu). Request ghi dữ liệu không được gọi thật; mô tả có phần *Đầu ra (đọc từ code)*.
+variables:
+  baseUrl: http://localhost:3001/api/v1
+  aiBaseUrl: http://localhost:8000
+  loginEmail: ""
+  loginPassword: ""
+  accessToken: ""
+  refreshToken: ""
+  internalToken: ""
+  jobId: ""
+  cvId: ""
+  versionId: ""
+  cvVersionId: ""
+  applicationId: ""
+  attemptId: ""
+  skillId: "1"
+  interviewId: ""
+  invitationId: ""
+  notificationId: ""
+  userId: ""
+  companyId: ""
+  bankId: ""
+  industryId: "1"
+  nodeId: ""
+  knowledgeSkillId: ""
+  aliasId: ""
+  relationId: ""
+  proposalId: ""
+  talentRef: ""
+  publicSlug: ""
+auth:
+  - id: c8386a1c-8fa3-4c19-87be-ad5a7403b161
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{accessToken}}"

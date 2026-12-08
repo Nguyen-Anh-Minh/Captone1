@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { CalendarDays, ChevronRight, FileText, Send, Sparkles, Target } from 'lucide-react';
+import { CalendarDays, ChevronRight, FileText, Heart, Send, Sparkles, Star, Target } from 'lucide-react';
 import { useMyApplications, useMyInterviews } from '@/features/applications/api/applications-api';
 import { useCurrentUser } from '@/features/auth/api/auth-api';
-import { useJobs, useRecommendedJobs, useSkillGaps } from '@/features/jobs/api/jobs-api';
+import { useJobs, useRecommendedJobs, useSavedJobs, useSkillGaps } from '@/features/jobs/api/jobs-api';
+import { SavedJobsCompact } from '@/features/jobs/components/saved-jobs';
 import { ScStatusBadge } from '@/components/sc/badge';
 import { scoreTone, toneOf } from '@/utils/tone';
-import { formatSalary, formatSalaryShort } from '@/features/jobs/utils/format';
+import { formatSalary, formatSalaryShort, displayLocation } from '@/features/jobs/utils/format';
 
 /**
  * Student "Tổng quan" — composed from real feature data (no sample numbers):
@@ -22,6 +23,7 @@ export default function StudentDashboardPage() {
   const jobs = useJobs({ sort: 'newest', size: 5 });
   const gaps = useSkillGaps(true, 5);
   const rec = useRecommendedJobs(true);
+  const saved = useSavedJobs();
 
   const upcoming = (interviews.data ?? []).filter(
     (i) => (i.status === 'SCHEDULED' || i.status === 'RESCHEDULED') && new Date(i.scheduledAt).getTime() > Date.now(),
@@ -31,6 +33,7 @@ export default function StudentDashboardPage() {
   const metrics = [
     { label: 'Đơn đang xử lý', value: apps.isSuccess ? inProgress.length : '–', icon: Send, href: '/applications' },
     { label: 'Lịch phỏng vấn sắp tới', value: interviews.isSuccess ? upcoming.length : '–', icon: CalendarDays, href: '/applications' },
+    { label: 'Việc đã lưu', value: saved.isSuccess ? saved.data.length : '–', icon: Heart, href: '/student/saved' },
     { label: 'Kỹ năng cần học', value: gaps.isSuccess ? gaps.data.length : '–', icon: Target, href: '/roadmap' },
   ];
 
@@ -60,7 +63,7 @@ export default function StudentDashboardPage() {
         </div>
       </section>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {metrics.map((m) => (
           <Link key={m.label} href={m.href}
             className="group flex items-center gap-4 rounded-2xl bg-white p-5 shadow-subtle ring-1 ring-slate-200 transition-[box-shadow,transform] duration-std ease-sc-out hover:-translate-y-0.5 hover:shadow-card">
@@ -88,7 +91,13 @@ export default function StudentDashboardPage() {
               {rec.data?.items.slice(0, 4).map((r) => (
                 <li key={r.job.id}>
                   <Link href={`/jobs/${r.job.id}`} className="group flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-                    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${scoreTone(r.score).pill}`}>{r.score}%</span>
+                    <span className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${
+                      r.dataSufficiency === 'INSUFFICIENT' ? scoreTone(r.score).pill : 'bg-amber-100 text-amber-900 ring-1 ring-amber-300'}`}>
+                      {r.overallScore ?? r.score}%
+                      {r.dataSufficiency !== 'INSUFFICIENT' && (
+                        <Star className="absolute -right-1 -top-1 h-4 w-4 fill-amber-400 text-amber-500 drop-shadow-sm" aria-label="Phù hợp CV" />
+                      )}
+                    </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[15px] font-semibold text-slate-900 group-hover:text-sc-primary">{r.job.title}</span>
                       <span className="block truncate text-[13px] text-slate-500">
@@ -115,7 +124,7 @@ export default function StudentDashboardPage() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[15px] font-semibold text-slate-900 group-hover:text-sc-primary">{job.title}</span>
-                      <span className="block truncate text-[13px] text-slate-500">{job.company.name} · {job.isRemote ? 'Làm từ xa' : job.location}</span>
+                      <span className="block truncate text-[13px] text-slate-500">{job.company.name} · {job.isRemote ? 'Làm từ xa' : displayLocation(job.location)}</span>
                     </span>
                     <span className="hidden shrink-0 text-[13px] font-semibold text-sc-primary sm:block" title={formatSalary(job)}>{formatSalaryShort(job)}</span>
                   </Link>
@@ -126,6 +135,10 @@ export default function StudentDashboardPage() {
         </div>
 
         <div className="space-y-6 lg:col-span-5">
+          <Panel title="Việc đã lưu" action={{ href: '/student/saved', label: saved.isSuccess && saved.data.length > 0 ? `Xem tất cả (${saved.data.length})` : 'Xem tất cả' }}>
+            <SavedJobsCompact limit={4} />
+          </Panel>
+
           <Panel title="Kỹ năng nên học tiếp" action={{ href: '/roadmap', label: 'Lộ trình học' }}>
             {gaps.isPending && <Rows n={3} />}
             {gaps.isError && <p className="text-[14px] text-slate-500">Chưa có lộ trình học — hãy cập nhật Hồ sơ.</p>}

@@ -2,7 +2,7 @@
 
 import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { useMyJob } from '../api/employer-jobs-api';
-import { toFormValues } from '../utils/job-form';
+import { newJobForm, toFormValues } from '../utils/job-form';
 import { JobWizard } from './job-wizard';
 
 /** Edit (PUT) an existing job in the 7-step wizard. */
@@ -20,6 +20,6 @@ export function NewJob({ fromId }: { fromId?: string }) {
   if (!fromId) return <JobWizard heading="Tạo tin tuyển dụng" />;
   if (query.isPending) return <LoadingSkeleton rows={3} className="[&>div]:h-40" />;
   if (query.isError || !job) return <JobWizard heading="Tạo tin tuyển dụng" />;
-  const copy = { ...toFormValues(job), title: `${job.title} (bản sao)` };
+  const copy = { ...toFormValues(job), title: `${job.title} (bản sao)`, deadline: newJobForm().deadline };
   return <JobWizard key={`copy-${job.id}`} initial={copy} heading="Nhân bản tin tuyển dụng" />;
 }

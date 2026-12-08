@@ -1,0 +1,40 @@
+$kind: http-request
+name: "GET /students/me/career/radar  ·  Skill Opportunity Radar: ?sector=&location=&limit="
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 200
+
+  Skill Opportunity Radar: ?sector=&location=&limit=
+
+  **Query** (`RadarQueryDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `sector` | string | không | IsString; MaxLength(64) |  |
+  | `location` | string | không | IsString; MaxLength(100) |  |
+  | `limit` | number | không | IsInt; Min(5); Max(60) |  |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/students/me/career/radar"
+method: GET
+queryParams:
+  - key: sector
+    value: Công nghệ thông tin
+    disabled: true
+    description: (tuỳ chọn) IsString; MaxLength(64)
+  - key: location
+    value: Đà Nẵng
+    disabled: true
+    description: (tuỳ chọn) IsString; MaxLength(100)
+  - key: limit
+    value: "20"
+    disabled: true
+    description: (tuỳ chọn) IsInt; Min(5); Max(60)
+examples: ./.resources/GET -students-me-career-radar  ·  Skill Opportunity Radar- -sec.resources/examples
+order: 1000

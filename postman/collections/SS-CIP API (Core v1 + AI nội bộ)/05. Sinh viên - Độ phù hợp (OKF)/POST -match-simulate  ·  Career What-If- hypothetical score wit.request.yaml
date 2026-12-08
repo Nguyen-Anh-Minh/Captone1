@@ -1,0 +1,39 @@
+$kind: http-request
+name: "POST /match/simulate  ·  Career What-If: hypothetical score with skills the student p…"
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 200
+
+  Career What-If: hypothetical score with skills the student plans to learn; nothing is stored.
+
+  **Body (JSON)** (`SimulateDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `jobId` | string | **có** | IsUUID |  |
+  | `skillIds` | number[] | **có** | IsArray; ArrayMinSize(1); ArrayMaxSize(10); IsInt({ each: true }); Min(1, { each: true }) |  |
+
+
+  **Đầu ra (đọc từ code `MatchService.simulate`):**
+  - `return { status: 'NO_CV', hypothetical: true }`
+  - `return { ...res, job, cvVersionId, label: 'Kết quả giả định - không phải điểm phù hợp chính thức' }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/match/simulate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "jobId": "00000000-0000-4000-8000-000000000000",
+      "skillIds": [
+        1
+      ]
+    }
+examples: ./.resources/POST -match-simulate  ·  Career What-If- hypothetical score wit.resources/examples
+order: 2000

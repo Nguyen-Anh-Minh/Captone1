@@ -5,12 +5,15 @@
  */
 export type LocationFit = 'MATCH' | 'REMOTE' | 'OTHER' | 'UNKNOWN';
 export type FieldFit = 'MATCH' | 'OTHER' | 'UNKNOWN';
+/** MATCH = the job can pay at least the desired minimum; BELOW = its top is under it (TC-UM-17, migration 0039). */
+export type SalaryFit = 'MATCH' | 'BELOW' | 'UNKNOWN';
 
 export interface PreferenceFit {
   location: LocationFit;
   field: FieldFit;
+  salary: SalaryFit;
   /** What the comparison used, so the UI can say "bạn muốn Đà Nẵng". */
-  wanted: { location: string | null; field: string | null };
+  wanted: { location: string | null; field: string | null; salaryMin: number | null };
 }
 
 const ALIASES: [RegExp, string][] = [
@@ -32,8 +35,8 @@ const normaliseField = (raw: string) =>
   raw.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
 
 export function preferenceFit(
-  wanted: { location: string | null; field: string | null },
-  job: { location: string | null; isRemote: boolean; field: string | null },
+  wanted: { location: string | null; field: string | null; salaryMin?: number | null },
+  job: { location: string | null; isRemote: boolean; field: string | null; salaryMin?: number | null; salaryMax?: number | null },
 ): PreferenceFit {
   let location: LocationFit = 'UNKNOWN';
   if (job.isRemote) location = 'REMOTE';
@@ -44,5 +47,11 @@ export function preferenceFit(
   }
   let field: FieldFit = 'UNKNOWN';
   if (wanted.field?.trim() && job.field?.trim()) field = normaliseField(wanted.field) === normaliseField(job.field) ? 'MATCH' : 'OTHER';
-  return { location, field, wanted: { location: wanted.location?.trim() || null, field: wanted.field?.trim() || null } };
+  let salary: SalaryFit = 'UNKNOWN';
+  const top = job.salaryMax ?? job.salaryMin ?? null; // "từ 10 triệu" = 10 is also its top as far as we know
+  if (wanted.salaryMin != null && top != null) salary = top >= wanted.salaryMin ? 'MATCH' : 'BELOW';
+  return {
+    location, field, salary,
+    wanted: { location: wanted.location?.trim() || null, field: wanted.field?.trim() || null, salaryMin: wanted.salaryMin ?? null },
+  };
 }

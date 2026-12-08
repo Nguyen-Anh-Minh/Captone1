@@ -1,0 +1,26 @@
+$kind: http-request
+name: GET /cvs/:cvId/versions/:versionId/extracted-skills
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 200
+
+  **Path params:** `cvId` (Pipe: ParseUUIDPipe), `versionId` (Pipe: ParseUUIDPipe)
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/cvs/:cvId/versions/:versionId/extracted-skills"
+method: GET
+pathVariables:
+  - key: cvId
+    value: "{{cvId}}"
+    description: "Pipe: ParseUUIDPipe"
+  - key: versionId
+    value: "{{versionId}}"
+    description: "Pipe: ParseUUIDPipe"
+examples: ./.resources/GET -cvs-cvId-versions-versionId-extracted-skills.resources/examples
+order: 12000

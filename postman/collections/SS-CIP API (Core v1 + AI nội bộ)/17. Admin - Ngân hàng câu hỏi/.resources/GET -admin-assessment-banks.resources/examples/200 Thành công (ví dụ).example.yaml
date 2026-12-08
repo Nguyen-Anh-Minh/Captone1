@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/assessment-banks"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 81,
+          "skill": "Sơ cấp cứu",
+          "industry": "Y tế - Dược",
+          "code": "ai-skill173-r1",
+          "version": 1,
+          "generatedBy": "assessment-bank@1+assessment-solve@1",
+          "status": "DRAFT"
+        }
+      ]
+order: 1000

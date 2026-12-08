@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import time
 
 import aio_pika
 
@@ -24,11 +25,26 @@ EXCHANGE = "sscip.events"
 FAST_PREFETCH = 4
 
 
+# Consumer liveness, read by GET /health. A plain (non-robust) connection is used on purpose: when RabbitMQ is
+# restarted or re-created, the close callbacks below end the session and the loop builds every channel, queue and
+# consumer again. connect_robust kept the old consumers detached after a broker re-create (06/12: 7 CVs waited in
+# ai.cv-uploaded while /health still said ok).
+STATE: dict = {"connected": False, "since": None, "reconnects": 0, "lastError": None}
+
+
 async def run_consumers() -> None:
     while True:
+        conn = None
         try:
-            conn = await aio_pika.connect_robust(settings.rabbitmq_url)
+            conn = await aio_pika.connect(settings.rabbitmq_url, timeout=15)
+            lost = asyncio.Event()
+
+            def _on_close(*_args) -> None:
+                lost.set()
+
+            conn.close_callbacks.add(_on_close)
             publish_channel = await conn.channel()
+            publish_channel.close_callbacks.add(_on_close)
             ex = await publish_channel.declare_exchange(EXCHANGE, aio_pika.ExchangeType.TOPIC, durable=True)
 
             async def publish(routing_key: str, payload: dict) -> None:
@@ -40,17 +56,31 @@ async def run_consumers() -> None:
             channels: dict[str, aio_pika.abc.AbstractChannel] = {}
             for group, prefetch in (("fast", FAST_PREFETCH), ("llm", settings.llm_background_concurrency)):
                 channels[group] = await conn.channel()
+                channels[group].close_callbacks.add(_on_close)
                 await channels[group].set_qos(prefetch_count=prefetch)
             for sub in SUBSCRIPTIONS:
                 await _consume(channels[sub.group], sub, publish)
             log.info("AI consumers started (LLM concurrency %s)", settings.llm_background_concurrency)
-            await asyncio.Future()  # run forever
+            STATE.update(connected=True, since=time.time(), lastError=None)
+            await lost.wait()
+            raise ConnectionError("RabbitMQ connection or channel closed")
         except asyncio.CancelledError:
             bus.set_publisher(None)
+            STATE["connected"] = False
+            if conn is not None and not conn.is_closed:
+                await conn.close()
             raise
         except Exception as e:
             bus.set_publisher(None)
-            log.warning("RabbitMQ not ready (%s); retrying in 5s", e)
+            if STATE["connected"]:
+                STATE["reconnects"] += 1
+            STATE.update(connected=False, lastError=f"{type(e).__name__}: {str(e)[:120]}")
+            if conn is not None and not conn.is_closed:
+                try:
+                    await conn.close()
+                except Exception:  # already broken
+                    pass
+            log.warning("RabbitMQ not ready (%s); reconnecting in 5s", e)
             await asyncio.sleep(5)
 
 

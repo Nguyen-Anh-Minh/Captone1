@@ -1,0 +1,91 @@
+$kind: http-request
+name: PUT /companies/me/jobs/:id
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Body (JSON)** (`JobDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `title` | string | **có** | IsString; IsNotEmpty; MaxLength(200) |  |
+  | `jobType` | JobType | **có** | một trong: INTERNSHIP, FRESHER, PART_TIME, JUNIOR, MIDDLE, SENIOR |  |
+  | `field` | string | **có** | IsString; IsNotEmpty |  |
+  | `location` | string | **có** | IsString; IsNotEmpty |  |
+  | `isRemote` | boolean | không | IsBoolean |  |
+  | `salaryMin` | number | không | IsInt; Min(0) |  |
+  | `salaryMax` | number | không | IsInt; Min(0) |  |
+  | `description` | string | **có** | IsString; IsNotEmpty |  |
+  | `requirements` | string | **có** | IsString; IsNotEmpty |  |
+  | `benefits` | string | không | IsString |  |
+  | `experienceMonths` | number | không | IsInt; Min(0) |  |
+  | `skills` | JobSkillDto[] | **có** | IsArray; ArrayMaxSize(30) |  |
+  | `qualifications` | JobQualificationDto[] | không | IsArray; ArrayMaxSize(15) | Degree / major / certification / licence requirements (optional, migration 0030). |
+
+  **Phần tử lồng `JobSkillDto`** (`JobSkillDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `skillId` | number | **có** | IsInt |  |
+  | `requirement` | 'REQUIRED' / 'PREFERRED' | **có** | một trong: REQUIRED, PREFERRED |  |
+  | `minProficiency` | number | không | IsInt; Min(1); Max(5) |  |
+
+  **Phần tử lồng `JobQualificationDto`** (`JobQualificationDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `kind` | QualificationKind | **có** | một trong: DEGREE, MAJOR, CERTIFICATION, LICENSE |  |
+  | `name` | string | **có** | IsString; IsNotEmpty; MaxLength(200) |  |
+  | `requirement` | 'REQUIRED' / 'PREFERRED' | **có** | một trong: REQUIRED, PREFERRED |  |
+
+
+  **Đầu ra (đọc từ code `JobsService.update`):**
+  - `return this.jobs.findOne({ where: { id }, relations: { skills: { skill: true }, qualifications: true } })`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/companies/me/jobs/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{jobId}}"
+    description: "Pipe: ParseUUIDPipe"
+body:
+  type: json
+  content: |-
+    {
+      "title": "Thực tập sinh Python Backend",
+      "jobType": "INTERNSHIP",
+      "field": "Công nghệ thông tin",
+      "location": "Đà Nẵng",
+      "isRemote": true,
+      "salaryMin": 10000000,
+      "salaryMax": 15000000,
+      "description": "Mô tả",
+      "requirements": "Yêu cầu",
+      "benefits": "Phúc lợi",
+      "experienceMonths": 12,
+      "skills": [
+        {
+          "skillId": 1,
+          "requirement": "REQUIRED",
+          "minProficiency": 1
+        }
+      ],
+      "qualifications": [
+        {
+          "kind": "DEGREE",
+          "name": "Tên mẫu",
+          "requirement": "REQUIRED"
+        }
+      ]
+    }
+examples: ./.resources/PUT -companies-me-jobs-id.resources/examples
+order: 3000

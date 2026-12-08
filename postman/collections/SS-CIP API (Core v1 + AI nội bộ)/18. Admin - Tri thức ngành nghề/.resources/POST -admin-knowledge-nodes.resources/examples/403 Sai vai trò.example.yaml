@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/knowledge/nodes"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "industryId": 1,
+        "parentId": 1,
+        "kind": "DOMAIN",
+        "name": "Tên mẫu",
+        "nameEn": "string",
+        "aliases": [
+          "string"
+        ],
+        "description": "Mô tả"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "FORBIDDEN",
+        "message": "Forbidden resource"
+      }
+order: 2000

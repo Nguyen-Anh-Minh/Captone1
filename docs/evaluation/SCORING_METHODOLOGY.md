@@ -1,7 +1,11 @@
-# Scoring methodology — OKF okf-2.0.0
+# Scoring methodology — OKF okf-2.2.0
+
+okf-2.2.0 (2026-12-08) = okf-2.1.0 + a capped bonus (§3c). okf-2.1.0 (2026-12-06) = okf-2.0.0 + experience relevance
+(§3a) + negated credentials ignored (§3b). The version is part of the match cache key, so results computed by an older
+version are recomputed on the next request.
 
 Source of truth: `backend/ai/okf/engine.py` (tests: `backend/ai/tests/test_okf_v2.py`, `test_okf.py`,
-`test_match_features.py`). okf-1.1.0 is kept unchanged in `backend/ai/okf/legacy_v1.py` for comparison only.
+`test_match_features.py`, `test_okf_relevance.py`). okf-1.1.0 is kept unchanged in `backend/ai/okf/legacy_v1.py` for comparison only.
 Student pages and HR ranking read the **same** `MatchingService` result (same cache key, same `match_results` row).
 
 ## 1. What is (and is not) scored
@@ -40,13 +44,58 @@ that applies but has no data (`nodata`) stays in the denominator as `[0, 1]`.
 | Criterion | Evidence | Value per requirement |
 |---|---|---|
 | Skills | job skills (REQUIRED w=1.0, PREFERRED w=0.4) | presence share 0.5 × relation strength **+** level share 0.5 × strength × `level_fit(level, need)`; level verified only by an assessment; CV presence or a self-declared level → level part is a range (declared level caps it) |
-| Experience | dated periods of the CV experience section; relevant = entry mentions a job skill, a candidate skill of the job's sector, or ≥2 title words | low = relevant/need, high = total/need (capped at 1). States: DATED, NONE_DECLARED (CV says so) → 0, UNDATED / UNKNOWN → no data |
+| Experience | dated periods of the CV experience section, each labelled DIRECT / PARTIAL / UNKNOWN / UNRELATED (§3a); each calendar month counted once, under its best label | low = direct/need, high = (direct + partial + unknown)/need (capped at 1); coverage = judged months / total. All dated work unrelated → `NOT_SATISFIED` (known, not missing). States: DATED, NONE_DECLARED (CV says so) → 0, UNDATED / UNKNOWN → no data |
 | Education | job `DEGREE` (VOCATIONAL…DOCTORATE) / `MAJOR` (migration 0030) vs the masked education section | stated degree ≥ minimum → 1 (verification required); lower → 0 `NOT_SATISFIED`; still studying → [0,1]; not recognised → no data |
-| Certification / licence | job `CERTIFICATION` / `LICENSE` (0030) vs masked certifications section + text | found → 1 (`CV_EXTRACTED`, verification required); not found → 0 `UNKNOWN`. Only mentioned in the job text → not scored, eligibility "cần xác minh", listed in `limitations` |
+| Certification / licence | job `CERTIFICATION` / `LICENSE` (0030) vs masked certifications section + text, negated clauses removed first (§3b) | found → 1 (`CV_EXTRACTED`, verification required); not found → 0 `UNKNOWN`. Only mentioned in the job text → not scored, eligibility "cần xác minh", listed in `limitations` |
 | Domain | mean of available signals: share of the candidate's sector skills in the job's sector (denominator ≥ 3, so one skill is never 100 %), education mentions the field/sector, relevant/total experience | coverage = signals/3 |
 
 Per criterion: `provisional = low + 0.5 × (high − low)` (`UNVERIFIED_PRIOR`), `contribution = effectiveWeight ×
 provisional`. Overall: `score = Σ contribution`, so `score_low ≤ score ≤ score_high` always holds (tested).
+
+### 3a. Experience relevance (okf-2.1, `engine.relevance`, `RELEVANCE_RULES`)
+
+Judged per work entry, from the entry's own words after negated clauses are removed (§3b); sector-neutral rules.
+A job skill is SPECIALIST when its dictionary sector is the job's sector, CROSS_SECTOR otherwise (e.g. Teamwork);
+with no sector data it is UNKNOWN_CLASSIFICATION and never promoted to specialist.
+
+| Label | Rule |
+|---|---|
+| DIRECT_RELEVANCE | every distinctive word of the job title **and** a specialist skill named; or ≥ `specialist_share` (0.5) of the job's specialist REQUIRED skills, at least `min_specialist_named` (2) specialist skills, **and** a title word |
+| PARTIAL_RELEVANCE | weaker evidence: a specialist skill named, ≥ 2 title words (or the whole title if shorter), or a candidate skill linked to a specialist job skill by IMPLIES ≥ `related_min_strength` (0.5) / SIMILAR ≥ `transferable_min_strength` (0.4). PREREQUISITE and 2-hop paths are not work evidence. Without sector data, named job skills count only here |
+| UNRELATED | a real description (≥ `min_description_words` = 4 distinctive words) with none of the signals |
+| UNKNOWN | too little description to judge |
+
+These thresholds are **heuristics, not validated**: they are returned in `method.relevanceRules` (visible on
+`/admin/ai-ops`), pinned by boundary tests (`tests/test_okf_relevance.py`: Android ≠ iOS, prerequisite ≠ work,
+per-sector cases for IT, health, accounting, marketing, sales; overlapping months counted once) and must be
+re-tuned on the `tune` split once independent labels exist (MATCHING_BENCHMARK.md §4).
+
+### 3b. Negation
+
+`_NEGATION_CUES` / `_CLAUSE_STOPS` are identical in `okf/engine.py` and `app/services/cv_parser.py` (asserted by
+`test_parser_and_engine_share_one_negation_rule`). A negated clause starts at a cue ("chưa có", "chưa biết",
+"chưa dùng", "không thành thạo", "no experience", "without"…) and ends at punctuation, a line break or a contrast
+word ("nhưng", "tuy nhiên", "but"…). "không chỉ" / "not only" is emphasis, not negation. The parser does not
+extract skills from negated clauses (PARSER_VERSION 4); OKF ignores them as experience and credential evidence.
+
+### 3c. Bonus (okf-2.2, `engine._bonus`, `BONUS_POINTS`, `BONUS_CAP`)
+
+Evidence a CV shows **beyond** the job's scored requirements adds points on top of the fit score, at most
+`BONUS_CAP` = 10 points. A CV without it loses nothing (no penalty), and nothing a criterion already scores is added a
+second time. Each item comes with its reason in `bonus.items` and in `factors` (type `bonus`); `base_score` is the
+score before the bonus. Heuristic points, not validated weights:
+
+| Evidence | Points | Counted only when |
+|---|---|---|
+| Work or internship experience directly relevant to the job (§3a) | +4 | the job does not require experience (otherwise the experience criterion already scores it) |
+| ... partially relevant | +3 | same |
+| ... any other dated work / internship | +1 | same |
+| Projects section names 2+ of the job's skills / 1 skill | +3 / +2 | always (projects section only, negated clauses removed) |
+| Recognised certificate (IELTS, TOEIC, TOEFL, JLPT, HSK, TOPIK, VSTEP, MOS, IC3, AWS Certified, CCNA, PMP, ACCA, CFA) the job text mentions | +3 each | the job did not declare it as a structured requirement (then the certification criterion scores it) |
+| ... one the job does not mention | +1 each | same; certificates together at most +4 |
+
+The certificate is "written in the CV", not verified with the issuer; the reason says so. Ranking uses the score with
+the bonus; `scoreRange` is shifted by the same points (capped at 100).
 
 ## 4. The reported case: "Bác sĩ Lão khoa 48 %"
 
@@ -89,7 +138,10 @@ adjustment; the range shows how much depends on unverified skill levels.
   existing jobs have none → those criteria are `NOT_APPLICABLE`, text mentions are reported, never assumed met.
 - Credential verification (`CREDENTIAL_VERIFIED`, `HUMAN_VERIFIED`) does not exist yet: stated credentials stay
   `VERIFICATION_REQUIRED`.
-- Relevance of an experience entry is lexical (skill names, title words), not semantic.
+- Relevance of an experience entry is lexical (skill names, title words, curated relations), not semantic; its
+  thresholds are heuristics (§3a).
+- Negation is rule-based: a cue the list does not contain, or a negation spanning two sentences, is not detected.
 - `UNVERIFIED_PRIOR`, `PRESENCE_SHARE`, `MIN_DOMAIN_SKILLS` and the weights are documented parameters, not
   calibrated: no independent labels exist yet (see MATCHING_BENCHMARK.md).
-- CVs parsed before PARSER_VERSION 2 keep their old sections until the student uploads again.
+- CVs parsed before PARSER_VERSION 2 (columns) or 4 (negation list) keep their old sections until the student
+  uploads again.

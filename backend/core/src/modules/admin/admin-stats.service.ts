@@ -39,23 +39,23 @@ export class AdminStatsService {
         (SELECT COUNT(*) FROM interviews WHERE status IN ('SCHEDULED','RESCHEDULED') AND scheduled_at > UTC_TIMESTAMP(3)) AS upcomingInterviews`);
     const [period] = await this.ds.query(`
       SELECT
-        (SELECT COUNT(*) FROM users WHERE created_at >= UTC_DATE() - INTERVAL ? DAY) AS newUsers,
+        (SELECT COUNT(*) FROM users WHERE created_at >= UTC_DATE() - INTERVAL ? DAY AND deleted_at IS NULL) AS newUsers,
         (SELECT COUNT(*) FROM applications WHERE applied_at >= UTC_DATE() - INTERVAL ? DAY) AS newApplications,
         (SELECT COUNT(*) FROM cv_versions WHERE uploaded_at >= UTC_DATE() - INTERVAL ? DAY) AS cvUploads,
         (SELECT COUNT(*) FROM cv_versions WHERE parse_status = 'FAILED' AND uploaded_at >= UTC_DATE() - INTERVAL ? DAY) AS cvFailed,
         (SELECT COUNT(*) FROM job_postings WHERE published_at >= UTC_DATE() - INTERVAL ? DAY) AS jobsPublished`,
     [days - 1, days - 1, days - 1, days - 1, days - 1]);
     const bySector: { sector: string; total: number }[] = await this.ds.query(
-      `SELECT COALESCE(s.sector, 'Chưa phân loại') AS sector, COUNT(*) AS total
+      `SELECT COALESCE(s.sector, NULLIF(TRIM(j.field), ''), 'Chưa phân loại') AS sector, COUNT(*) AS total
          FROM job_postings j LEFT JOIN job_field_sectors s ON s.field = j.field
-        WHERE j.status = 'PUBLISHED' GROUP BY sector ORDER BY total DESC LIMIT 12`);
+        WHERE j.status = 'PUBLISHED' GROUP BY 1 ORDER BY total DESC LIMIT 12`);
     const byStatus: { status: string; total: number }[] = await this.ds.query(
       `SELECT status, COUNT(*) AS total FROM applications GROUP BY status ORDER BY total DESC`);
     const byField: { field: string; total: number }[] = await this.ds.query(
       `SELECT field, COUNT(*) AS total FROM job_postings WHERE status = 'PUBLISHED' GROUP BY field ORDER BY total DESC LIMIT 10`);
     const newUsers: { day: string; total: number }[] = await this.ds.query(
       `SELECT DATE_FORMAT(created_at, '%Y-%m-%d') AS day, COUNT(*) AS total FROM users
-        WHERE created_at >= UTC_DATE() - INTERVAL ? DAY GROUP BY day ORDER BY day`, [days - 1]);
+        WHERE created_at >= UTC_DATE() - INTERVAL ? DAY AND deleted_at IS NULL GROUP BY day ORDER BY day`, [days - 1]);
     const newApplications: { day: string; total: number }[] = await this.ds.query(
       `SELECT DATE_FORMAT(applied_at, '%Y-%m-%d') AS day, COUNT(*) AS total FROM applications
         WHERE applied_at >= UTC_DATE() - INTERVAL ? DAY GROUP BY day ORDER BY day`, [days - 1]);

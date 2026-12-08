@@ -1,0 +1,35 @@
+$kind: http-request
+name: "POST /auth/verify-email  ·  ST-22: token from the e-mailed link."
+description: |-
+  **Quyền:** Công khai, không cần đăng nhập
+  **Mã thành công:** 204
+
+  ST-22: token from the e-mailed link.
+
+  **Body (JSON)** (`VerifyEmailDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `token` | string | **có** | IsString; IsNotEmpty; MaxLength(200) |  |
+
+
+  **Đầu ra (đọc từ code `AuthService.verifyEmail`):**
+
+  Không có body (204 No Content).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+url: "{{baseUrl}}/auth/verify-email"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "token": "<token trong email>"
+    }
+auth:
+  type: noauth
+examples: ./.resources/POST -auth-verify-email  ·  ST-22- token from the e-mailed link.resources/examples
+order: 3000

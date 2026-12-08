@@ -1,0 +1,38 @@
+$kind: http-request
+name: POST /admin/knowledge/review
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 201
+
+  **Body (JSON)** (`ReviewDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `entity` | 'skill' / 'alias' / 'relation' / 'node' | **có** | một trong: skill, alias, relation, node |  |
+  | `ids` | number[] | **có** | IsArray; ArrayMaxSize(500); IsInt({ each: true }) |  |
+
+
+  **Đầu ra (đọc từ code `KnowledgeService.review`):**
+  - `return { reviewed: 0 }`
+  - `return this.ds.transaction(async (em) => { const r = await em.query(`UPDATE ${table} SET reviewed_at = CURRENT_TIMESTAMP(3) WHERE reviewed_at IS NULL AND id IN (${ids.map(() => '?').join(',')})`, ids); for (const id of ids) await this.audit(em, dto.entity === 'node' `
+  - `return { reviewed: num(r.affectedRows) }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+url: "{{baseUrl}}/admin/knowledge/review"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "entity": "skill",
+      "ids": [
+        1
+      ]
+    }
+examples: ./.resources/POST -admin-knowledge-review.resources/examples
+order: 19000

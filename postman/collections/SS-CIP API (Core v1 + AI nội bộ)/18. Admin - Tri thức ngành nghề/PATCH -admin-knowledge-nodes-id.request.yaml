@@ -1,0 +1,54 @@
+$kind: http-request
+name: PATCH /admin/knowledge/nodes/:id
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseIntPipe)
+
+  **Body (JSON)** (`UpdateNodeDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `parentId` | number / null | không | IsInt |  |
+  | `kind` | (typeof NODE_KINDS)[number] | không | một trong: DOMAIN, SPECIALIZATION, JOB_FAMILY, JOB_ROLE |  |
+  | `name` | string | không | IsString; MinLength(2); MaxLength(150) |  |
+  | `nameEn` | string | không | IsString; MaxLength(150) |  |
+  | `aliases` | string[] | không | IsArray; ArrayMaxSize(30); IsString({ each: true }); MaxLength(120, { each: true }) |  |
+  | `description` | string | không | IsString; MaxLength(500) |  |
+  | `isActive` | boolean | không | IsBoolean |  |
+
+
+  **Đầu ra (đọc từ code `KnowledgeService.updateNode`):**
+  - `return this.ds.transaction(async (em) => { const [before] = await em.query('SELECT * FROM career_nodes WHERE id = ?', [id]); if (!before) throw new NotFoundException(); const kind = (dto.kind ?? before.kind) as NodeKind; const parentId = dto.parentId !== undefined ? `
+  - `return { id }`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/knowledge/nodes/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{nodeId}}"
+    description: "Pipe: ParseIntPipe"
+body:
+  type: json
+  content: |-
+    {
+      "parentId": 1,
+      "kind": "DOMAIN",
+      "name": "Tên mẫu",
+      "nameEn": "string",
+      "aliases": [
+        "string"
+      ],
+      "description": "Mô tả",
+      "isActive": true
+    }
+examples: ./.resources/PATCH -admin-knowledge-nodes-id.resources/examples
+order: 6000

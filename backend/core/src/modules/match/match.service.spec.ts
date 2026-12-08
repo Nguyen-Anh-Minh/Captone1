@@ -2,7 +2,7 @@ import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
 import { CvsService } from '../cvs/cvs.service';
 import { JobsService } from '../jobs/jobs.service';
 import { ProfileService } from '../profile/profile.service';
-import { MatchService } from './match.service';
+import { MatchService, RECOMMEND_TTL_MS } from './match.service';
 
 describe('MatchService.recommended', () => {
   const make = (cvSourceVersionId: string | null, sectors: string[] = ['Công nghệ thông tin']) => {
@@ -35,7 +35,29 @@ describe('MatchService.recommended', () => {
     expect(out.items).toHaveLength(1);
     expect(out.items[0]).toMatchObject({ score: 82, job: { title: 'FE' } });
     // Preference fit is a separate label: the profile has a field and no location; the OKF score is untouched.
-    expect(out.items[0].preferenceFit).toEqual({ location: 'UNKNOWN', field: 'MATCH', wanted: { location: null, field: 'Công nghệ thông tin' } });
+    expect(out.items[0].preferenceFit).toEqual({ location: 'UNKNOWN', field: 'MATCH', salary: 'UNKNOWN', wanted: { location: null, field: 'Công nghệ thông tin', salaryMin: null } });
+  });
+
+  it('shares one AI recommendation per CV version for the TTL; concurrent calls wait for one computation', async () => {
+    const { svc, ai } = make('v1');
+    let t = 1_000;
+    svc.now = () => t;
+    await Promise.all([svc.recommended('s1'), svc.recommended('s1'), svc.recommended('s1')]);
+    expect(ai.post).toHaveBeenCalledTimes(1);
+    t += RECOMMEND_TTL_MS - 1;
+    await svc.recommended('s1');
+    expect(ai.post).toHaveBeenCalledTimes(1);
+    t += 2;
+    await svc.recommended('s1');
+    expect(ai.post).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not keep a failed AI recommendation', async () => {
+    const { svc, ai } = make('v1');
+    ai.post.mockRejectedValueOnce(new Error('AI timeout'));
+    await expect(svc.recommended('s1')).rejects.toThrow('AI timeout');
+    await svc.recommended('s1');
+    expect(ai.post).toHaveBeenCalledTimes(2);
   });
 
   it('passes same-domain jobs through with their own score and what is missing', async () => {

@@ -1,0 +1,38 @@
+$kind: http-request
+name: PUT /students/me/gap-answers
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 200
+
+  **Body (JSON)** (`SaveGapAnswerDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `kind` | GapKind | **có** | một trong: SKILL, QUALIFICATION |  |
+  | `item` | string | **có** | IsString; IsNotEmpty; MaxLength(200) | The skill or qualification name exactly as the match explanation shows it. |
+  | `answer` | GapAnswer | **có** | một trong: HAVE, LEARNING, NO |  |
+  | `note` | string / null | không | IsString; MaxLength(300) |  |
+
+
+  **Đầu ra (đọc từ code `GapAnswersService.save`):** kiểu `Promise<GapAnswerView[]>`
+  - `return this.list(studentId)`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/students/me/gap-answers"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kind": "SKILL",
+      "item": "TypeScript",
+      "answer": "HAVE",
+      "note": "Ghi chú"
+    }
+examples: ./.resources/PUT -students-me-gap-answers.resources/examples
+order: 6000

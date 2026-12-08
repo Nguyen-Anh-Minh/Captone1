@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/assessment-banks/:id/approve"
+  method: POST
+  pathVariables:
+    - key: id
+      value: "{{bankId}}"
+      description: "Pipe: ParseIntPipe"
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "FORBIDDEN",
+        "message": "Forbidden resource"
+      }
+order: 1000

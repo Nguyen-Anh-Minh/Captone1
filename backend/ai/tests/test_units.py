@@ -101,5 +101,7 @@ def test_routes_health_and_internal_token():
     from app.main import app
 
     client = TestClient(app)  # no context manager: lifespan (RabbitMQ consumers) is not started
-    assert client.get("/health").json()["status"] == "ok"
+    # Consumers are not started without the lifespan, so the service reports itself degraded (still HTTP 200).
+    h = client.get("/health")
+    assert h.status_code == 200 and h.json()["status"].startswith("degraded")
     assert client.post("/internal/ai/match", json={"cvVersionId": "v", "jobId": "j"}).status_code == 401

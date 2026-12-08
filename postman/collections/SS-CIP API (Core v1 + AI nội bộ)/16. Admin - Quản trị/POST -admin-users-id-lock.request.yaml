@@ -1,0 +1,39 @@
+$kind: http-request
+name: POST /admin/users/:id/lock
+description: |-
+  **Quyền:** Quản trị viên (ADMIN)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Body (JSON)** (`LockUserDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `reason` | string | **có** | IsString; IsNotEmpty; MaxLength(500) |  |
+
+
+  **Đầu ra (đọc từ code `AdminUsersService.lock`):**
+  - `return this.denied(actor, 'USER_LOCK', id, async () => { await this.ds.transaction(async (em) => { this.selfGuard(actor, id, 'khoá'); const user = await this.lockTarget(em, id); if (user.deletedAt) throw new ConflictException('Tài khoản đã bị xoá.'); if (user.status `
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò ADMIN
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/admin/users/:id/lock"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: "Pipe: ParseUUIDPipe"
+body:
+  type: json
+  content: |-
+    {
+      "reason": "Lý do (tối thiểu vài ký tự)"
+    }
+examples: ./.resources/POST -admin-users-id-lock.resources/examples
+order: 7000

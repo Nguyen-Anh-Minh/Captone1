@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/companies/:id/verification"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "{{companyId}}"
+      description: "Pipe: ParseUUIDPipe"
+  body:
+    type: json
+    content: |-
+      {
+        "action": "APPROVE",
+        "reason": "Lý do (tối thiểu vài ký tự)"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "FORBIDDEN",
+        "message": "Forbidden resource"
+      }
+order: 2000

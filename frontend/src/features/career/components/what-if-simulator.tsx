@@ -64,7 +64,7 @@ export function WhatIfSimulator({ initialJobId, initialSkillIds }: { initialJobI
         <Info className="mt-0.5 h-4 w-4 shrink-0" />
         Đây là kết quả <strong className="mx-1">giả định</strong>: hệ thống chấm lại hồ sơ hiện tại cộng thêm các kỹ năng bạn chọn, bằng đúng công cụ đánh giá dùng cho tin tuyển dụng. Kỹ năng giả định không được lưu vào hồ sơ và nhà tuyển dụng không nhìn thấy.
       </p>
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <ScPanel title="1. Công việc mục tiêu">
           <label htmlFor="whatif-job" className="sr-only">Công việc mục tiêu</label>
           <ScSelect id="whatif-job" value={jobId} onChange={(e) => { setJobId(e.target.value); setChosen([]); }}>
@@ -157,7 +157,7 @@ function Result({ before, after, newly, already, jobId }: { before: SimulationSi
           {delta > 0 ? `Tăng ${delta} điểm phần trăm` : delta === 0 ? 'Không thay đổi điểm' : `Giảm ${Math.abs(delta)} điểm phần trăm`}
         </p>
       )}
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
           <p className="mb-1.5 text-[13px] font-semibold text-sc-ink">Yêu cầu được đáp ứng thêm</p>
           {newly.length ? <div className="flex flex-wrap gap-1.5">{newly.map((n) => <span key={n} className="rounded-full bg-sc-success-bg px-2.5 py-1 text-[12px] font-semibold text-sc-success-text">{n}</span>)}</div>

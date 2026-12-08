@@ -22,12 +22,14 @@ export const AUDIT_ACTION_LABEL: Record<string, string> = {
   COMPANY_SUSPEND: 'Tạm ngưng doanh nghiệp',
   COMPANY_UNSUSPEND: 'Mở lại doanh nghiệp',
   CV_PARSE_RETRY: 'Cho đọc lại CV',
+  AI_MODEL_REGISTER: 'Đăng ký model AI',
+  AI_MODEL_RETIRE: 'Ngừng dùng model AI',
   COMPANY_MEMBER_ADD: 'Doanh nghiệp mời tài khoản HR',
   COMPANY_MEMBER_REMOVE: 'Doanh nghiệp gỡ tài khoản HR',
 };
 
 export const AUDIT_TARGET_LABEL: Record<string, string> = {
-  USER: 'Người dùng', COMPANY: 'Doanh nghiệp', JOB: 'Tin tuyển dụng', KNOWLEDGE: 'Tri thức', REVIEW: 'Đánh giá', CV_VERSION: 'Phiên bản CV',
+  USER: 'Người dùng', COMPANY: 'Doanh nghiệp', JOB: 'Tin tuyển dụng', KNOWLEDGE: 'Tri thức', REVIEW: 'Đánh giá', CV_VERSION: 'Phiên bản CV', AI_MODEL: 'Model AI',
 };
 
 export const AUDIT_OUTCOME_LABEL: Record<string, string> = { SUCCESS: 'Thành công', DENIED: 'Bị từ chối', FAILED: 'Lỗi' };

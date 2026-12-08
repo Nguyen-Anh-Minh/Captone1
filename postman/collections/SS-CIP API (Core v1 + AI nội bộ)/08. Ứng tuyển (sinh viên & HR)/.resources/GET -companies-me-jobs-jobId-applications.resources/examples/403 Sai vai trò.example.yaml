@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/companies/me/jobs/:jobId/applications"
+  method: GET
+  queryParams:
+    - key: sort
+      value: matchScore
+      disabled: true
+      description: "(tuỳ chọn) một trong: matchScore, appliedAt"
+    - key: minScore
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(0); Max(100)
+    - key: status
+      value: string
+      disabled: true
+      description: (tuỳ chọn) IsString
+  pathVariables:
+    - key: jobId
+      value: "{{jobId}}"
+      description: "Pipe: ParseUUIDPipe"
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "FORBIDDEN",
+        "message": "Forbidden resource"
+      }
+order: 3000

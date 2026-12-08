@@ -69,3 +69,48 @@ export interface OkfConfig {
 export function useOkfConfig() {
   return useQuery({ queryKey: ['admin', 'ai-ops', 'okf-config'], queryFn: () => apiClient<OkfConfig>('/admin/ai-ops/okf-config'), staleTime: 300_000 });
 }
+
+/** GET /admin/ai-ops/models (TC-AI-08): approved AI models / prompt versions + models the logs show running. */
+export interface AiModelEntry {
+  id: number; provider: string; model: string; modelVersion: string; promptVersion: string; purpose: string;
+  status: 'ACTIVE' | 'RETIRED'; note: string | null; createdAt: string; retiredAt: string | null; createdByName: string | null;
+}
+export interface AiModelsResponse {
+  models: AiModelEntry[];
+  running: { providerModel: string; requestType: string; calls: number; lastSeen: string; registered: boolean }[];
+}
+export interface NewAiModel { provider: string; model: string; modelVersion?: string; promptVersion?: string; purpose: string; note?: string }
+
+export function useAiModels() {
+  return useQuery({ queryKey: ['admin', 'ai-models'] as const, queryFn: () => apiClient<AiModelsResponse>('/admin/ai-ops/models') });
+}
+
+export function useRegisterAiModel() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: NewAiModel) => apiClient<{ id: number }>('/admin/ai-ops/models', { method: 'POST', body: JSON.stringify(body) }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['admin', 'ai-models'] }),
+  });
+}
+
+export function useRetireAiModel() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => apiClient<{ id: number }>(`/admin/ai-ops/models/${id}/retire`, { method: 'POST' }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['admin', 'ai-models'] }),
+  });
+}
+
+/** GET /admin/ai-ops/match-feedback (TC-JB-11): students' feedback on match scores. */
+export interface MatchFeedbackSummary {
+  days: number;
+  counts: Record<'TOO_HIGH' | 'ABOUT_RIGHT' | 'TOO_LOW', number>;
+  latest: { rating: 'TOO_HIGH' | 'ABOUT_RIGHT' | 'TOO_LOW'; note: string; feedbackAt: string; jobId: string | null; jobTitle: string | null; score: number | null; okfVersion: string | null }[];
+}
+
+export function useMatchFeedbackSummary(days: number) {
+  return useQuery({
+    queryKey: ['admin', 'match-feedback', days] as const,
+    queryFn: () => apiClient<MatchFeedbackSummary>(`/admin/ai-ops/match-feedback?days=${days}`),
+  });
+}

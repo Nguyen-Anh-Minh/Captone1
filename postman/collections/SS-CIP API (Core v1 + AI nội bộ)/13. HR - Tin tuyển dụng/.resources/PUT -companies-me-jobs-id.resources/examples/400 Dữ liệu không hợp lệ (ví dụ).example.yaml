@@ -1,0 +1,53 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/companies/me/jobs/:id"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "{{jobId}}"
+      description: "Pipe: ParseUUIDPipe"
+  body:
+    type: json
+    content: |-
+      {
+        "title": "Thực tập sinh Python Backend",
+        "jobType": "INTERNSHIP",
+        "field": "Công nghệ thông tin",
+        "location": "Đà Nẵng",
+        "isRemote": true,
+        "salaryMin": 10000000,
+        "salaryMax": 15000000,
+        "description": "Mô tả",
+        "requirements": "Yêu cầu",
+        "benefits": "Phúc lợi",
+        "experienceMonths": 12,
+        "skills": [
+          {
+            "skillId": 1,
+            "requirement": "REQUIRED",
+            "minProficiency": 1
+          }
+        ],
+        "qualifications": [
+          {
+            "kind": "DEGREE",
+            "name": "Tên mẫu",
+            "requirement": "REQUIRED"
+          }
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "BAD_REQUEST",
+        "message": "property x should not exist; title should not be empty"
+      }
+order: 1000

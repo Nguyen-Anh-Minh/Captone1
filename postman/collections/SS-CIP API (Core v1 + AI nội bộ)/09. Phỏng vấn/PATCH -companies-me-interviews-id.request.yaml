@@ -1,0 +1,47 @@
+$kind: http-request
+name: PATCH /companies/me/interviews/:id
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 200
+
+  **Path params:** `id` (Pipe: ParseUUIDPipe)
+
+  **Body (JSON)** (`RescheduleInterviewDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `scheduledAt` | Date | **có** | IsDate |  |
+  | `durationMin` | number | không | IsInt; Min(MIN_DURATION_MIN); Max(MAX_DURATION_MIN) |  |
+  | `mode` | InterviewMode | không | một trong: ONLINE, ONSITE |  |
+  | `locationOrLink` | string | không | IsString; IsNotEmpty; MaxLength(500) |  |
+  | `note` | string | không | IsString; MaxLength(1000) |  |
+
+
+  **Đầu ra (đọc từ code `InterviewsService.reschedule`):** kiểu `Promise<Interview>`
+  - `return updated`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+  - 404 NOT_FOUND: không tìm thấy bản ghi hoặc không thuộc tài khoản này
+url: "{{baseUrl}}/companies/me/interviews/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{interviewId}}"
+    description: "Pipe: ParseUUIDPipe"
+body:
+  type: json
+  content: |-
+    {
+      "scheduledAt": "2026-12-20T09:00:00.000Z",
+      "durationMin": 60,
+      "mode": "ONLINE",
+      "locationOrLink": "https://example.com",
+      "note": "Ghi chú"
+    }
+examples: ./.resources/PATCH -companies-me-interviews-id.resources/examples
+order: 3000

@@ -223,6 +223,8 @@ def explanation(out: OkfOutput, cv_version_id: str, job_id: str, job_version: st
         "overallScore": pct(out.score),             # Professional Fit Score (provisional), used for ranking
         "scoreRange": [pct(out.score_low), pct(out.score_high)] if out.score_low is not None else None,
         "observedScore": pct(out.observed_score),   # over criteria with data only; never used for ranking
+        "baseScore": pct(out.base_score),           # okf-2.2: before the bonus (None from an older OKF)
+        "bonus": out.bonus,                         # okf-2.2: capped points for experience/projects/certificates
         "evidenceCoverage": out.evidence_coverage,
         "dataSufficiency": out.data_sufficiency,
         "eligibilityStatus": out.eligibility,

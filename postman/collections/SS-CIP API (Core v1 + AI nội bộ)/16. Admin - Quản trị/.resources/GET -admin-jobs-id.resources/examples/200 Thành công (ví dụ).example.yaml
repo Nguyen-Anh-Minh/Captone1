@@ -1,0 +1,74 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/jobs/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "{{jobId}}"
+      description: "Pipe: ParseUUIDPipe"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "9e35b6c2-0efe-499b-940a-0afdf161279a",
+        "title": "Lập trình viên Python",
+        "status": "PUBLISHED",
+        "field": "Công nghệ thông tin",
+        "sector": "Công nghệ thông tin",
+        "location": "Đà Nẵng",
+        "jobType": "MIDDLE",
+        "salaryMin": 15000000,
+        "salaryMax": 25000000,
+        "createdAt": "2026-11-27T03:02:27.181Z",
+        "updatedAt": "2026-11-27T03:02:53.000Z",
+        "publishedAt": "2026-11-27T03:02:53.005Z",
+        "expiresAt": null,
+        "company": {
+          "id": "6dd1be34-2713-4c0c-a04c-7e9209d3c7d6",
+          "name": "Sao Việt Software",
+          "suspended": false
+        },
+        "applications": 0,
+        "skills": [
+          {
+            "jobId": "158c3eda-c000-493d-9d13-7f0f0dd7daf0",
+            "skillId": 1,
+            "skill": {
+              "id": 1,
+              "canonicalName": "Python",
+              "category": "Language",
+              "isActive": true,
+              "sector": "Công nghệ thông tin"
+            },
+            "requirement": "REQUIRED",
+            "minProficiency": null
+          }
+        ],
+        "duplicates": 0,
+        "quality": [
+          "SHORT_DESCRIPTION",
+          "SHORT_REQUIREMENTS"
+        ],
+        "description": "…",
+        "requirements": "…",
+        "benefits": null,
+        "experienceMonths": 12,
+        "qualifications": [
+          {
+            "id": 1,
+            "jobId": "158c3eda-c000-493d-9d13-7f0f0dd7daf0",
+            "kind": "DEGREE",
+            "name": "BACHELOR",
+            "requirement": "REQUIRED"
+          }
+        ],
+        "duplicateJobs": [],
+        "history": [],
+        "moderation": []
+      }
+order: 1000

@@ -1,0 +1,63 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/companies/me/jobs"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "158c3eda-c000-493d-9d13-7f0f0dd7daf0",
+          "companyId": "6dd1be34-2713-4c0c-a04c-7e9209d3c7d6",
+          "title": "Thực tập sinh Python Backend",
+          "jobType": "INTERNSHIP",
+          "field": "Công nghệ thông tin",
+          "location": "Đà Nẵng",
+          "isRemote": false,
+          "salaryMin": 4000000,
+          "salaryMax": 6000000,
+          "description": "Sao Việt Software tuyển thực tập sinh python backend…",
+          "requirements": "Yêu cầu: Python, SQL. Sinh viên năm 3-4 hoặc mới tốt nghiệp…",
+          "benefits": "Phụ cấp, laptop, mentor 1-1, cơ hội lên chính thức.",
+          "experienceMonths": null,
+          "status": "PUBLISHED",
+          "contentHash": "***",
+          "publishedAt": "2026-11-06T13:45:26.966Z",
+          "expiresAt": "2027-01-05T01:35:49.412Z",
+          "createdAt": "2026-11-06T01:35:49.916Z",
+          "updatedAt": "2026-11-06T13:45:26.000Z",
+          "skills": [
+            {
+              "jobId": "158c3eda-c000-493d-9d13-7f0f0dd7daf0",
+              "skillId": 1,
+              "skill": {
+                "id": 1,
+                "canonicalName": "Python",
+                "category": "Language",
+                "isActive": true,
+                "sector": "Công nghệ thông tin"
+              },
+              "requirement": "REQUIRED",
+              "minProficiency": null
+            }
+          ],
+          "qualifications": [
+            {
+              "id": 1,
+              "jobId": "158c3eda-c000-493d-9d13-7f0f0dd7daf0",
+              "kind": "DEGREE",
+              "name": "BACHELOR",
+              "requirement": "REQUIRED"
+            }
+          ],
+          "applicationCount": 0,
+          "newApplicationCount": 0,
+          "goodFitCount": 0
+        }
+      ]
+order: 1000

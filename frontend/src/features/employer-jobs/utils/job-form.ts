@@ -15,6 +15,8 @@ export interface JobFormValues {
   benefits: string;
   skills: { skillId: number; name: string; requirement: SkillRequirement; minProficiency?: number | null }[];
   qualifications: JobQualification[];
+  /** s43: last day to apply, YYYY-MM-DD in Vietnam time ('' = none on an older job). */
+  deadline: string;
 }
 
 export type JobFormErrors = Partial<Record<keyof JobFormValues, string>>;
@@ -33,7 +35,28 @@ export const EMPTY_JOB_FORM: JobFormValues = {
   benefits: '',
   skills: [],
   qualifications: [],
+  deadline: '',
 };
+
+const VN_OFFSET_MS = 7 * 3_600_000;
+/** Same limits as Core jobDeadline (jobs/domain/job-rules.ts). */
+export const DEFAULT_JOB_DAYS = 30;
+export const MAX_JOB_DAYS = 365;
+/** Today in Vietnam as YYYY-MM-DD, plus `days`. */
+export function vnDay(days = 0, now = Date.now()): string {
+  const today = new Date(now + VN_OFFSET_MS).toISOString().slice(0, 10);
+  return new Date(Date.parse(`${today}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+}
+/** expiresAt (00:00 Vietnam of the day after the last day) -> the last day, YYYY-MM-DD. */
+export function lastDayOf(expiresAt: string | null | undefined): string {
+  if (!expiresAt) return '';
+  const t = new Date(expiresAt).getTime();
+  return Number.isNaN(t) ? '' : new Date(t - 1 + VN_OFFSET_MS).toISOString().slice(0, 10);
+}
+/** A new job starts with the default deadline (today + 30 days), which the HR can change. */
+export function newJobForm(now = Date.now()): JobFormValues {
+  return { ...EMPTY_JOB_FORM, deadline: vnDay(DEFAULT_JOB_DAYS, now) };
+}
 
 export function toFormValues(job: EmployerJob): JobFormValues {
   return {
@@ -50,6 +73,7 @@ export function toFormValues(job: EmployerJob): JobFormValues {
     benefits: job.benefits ?? '',
     skills: job.skills.map((s) => ({ skillId: s.skillId, name: s.skill.canonicalName, requirement: s.requirement, minProficiency: s.minProficiency })),
     qualifications: (job.qualifications ?? []).map((q) => ({ kind: q.kind, name: q.name, requirement: q.requirement })),
+    deadline: lastDayOf(job.expiresAt),
   };
 }
 
@@ -57,8 +81,14 @@ const toInt = (v: string) => (v.trim() === '' ? undefined : Number(v));
 const isNonNegativeInt = (v: string) => v.trim() === '' || /^\d+$/.test(v.trim());
 
 /** Client checks mirroring JobDto; Core validates again and its message is shown on failure. */
-export function validateJob(v: JobFormValues): JobFormErrors {
+export function validateJob(v: JobFormValues, now = Date.now()): JobFormErrors {
   const errors: JobFormErrors = {};
+  const day = (v.deadline ?? '').trim();
+  if (day) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(Date.parse(`${day}T00:00:00Z`))) errors.deadline = 'Ngày không hợp lệ.';
+    else if (day < vnDay(0, now)) errors.deadline = 'Hạn nộp phải từ hôm nay trở đi.';
+    else if (day > vnDay(MAX_JOB_DAYS, now)) errors.deadline = `Hạn nộp tối đa ${MAX_JOB_DAYS} ngày kể từ hôm nay.`;
+  }
   if (!v.title.trim()) errors.title = 'Vui lòng nhập vị trí tuyển dụng.';
   else if (v.title.trim().length > 200) errors.title = 'Tối đa 200 ký tự.';
   if (!v.field.trim()) errors.field = 'Vui lòng nhập ngành nghề.';
@@ -91,7 +121,7 @@ export const WIZARD_STEPS = [
 ] as const;
 
 const STEP_FIELDS: (keyof JobFormValues)[][] = [
-  ['title', 'jobType', 'field', 'location', 'isRemote'], ['description'], ['requirements', 'experienceMonths'], ['skills'],
+  ['title', 'jobType', 'field', 'location', 'isRemote', 'deadline'], ['description'], ['requirements', 'experienceMonths'], ['skills'],
   ['qualifications'], ['salaryMin', 'salaryMax', 'benefits'], [],
 ];
 
@@ -122,5 +152,6 @@ export function toJobInput(v: JobFormValues): JobInput {
     benefits: v.benefits.trim() || undefined,
     skills: v.skills.map((s) => ({ skillId: s.skillId, requirement: s.requirement, ...(s.minProficiency ? { minProficiency: s.minProficiency } : {}) })),
     qualifications: v.qualifications.map((q) => ({ kind: q.kind, name: q.name.trim(), requirement: q.requirement })).filter((q) => q.name),
+    ...(v.deadline?.trim() ? { expiresAt: v.deadline.trim() } : {}),
   };
 }

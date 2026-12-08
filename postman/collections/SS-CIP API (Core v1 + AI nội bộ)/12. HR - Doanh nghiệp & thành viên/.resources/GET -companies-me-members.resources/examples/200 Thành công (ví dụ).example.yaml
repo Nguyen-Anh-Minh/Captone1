@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/companies/me/members"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "myRole": "OWNER",
+        "max": 10,
+        "members": [
+          {
+            "userId": "0b0cf254-69f1-4427-a3e0-150d2e2235a9",
+            "fullName": "Nguyễn Thu Hà",
+            "email": "hr@sscip.local",
+            "role": "OWNER",
+            "status": "ACTIVE",
+            "joinedAt": "2026-11-06T01:35:49.564Z",
+            "isMe": true
+          }
+        ]
+      }
+order: 1000

@@ -18,6 +18,7 @@ import { InterviewsModule } from './modules/interviews/interviews.module';
 import { JobsModule } from './modules/jobs/jobs.module';
 import { KnowledgeModule } from './modules/knowledge/knowledge.module';
 import { MatchModule } from './modules/match/match.module';
+import { MarketModule } from './modules/market/market.module';
 import { NotificationEventsModule } from './modules/notifications/events/notification-events.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { ProfileModule } from './modules/profile/profile.module';
@@ -35,7 +36,7 @@ class HealthController {
     TypeOrmModule.forRoot({ ...dataSourceOptions, migrationsRun: true }),
     InfrastructureModule, AuditModule, AuthModule, SkillsModule, ProfileModule, CvsModule, CompaniesModule, JobsModule, ApplicationsModule,
     AssistantModule,
-    NotificationsModule, NotificationEventsModule, AdminModule, MatchModule, CompetencyModule, InterviewsModule, CvRetentionModule, TalentModule,
+    NotificationsModule, NotificationEventsModule, AdminModule, MatchModule, MarketModule, CompetencyModule, InterviewsModule, CvRetentionModule, TalentModule,
     KnowledgeModule,
   ],
   controllers: [HealthController],

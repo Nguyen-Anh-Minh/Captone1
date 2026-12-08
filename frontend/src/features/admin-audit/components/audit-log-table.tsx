@@ -54,7 +54,7 @@ export function AuditLogTable() {
         <label className="text-[13px] text-sc-muted">Đối tượng
           <ScSelect className="mt-1 w-44" value={q.targetType ?? ''} onChange={(e) => patch({ targetType: e.target.value || undefined })}>
             <option value="">Tất cả</option>
-            {['USER', 'COMPANY', 'JOB', 'CV_VERSION'].map((t) => <option key={t} value={t}>{AUDIT_TARGET_LABEL[t]}</option>)}
+            {['USER', 'COMPANY', 'JOB', 'CV_VERSION', 'AI_MODEL'].map((t) => <option key={t} value={t}>{AUDIT_TARGET_LABEL[t]}</option>)}
           </ScSelect>
         </label>
         <label className="text-[13px] text-sc-muted">Kết quả

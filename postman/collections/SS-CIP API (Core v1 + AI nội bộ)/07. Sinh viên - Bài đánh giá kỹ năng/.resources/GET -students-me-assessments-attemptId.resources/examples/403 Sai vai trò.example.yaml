@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/assessments/:attemptId"
+  method: GET
+  pathVariables:
+    - key: attemptId
+      value: "{{attemptId}}"
+      description: "Pipe: ParseUUIDPipe"
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "FORBIDDEN",
+        "message": "Forbidden resource"
+      }
+order: 2000

@@ -14,9 +14,23 @@ interface AiRecommendation extends AiMatchSummary { jobId: string }
 
 /** Same-domain job outside the top list (AI app/services/adjacent.py): its OKF score is unchanged. */
 interface AiAdjacent extends AiRecommendation { sharedDomains: string[]; missingRequired: string[] }
+type AiRecommendResponse = { results: AiRecommendation[]; adjacent?: AiAdjacent[] };
+
+/**
+ * TC-PERF-LOAD-001 (06/12): under 50 concurrent users the same few students asked /internal/ai/recommend many times at
+ * once; each call reads ~100 jobs, the AI DB pool saturated and requests hit the 30 s timeout. The AI answer is now
+ * shared for RECOMMEND_TTL_MS per (CV version, sectors): concurrent calls wait for one computation, later calls reuse
+ * it. A new CV is a new version id (new key); a job edit or a new assessment shows up at the latest after the TTL.
+ */
+export const RECOMMEND_TTL_MS = 60_000;
+const RECOMMEND_CACHE_MAX = 2_000;
 
 @Injectable()
 export class MatchService {
+  private readonly recommendCache = new Map<string, { at: number; value: Promise<AiRecommendResponse> }>();
+  /** Clock, replaceable in tests. */
+  now: () => number = Date.now;
+
   constructor(
     private readonly ai: AiClient,
     private readonly cvs: CvsService,
@@ -39,11 +53,10 @@ export class MatchService {
     // ADR-0008: only jobs of the CV's sector(s). No sector at all -> nothing, never jobs of a random sector.
     const { sectors, source: sectorSource } = await this.jobs.studentSectors(cvVersionId, profile.field ?? null);
     if (!sectors.length) return { cvVersionId, items: [], adjacent: [], sectors, sectorSource };
-    const res = await this.ai.post<{ results: AiRecommendation[]; adjacent?: AiAdjacent[] }>(
-      '/internal/ai/recommend', { cvVersionId, limit: 10, sectors }, 30_000);
+    const res = await this.sharedRecommend(cvVersionId, sectors);
     const near = res.adjacent ?? [];
     const jobs = await this.jobs.findPublicSummaries([...res.results, ...near].map((r) => r.jobId));
-    const wanted = { location: profile.location ?? null, field: profile.field ?? null };
+    const wanted = { location: profile.location ?? null, field: profile.field ?? null, salaryMin: profile.desiredSalaryMin ?? null };
     const toItem = (r: AiRecommendation) => ({
       job: jobs.get(r.jobId),
       // Shown next to the score, never mixed into it (OKF is professional fit only).
@@ -55,7 +68,24 @@ export class MatchService {
     const items = res.results.filter((r) => jobs.has(r.jobId)).map(toItem);
     const adjacent = near.filter((r) => jobs.has(r.jobId))
       .map((r) => ({ ...toItem(r), sharedDomains: r.sharedDomains, missingRequired: r.missingRequired }));
-    return { cvVersionId, items, adjacent, sectors, sectorSource, label: 'AI recommendation - decision support only' };
+    return { cvVersionId, items, adjacent, sectors, sectorSource, label: 'Gợi ý của AI — chỉ để tham khảo.' };
+  }
+
+  /** One AI computation per (CV version, sectors) at a time and for RECOMMEND_TTL_MS; a failed call is not kept. */
+  private sharedRecommend(cvVersionId: string, sectors: string[]): Promise<AiRecommendResponse> {
+    const key = `${cvVersionId}|${sectors.join('\u0001')}`;
+    const now = this.now();
+    const hit = this.recommendCache.get(key);
+    if (hit && now - hit.at < RECOMMEND_TTL_MS) return hit.value;
+    if (this.recommendCache.size >= RECOMMEND_CACHE_MAX) {
+      for (const [k, v] of this.recommendCache) if (now - v.at >= RECOMMEND_TTL_MS) this.recommendCache.delete(k);
+      if (this.recommendCache.size >= RECOMMEND_CACHE_MAX) this.recommendCache.clear();
+    }
+    const value = this.ai.post<AiRecommendResponse>('/internal/ai/recommend', { cvVersionId, limit: 10, sectors }, 30_000);
+    const entry = { at: now, value };
+    this.recommendCache.set(key, entry);
+    value.catch(() => { if (this.recommendCache.get(key) === entry) this.recommendCache.delete(key); });
+    return value;
   }
 
   /**
@@ -75,8 +105,8 @@ export class MatchService {
       this.jobs.findPublicSummaries([jobId]),
     ]);
     const job = jobs.get(jobId);
-    const fit = job ? preferenceFit({ location: profile.location ?? null, field: profile.field ?? null }, job) : null;
-    return { ...result, preferenceFit: fit, label: 'AI recommendation - decision support only' };
+    const fit = job ? preferenceFit({ location: profile.location ?? null, field: profile.field ?? null, salaryMin: profile.desiredSalaryMin ?? null }, job) : null;
+    return { ...result, preferenceFit: fit, label: 'Gợi ý của AI — chỉ để tham khảo.' };
   }
 
   /**

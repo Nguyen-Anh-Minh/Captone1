@@ -54,7 +54,7 @@ export class BulkUsersDto {
 
 export class AuditLogQuery {
   @IsOptional() @IsString() @MaxLength(40) action?: string;
-  @IsOptional() @IsIn(['USER', 'COMPANY', 'JOB', 'KNOWLEDGE', 'CV_VERSION']) targetType?: string;
+  @IsOptional() @IsIn(['USER', 'COMPANY', 'JOB', 'KNOWLEDGE', 'CV_VERSION', 'AI_MODEL']) targetType?: string;
   @IsOptional() @IsString() @MaxLength(64) targetId?: string;
   @IsOptional() @IsUUID() actorId?: string;
   @IsOptional() @IsIn(['SUCCESS', 'DENIED', 'FAILED']) outcome?: 'SUCCESS' | 'DENIED' | 'FAILED';

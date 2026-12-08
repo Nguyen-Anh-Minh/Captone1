@@ -1,0 +1,52 @@
+$kind: http-request
+name: PUT /students/me/public-profile
+description: |-
+  **Quyền:** Sinh viên (STUDENT)
+  **Mã thành công:** 200
+
+  **Body (JSON)** (`PublicProfileDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `enabled` | boolean | **có** | IsBoolean |  |
+  | `expiresInDays` | number | không | một trong: 0, 7, 30, 90 | Link lifetime in days; 0 = until turned off. Omitted = keep the current expiry. |
+  | `scope` | PublicScopeDto | không |  |  |
+  | `regenerate` | boolean | không | IsBoolean | New link; the old one stops working at once. |
+
+  **Phần tử lồng `PublicScopeDto`** (`PublicScopeDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `cvSkills` | boolean | **có** | IsBoolean |  |
+  | `education` | boolean | **có** | IsBoolean |  |
+  | `experience` | boolean | **có** | IsBoolean |  |
+  | `certifications` | boolean | **có** | IsBoolean |  |
+
+
+  **Đầu ra (đọc từ code `PublicProfileService.set`):**
+  - `return this.profiles.setPublic(studentId, on, opts)`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò STUDENT
+url: "{{baseUrl}}/students/me/public-profile"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "enabled": true,
+      "expiresInDays": 0,
+      "scope": {
+        "cvSkills": true,
+        "education": true,
+        "experience": true,
+        "certifications": true
+      },
+      "regenerate": true
+    }
+examples: ./.resources/PUT -students-me-public-profile.resources/examples
+order: 12000

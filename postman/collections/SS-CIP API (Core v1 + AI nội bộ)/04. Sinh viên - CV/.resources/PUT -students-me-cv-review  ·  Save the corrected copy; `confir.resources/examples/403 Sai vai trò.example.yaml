@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/students/me/cv-review"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "cvVersionId": "00000000-0000-4000-8000-000000000000",
+        "rowVersion": 1,
+        "data": {
+          "education": [
+            {
+              "school": "string",
+              "degree": "string",
+              "period": "string",
+              "gpa": "string"
+            }
+          ],
+          "experience": [
+            {
+              "role": "string",
+              "organization": "string",
+              "period": "string",
+              "highlights": [
+                "string"
+              ]
+            }
+          ],
+          "certifications": [
+            {
+              "name": "Tên mẫu",
+              "issuer": "string",
+              "year": "string"
+            }
+          ]
+        },
+        "confirm": true
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "FORBIDDEN",
+        "message": "Forbidden resource"
+      }
+order: 2000

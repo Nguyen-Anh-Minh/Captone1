@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/admin/audit-logs"
+  method: GET
+  queryParams:
+    - key: action
+      value: string
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(40)
+    - key: targetType
+      value: USER
+      disabled: true
+      description: "(tuỳ chọn) một trong: USER, COMPANY, JOB, KNOWLEDGE, CV_VERSION"
+    - key: targetId
+      value: string
+      disabled: true
+      description: (tuỳ chọn) IsString; MaxLength(64)
+    - key: actorId
+      value: 00000000-0000-4000-8000-000000000000
+      disabled: true
+      description: (tuỳ chọn) IsUUID
+    - key: outcome
+      value: SUCCESS
+      disabled: true
+      description: "(tuỳ chọn) một trong: SUCCESS, DENIED, FAILED"
+    - key: from
+      value: abc
+      disabled: true
+      description: (tuỳ chọn) Matches(DAY)
+    - key: to
+      value: abc
+      disabled: true
+      description: (tuỳ chọn) Matches(DAY)
+    - key: page
+      value: "1"
+      disabled: true
+      description: (tuỳ chọn) IsInt; Min(1)
+    - key: size
+      value: "20"
+      disabled: true
+      description: "(tuỳ chọn) một trong: 20, 50, 100"
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "FORBIDDEN",
+        "message": "Forbidden resource"
+      }
+order: 3000

@@ -1,0 +1,44 @@
+$kind: http-request
+name: PUT /companies/me
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 200
+
+  **Body (JSON)** (`CompanyDto`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `name` | string | **có** | IsString; IsNotEmpty; MaxLength(200) |  |
+  | `industry` | string | không | IsString; MaxLength(120) |  |
+  | `sizeRange` | string | không | IsString; MaxLength(30) |  |
+  | `location` | string | không | IsString; MaxLength(150) |  |
+  | `website` | string | không | IsUrl; MaxLength(300) |  |
+  | `description` | string | không | IsString |  |
+  | `logoUrl` | string | không | IsUrl; MaxLength(500) |  |
+
+
+  **Đầu ra (đọc từ code `CompaniesService.updateMine`):** kiểu `Promise<Company>`
+  - `return this.findMine(userId)`
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+url: "{{baseUrl}}/companies/me"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Tên mẫu",
+      "industry": "Công nghệ thông tin",
+      "sizeRange": "string",
+      "location": "Đà Nẵng",
+      "website": "https://example.com",
+      "description": "Mô tả",
+      "logoUrl": "https://example.com"
+    }
+examples: ./.resources/PUT -companies-me.resources/examples
+order: 2000

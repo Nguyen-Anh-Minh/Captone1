@@ -1,0 +1,27 @@
+$kind: http-request
+name: GET /companies/me/talent/search
+description: |-
+  **Quyền:** Nhà tuyển dụng (BUSINESS)
+  **Mã thành công:** 200
+
+  **Query** (`TalentKeywordQuery`)
+
+  | Trường | Kiểu | Bắt buộc | Ràng buộc | Ghi chú |
+  |---|---|---|---|---|
+  | `q` | string | **có** | IsString; MinLength(2); MaxLength(120) | Keyword, job title, profession, skill or tool, in Vietnamese (with or without accents) or English. |
+
+
+  **Đầu ra:** xem tab *Examples* (phản hồi thật lấy từ hệ thống local ngày 04/12/2026, rút gọn: mỗi mảng 1 phần tử; nội dung CV/thông tin cá nhân đã thay bằng giá trị mẫu).
+
+  **Lỗi thường gặp** (body `{ "code": "...", "message": "..." }`):
+  - 400 BAD_REQUEST: dữ liệu không hợp lệ (ValidationPipe whitelist + forbidNonWhitelisted: trường lạ cũng bị từ chối)
+  - 401 UNAUTHORIZED: thiếu/hết hạn access token
+  - 403 FORBIDDEN: tài khoản không có vai trò BUSINESS
+url: "{{baseUrl}}/companies/me/talent/search?q=python"
+method: GET
+queryParams:
+  - key: q
+    value: python
+    description: (bắt buộc) Keyword, job title, profession, skill or tool, in Vietnamese (with or without accents) or English.
+examples: ./.resources/GET -companies-me-talent-search.resources/examples
+order: 5000

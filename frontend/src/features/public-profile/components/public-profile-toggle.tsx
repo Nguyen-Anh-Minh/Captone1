@@ -68,7 +68,7 @@ export function PublicProfileToggle() {
       <div className="mt-3 space-y-3 pl-7 text-sm">
         <fieldset>
           <legend className="text-[13px] font-semibold text-slate-700">Chia sẻ thêm</legend>
-          <div className="mt-1 grid gap-1 sm:grid-cols-2">
+          <div className="mt-1 grid grid-cols-1 gap-1 sm:grid-cols-2">
             {(Object.keys(SCOPE_LABEL) as (keyof PublicScope)[]).map((k) => (
               <label key={k} className="flex items-center gap-2 text-[13px] text-slate-700">
                 <input type="checkbox" className="h-3.5 w-3.5" checked={scope[k]} disabled={busy}
