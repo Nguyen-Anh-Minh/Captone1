@@ -53,7 +53,9 @@ async def _seed() -> dict[str, Any]:
     await execute(
         """INSERT INTO cv_versions (id, cv_id, version_no, storage_key, mime_type, file_size, checksum)
            VALUES (%s,%s,1,'cv/x','application/pdf',10,%s)""", ids["version"], ids["cv"], "0" * 64)
-    await execute("INSERT INTO companies (id, owner_user_id, name) VALUES (%s,%s,'Co')", ids["company"], ids["employer"])
+    # 0043: v_ai_open_jobs only lists jobs of a VERIFIED, not suspended company (the column defaults to PENDING).
+    await execute("INSERT INTO companies (id, owner_user_id, name, verification_status) VALUES (%s,%s,'Co','VERIFIED')",
+                  ids["company"], ids["employer"])
     await execute(
         """INSERT INTO job_postings (id, company_id, title, job_type, field, location, description, requirements,
                                      status, content_hash)
@@ -121,6 +123,12 @@ def test_job_reads_only_published():
         await execute("INSERT INTO job_qualifications (job_id, kind, name, requirement) VALUES (%s,'LICENSE','CCHN','REQUIRED')",
                       ids["job"])
         assert await job_repository.qualifications(ids["job"]) == [{"kind": "LICENSE", "name": "CCHN", "requirement": "REQUIRED"}]
+        await execute("UPDATE companies SET suspended_at = UTC_TIMESTAMP(3) WHERE id = %s", ids["company"])
+        assert await job_repository.published(ids["job"]) is None              # 0043: suspended company hidden
+        await execute("UPDATE companies SET suspended_at = NULL, verification_status = 'PENDING' WHERE id = %s", ids["company"])
+        assert await job_repository.published(ids["job"]) is None              # 0043: unverified company hidden
+        await execute("UPDATE companies SET verification_status = 'VERIFIED' WHERE id = %s", ids["company"])
+        assert await job_repository.published(ids["job"]) is not None
         await execute("UPDATE job_postings SET status = 'CLOSED' WHERE id = %s", ids["job"])
         assert await job_repository.published(ids["job"]) is None
 
