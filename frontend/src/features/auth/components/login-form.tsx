@@ -3,7 +3,7 @@
 import { useState, type FormEvent, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Eye, EyeOff, AlertCircle, User, Building, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { AuthSidePanel } from './auth-side-panel';
 import { getSession } from '@/lib/auth/session';
 import { ROLE_HOME } from '@/types/role';
@@ -51,13 +51,6 @@ export function LoginForm() {
         },
       },
     );
-  }
-
-  function quickFill(fillEmail: string, fillPass: string) {
-    setEmail(fillEmail);
-    setPassword(fillPass);
-    setValidationError(null);
-    login.reset();
   }
 
   const activeError = validationError || (login.error ? authErrorMessage(login.error) : null);
@@ -155,44 +148,6 @@ export function LoginForm() {
               {login.isPending ? 'Đang kiểm tra đăng nhập…' : 'Đăng nhập'}
             </button>
           </form>
-
-          {/* Quick-fill testing buttons */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-2">
-            <span className="text-[11px] font-bold text-slate-600 block">
-              Tài khoản demo (bấm để điền):
-            </span>
-            <div className="grid grid-cols-3 gap-1.5 text-[11px]">
-              <button
-                type="button"
-                onClick={() => quickFill('student@sscip.local', 'Student@12345')}
-                className="flex items-center justify-center gap-1 py-1.5 px-2 bg-white rounded-md border border-slate-200 hover:border-blue-400 text-slate-700 font-medium transition-colors shadow-xs"
-                title="Điền tài khoản demo Sinh viên"
-              >
-                <User className="h-3 w-3 text-blue-600" />
-                <span>Sinh viên</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => quickFill('hr@sscip.local', 'Business@12345')}
-                className="flex items-center justify-center gap-1 py-1.5 px-2 bg-white rounded-md border border-slate-200 hover:border-blue-400 text-slate-700 font-medium transition-colors shadow-xs"
-                title="Điền tài khoản demo Nhà tuyển dụng"
-              >
-                <Building className="h-3 w-3 text-emerald-600" />
-                <span>Tuyển dụng</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => quickFill('admin@sscip.local', 'Admin@12345')}
-                className="flex items-center justify-center gap-1 py-1.5 px-2 bg-white rounded-md border border-slate-200 hover:border-blue-400 text-slate-700 font-medium transition-colors shadow-xs"
-                title="Điền tài khoản demo Admin"
-              >
-                <ShieldCheck className="h-3 w-3 text-amber-600" />
-                <span>Admin</span>
-              </button>
-            </div>
-          </div>
 
           <div className="text-center text-[14px] text-sc-chip-text">
             Chưa có tài khoản?{' '}
