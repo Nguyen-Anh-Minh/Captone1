@@ -81,3 +81,86 @@ export function LoginForm() {
                   if (login.error) login.reset();
                 }}
                 placeholder="Nhập email"
+                required
+                className="h-12 w-full rounded-[10px] border border-sc-input-line/60 px-4 text-[14px] text-sc-ink outline-none transition-colors placeholder:text-sc-placeholder focus:border-sc-primary focus:ring-2 focus:ring-sc-primary/15"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="password" className="text-[14px] font-medium text-sc-primary">Mật khẩu</label>
+              <div className="relative">
+                <input
+                  id="password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (validationError) setValidationError(null);
+                    if (login.error) login.reset();
+                  }}
+                  placeholder="Nhập mật khẩu"
+                  required
+                  className="h-12 w-full rounded-[10px] border border-sc-input-line/60 px-4 pr-11 text-[14px] text-sc-ink outline-none transition-colors placeholder:text-sc-placeholder focus:border-sc-primary focus:ring-2 focus:ring-sc-primary/15"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer p-1 text-sc-ink/70 hover:text-sc-primary"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between text-[14px]">
+              <label className="flex cursor-pointer select-none items-center gap-2 text-sc-primary">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="h-4 w-4 cursor-pointer accent-sc-primary"
+                />
+                <span>Ghi nhớ đăng nhập</span>
+              </label>
+
+              <Link href="/forgot-password" className="text-sc-chip-text hover:text-sc-primary hover:underline">
+                Quên mật khẩu?
+              </Link>
+            </div>
+
+            {/* Prominent Error Banner */}
+            {activeError && (
+              <div className="flex items-start gap-2.5 rounded-lg border border-red-300 bg-red-50 p-3 text-xs text-red-800 font-semibold shadow-xs">
+                <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+                <div className="flex-1">
+                  <p>{activeError}</p>
+                </div>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={login.isPending}
+              className="h-12 w-full cursor-pointer rounded-[10px] bg-sc-primary text-[16px] font-semibold text-white transition-colors hover:bg-sc-primary-hover disabled:opacity-60"
+            >
+              {login.isPending ? 'Đang kiểm tra đăng nhập…' : 'Đăng nhập'}
+            </button>
+          </form>
+
+          <div className="text-center text-[14px] text-sc-chip-text">
+            Chưa có tài khoản?{' '}
+            <Link href="/register" className="font-semibold text-sc-primary underline">
+              Đăng ký ngay
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function safeNext(next: string | null): string | null {
+  return next && next.startsWith('/') && !next.startsWith('//') ? next : null;
+}
