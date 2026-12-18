@@ -69,6 +69,7 @@ import { MarketData1794000000040 } from '../../migrations/0040-market-data';
 import { DatasetSkillAliases1794000000041 } from '../../migrations/0041-dataset-skill-aliases';
 import { JobExpiryProvenance1794000000042 } from '../../migrations/0042-job-expiry-provenance';
 import { OpenJobsVerifiedCompany1794000000043 } from '../../migrations/0043-open-jobs-verified-company';
+import { AuthEmailCodes1794000000044 } from '../../migrations/0044-auth-email-codes';
 
 /** Single source of DB options for the Nest app and the TypeORM CLI (ADR-05, ADR-10). */
 /** Every entity lives in the module that owns its table (ARCHITECTURE §4.2). */
@@ -89,7 +90,7 @@ export const dataSourceOptions: DataSourceOptions = {
     Be2Schema1793232000004, DemoData1793232000005, CvSkillProvenance1794000000006, CvProfileAutoSync1794000000007,
     SkillDictionaryExpansion1794000000009, SkillLevelProvenance1794000000010, SkillAssessments1794000000011,
     CsharpAssessmentSeed1794000000012, AiGeneratedRubrics1794000000013,
-    LearningProgressAndPlans1794000000014, CvPipelineHardening1794000000015, SkillOntology1794000000016, TalentSearch1794000000017, AiReadContract1794000000018, AiReadContractV21794000000019, PublicProfile1794000000020, DemoLogosLocal1794000000021, JobLevels1794000000022, DemoTechJobs1794000000023, DemoCompanyLogos1794000000024, LogoPlates1794000000025, DemoJobs3001794000000026, DemoLogos3001794000000027, MultiSector1794000000028, DemoJobsSectors1794000000029, JobQualifications1794000000030, CareerTaxonomy1794000000031, CareerKnowledgeBase1794000000032, AdminUsersAudit1794000000033, AdminCompanyModeration1794000000034, CvConfirmedData1794000000035, PublicProfileOptions1794000000036, StudentGapAnswers1794000000037, CompanyMembers1794000000038, PreferencesFeedbackDraftsModels1794000000039, MarketData1794000000040, DatasetSkillAliases1794000000041, JobExpiryProvenance1794000000042, OpenJobsVerifiedCompany1794000000043],
+    LearningProgressAndPlans1794000000014, CvPipelineHardening1794000000015, SkillOntology1794000000016, TalentSearch1794000000017, AiReadContract1794000000018, AiReadContractV21794000000019, PublicProfile1794000000020, DemoLogosLocal1794000000021, JobLevels1794000000022, DemoTechJobs1794000000023, DemoCompanyLogos1794000000024, LogoPlates1794000000025, DemoJobs3001794000000026, DemoLogos3001794000000027, MultiSector1794000000028, DemoJobsSectors1794000000029, JobQualifications1794000000030, CareerTaxonomy1794000000031, CareerKnowledgeBase1794000000032, AdminUsersAudit1794000000033, AdminCompanyModeration1794000000034, CvConfirmedData1794000000035, PublicProfileOptions1794000000036, StudentGapAnswers1794000000037, CompanyMembers1794000000038, PreferencesFeedbackDraftsModels1794000000039, MarketData1794000000040, DatasetSkillAliases1794000000041, JobExpiryProvenance1794000000042, OpenJobsVerifiedCompany1794000000043, AuthEmailCodes1794000000044],
   migrationsTableName: 'migrations',
   synchronize: false,
 };

@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException, Optional } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { AiClient } from '../../infrastructure/ai-client/ai-client.service';
@@ -29,6 +29,8 @@ interface AiKeywordSearch {
 /** Employer talent search, invitations and AI job-description analysis (VERIFIED_HIRING_PLAN §5). */
 @Injectable()
 export class TalentService {
+  private readonly log = new Logger(TalentService.name);
+
   constructor(
     @InjectRepository(TalentInvitation) private readonly invitations: Repository<TalentInvitation>,
     private readonly jobs: JobsService,
@@ -125,9 +127,11 @@ export class TalentService {
     const ranked = res.results.filter((r) => byId.has(r.ref));
     const unranked = (res.insufficientData ?? []).filter((r) => byId.has(r.ref));
     const seen = new Set([...ranked, ...unranked].map((r) => r.ref));
+    const items = ranked.map(toItem);
+    await this.storeMissingScores(jobId, items);
     return {
       jobId,
-      items: ranked.map(toItem),
+      items,
       insufficientData: unranked.map(toItem),
       /** Applicants the AI could not score (CV still being read or failed): listed, never dropped. */
       unscored: pool.filter((a) => !seen.has(a.id)).map((a) => ({
@@ -135,6 +139,15 @@ export class TalentService {
       })),
       label: 'Gợi ý của AI — chỉ để tham khảo.',
     };
+  }
+
+  /** s49: ranked applicants without a stored score get this one, so dashboard/ATS match the ranking. Best effort. */
+  private async storeMissingScores(jobId: string, items: { applicationId: string; score: number }[]) {
+    try {
+      await this.applications.fillMissingMatchScores(jobId, items.map((i) => ({ applicationId: i.applicationId, score: i.score })));
+    } catch (e) {
+      this.log.warn(`could not store missing match scores for job ${jobId}: ${(e as Error).message}`);
+    }
   }
 
   async invite(hrUserId: string, jobId: string, ref: string, message?: string) {

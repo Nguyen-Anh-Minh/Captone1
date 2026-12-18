@@ -29,6 +29,7 @@ import { LoadingSkeleton, SkeletonItem } from '@/components/feedback/states';
 import { CandidateTabs } from '@/components/sc/candidate-tabs';
 import { JOB_TYPE_LABEL } from '../utils/format';
 import { ScJobCard } from './job-card';
+import { KeywordSuggest } from './keyword-suggest';
 
 /**
  * Việc làm theo Figma "5. Việc làm" (thanh tìm kiếm nền xanh, thẻ 2 cột, 2 thẻ tóm tắt, nút Trợ lý AI).
@@ -143,6 +144,14 @@ export function JobSearch() {
   const totalPages = Math.max(1, Math.ceil(serverTotal / PAGE_SIZE));
   const heading = q ? `Kết quả cho "${q}"` : sector ? `Việc làm ngành ${sector}` : field ? `Việc làm ngành ${field}` : 'Việc làm tốt nhất';
 
+  /** A suggestion was picked: search it, keeping the other filters. */
+  function searchTerm(term: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('q', term);
+    params.delete('page');
+    router.push(`/jobs?${params.toString()}`);
+  }
+
   function submitSearch(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
@@ -166,11 +175,10 @@ export function JobSearch() {
           aria-label="Tìm việc làm"
           className="mx-auto flex max-w-[1200px] flex-col gap-3 px-4 py-4 sm:px-6 md:flex-row"
         >
-          <label className="flex h-11 flex-1 items-center gap-3 rounded-[10px] bg-white px-4">
+          <div className="flex h-11 flex-1 items-center gap-3 rounded-[10px] bg-white px-4">
             <Search className="h-[18px] w-[18px] text-sc-primary" strokeWidth={2} aria-hidden="true" />
-            <span className="sr-only">Vị trí, kỹ năng hoặc từ khóa</span>
-            <input name="q" defaultValue={q} placeholder="Vị trí, kỹ năng hoặc từ khóa" className="w-full bg-transparent text-[15px] outline-none placeholder:text-sc-muted" />
-          </label>
+            <KeywordSuggest defaultValue={q} placeholder="Vị trí, kỹ năng hoặc từ khóa" onPick={searchTerm} />
+          </div>
           <label className="flex h-11 items-center gap-3 rounded-[10px] bg-white px-4 md:w-[260px]">
             <MapPin className="h-[18px] w-[18px] text-sc-primary" strokeWidth={2} aria-hidden="true" />
             <span className="sr-only">Địa điểm</span>

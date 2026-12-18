@@ -24,7 +24,7 @@ describe('ApplicationsService', () => {
   let jobs: jest.Mocked<Pick<JobsService, 'findWithCompany' | 'findOwned'>>;
   let cvs: jest.Mocked<Pick<CvsService, 'findVersionWithOwner' | 'downloadUrlFor'>>;
   let match: jest.Mocked<Pick<MatchService, 'latestScore'>>;
-  let notifications: jest.Mocked<Pick<NotificationsService, 'notify'>>;
+  let notifications: jest.Mocked<Pick<NotificationsService, 'notify' | 'notifyMany'>>;
   let apps: { exist: jest.Mock; findOneBy: jest.Mock; findOne: jest.Mock };
   let history: { find: jest.Mock };
   let users: jest.Mocked<Pick<UsersService, 'findById'>>;
@@ -40,7 +40,7 @@ describe('ApplicationsService', () => {
       downloadUrlFor: jest.fn().mockResolvedValue('https://signed'),
     };
     match = { latestScore: jest.fn().mockResolvedValue(82) };
-    notifications = { notify: jest.fn() };
+    notifications = { notify: jest.fn(), notifyMany: jest.fn() };
     apps = { exist: jest.fn().mockResolvedValue(false), findOneBy: jest.fn(), findOne: jest.fn() };
     history = { find: jest.fn().mockResolvedValue([]) };
     users = { findById: jest.fn().mockResolvedValue({ id: 's1', fullName: 'Mai', email: 'mai@x.vn', phone: null } as User) };
@@ -71,6 +71,23 @@ describe('ApplicationsService', () => {
 
   afterEach(() => enqueue.mockRestore());
 
+  describe('fillMissingMatchScores (s49)', () => {
+    it('updates only NULL scores of that job, keeps updated_at, skips invalid scores', async () => {
+      const ds = (service as unknown as { ds: { query: jest.Mock } }).ds;
+      ds.query.mockReset().mockResolvedValueOnce({ affectedRows: 1 }).mockResolvedValueOnce({ affectedRows: 0 });
+      const n = await service.fillMissingMatchScores('j1', [
+        { applicationId: 'a1', score: 81 }, { applicationId: 'a2', score: 50 }, { applicationId: 'a3', score: 101 }, { applicationId: 'a4', score: 7.5 },
+      ]);
+      expect(n).toBe(1);
+      expect(ds.query).toHaveBeenCalledTimes(2);
+      const [sql, params] = ds.query.mock.calls[0];
+      expect(sql).toContain('match_score IS NULL');
+      expect(sql).toContain('updated_at = updated_at');
+      expect(sql).toContain('job_id = ?');
+      expect(params).toEqual([81, 'a1', 'j1']);
+    });
+  });
+
   describe('apply', () => {
     it('rejects a missing job (404) and a job that is not open (422)', async () => {
       jobs.findWithCompany.mockResolvedValueOnce(null).mockResolvedValueOnce({ ...openJob, status: 'CLOSED' } as JobPosting);
@@ -98,8 +115,10 @@ describe('ApplicationsService', () => {
       const app = await service.apply('s1', applyDto);
       expect(app).toMatchObject({ id: 'a1', status: 'SUBMITTED', matchScore: 82, coverLetter: null });
       expect(txRepo.insert).toHaveBeenCalledWith({ applicationId: 'a1', fromStatus: null, toStatus: 'SUBMITTED', changedBy: 's1' });
-      expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ userId: 'hr1', type: 'NEW_APPLICATION' }));
-      expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ userId: 'hr2', type: 'NEW_APPLICATION' })); // every HR of the company
+      // every HR of the company
+      expect(notifications.notifyMany).toHaveBeenCalledWith(['hr1', 'hr2'], expect.objectContaining({ type: 'NEW_APPLICATION', dedupeKey: 'new-app:a1' }));
+      // and a confirmation to the candidate
+      expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ userId: 's1', type: 'APPLICATION_SUBMITTED' }));
     });
   });
 

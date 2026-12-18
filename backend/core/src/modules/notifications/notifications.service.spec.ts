@@ -25,6 +25,20 @@ describe('NotificationsService', () => {
     await expect(service.notify({ userId: 'u1', type: 'T', title: 't', body: 'b' })).resolves.toBeUndefined();
   });
 
+  it('notifyMany sends once per person, with a per-person dedupe key', async () => {
+    await service.notifyMany(['u1', 'u2', 'u1'], { type: 'T', title: 't', body: 'b', dedupeKey: 'k' });
+    expect(qb.values).toHaveBeenCalledTimes(2);
+    expect(qb.values).toHaveBeenCalledWith(expect.objectContaining({ userId: 'u2', dedupeKey: 'k:u2' }));
+  });
+
+  it('notifyAdmins reaches every active Admin and never throws', async () => {
+    const query = jest.fn().mockResolvedValueOnce([{ id: 'ad1' }]).mockRejectedValueOnce(new Error('db down'));
+    (repo as unknown as { manager: unknown }).manager = { query };
+    await service.notifyAdmins({ type: 'T', title: 't', body: 'b' });
+    expect(qb.values).toHaveBeenCalledWith(expect.objectContaining({ userId: 'ad1' }));
+    await expect(service.notifyAdmins({ type: 'T', title: 't', body: 'b' })).resolves.toBeUndefined();
+  });
+
   it('list filters unread only on request', async () => {
     await service.list('u1', true);
     expect(repo.find).toHaveBeenCalledWith(expect.objectContaining({ where: { userId: 'u1', readAt: IsNull() } }));

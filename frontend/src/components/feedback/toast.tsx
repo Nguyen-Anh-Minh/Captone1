@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
@@ -41,8 +41,28 @@ const ICON_COLORS: Record<ToastTone, string> = {
   neutral: 'text-slate-500',
 };
 
+/**
+ * Drawers and dialogs are native modal <dialog>s, drawn in the browser's top layer above any z-index: a toast shown
+ * while one is open used to appear only after it closed (the "nothing happens, then an error when I leave" bug).
+ * The toast list is therefore a manual popover, re-shown on every new toast so it sits on top of an open dialog.
+ */
+function useTopLayer(el: React.RefObject<HTMLDivElement>, toasts: readonly unknown[]) {
+  const visible = toasts.length > 0;
+  useEffect(() => {
+    const node = el.current as (HTMLDivElement & { showPopover?: () => void; hidePopover?: () => void }) | null;
+    if (!node?.showPopover || !node.hidePopover) return;
+    if (!node.hasAttribute('popover')) node.setAttribute('popover', 'manual');
+    try {
+      if (node.matches(':popover-open')) node.hidePopover();
+      if (visible) node.showPopover();
+    } catch { /* older browsers: the fixed z-50 position below still applies */ }
+  }, [el, toasts, visible]);
+}
+
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const container = useRef<HTMLDivElement>(null);
+  useTopLayer(container, toasts);
 
   const show = useCallback((message: string, tone: ToastTone = 'info') => {
     const id = Date.now() + Math.random();
@@ -63,8 +83,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       {/* Toast container (bottom-right on desktop, bottom-center on mobile) */}
       <div
+        ref={container}
         aria-live="polite"
-        className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+        className="fixed inset-auto bottom-4 right-4 z-50 m-0 flex h-auto w-full max-w-sm flex-col gap-2 overflow-visible border-0 bg-transparent p-0 px-4 pointer-events-none sm:px-0"
       >
         {toasts.map((toast) => {
           const style = TOAST_STYLES[toast.tone];

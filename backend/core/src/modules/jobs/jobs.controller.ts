@@ -3,6 +3,7 @@ import { AuthUser, CurrentUser, Public, Roles } from '../../common/auth';
 import { RoleCode } from '../users/entities/user.entity';
 import { JobQuery } from './dto/job-query.dto';
 import { JobsService } from './jobs.service';
+import { SearchSuggestService } from './search-suggest.service';
 
 /** Company fields a public job page may show; owner, moderation notes and suspension reason stay internal. */
 const PUBLIC_COMPANY = ['id', 'name', 'industry', 'sizeRange', 'location', 'website', 'description', 'logoUrl', 'verificationStatus'] as const;
@@ -15,7 +16,10 @@ export function publicJob<T extends { company?: object | null }>(job: T): T {
 /** Public job board + student bookmarks. */
 @Controller()
 export class JobsController {
-  constructor(private readonly svc: JobsService) {}
+  constructor(private readonly svc: JobsService, private readonly suggestions: SearchSuggestService) {}
+
+  /** Suggestions under the search box while typing (skills + related, jobs, companies, career roles). */
+  @Public() @Get('search/suggest') suggest(@Query('q') q?: string) { return this.suggestions.suggest(q); }
 
   /** Figma "Trang chủ": job count per field + TOP companies. */
   @Public() @Get('home/summary') home() { return this.svc.homeSummary(); }

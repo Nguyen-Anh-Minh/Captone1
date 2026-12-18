@@ -10,6 +10,7 @@ import { setSession, type Session } from '@/lib/auth/session';
 import { ROLE_HOME } from '@/types/role';
 import { useRegister } from '../api/auth-api';
 import { authErrorMessage } from '../utils/auth-messages';
+import { EmailCodeStep } from './email-code-step';
 
 export function RegisterForm() {
   const router = useRouter();
@@ -21,6 +22,8 @@ export function RegisterForm() {
   const [customError, setCustomError] = useState<string | null>(null);
   const [registeredSuccess, setRegisteredSuccess] = useState(false);
   const [isAutoLoggingIn, setIsAutoLoggingIn] = useState(false);
+  /** After registration: the 6-digit code sent to the e-mail must be entered before the account is used (OTP). */
+  const [verifyStep, setVerifyStep] = useState<{ mailSent: boolean } | null>(null);
 
   // Form field states
   const [fullName, setFullName] = useState('');
@@ -60,24 +63,31 @@ export function RegisterForm() {
     register.mutate(
       { fullName: trimmedName, email: trimmedEmail, password, role },
       {
-        onSuccess: async () => {
-          setRegisteredSuccess(true);
-          setIsAutoLoggingIn(true);
-          try {
-            const session = await apiClient<Session>('/auth/login', {
-              method: 'POST',
-              body: JSON.stringify({ email: trimmedEmail, password }),
-            });
-            setSession(session);
-            setTimeout(() => {
-              router.replace(ROLE_HOME[session.role] || (role === 'BUSINESS' ? '/employer' : '/student'));
-            }, 1000);
-          } catch {
-            setIsAutoLoggingIn(false);
-          }
+        onSuccess: (out) => {
+          if (out.emailVerified) void signInAfterVerification();
+          else setVerifyStep({ mailSent: out.mailSent !== false });
         },
       },
     );
+  }
+
+  /** Email verified: sign in with what was just typed (an employer stays PENDING until an Admin approves). */
+  async function signInAfterVerification() {
+    setVerifyStep(null);
+    setRegisteredSuccess(true);
+    setIsAutoLoggingIn(true);
+    try {
+      const session = await apiClient<Session>('/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
+      });
+      setSession(session);
+      setTimeout(() => {
+        router.replace(ROLE_HOME[session.role] || (role === 'BUSINESS' ? '/employer' : '/student'));
+      }, 1000);
+    } catch {
+      setIsAutoLoggingIn(false);
+    }
   }
 
   // Determine active error message to display
@@ -137,14 +147,18 @@ export function RegisterForm() {
             </p>
           </div>
 
-          {registeredSuccess ? (
+          {verifyStep ? (
+            <EmailCodeStep email={email.trim().toLowerCase()} mailSent={verifyStep.mailSent} onVerified={() => void signInAfterVerification()} />
+          ) : registeredSuccess ? (
             <div className="space-y-4 text-center py-6 bg-emerald-50 rounded-xl p-6 border border-emerald-200">
               <CheckCircle2 className="h-12 w-12 text-emerald-600 mx-auto" />
               <h3 className="font-bold text-emerald-900 text-lg">Đăng ký thành công!</h3>
               <p className="text-xs text-emerald-800 leading-relaxed">
                 {isAutoLoggingIn
-                  ? `Đang tự động đăng nhập vào trang ${role === 'BUSINESS' ? 'Nhà tuyển dụng' : 'Người tìm việc'}…`
-                  : `Tài khoản ${role === 'BUSINESS' ? 'Nhà tuyển dụng' : 'Người tìm việc'} của bạn đã sẵn sàng.`}
+                  ? `Email đã xác minh. Đang tự động đăng nhập vào trang ${role === 'BUSINESS' ? 'Nhà tuyển dụng' : 'Người tìm việc'}…`
+                  : role === 'BUSINESS'
+                    ? 'Email đã xác minh. Tài khoản nhà tuyển dụng đang chờ quản trị viên duyệt; bạn sẽ nhận thông báo khi được duyệt.'
+                    : 'Email đã xác minh. Tài khoản của bạn đã sẵn sàng, hãy đăng nhập.'}
               </p>
               <Link
                 href={role === 'BUSINESS' ? '/employer' : '/student'}

@@ -8,6 +8,7 @@ import { companyLogo, FIGMA } from '@/config/figma-assets';
 import { useHomeSummary } from '@/features/jobs/api/jobs-api';
 import { toneOf } from '@/utils/tone';
 import { CompanyLogoImg } from '@/components/sc/logo';
+import { KeywordSuggest } from '@/features/jobs/components/keyword-suggest';
 
 /**
  * Trang chủ theo Figma "1. Trang chủ" (bản nhóm CareerIgnite): hero ảnh thành phố + lớp phủ #03194A 60%,
@@ -46,15 +47,18 @@ export default function HomePage() {
   // Every sector group (ADR-0008), busiest first; an empty group stays visible so the board shows its breadth.
   const sectors = summary.data?.sectors ?? (summary.data?.fields ?? []).map((f) => ({ sector: f.field, jobCount: f.jobCount }));
   const companies = (summary.data?.topCompanies ?? []).slice(0, 5);
-  const [keyword, setKeyword] = useState('');
   const [location, setLocation] = useState('');
 
-  function submitSearch(e: React.FormEvent) {
-    e.preventDefault();
+  function search(term: string) {
     const params = new URLSearchParams();
-    if (keyword.trim()) params.set('q', keyword.trim());
+    if (term.trim()) params.set('q', term.trim());
     if (location.trim()) params.set('location', location.trim());
     router.push(params.toString() ? `/jobs?${params.toString()}` : '/jobs');
+  }
+
+  function submitSearch(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    search(String(new FormData(e.currentTarget).get('q') ?? ''));
   }
 
   return (
@@ -77,18 +81,11 @@ export default function HomePage() {
             aria-label="Tìm việc làm"
             className="mt-10 flex w-full max-w-[880px] flex-col gap-2.5 rounded-2xl bg-white p-2.5 text-left shadow-[0_12px_40px_rgba(3,25,74,0.25)] md:flex-row md:items-center"
           >
-            <label className="flex h-12 flex-1 items-center gap-3 rounded-[10px] border border-slate-200 px-4 focus-within:border-sc-primary">
+            <div className="flex h-12 flex-1 items-center gap-3 rounded-[10px] border border-slate-200 px-4 focus-within:border-sc-primary">
               {/* eslint-disable-next-line @next/next/no-img-element -- static asset exported from the Figma file */}
               <img src={FIGMA.searchIcon} alt="" className="h-5 w-[18px] object-cover mix-blend-darken" />
-              <span className="sr-only">Vị trí, kỹ năng hoặc từ khóa</span>
-              <input
-                type="text"
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-                placeholder="Vị trí, kỹ năng hoặc từ khóa"
-                className="w-full bg-transparent text-[15px] text-sc-ink outline-none placeholder:text-sc-muted"
-              />
-            </label>
+              <KeywordSuggest placeholder="Vị trí, kỹ năng hoặc từ khóa" onPick={search} />
+            </div>
             <label className="flex h-12 items-center gap-3 rounded-[10px] border border-slate-200 px-4 focus-within:border-sc-primary md:w-[240px]">
               {/* eslint-disable-next-line @next/next/no-img-element -- static asset exported from the Figma file */}
               <img src={FIGMA.locationIcon} alt="" className="h-5 w-5 object-cover" />

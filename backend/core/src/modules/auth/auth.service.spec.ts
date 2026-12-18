@@ -9,7 +9,7 @@ import { Company } from '../companies/entities/company.entity';
 import { StudentProfile } from '../profile/entities/student-profile.entity';
 import { User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
-import { AuthService, EMAIL_TOKEN_TTL_MS } from './auth.service';
+import { AuthService, codeHash, EMAIL_TOKEN_TTL_MS, MAX_CODE_ATTEMPTS } from './auth.service';
 import { AuthToken } from './entities/auth-token.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
 
@@ -18,7 +18,7 @@ const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 describe('AuthService', () => {
   let users: jest.Mocked<Pick<UsersService, 'existsByEmail' | 'findCredentials' | 'findById' | 'findByEmail' | 'touchLastLogin' | 'findState'>>;
   let tokens: jest.Mocked<Pick<Repository<RefreshToken>, 'findOne' | 'update' | 'insert'>>;
-  let authTokens: jest.Mocked<Pick<Repository<AuthToken>, 'findOne'>>;
+  let authTokens: jest.Mocked<Pick<Repository<AuthToken>, 'findOne' | 'update'>>;
   let mail: { send: jest.Mock };
   /** Repositories handed out inside ds.transaction, keyed by entity. */
   let emQuery: jest.Mock;
@@ -46,7 +46,7 @@ describe('AuthService', () => {
       findState: jest.fn(),
     };
     tokens = { findOne: jest.fn(), update: jest.fn(), insert: jest.fn() };
-    authTokens = { findOne: jest.fn() };
+    authTokens = { findOne: jest.fn(), update: jest.fn() };
     mail = { send: jest.fn() };
     txRepos = new Map(
       [User, StudentProfile, Company, AuthToken].map((e) => [e, {
@@ -82,7 +82,7 @@ describe('AuthService', () => {
     it('creates an ACTIVE student with a profile and an unverified email', async () => {
       users.existsByEmail.mockResolvedValue(false);
       const out = await service.register({ ...base, role: 'STUDENT' });
-      expect(out).toEqual({ id: 'new-user', status: 'ACTIVE', emailVerified: false });
+      expect(out).toEqual({ id: 'new-user', status: 'ACTIVE', emailVerified: false, mailSent: true });
       expect(repo(StudentProfile).insert).toHaveBeenCalledWith({ userId: 'new-user' });
       expect(repo(Company).insert).not.toHaveBeenCalled();
     });
@@ -113,7 +113,7 @@ describe('AuthService', () => {
       expect(stored.expiresAt.getTime()).toBeGreaterThanOrEqual(before + EMAIL_TOKEN_TTL_MS);
       const { to, text } = mail.send.mock.calls[0][0] as { to: string; text: string };
       expect(to).toBe('a@x.com');
-      const raw = decodeURIComponent(/token=([^\s]+)/.exec(text)![1]);
+      const raw = decodeURIComponent(/token=([^\s&]+)/.exec(text)![1]);
       expect(stored.tokenHash).toBe(sha256(raw));
       expect(stored.tokenHash).not.toBe(raw);
     });
@@ -283,6 +283,66 @@ describe('AuthService', () => {
       repo(AuthToken).update.mockResolvedValue({ affected: 0 });
       await expect(service.resetPassword('good', 'newpass123')).rejects.toThrow('đã được sử dụng');
       expect(repo(User).update).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('OTP codes (migration 0044)', () => {
+    const row = (code: string, extra: Partial<AuthToken> = {}) =>
+      ({ id: 't1', userId: 'u1', purpose: 'EMAIL_VERIFY', codeHash: codeHash('u1', 'EMAIL_VERIFY', code), attempts: 0, ...extra } as AuthToken);
+
+    it('e-mails a 6-digit code whose hash (bound to account and purpose) is stored, with a 15 min expiry', async () => {
+      users.existsByEmail.mockResolvedValue(false);
+      const before = Date.now();
+      await service.register({ email: 'a@x.com', password: 'Correct#123', fullName: 'An', role: 'STUDENT' });
+      const stored = repo(AuthToken).insert.mock.calls[0][0] as AuthToken;
+      const { text, html } = mail.send.mock.calls[0][0] as { text: string; html: string };
+      const code = /\b(\d{6})\b/.exec(text)![1];
+      expect(html).toContain(code);
+      expect(stored.codeHash).toBe(codeHash('new-user', 'EMAIL_VERIFY', code));
+      expect(stored.codeExpiresAt!.getTime()).toBeLessThanOrEqual(before + 15 * 60_000 + 1000);
+    });
+
+    it('a right code verifies the email', async () => {
+      users.findByEmail.mockResolvedValue(user('ACTIVE', null));
+      authTokens.findOne.mockResolvedValue(row('123456'));
+      repo(AuthToken).update.mockResolvedValue({ affected: 1 });
+      await service.verifyEmailCode('A@x.com', '123456');
+      expect(repo(User).update).toHaveBeenCalledWith(expect.objectContaining({ id: 'u1' }), expect.objectContaining({ emailVerifiedAt: expect.any(Date) }));
+    });
+
+    it('a wrong code counts a try and says how many are left; the last try voids the code', async () => {
+      users.findByEmail.mockResolvedValue(user('ACTIVE', null));
+      authTokens.findOne.mockResolvedValueOnce(row('123456'));
+      await expect(service.verifyEmailCode('a@x.com', '000000')).rejects.toThrow(`còn ${MAX_CODE_ATTEMPTS - 1} lần`);
+      expect(authTokens.update).toHaveBeenCalledWith('t1', { attempts: 1 });
+      authTokens.findOne.mockResolvedValueOnce(row('123456', { attempts: MAX_CODE_ATTEMPTS - 1 }));
+      await expect(service.verifyEmailCode('a@x.com', '000000')).rejects.toBeInstanceOf(BadRequestException);
+      expect(authTokens.update).toHaveBeenLastCalledWith('t1', { attempts: MAX_CODE_ATTEMPTS, usedAt: expect.any(Date) });
+    });
+
+    it('unknown email, no code or an expired one: same error', async () => {
+      users.findByEmail.mockResolvedValueOnce(null);
+      await expect(service.verifyEmailCode('no@x.com', '123456')).rejects.toBeInstanceOf(BadRequestException);
+      users.findByEmail.mockResolvedValueOnce(user('ACTIVE', null));
+      authTokens.findOne.mockResolvedValueOnce(null);
+      await expect(service.verifyEmailCode('a@x.com', '123456')).rejects.toBeInstanceOf(BadRequestException);
+    });
+
+    it('reset with a right code sets the password and signs the account out', async () => {
+      users.findCredentials.mockResolvedValue(user('ACTIVE'));
+      authTokens.findOne.mockResolvedValue(row('654321', { purpose: 'PASSWORD_RESET', codeHash: codeHash('u1', 'PASSWORD_RESET', '654321') }));
+      repo(AuthToken).update.mockResolvedValue({ affected: 1 });
+      await service.resetPasswordWithCode('a@x.com', '654321', 'NewPass#2026');
+      const [, patch] = repo(User).update.mock.calls[0];
+      expect(await bcrypt.compare('NewPass#2026', (patch as { passwordHash: string }).passwordHash)).toBe(true);
+      expect(tokens.update).toHaveBeenCalled();
+    });
+
+    it('a mail that fails to send does not break registration (mailSent false)', async () => {
+      users.existsByEmail.mockResolvedValue(false);
+      mail.send.mockRejectedValueOnce(new Error('535 auth'));
+      const out = await service.register({ email: 'a@x.com', password: 'Correct#123', fullName: 'An', role: 'STUDENT' });
+      expect(out.mailSent).toBe(false);
     });
   });
 });

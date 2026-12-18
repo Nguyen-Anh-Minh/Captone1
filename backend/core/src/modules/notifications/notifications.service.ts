@@ -3,6 +3,9 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { IsNull, Repository } from 'typeorm';
 import { Notification } from './entities/notification.entity';
 
+/** users.role_id of ADMIN (users/entities/user.entity ROLE_IDS); kept here so this module stays dependency-free. */
+const ADMIN_ROLE_ID = 3;
+
 export interface NewNotification { userId: string; type: string; title: string; body: string; link?: string; dedupeKey?: string; }
 
 @Injectable()
@@ -14,6 +17,22 @@ export class NotificationsService {
     try {
       await this.repo.createQueryBuilder().insert().values(n).orIgnore().execute(); // dedupe_key UNIQUE
     } catch { /* logged by TypeORM; non-blocking */ }
+  }
+
+  /** Same notification to several people (each with its own dedupe key when one is given). */
+  async notifyMany(userIds: string[], n: Omit<NewNotification, 'userId'>) {
+    for (const userId of new Set(userIds)) {
+      await this.notify({ ...n, userId, dedupeKey: n.dedupeKey ? `${n.dedupeKey}:${userId}` : undefined });
+    }
+  }
+
+  /** Every active Admin (new company to verify, new job to moderate…). Never throws. */
+  async notifyAdmins(n: Omit<NewNotification, 'userId'>) {
+    try {
+      const rows: { id: string }[] = await this.repo.manager.query(
+        "SELECT id FROM users WHERE role_id = ? AND status = 'ACTIVE' AND deleted_at IS NULL", [ADMIN_ROLE_ID]);
+      await this.notifyMany(rows.map((r) => r.id), n);
+    } catch { /* non-blocking */ }
   }
 
   list(userId: string, unreadOnly: boolean) {

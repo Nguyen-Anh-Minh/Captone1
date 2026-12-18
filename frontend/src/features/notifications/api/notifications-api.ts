@@ -8,13 +8,14 @@ export const notificationKeys = {
   unread: ['notifications', 'unread-count'] as const,
 };
 
-/** Badge on the bell: GET /notifications/unread-count, refreshed every minute. */
+/** Badge on the bell: GET /notifications/unread-count, refreshed every 30 s and when the tab gets focus. */
 export function useUnreadCount(enabled: boolean) {
   return useQuery({
     queryKey: notificationKeys.unread,
     queryFn: async () => (await apiClient<{ unread: number }>('/notifications/unread-count')).unread,
     enabled,
-    refetchInterval: 60_000,
+    refetchInterval: 30_000,
+    refetchOnWindowFocus: true,
   });
 }
 

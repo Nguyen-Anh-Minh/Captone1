@@ -1,8 +1,9 @@
-import { ForbiddenException, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException, Optional, UnprocessableEntityException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, In, Repository } from 'typeorm';
 import { enqueueEvent } from '../../infrastructure/messaging/outbox';
 import { CompaniesService } from '../companies/companies.service';
+import { NotificationsService } from '../notifications/notifications.service';
 import { contentHash, isJobOpen, isSalaryRangeValid, jobDeadline, needsUpdateEvent } from './domain/job-rules';
 import { GOOD_FIT_SCORE } from './domain/fit';
 import { pickSectors, SECTORS, StudentSectors } from './domain/sectors';
@@ -16,7 +17,7 @@ import { normalizeQualifications, type QualificationInput } from './domain/quali
  * SQL predicate of isJobOpen() for query builders aliased `j` (BUSINESS_RULES §9), plus (s46) the company rule: a job is
  * shown only when its company is verified and not suspended (same rule as the AI view v_ai_open_jobs V5, migration 0043).
  */
-const OPEN_JOB_SQL = `(j.status = 'PUBLISHED' AND (j.expires_at IS NULL OR j.expires_at > UTC_TIMESTAMP(3))
+export const OPEN_JOB_SQL = `(j.status = 'PUBLISHED' AND (j.expires_at IS NULL OR j.expires_at > UTC_TIMESTAMP(3))
   AND j.company_id IN (SELECT vc.id FROM companies vc WHERE vc.verification_status = 'VERIFIED' AND vc.suspended_at IS NULL))`;
 /** Sector of a job aliased `j` (ADR-0008, migration 0028): its field's sector group; an unmapped field is its own sector. */
 const JOB_SECTOR_SQL = 'COALESCE((SELECT fs.sector FROM job_field_sectors fs WHERE fs.field = j.field), j.field)';
@@ -65,6 +66,7 @@ export class JobsService {
     private readonly companies: CompaniesService,
     @InjectRepository(JobPosting) private readonly jobs: Repository<JobPosting>,
     @InjectRepository(Bookmark) private readonly bookmarks: Repository<Bookmark>,
+    @Optional() private readonly notifications?: NotificationsService,
   ) {}
 
   /**
@@ -151,12 +153,22 @@ export class JobsService {
     const qualifications = this.checkQualifications(dto.qualifications ?? []);
     const expiresAt = this.deadline(dto.expiresAt);
     const { skills, qualifications: _sent, expiresAt: _day, ...fields } = dto;
-    return this.jobs.save(this.jobs.create({
+    const saved = await this.jobs.save(this.jobs.create({
       ...fields, expiresAt, companyId: company.id, isRemote: dto.isRemote ?? false, status: 'PENDING',
       contentHash: contentHash({ ...dto, qualifications }),
       skills: skills.map((s) => ({ skillId: s.skillId, requirement: s.requirement, minProficiency: s.minProficiency ?? null })),
       qualifications,
     }));
+    await this.notifications?.notify({
+      userId, type: 'JOB_SUBMITTED', title: 'Tin tuyển dụng đã gửi duyệt',
+      body: `"${saved.title}" đang chờ quản trị viên duyệt. Bạn sẽ nhận thông báo khi có kết quả.`, link: '/employer/jobs',
+      dedupeKey: `job-submitted:${saved.id}`,
+    });
+    await this.notifications?.notifyAdmins({
+      type: 'ADMIN_JOB_PENDING', title: 'Có tin tuyển dụng chờ duyệt',
+      body: `${company.name} vừa gửi tin "${saved.title}".`, link: '/admin/moderation', dedupeKey: `admin-job-pending:${saved.id}`,
+    });
+    return saved;
   }
 
   /** HR-04: an edit of a published job publishes job.updated (re-embed, re-index, cache invalidation). */
@@ -206,8 +218,16 @@ export class JobsService {
   }
 
   async bookmark(studentId: string, jobId: string, on: boolean) {
-    if (on) { await this.detail(jobId); await this.bookmarks.upsert({ studentId, jobId }, ['studentId', 'jobId']); }
-    else await this.bookmarks.delete({ studentId, jobId });
+    if (!on) { await this.bookmarks.delete({ studentId, jobId }); return; }
+    const job = await this.detail(jobId);
+    await this.bookmarks.upsert({ studentId, jobId }, ['studentId', 'jobId']);
+    // One notice per saved job (dedupe), with the deadline so the candidate knows how long it stays open.
+    const until = job.expiresAt ? ` Hạn nộp: ${job.expiresAt.toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}.` : '';
+    await this.notifications?.notify({
+      userId: studentId, type: 'JOB_SAVED', title: 'Đã lưu việc làm',
+      body: `Bạn đã lưu "${job.title}". Xem lại trong mục Việc đã lưu.${until}`, link: `/jobs/${jobId}`,
+      dedupeKey: `saved:${studentId}:${jobId}`,
+    });
   }
 
   /** Saved jobs, newest save first, with when each was saved (the student's "Việc đã lưu"); closed jobs stay listed. */

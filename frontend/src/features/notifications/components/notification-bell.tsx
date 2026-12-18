@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bell, BellOff, Briefcase, CalendarClock, FileText, Inbox, ShieldCheck, Sparkles } from 'lucide-react';
+import {
+  AlarmClock, BadgeCheck, Bell, BellOff, Bookmark, Briefcase, Building2, CalendarClock, CircleX, FileText, Inbox, PartyPopper,
+  Send, ShieldCheck, Sparkles, TimerOff, UserMinus, UserPlus,
+} from 'lucide-react';
 import { useSessionRole } from '@/hooks/use-session-role';
 import { cn } from '@/utils/cn';
 import { useMarkAllRead, useMarkRead, useNotifications, useUnreadCount } from '../api/notifications-api';
@@ -34,8 +37,6 @@ export function NotificationBell({ className, placement = 'left' }: { className?
 
   if (!signedIn) return null;
   const count = unread.data ?? 0;
-  // Candidate Portal redesign (2026-11-28) changes the student's bell only; HR / Admin keep the panel below as is.
-  const candidate = role === 'STUDENT';
 
   function select(n: AppNotification) {
     if (!n.readAt) markRead.mutate(n.id);
@@ -60,53 +61,32 @@ export function NotificationBell({ className, placement = 'left' }: { className?
         )}
       </button>
 
-      {open && candidate && (
+      {open && (
         <CandidatePanel
           count={count} placement={placement} list={list} onSelect={select}
           onMarkAll={() => markAll.mutate()} marking={markAll.isPending}
         />
-      )}
-      {open && !candidate && (
-        <div
-          className={cn(
-            'absolute z-50 w-80 rounded-[8px] border border-sc-line bg-white shadow-[0_8px_24px_rgba(21,49,120,0.15)]',
-            placement === 'left' ? 'right-0 top-full mt-2' : 'left-0 top-full mt-2',
-          )}
-        >
-          <div className="flex items-center justify-between border-b border-sc-line px-4 py-2.5">
-            <span className="text-[15px] font-bold text-sc-ink">Thông báo</span>
-            {count > 0 && (
-              <button type="button" onClick={() => markAll.mutate()} className="text-xs font-semibold text-sc-primary hover:underline">
-                Đánh dấu đã đọc hết
-              </button>
-            )}
-          </div>
-          <ul className="max-h-96 overflow-y-auto">
-            {list.isPending && <li className="px-4 py-6 text-center text-xs text-sc-muted">Đang tải…</li>}
-            {list.isError && <li className="px-4 py-6 text-center text-xs text-sc-danger-text">{list.error.message}</li>}
-            {list.isSuccess && list.data.length === 0 && <li className="px-4 py-6 text-center text-xs text-sc-muted">Chưa có thông báo.</li>}
-            {list.data?.slice(0, 10).map((n) => (
-              <li key={n.id}>
-                <button
-                  type="button"
-                  onClick={() => select(n)}
-                  className={cn('block w-full px-4 py-3 text-left transition-colors hover:bg-sc-surface/40', !n.readAt && 'bg-sc-surface/30')}
-                >
-                  <span className="block text-[13px] font-semibold text-sc-ink">{n.title}</span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-sc-muted">{n.body}</span>
-                  <span className="mt-1 block text-[11px] text-sc-muted">{new Date(n.createdAt).toLocaleString('vi-VN')}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
       )}
     </div>
   );
 }
 
 const TYPE_ICON: Record<string, typeof Bell> = {
-  CV_PARSED: FileText, APPLICATION_STATUS: Briefcase, INTERVIEW: CalendarClock, TALENT_INVITED: Sparkles, ACCOUNT: ShieldCheck,
+  CV_PARSED: FileText, APPLICATION_STATUS: Briefcase, APPLICATION_SUBMITTED: Send, INTERVIEW: CalendarClock, INTERVIEW_REMINDER: AlarmClock,
+  TALENT_INVITED: Sparkles, TALENT_RESPONDED: Sparkles, ACCOUNT: ShieldCheck, JOB_SAVED: Bookmark, SAVED_JOB_EXPIRING: AlarmClock,
+  NEW_APPLICATION: UserPlus, APPLICATION_WITHDRAWN: UserMinus, JOB_SUBMITTED: Send, JOB_EXPIRING: AlarmClock, JOB_EXPIRED: TimerOff,
+  MODERATION: BadgeCheck, ADMIN_JOB_PENDING: Briefcase, ADMIN_COMPANY_PENDING: Building2,
+};
+
+/** A few types get their own colour (good news / bad news / deadline); the rest use the brand colour. */
+const TYPE_TONE: Record<string, string> = {
+  JOB_EXPIRED: 'bg-rose-50 text-rose-600', APPLICATION_WITHDRAWN: 'bg-rose-50 text-rose-600',
+  JOB_EXPIRING: 'bg-amber-50 text-amber-600', SAVED_JOB_EXPIRING: 'bg-amber-50 text-amber-600', INTERVIEW_REMINDER: 'bg-amber-50 text-amber-600',
+};
+const iconFor = (n: AppNotification) => {
+  if (n.type === 'APPLICATION_STATUS' && /được nhận/.test(n.title)) return { Icon: PartyPopper, tone: 'bg-emerald-50 text-emerald-600' };
+  if (n.type === 'APPLICATION_STATUS' && /Kết quả/.test(n.title)) return { Icon: CircleX, tone: 'bg-slate-100 text-slate-500' };
+  return { Icon: TYPE_ICON[n.type] ?? Inbox, tone: TYPE_TONE[n.type] };
 };
 
 function relative(iso: string) {
@@ -118,7 +98,7 @@ function relative(iso: string) {
   return new Date(iso).toLocaleDateString('vi-VN');
 }
 
-/** Candidate bell panel: icon per type, unread dot, relative time (full time on hover), Vietnamese text, max viewport. */
+/** Bell panel (every role): icon per type, unread dot, relative time (full time on hover), Vietnamese text, max viewport. */
 function CandidatePanel({ count, placement, list, onSelect, onMarkAll, marking }: {
   count: number; placement: 'left' | 'right'; list: ReturnType<typeof useNotifications>;
   onSelect: (n: AppNotification) => void; onMarkAll: () => void; marking: boolean;
@@ -148,15 +128,15 @@ function CandidatePanel({ count, placement, list, onSelect, onMarkAll, marking }
             <BellOff className="h-6 w-6 text-slate-300" aria-hidden="true" />Chưa có thông báo nào.
           </li>
         )}
-        {list.data?.slice(0, 10).map((n) => {
-          const Icon = TYPE_ICON[n.type] ?? Inbox;
+        {list.data?.slice(0, 20).map((n) => {
+          const { Icon, tone } = iconFor(n);
           const { title, body } = toVietnamese(n);
           const unread = !n.readAt;
           return (
             <li key={n.id}>
               <button type="button" onClick={() => onSelect(n)}
                 className="flex w-full gap-3 px-4 py-3 text-left transition-colors duration-fast hover:bg-slate-50 focus-visible:bg-slate-50">
-                <span className={cn('mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full', unread ? 'bg-sc-info-bg text-sc-primary' : 'bg-slate-100 text-slate-500')}>
+                <span className={cn('mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full', tone ?? (unread ? 'bg-sc-info-bg text-sc-primary' : 'bg-slate-100 text-slate-500'))}>
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">

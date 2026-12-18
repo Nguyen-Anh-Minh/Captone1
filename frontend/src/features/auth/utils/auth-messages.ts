@@ -1,3 +1,5 @@
+export const EMAIL_NOT_VERIFIED = 'Email chưa được xác minh. Nhập mã 6 chữ số đã gửi về email để kích hoạt tài khoản.';
+
 export function authErrorMessage(error: unknown): string {
   if (!error) return '';
 
@@ -26,12 +28,18 @@ export function authErrorMessage(error: unknown): string {
     return 'Tên đăng nhập (email) hoặc mật khẩu không chính xác. Vui lòng thử lại.';
   }
 
-  // 3. Forbidden: Locked or Pending approval
-  if (status === 403 || message.toLowerCase().includes('waiting for approval')) {
+  // 3. Forbidden: not verified, waiting for approval or locked (each has its own message)
+  if (message.toLowerCase().includes('not verified')) {
+    return EMAIL_NOT_VERIFIED;
+  }
+  if (message.toLowerCase().includes('waiting for approval')) {
     return 'Tài khoản nhà tuyển dụng đang chờ quản trị viên phê duyệt.';
   }
-  if (status === 403 || message.toLowerCase().includes('locked')) {
+  if (message.toLowerCase().includes('locked')) {
     return 'Tài khoản đã bị khoá. Vui lòng liên hệ quản trị viên.';
+  }
+  if (status === 403) {
+    return 'Tài khoản chưa thể đăng nhập. Vui lòng liên hệ quản trị viên.';
   }
 
   // 4. Bad request (Validation errors)
