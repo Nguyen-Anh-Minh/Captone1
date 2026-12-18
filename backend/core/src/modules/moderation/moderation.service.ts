@@ -74,6 +74,7 @@ export class ModerationService {
       userId: company.ownerUserId, type: 'MODERATION',
       title: approve ? 'Doanh nghiệp đã được xác minh' : 'Doanh nghiệp chưa được xác minh',
       body: approve ? `"${company.name}" đã được xác minh. Bạn có thể đăng tin tuyển dụng.` : `"${company.name}" bị từ chối: ${dto.reason}`,
+      link: approve ? '/employer/jobs' : '/employer/company',
     });
   }
 
@@ -103,8 +104,9 @@ export class ModerationService {
     for (const userId of members.length ? members : [job.company.ownerUserId]) {
       await this.notifications.notify({
         userId, type: 'MODERATION',
-        title: approve ? 'Job posting approved' : 'Job posting rejected',
-        body: approve ? `"${job.title}" is now public.` : `"${job.title}" was rejected: ${dto.reason}`,
+        title: approve ? 'Tin tuyển dụng đã được duyệt' : 'Tin tuyển dụng bị từ chối',
+        body: approve ? `"${job.title}" đã hiển thị công khai cho ứng viên.` : `"${job.title}" bị từ chối. Lý do: ${dto.reason}`,
+        link: '/employer/jobs', dedupeKey: `job-moderated:${jobId}:${dto.action}:${userId}`,
       });
     }
   }

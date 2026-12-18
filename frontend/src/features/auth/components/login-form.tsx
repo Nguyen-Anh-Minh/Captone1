@@ -8,7 +8,7 @@ import { AuthSidePanel } from './auth-side-panel';
 import { getSession } from '@/lib/auth/session';
 import { ROLE_HOME } from '@/types/role';
 import { useLogin } from '../api/auth-api';
-import { authErrorMessage } from '../utils/auth-messages';
+import { authErrorMessage, EMAIL_NOT_VERIFIED } from '../utils/auth-messages';
 
 export function LoginForm() {
   const router = useRouter();
@@ -136,6 +136,11 @@ export function LoginForm() {
                 <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
                 <div className="flex-1">
                   <p>{activeError}</p>
+                  {activeError === EMAIL_NOT_VERIFIED && (
+                    <Link href={`/verify-email?email=${encodeURIComponent(email.trim().toLowerCase())}`} className="mt-1 inline-block font-bold text-sc-primary underline">
+                      Xác minh email ngay
+                    </Link>
+                  )}
                 </div>
               </div>
             )}

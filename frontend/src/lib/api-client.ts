@@ -61,7 +61,12 @@ function redirectToLogin(): void {
 }
 
 async function parse<T>(res: Response): Promise<T> {
-  if (res.ok) return (res.status === 204 ? undefined : await res.json()) as T;
+  if (res.ok) {
+    // A 2xx with an empty body (an action endpoint returning nothing with 200, e.g. "Duyệt") is a success, not a
+    // JSON error: reading it with res.json() used to throw although the server had done the work.
+    const text = res.status === 204 ? '' : await res.text();
+    return (text.trim() ? JSON.parse(text) : undefined) as T;
+  }
   const body = (await res.json().catch(() => ({}))) as {
     code?: unknown;
     message?: unknown;

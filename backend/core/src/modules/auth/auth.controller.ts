@@ -4,9 +4,9 @@ import { UsersService } from '../users/users.service';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import { RefreshDto } from './dto/refresh.dto';
-import { ForgotPasswordDto, ResetPasswordDto } from './dto/password-reset.dto';
+import { ForgotPasswordDto, ResetPasswordCodeDto, ResetPasswordDto } from './dto/password-reset.dto';
 import { RegisterDto } from './dto/register.dto';
-import { ResendVerificationDto, VerifyEmailDto } from './dto/verify-email.dto';
+import { ResendVerificationDto, VerifyEmailCodeDto, VerifyEmailDto } from './dto/verify-email.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -22,6 +22,10 @@ export class AuthController {
   @Public() @Post('verify-email') @HttpCode(204)
   async verifyEmail(@Body() dto: VerifyEmailDto) { await this.auth.verifyEmail(dto.token); }
 
+  /** OTP: e-mail + 6-digit code (registration screen). 400 with the number of tries left on a wrong code. */
+  @Public() @Post('verify-email-code') @HttpCode(204)
+  async verifyEmailCode(@Body() dto: VerifyEmailCodeDto) { await this.auth.verifyEmailCode(dto.email, dto.code); }
+
   /** Always 204, whether or not the email exists (no account enumeration). */
   @Public() @Post('resend-verification') @HttpCode(204)
   async resendVerification(@Body() dto: ResendVerificationDto, @Ip() ip: string) { await this.auth.resendVerification(dto.email, ip); }
@@ -33,6 +37,10 @@ export class AuthController {
   /** ST-23: one-time token from the link + new password; every session of the account is signed out. */
   @Public() @Post('reset-password') @HttpCode(204)
   async resetPassword(@Body() dto: ResetPasswordDto) { await this.auth.resetPassword(dto.token, dto.password); }
+
+  /** OTP: e-mail + 6-digit code + new password; every session of the account is signed out. */
+  @Public() @Post('reset-password-code') @HttpCode(204)
+  async resetPasswordCode(@Body() dto: ResetPasswordCodeDto) { await this.auth.resetPasswordWithCode(dto.email, dto.code, dto.password); }
 
   @Public() @Post('refresh') @HttpCode(200)
   refresh(@Body() dto: RefreshDto) { return this.auth.refresh(dto.refreshToken); }

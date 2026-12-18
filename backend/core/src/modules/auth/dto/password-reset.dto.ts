@@ -1,4 +1,11 @@
-import { IsEmail, IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsString, Matches, MaxLength, MinLength } from 'class-validator';
+
+/** Forgot-password with the 6-digit code from the e-mail (OTP, migration 0044). */
+export class ResetPasswordCodeDto {
+  @IsEmail() @MaxLength(255) email: string;
+  @IsString() @Matches(/^\s*\d{6}\s*$/, { message: 'Mã xác nhận gồm 6 chữ số.' }) code: string;
+  @IsString() @MinLength(8) @MaxLength(72) password: string;
+}
 
 export class ForgotPasswordDto {
   @IsEmail() @MaxLength(255) email: string;

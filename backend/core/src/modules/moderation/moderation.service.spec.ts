@@ -85,7 +85,7 @@ describe('ModerationService', () => {
       await service.moderateJob('admin', 'j1', { action: 'APPROVE' });
       expect(repo(JobPosting).update).toHaveBeenCalledWith({ id: 'j1', status: 'PENDING' }, { status: 'PUBLISHED', publishedAt: expect.any(Date) });
       expect(enqueue).toHaveBeenCalledWith(expect.anything(), 'job.published', { jobId: 'j1', contentHash: 'h' });
-      expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ userId: 'hr1', title: 'Job posting approved' }));
+      expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ userId: 'hr1', title: 'Tin tuyển dụng đã được duyệt' }));
     });
 
     it('REJECT does not publish an event', async () => {

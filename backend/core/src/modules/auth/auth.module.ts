@@ -3,7 +3,9 @@ import { JwtModule } from '@nestjs/jwt';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Company } from '../companies/entities/company.entity';
 import { StudentProfile } from '../profile/entities/student-profile.entity';
+import { NotificationsModule } from '../notifications/notifications.module';
 import { UsersModule } from '../users/users.module';
+import { EmailDomainChecker } from './email-domain.checker';
 import { AuthToken } from './entities/auth-token.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
 import { AuthController } from './auth.controller';
@@ -12,9 +14,9 @@ import { AccountStateService } from './account-state.service';
 
 @Global()
 @Module({
-  imports: [JwtModule.register({}), TypeOrmModule.forFeature([RefreshToken, AuthToken, StudentProfile, Company]), UsersModule],
+  imports: [JwtModule.register({}), TypeOrmModule.forFeature([RefreshToken, AuthToken, StudentProfile, Company]), UsersModule, NotificationsModule],
   controllers: [AuthController],
-  providers: [AuthService, AccountStateService],
+  providers: [AuthService, AccountStateService, EmailDomainChecker],
   exports: [AuthService, AccountStateService, JwtModule],
 })
 export class AuthModule {}

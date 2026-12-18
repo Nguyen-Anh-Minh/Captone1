@@ -14,6 +14,17 @@ const APPLICATION_STATUS_VI: Record<string, string> = {
   WITHDRAWN: 'Đã rút',
 };
 
+/** What the candidate reads for each new status of an application (title, body). */
+export function applicationStatusMessage(to: string, job: string): { title: string; body: string } {
+  switch (to) {
+    case 'UNDER_REVIEW': return { title: 'Nhà tuyển dụng đang xem hồ sơ', body: `Hồ sơ ứng tuyển "${job}" đang được xem xét.` };
+    case 'INTERVIEW': return { title: 'Bạn được mời phỏng vấn', body: `Nhà tuyển dụng mời bạn phỏng vấn cho "${job}". Xem lịch trong Đơn ứng tuyển.` };
+    case 'ACCEPTED': return { title: 'Chúc mừng! Bạn đã được nhận', body: `Nhà tuyển dụng đã đồng ý nhận bạn cho vị trí "${job}".` };
+    case 'REJECTED': return { title: 'Kết quả ứng tuyển', body: `Rất tiếc, hồ sơ "${job}" chưa phù hợp lần này. Hãy xem gợi ý việc làm khác.` };
+    default: return { title: 'Đơn ứng tuyển có cập nhật', body: `Đơn ứng tuyển "${job}" chuyển sang: ${APPLICATION_STATUS_VI[to] ?? to}.` };
+  }
+}
+
 @Injectable()
 export class NotificationEventsConsumer implements OnApplicationBootstrap {
   constructor(
@@ -51,9 +62,18 @@ export class NotificationEventsConsumer implements OnApplicationBootstrap {
   async onApplicationStatusChanged(e: ApplicationStatusChangedEvent) {
     const a = await this.applications.findWithJob(e.applicationId);
     if (!a) return;
+    if (e.to === 'WITHDRAWN') {
+      // The candidate withdrew: tell the company's HR, not the candidate (they did it themselves).
+      await this.notifications.notifyMany(await this.applications.hrRecipients(a.jobId), {
+        type: 'APPLICATION_WITHDRAWN', title: 'Ứng viên đã rút đơn',
+        body: `Một ứng viên đã rút đơn ứng tuyển "${a.job.title}".`, link: `/employer/applicants?jobId=${a.jobId}`,
+        dedupeKey: `app:${a.id}:WITHDRAWN:${e.eventId}`,
+      });
+      return;
+    }
+    const msg = applicationStatusMessage(e.to, a.job.title);
     await this.notifications.notify({
-      userId: a.studentId, type: 'APPLICATION_STATUS', title: 'Đơn ứng tuyển có cập nhật',
-      body: `Đơn ứng tuyển "${a.job.title}" chuyển sang: ${APPLICATION_STATUS_VI[e.to] ?? e.to}.`, link: '/applications',
+      userId: a.studentId, type: 'APPLICATION_STATUS', ...msg, link: '/applications',
       dedupeKey: `app:${a.id}:${e.to}:${e.eventId}`,
     });
   }

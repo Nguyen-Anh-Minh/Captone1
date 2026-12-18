@@ -3,6 +3,7 @@ import { ApplicationsModule } from '../../applications/applications.module';
 import { CvsModule } from '../../cvs/cvs.module';
 import { NotificationsModule } from '../notifications.module';
 import { NotificationEventsConsumer } from './notification-events.consumer';
+import { NotificationRemindersJob } from './notification-reminders.job';
 
 /**
  * Kept apart from NotificationsModule: it depends on modules (applications) that
@@ -10,6 +11,6 @@ import { NotificationEventsConsumer } from './notification-events.consumer';
  */
 @Module({
   imports: [NotificationsModule, CvsModule, ApplicationsModule],
-  providers: [NotificationEventsConsumer],
+  providers: [NotificationEventsConsumer, NotificationRemindersJob],
 })
 export class NotificationEventsModule {}

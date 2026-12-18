@@ -16,6 +16,7 @@ export const jobKeys = {
   cvOptions: ['jobs', 'cv-options'] as const,
   match: (cvVersionId: string, jobId: string) => ['jobs', 'match', cvVersionId, jobId] as const,
   recommended: ['jobs', 'recommended'] as const,
+  suggest: (q: string) => ['jobs', 'suggest', q] as const,
   /** Same cache entry as the roadmap page (features/roadmap roadmapKeys.mine(null)), so both refresh together. */
   gaps: ['roadmap', 'me', 'ALL'] as const,
   applications: ['applications', 'me'] as const,
@@ -244,3 +245,23 @@ export function recommendedAsSummary(r: RecommendedJob): JobSummary | null {
   };
 }
 
+
+export interface SearchSuggestions {
+  query: string;
+  skills: { id: number; name: string; openJobs: number; related: string[] }[];
+  jobs: { id: string; title: string; company: string; location: string | null }[];
+  companies: { id: string; name: string; openJobs: number }[];
+  careers: { id: number; name: string; industry: string; skills: string[] }[];
+  related: string[];
+}
+
+/** Suggestions under the search box (GET /search/suggest): skills + ontology neighbours, open jobs, companies, roles. */
+export function useSearchSuggest(q: string) {
+  return useQuery({
+    queryKey: jobKeys.suggest(q),
+    queryFn: () => apiClient<SearchSuggestions>(`/search/suggest?q=${encodeURIComponent(q)}`),
+    enabled: q.trim().length >= 1,
+    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
+  });
+}

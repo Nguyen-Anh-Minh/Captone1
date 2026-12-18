@@ -8,7 +8,7 @@ describe('TalentService.rankApplicants (AI xếp hạng ứng viên)', () => {
   ];
   const make = (results: unknown[], insufficientData: unknown[] = []) => {
     const ai = { post: jest.fn().mockResolvedValue({ results, insufficientData }) };
-    const applications = { rankingPool: jest.fn().mockResolvedValue(pool) };
+    const applications = { rankingPool: jest.fn().mockResolvedValue(pool), fillMissingMatchScores: jest.fn().mockResolvedValue(0) };
     const svc = new TalentService({} as never, {} as never, {} as never, applications as never, {} as never, {} as never, ai as never);
     return { svc, ai, applications };
   };
@@ -29,6 +29,19 @@ describe('TalentService.rankApplicants (AI xếp hạng ứng viên)', () => {
     const out = await svc.rankApplicants('hr1', 'j1');
     expect(out.insufficientData.map((i) => i.applicationId)).toEqual(['a2']);
     expect(out.unscored.map((i) => i.applicationId)).toEqual(['a3']);
+  });
+
+  it('stores the score only for ranked applicants, never for little-evidence or unscored ones (s49)', async () => {
+    const { svc, applications } = make([res('a2', 0.79), res('a1', 0.5)], [res('a3', 0.1, { dataSufficiency: 'INSUFFICIENT' })]);
+    await svc.rankApplicants('hr1', 'j1');
+    expect(applications.fillMissingMatchScores).toHaveBeenCalledWith('j1', [{ applicationId: 'a2', score: 79 }, { applicationId: 'a1', score: 50 }]);
+  });
+
+  it('still returns the ranking when storing the scores fails (s49)', async () => {
+    const { svc, applications } = make([res('a1', 0.5)]);
+    applications.fillMissingMatchScores.mockRejectedValueOnce(new Error('db down'));
+    const out = await svc.rankApplicants('hr1', 'j1');
+    expect(out.items.map((i) => i.applicationId)).toEqual(['a1']);
   });
 });
 

@@ -62,6 +62,35 @@ export class ApplicationsService {
     return rows.map((r) => ({ ...r, allowedTransitions: allowedHrTransitions(r.status) }));
   }
 
+  /**
+   * s49: an application created without a stored match result (demo data, or the student never opened the match)
+   * keeps match_score NULL, so the HR dashboard and ATS show "0" / "Chưa có điểm AI" while the AI ranking shows a
+   * score. Fill only the missing ones with the ranking's score (same OKF result on the CV they applied with). A score
+   * already stored at apply time is never overwritten, and updated_at is kept (retention and "mới cập nhật" use it).
+   */
+  async fillMissingMatchScores(jobId: string, scores: { applicationId: string; score: number }[]): Promise<number> {
+    let filled = 0;
+    for (const { applicationId, score } of scores) {
+      if (!Number.isInteger(score) || score < 0 || score > 100) continue;
+      const res: { affectedRows?: number } = await this.ds.query(
+        'UPDATE applications SET match_score = ?, updated_at = updated_at WHERE id = ? AND job_id = ? AND match_score IS NULL',
+        [score, applicationId, jobId]);
+      filled += Number(res?.affectedRows ?? 0);
+    }
+    return filled;
+  }
+
+  /** Every active HR account of the job's company (company_members, 0038); the owner at least. */
+  async hrRecipients(jobId: string): Promise<string[]> {
+    const rows: { id: string; owner: string }[] = await this.ds.query(
+      `SELECT u.id, c.owner_user_id AS owner FROM job_postings j JOIN companies c ON c.id = j.company_id
+         LEFT JOIN company_members m ON m.company_id = c.id
+         LEFT JOIN users u ON u.id = m.user_id AND u.status = 'ACTIVE' AND u.deleted_at IS NULL
+        WHERE j.id = ?`, [jobId]);
+    const ids = rows.map((r) => r.id).filter((id): id is string => !!id);
+    return ids.length ? ids : rows.slice(0, 1).map((r) => r.owner).filter(Boolean);
+  }
+
   /** Students who already applied to a job (talent search shows them as "đã ứng tuyển"). */
   async applicantIds(jobId: string): Promise<Set<string>> {
     const rows: { s: string }[] = await this.ds.query('SELECT student_id AS s FROM applications WHERE job_id = ?', [jobId]);
@@ -89,17 +118,16 @@ export class ApplicationsService {
       await em.getRepository(ApplicationStatusHistory).insert({ applicationId: a.id, fromStatus: null, toStatus: 'SUBMITTED', changedBy: studentId });
       return a;
     });
-    // Every active HR account of the company (company_members, 0038); the owner at least.
-    const hr: { id: string }[] = await this.ds.query(
-      `SELECT u.id FROM company_members m JOIN users u ON u.id = m.user_id
-        WHERE m.company_id = ? AND u.status = 'ACTIVE' AND u.deleted_at IS NULL`, [job.companyId]);
-    const recipients = hr.length ? hr.map((r) => r.id) : [job.company.ownerUserId];
-    for (const userId of recipients) {
-      await this.notifications.notify({
-        userId, type: 'NEW_APPLICATION', title: 'Có hồ sơ ứng tuyển mới',
-        body: `Một ứng viên vừa ứng tuyển vào "${job.title}".`, link: `/employer/applicants?jobId=${job.id}`,
-      });
-    }
+    await this.notifications.notifyMany(await this.hrRecipients(job.id), {
+      type: 'NEW_APPLICATION', title: 'Có hồ sơ ứng tuyển mới',
+      body: `Một ứng viên vừa ứng tuyển vào "${job.title}".`, link: `/employer/applicants?jobId=${job.id}`,
+      dedupeKey: `new-app:${app.id}`,
+    });
+    await this.notifications.notify({
+      userId: studentId, type: 'APPLICATION_SUBMITTED', title: 'Đã nộp đơn ứng tuyển',
+      body: `Đơn ứng tuyển "${job.title}" tại ${job.company?.name ?? 'doanh nghiệp'} đã được gửi. Bạn sẽ nhận thông báo khi nhà tuyển dụng phản hồi.`,
+      link: '/applications', dedupeKey: `app-submitted:${app.id}`,
+    });
     return app;
   }
 

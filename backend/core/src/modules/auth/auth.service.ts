@@ -1,19 +1,22 @@
 import {
-  BadRequestException, ConflictException, ForbiddenException, HttpException, HttpStatus, Injectable, UnauthorizedException,
+  BadRequestException, ConflictException, ForbiddenException, HttpException, HttpStatus, Injectable, Logger, Optional, UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcryptjs';
-import { createHash, randomBytes } from 'crypto';
+import { createHash, randomBytes, randomInt, timingSafeEqual } from 'crypto';
 import { DataSource, EntityManager, IsNull, MoreThan, Repository } from 'typeorm';
 import { MailService } from '../../infrastructure/mail/mail.service';
 import { Company } from '../companies/entities/company.entity';
+import { NotificationsService } from '../notifications/notifications.service';
 import { StudentProfile } from '../profile/entities/student-profile.entity';
 import { ROLE_IDS, RoleCode, roleFromId, User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
 import { AccountStateService } from './account-state.service';
 import { LoginThrottle } from './domain/login-throttle';
 import { EmailRequestThrottle } from './domain/email-throttle';
+import { EmailDomainChecker } from './email-domain.checker';
+import { codeEmail } from './domain/code-email';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { AuthToken, type AuthTokenPurpose } from './entities/auth-token.entity';
@@ -26,6 +29,14 @@ export const EMAIL_TOKEN_TTL_MS = 24 * 3_600_000;
 /** ST-23: a password reset link lives 1 hour and one is sent at most once a minute per account. */
 export const RESET_TOKEN_TTL_MS = 3_600_000;
 export const RESET_COOLDOWN_MS = 60_000;
+/** OTP (migration 0044): the 6-digit code in the e-mail lives 15 minutes and allows 5 wrong tries, then is void. */
+export const CODE_TTL_MS = 15 * 60_000;
+export const MAX_CODE_ATTEMPTS = 5;
+const CODE_INVALID = 'Mã xác nhận không đúng hoặc đã hết hạn. Hãy yêu cầu mã mới.';
+
+/** Hash of a code, bound to the account and purpose (a code of one account never matches another). */
+export const codeHash = (userId: string, purpose: AuthTokenPurpose, code: string) => sha256(`${userId}:${purpose}:${code}`);
+const sameHash = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
 /** Login is refused until the email is verified only when this flag is on (see .env.example). */
 const verificationRequired = () => process.env.REQUIRE_EMAIL_VERIFICATION === 'true';
@@ -35,6 +46,7 @@ export class AuthService {
   private readonly throttle = new LoginThrottle();
   /** F-10: forgot-password and resend-verification are limited per address and per IP (silent drop, still 204). */
   private readonly mailThrottle = new EmailRequestThrottle();
+  private readonly log = new Logger(AuthService.name);
 
   constructor(
     private readonly ds: DataSource,
@@ -44,6 +56,8 @@ export class AuthService {
     @InjectRepository(RefreshToken) private readonly tokens: Repository<RefreshToken>,
     @InjectRepository(AuthToken) private readonly authTokens: Repository<AuthToken>,
     private readonly accounts: AccountStateService,
+    @Optional() private readonly domains?: EmailDomainChecker,
+    @Optional() private readonly notifications?: NotificationsService,
   ) {}
 
   /**
@@ -54,6 +68,7 @@ export class AuthService {
   async register(dto: RegisterDto) {
     const email = dto.email.trim().toLowerCase();
     if (await this.users.existsByEmail(email)) throw new ConflictException('Email already registered');
+    await this.domains?.assertDeliverable(email);
     const role = dto.role as RoleCode;
     const { user, token } = await this.ds.transaction(async (em) => {
       const saved = await em.getRepository(User).save(em.getRepository(User).create({
@@ -73,8 +88,15 @@ export class AuthService {
       }
       return { user: saved, token: await this.newEmailToken(em, saved.id) };
     });
-    await this.sendVerificationMail(user, token);
-    return { id: user.id, status: user.status, emailVerified: false };
+    const mailSent = await this.sendVerificationMail(user, token);
+    if (role === RoleCode.BUSINESS) {
+      await this.notifications?.notifyAdmins({
+        type: 'ADMIN_COMPANY_PENDING', title: 'Doanh nghiệp mới chờ xác minh',
+        body: `${dto.companyName?.trim() || user.fullName} vừa đăng ký tài khoản nhà tuyển dụng.`, link: '/admin/companies',
+        dedupeKey: `admin-company-pending:${user.id}`,
+      });
+    }
+    return { id: user.id, status: user.status, emailVerified: false, mailSent };
   }
 
   async login(dto: LoginDto, ip = '') {
@@ -109,6 +131,52 @@ export class AuthService {
       await em.getRepository(AuthToken).update(row.id, { usedAt: now });
       await em.getRepository(User).update({ id: row.userId, emailVerifiedAt: IsNull() }, { emailVerifiedAt: now });
     });
+  }
+
+  /** OTP version of verifyEmail: the 6-digit code from the e-mail (registration screen). */
+  async verifyEmailCode(rawEmail: string, code: string) {
+    const user = await this.users.findByEmail(rawEmail.trim().toLowerCase());
+    if (!user || user.status === 'LOCKED') throw new BadRequestException(CODE_INVALID);
+    if (user.emailVerifiedAt) return;
+    const row = await this.checkCode(user.id, 'EMAIL_VERIFY', code);
+    const now = new Date();
+    await this.ds.transaction(async (em) => {
+      const used = await em.getRepository(AuthToken).update({ id: row.id, usedAt: IsNull() }, { usedAt: now });
+      if (!used.affected) throw new BadRequestException(CODE_INVALID);
+      await em.getRepository(User).update({ id: user.id, emailVerifiedAt: IsNull() }, { emailVerifiedAt: now });
+    });
+  }
+
+  /** OTP version of resetPassword: e-mail + 6-digit code + new password; signs the account out everywhere. */
+  async resetPasswordWithCode(rawEmail: string, code: string, password: string): Promise<void> {
+    const user = await this.users.findCredentials(rawEmail.trim().toLowerCase());
+    if (!user || user.deletedAt || user.status === 'LOCKED') throw new BadRequestException(CODE_INVALID);
+    const row = await this.checkCode(user.id, 'PASSWORD_RESET', code);
+    const hash = await bcrypt.hash(password, 10);
+    await this.ds.transaction(async (em) => {
+      const used = await em.getRepository(AuthToken).update({ id: row.id, usedAt: IsNull() }, { usedAt: new Date() });
+      if (!used.affected) throw new BadRequestException(CODE_INVALID);
+      await em.getRepository(User).update(user.id, { passwordHash: hash });
+    });
+    await this.revokeAll(user.id);
+  }
+
+  /**
+   * The newest unused, unexpired code of that purpose. A wrong code counts one attempt; at MAX_CODE_ATTEMPTS the
+   * code is void (a new one must be requested). Same message whatever went wrong.
+   */
+  private async checkCode(userId: string, purpose: AuthTokenPurpose, code: string): Promise<AuthToken> {
+    const row = await this.authTokens.findOne({
+      where: { userId, purpose, usedAt: IsNull(), codeExpiresAt: MoreThan(new Date()) }, order: { createdAt: 'DESC' },
+    });
+    if (!row?.codeHash || row.attempts >= MAX_CODE_ATTEMPTS) throw new BadRequestException(CODE_INVALID);
+    if (!sameHash(row.codeHash, codeHash(userId, purpose, code.trim()))) {
+      const attempts = row.attempts + 1;
+      await this.authTokens.update(row.id, attempts >= MAX_CODE_ATTEMPTS ? { attempts, usedAt: new Date() } : { attempts });
+      const left = MAX_CODE_ATTEMPTS - attempts;
+      throw new BadRequestException(left > 0 ? `Mã xác nhận không đúng. Bạn còn ${left} lần thử.` : CODE_INVALID);
+    }
+    return row;
   }
 
   /**
@@ -173,17 +241,15 @@ export class AuthService {
     if (recent) return false;
     const user = await this.users.findById(userId);
     if (!user) return false;
-    const token = await this.ds.transaction(async (em) => {
+    const issued = await this.ds.transaction(async (em) => {
       await em.getRepository(AuthToken).update({ userId, purpose: 'PASSWORD_RESET', usedAt: IsNull() }, { usedAt: new Date() });
       return this.newEmailToken(em, userId, 'PASSWORD_RESET', RESET_TOKEN_TTL_MS);
     });
     const base = process.env.APP_WEB_URL ?? 'http://localhost:3000';
-    await this.mail.send({
-      to: user.email,
-      subject: 'Đặt lại mật khẩu Smart Career',
-      text: `Chào ${user.fullName},\n\nBấm vào liên kết sau để đặt mật khẩu mới (hiệu lực 1 giờ, dùng một lần):\n` +
-        `${base}/reset-password?token=${encodeURIComponent(token)}\n\nNếu bạn không yêu cầu, hãy bỏ qua email này.`,
-    });
+    await this.deliver(codeEmail({
+      to: user.email, name: user.fullName, code: issued.code, purpose: 'PASSWORD_RESET',
+      link: `${base}/reset-password?token=${encodeURIComponent(issued.token)}`,
+    }));
     return true;
   }
 
@@ -205,29 +271,44 @@ export class AuthService {
     await this.revokeAll(row.userId);
   }
 
-  /** Stores only the hash; the raw token leaves the server once, in the e-mail link. */
+  /**
+   * Stores only hashes; the raw link token and the 6-digit code leave the server once, in the e-mail.
+   * The link keeps its TTL; the code lives CODE_TTL_MS (shorter: 10^6 possibilities, 5 tries).
+   */
   private async newEmailToken(
     em: EntityManager, userId: string, purpose: AuthTokenPurpose = 'EMAIL_VERIFY', ttlMs = EMAIL_TOKEN_TTL_MS,
-  ): Promise<string> {
+  ): Promise<{ token: string; code: string }> {
     const token = randomBytes(32).toString('base64url');
+    const code = String(randomInt(0, 1_000_000)).padStart(6, '0');
     await em.getRepository(AuthToken).insert({
       userId,
       purpose,
       tokenHash: sha256(token),
       expiresAt: new Date(Date.now() + ttlMs),
+      codeHash: codeHash(userId, purpose, code),
+      codeExpiresAt: new Date(Date.now() + Math.min(ttlMs, CODE_TTL_MS)),
+      attempts: 0,
     });
-    return token;
+    return { token, code };
   }
 
-  private async sendVerificationMail(user: Pick<User, 'email' | 'fullName'>, token: string) {
+  private async sendVerificationMail(user: Pick<User, 'email' | 'fullName'>, issued: { token: string; code: string }): Promise<boolean> {
     const base = process.env.APP_WEB_URL ?? 'http://localhost:3000';
-    const link = `${base}/verify-email?token=${encodeURIComponent(token)}`;
-    await this.mail.send({
-      to: user.email,
-      subject: 'Xác thực email tài khoản Smart Career',
-      text: `Chào ${user.fullName},\n\nBấm vào liên kết sau để xác thực email (hiệu lực 24 giờ):\n${link}\n\n` +
-        'Nếu bạn không đăng ký tài khoản, hãy bỏ qua email này.',
-    });
+    return this.deliver(codeEmail({
+      to: user.email, name: user.fullName, code: issued.code, purpose: 'EMAIL_VERIFY',
+      link: `${base}/verify-email?token=${encodeURIComponent(issued.token)}&email=${encodeURIComponent(user.email)}`,
+    }));
+  }
+
+  /** A mail that cannot be sent never breaks the request (the user can ask again); false is returned instead. */
+  private async deliver(message: Parameters<MailService['send']>[0]): Promise<boolean> {
+    try {
+      await this.mail.send(message);
+      return true;
+    } catch (e) {
+      this.log.warn(`E-mail "${message.subject}" not sent: ${(e as Error).message}`);
+      return false;
+    }
   }
 
   private async issueTokens(userId: string, role: RoleCode) {

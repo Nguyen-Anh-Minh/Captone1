@@ -21,7 +21,7 @@ export function useLogin() {
 export function useRegister() {
   return useMutation({
     mutationFn: (input: RegisterInput) =>
-      apiClient<{ id: string; status: 'ACTIVE' | 'PENDING' }>('/auth/register', { method: 'POST', body: JSON.stringify(input) }),
+      apiClient<{ id: string; status: 'ACTIVE' | 'PENDING'; emailVerified: boolean; mailSent?: boolean }>('/auth/register', { method: 'POST', body: JSON.stringify(input) }),
   });
 }
 
@@ -37,6 +37,36 @@ export function useResetPassword() {
   return useMutation({
     mutationFn: (input: { token: string; password: string }) =>
       apiClient<void>('/auth/reset-password', { method: 'POST', body: JSON.stringify(input) }),
+  });
+}
+
+/** OTP: the 6-digit code e-mailed at registration (or after "Gửi lại mã"). */
+export function useVerifyEmailCode() {
+  return useMutation({
+    mutationFn: (input: { email: string; code: string }) =>
+      apiClient<void>('/auth/verify-email-code', { method: 'POST', body: JSON.stringify(input) }),
+  });
+}
+
+/** Link version (token in the e-mail). */
+export function useVerifyEmailToken() {
+  return useMutation({
+    mutationFn: (token: string) => apiClient<void>('/auth/verify-email', { method: 'POST', body: JSON.stringify({ token }) }),
+  });
+}
+
+/** Sends a new code (always 204 on Core: no account enumeration; at most 3 per 15 minutes per address). */
+export function useResendVerification() {
+  return useMutation({
+    mutationFn: (email: string) => apiClient<void>('/auth/resend-verification', { method: 'POST', body: JSON.stringify({ email }) }),
+  });
+}
+
+/** Forgot-password, OTP version: e-mail + 6-digit code + new password. */
+export function useResetPasswordWithCode() {
+  return useMutation({
+    mutationFn: (input: { email: string; code: string; password: string }) =>
+      apiClient<void>('/auth/reset-password-code', { method: 'POST', body: JSON.stringify(input) }),
   });
 }
 
