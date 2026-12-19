@@ -10,7 +10,10 @@
 | `ADMIN` | Quản trị | không đăng ký công khai |
 
 User status: `PENDING → ACTIVE ⇄ LOCKED` (Admin đổi qua `PATCH /admin/users/:id/status`, có thông báo).
-Đăng nhập: `LOCKED` → 403 "Account is locked"; email chưa xác thực (chỉ khi `REQUIRE_EMAIL_VERIFICATION=true`) → 403 "Email is not verified"; `PENDING` → 403 "Account is waiting for approval"; sai mật khẩu → 401 chung.
+Đăng nhập: `LOCKED` → 403 "Account is locked"; email chưa xác thực → 403 "Email is not verified" (mặc định bật, chỉ tắt khi `REQUIRE_EMAIL_VERIFICATION=false`); `PENDING` → 403 "Account is waiting for approval"; sai mật khẩu → 401 chung.
+Đăng ký (2026-12-19): email đã có tài khoản vẫn nhận **201** cùng dạng phản hồi `{status, emailVerified:false, mailSent}` (không còn `id`, không còn 409) để không lộ email nào đã đăng ký; chủ email nhận mail mã xác minh mới (tài khoản chưa xác minh) hoặc mail báo "đã có tài khoản" kèm link đăng nhập/quên mật khẩu. Tối đa 20 lần đăng ký/giờ/IP (429 + `Retry-After`).
+Mật khẩu (đăng ký, đặt lại): 8–72 byte, có chữ và số, không thuộc danh sách mật khẩu phổ biến, không chứa phần tên của email (`auth/domain/password-policy.ts`).
+Phiên: refresh token nằm trong cookie `sc_refresh` (httpOnly, SameSite=Strict, Path `/api/v1/auth`), không trả trong JSON cho trình duyệt. Refresh token đã thu hồi bị dùng lại sau 30 giây → thu hồi mọi phiên của tài khoản. Bộ đếm chống dò mật khẩu, giới hạn mail, đăng ký, upload CV dùng Redis khi có `REDIS_URL`.
 Xác thực email (ST-22): mỗi tài khoản mới nhận link 1 lần dùng, hết hạn 24 h; DB chỉ lưu SHA-256 của token (`auth_tokens`).
 
 ## 2. CV
@@ -21,7 +24,8 @@ stateDiagram-v2
   PARSING --> PARSED
   PARSING --> FAILED
 ```
-- Bắt buộc consent AI (`ai_consent_at`) trước upload, thiếu → **428**.
+- Bắt buộc consent AI (`ai_consent_at`) trước upload, thiếu → **428**. Rút lại bằng `DELETE /cvs/consent` (CV đã tải giữ nguyên tới khi sinh viên xoá). Tối đa 30 lần upload/giờ/sinh viên (429).
+- Mỗi đêm 03:30 xoá tệp dưới `cv/` cũ hơn 24 giờ mà không có dòng `cv_versions` nào trỏ tới (`CV_ORPHAN_CLEANUP=false` để tắt).
 - Chỉ PDF, DOCX hoặc ảnh JPG/PNG (kiểm tra mimetype + đuôi file + magic bytes, phải khớp nhau) → sai **415**, thông báo nói rõ loại thật của tệp theo magic bytes (vd. "thực chất là ảnh JPG nhưng đặt đuôi .pdf", hoặc ảnh WEBP/AVIF/HEIC/GIF/BMP chưa hỗ trợ → hướng dẫn lưu lại PNG); > 10 MB → **413** (nâng từ 5 MB ngày 2026-11-26). Ảnh và PDF scan được đọc bằng OCR trong AI service (ADR-0007).
 - Mỗi lần upload tạo version mới (`versionNo` tăng), lưu file + version + outbox trong 1 transaction.
 - Chỉ chủ CV xem được; file chỉ qua signed URL 5 phút.

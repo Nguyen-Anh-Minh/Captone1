@@ -90,6 +90,13 @@ export function useDeleteCv() {
   });
 }
 
+/** Withdraws the AI-processing consent; the next upload shows the notice again (Core answers 428). */
+export function useWithdrawConsent() {
+  return useMutation({
+    mutationFn: () => apiClient<void>('/cvs/consent', { method: 'DELETE' }),
+  });
+}
+
 export function useGiveConsent() {
   return useMutation({
     mutationFn: () => apiClient<void>('/cvs/consent', { method: 'POST' }),

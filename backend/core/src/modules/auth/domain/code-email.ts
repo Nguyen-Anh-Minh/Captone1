@@ -33,3 +33,23 @@ export function codeEmail({ to, name, code, link, purpose }: CodeEmailInput) {
 <p style="font-size:12px;color:#8a93a6">${c.ignore}</p></div>`;
   return { to, subject: c.subject, text, html };
 }
+
+export interface AccountExistsInput { to: string; name: string; loginUrl: string; resetUrl: string }
+
+/**
+ * Sent instead of an error when someone registers with an address that already has a verified account (audit item 2):
+ * the register endpoint answers the same way for every address, and only the mailbox owner learns that it exists.
+ */
+export function accountExistsEmail({ to, name, loginUrl, resetUrl }: AccountExistsInput) {
+  const subject = 'Email của bạn đã có tài khoản Smart Career';
+  const lead = 'Ai đó (có thể là bạn) vừa đăng ký tài khoản mới bằng email này, nhưng email đã có tài khoản nên không tạo thêm.';
+  const ignore = 'Nếu không phải bạn, hãy bỏ qua email này; tài khoản của bạn không thay đổi gì.';
+  const text = `Chào ${name},\n\n${lead}\n\nĐăng nhập: ${loginUrl}\nQuên mật khẩu: ${resetUrl}\n\n${ignore}\n\nSmart Career`;
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;color:#1f2a44">
+<h2 style="color:#153178;margin:0 0 16px">Smart Career</h2>
+<p>Chào ${esc(name)},</p><p>${lead}</p>
+<p style="font-size:14px"><a href="${esc(loginUrl)}" style="color:#153178;font-weight:bold">Đăng nhập</a> ·
+<a href="${esc(resetUrl)}" style="color:#153178">Quên mật khẩu</a></p>
+<p style="font-size:12px;color:#8a93a6">${ignore}</p></div>`;
+  return { to, subject, text, html };
+}

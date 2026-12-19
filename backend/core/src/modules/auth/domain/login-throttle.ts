@@ -1,50 +1,41 @@
+import { MemoryCounterStore, type CounterStore } from '../../../infrastructure/rate-limit/counter-store';
+
 /**
- * Brute-force protection for sign-in (audit S1), in memory: no new dependency, no schema change.
- * After MAX_FAILURES wrong passwords within WINDOW_MS for the same email (from any IP) or the same IP (any email),
- * sign-in is refused until the window ends. A successful sign-in clears that email's counter.
- * Limitation: counters live in one Core process; several Core instances would each count separately.
+ * Brute-force protection for sign-in (audit S1). After MAX_FAILURES wrong passwords within WINDOW_MS for the same
+ * email (from any IP) or the same IP (any email), sign-in is refused until the window ends. A successful sign-in
+ * clears that email's counter.
+ * Counters live in the shared CounterStore: Redis when REDIS_URL is set, so every Core instance counts together
+ * (audit item 7); in memory otherwise.
  */
 export const MAX_FAILURES_PER_EMAIL = 5;
 export const MAX_FAILURES_PER_IP = 30;
 export const WINDOW_MS = 15 * 60_000;
 
-interface Counter { count: number; since: number }
-
 export class LoginThrottle {
-  private readonly counters = new Map<string, Counter>();
-
-  constructor(private readonly now: () => number = Date.now) {}
+  constructor(private readonly store: CounterStore = new MemoryCounterStore()) {}
 
   /** Milliseconds until sign-in is allowed again, or 0 when allowed now. */
-  retryAfterMs(email: string, ip: string): number {
-    return Math.max(this.wait(`e:${email}`, MAX_FAILURES_PER_EMAIL), this.wait(`i:${ip}`, MAX_FAILURES_PER_IP));
+  async retryAfterMs(email: string, ip: string): Promise<number> {
+    const [byEmail, byIp] = await Promise.all([
+      this.wait(`login:e:${email}`, MAX_FAILURES_PER_EMAIL),
+      ip ? this.wait(`login:i:${ip}`, MAX_FAILURES_PER_IP) : Promise.resolve(0),
+    ]);
+    return Math.max(byEmail, byIp);
   }
 
-  recordFailure(email: string, ip: string): void {
-    this.bump(`e:${email}`);
-    if (ip) this.bump(`i:${ip}`);
-    if (this.counters.size > 50_000) this.prune();
+  async recordFailure(email: string, ip: string): Promise<void> {
+    await Promise.all([
+      this.store.hit(`login:e:${email}`, WINDOW_MS),
+      ip ? this.store.hit(`login:i:${ip}`, WINDOW_MS) : Promise.resolve(0),
+    ]);
   }
 
-  recordSuccess(email: string): void {
-    this.counters.delete(`e:${email}`);
+  async recordSuccess(email: string): Promise<void> {
+    await this.store.reset(`login:e:${email}`);
   }
 
-  private wait(key: string, max: number): number {
-    const c = this.counters.get(key);
-    if (!c) return 0;
-    const left = c.since + WINDOW_MS - this.now();
-    if (left <= 0) { this.counters.delete(key); return 0; }
-    return c.count >= max ? left : 0;
-  }
-
-  private bump(key: string) {
-    const c = this.counters.get(key);
-    if (!c || c.since + WINDOW_MS <= this.now()) this.counters.set(key, { count: 1, since: this.now() });
-    else c.count++;
-  }
-
-  private prune() {
-    for (const [key, c] of this.counters) if (c.since + WINDOW_MS <= this.now()) this.counters.delete(key);
+  private async wait(key: string, max: number): Promise<number> {
+    const { count, resetInMs } = await this.store.peek(key);
+    return count >= max ? resetInMs : 0;
   }
 }

@@ -64,7 +64,9 @@ const STATE_ORDER: Record<ItemState, number> = { NEEDS_ASSESSMENT: 0, TO_LEARN: 
  * change the picture), then skills to learn by priority, then achieved ones. Weeks are planned only
  * over skills still to learn.
  */
-export function planRoadmap(requirements: SkillRequirement[], contextOf: (skillId: number) => SkillContext): RoadmapItem[] {
+export function planRoadmap(
+  requirements: SkillRequirement[], contextOf: (skillId: number) => SkillContext, hoursPerWeek?: number,
+): RoadmapItem[] {
   const items = findGaps(requirements, new Map()).map((demand) => {
     const ctx = contextOf(demand.skillId);
     const state = stateOf(ctx.level, ctx.inCv, demand.targetLevel);
@@ -94,7 +96,7 @@ export function planRoadmap(requirements: SkillRequirement[], contextOf: (skillI
     || a.skillName.localeCompare(b.skillName));
 
   const learning = items.filter((i) => i.state === 'TO_LEARN');
-  weekPlan(learning.map((i) => i.estimatedHours ?? 0)).forEach((w, k) => {
+  weekPlan(learning.map((i) => i.estimatedHours ?? 0), hoursPerWeek).forEach((w, k) => {
     learning[k].weekFrom = w.weekFrom;
     learning[k].weekTo = w.weekTo;
   });

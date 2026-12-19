@@ -43,7 +43,8 @@ export function useGoogleLogin() {
 export function useRegister() {
   return useMutation({
     mutationFn: (input: RegisterInput) =>
-      apiClient<{ id: string; status: 'ACTIVE' | 'PENDING'; emailVerified: boolean; mailSent?: boolean }>('/auth/register', { method: 'POST', body: JSON.stringify(input) }),
+      // Same answer whether or not the address already has an account (no enumeration): no id in it.
+      apiClient<{ status: 'ACTIVE' | 'PENDING'; emailVerified: boolean; mailSent?: boolean }>('/auth/register', { method: 'POST', body: JSON.stringify(input) }),
   });
 }
 
@@ -106,9 +107,9 @@ export function useLogout() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async () => {
-      const session = getSession();
-      if (!session) return;
-      await apiClient<void>('/auth/logout', { method: 'POST', body: JSON.stringify({ refreshToken: session.refreshToken }) })
+      if (!getSession()) return;
+      // The refresh token is the httpOnly cookie: Core revokes it and clears the cookie.
+      await apiClient<void>('/auth/logout', { method: 'POST' })
         .catch(() => undefined); // logging out locally must still work when the API is unreachable
     },
     onSettled: () => {

@@ -10,7 +10,11 @@ import { ResendCodeButton } from './resend-code-button';
  * "Xác minh email" (OTP): the 6-digit code sent to the address. Shown right after registration and on /verify-email.
  * `mailSent === false` means Core could not send the e-mail (SMTP down): the user is told to ask for a new code.
  */
-export function EmailCodeStep({ email, mailSent = true, onVerified }: { email: string; mailSent?: boolean; onVerified: () => void }) {
+export function EmailCodeStep({ email, mailSent = true, onVerified, fromRegistration = false }: {
+  email: string; mailSent?: boolean; onVerified: () => void;
+  /** After sign-up: Core answers the same for an address that already has an account, and mails its owner instead. */
+  fromRegistration?: boolean;
+}) {
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const verify = useVerifyEmailCode();
@@ -33,6 +37,12 @@ export function EmailCodeStep({ email, mailSent = true, onVerified }: { email: s
             ? <>Chúng tôi đã gửi mã 6 chữ số tới <strong className="text-sc-ink">{email}</strong>. Mã có hiệu lực 15 phút. Kiểm tra cả mục Spam/Quảng cáo.</>
             : <>Chưa gửi được email tới <strong className="text-sc-ink">{email}</strong>. Bấm “Gửi lại mã” sau ít phút.</>}
         </p>
+        {fromRegistration && mailSent && (
+          <p className="mt-2 text-[12px] leading-relaxed text-sc-muted">
+            Nếu email này đã có tài khoản, thư sẽ hướng dẫn <a href="/login" className="font-semibold text-sc-primary underline">đăng nhập</a> hoặc
+            {' '}<a href="/forgot-password" className="font-semibold text-sc-primary underline">đặt lại mật khẩu</a> thay cho mã.
+          </p>
+        )}
       </div>
       <label htmlFor="verify-code" className="sr-only">Mã xác nhận</label>
       <CodeInput id="verify-code" value={code} onChange={setCode} invalid={!!error} describedBy={error ? 'verify-err' : undefined} />

@@ -40,9 +40,21 @@ export interface PlannedItem extends SkillGap {
 
 /** Level assumed when a job lists a skill without a minimum (scale 1–5). */
 export const DEFAULT_TARGET_LEVEL = 3;
-/** Rough effort per proficiency level, and study time per week, used for the week plan. [TO BE CONFIRMED] */
-export const HOURS_PER_LEVEL = 10;
-export const STUDY_HOURS_PER_WEEK = 10;
+/**
+ * Rough effort per proficiency level, and study time per week, used for the week plan (audit item 8).
+ * Defaults 10 / 10 until real completion data exists to calibrate them; ROADMAP_HOURS_PER_LEVEL and
+ * ROADMAP_STUDY_HOURS_PER_WEEK change them without a code change, and each student can set their own weekly
+ * study time on the roadmap (GET /students/me/roadmap?hoursPerWeek=).
+ */
+const envNumber = (name: string, fallback: number, min: number, max: number) => {
+  const n = Number(process.env[name]);
+  return Number.isFinite(n) && n >= min && n <= max ? n : fallback;
+};
+export const HOURS_PER_LEVEL = envNumber('ROADMAP_HOURS_PER_LEVEL', 10, 1, 200);
+export const STUDY_HOURS_PER_WEEK = envNumber('ROADMAP_STUDY_HOURS_PER_WEEK', 10, 1, 80);
+/** Range a student may choose for their own weekly study time. */
+export const MIN_HOURS_PER_WEEK = 1;
+export const MAX_HOURS_PER_WEEK = 60;
 
 /**
  * Skills the student lacks, holds at an unknown level, or holds below the highest level any job asks for.
@@ -105,12 +117,12 @@ export function orderGaps(gaps: SkillGap[]): PlannedItem[] {
 }
 
 /** Consecutive study windows, in weeks from the start, following display order. */
-export function weekPlan(hours: number[]): { weekFrom: number; weekTo: number }[] {
+export function weekPlan(hours: number[], perWeek = STUDY_HOURS_PER_WEEK): { weekFrom: number; weekTo: number }[] {
   let done = 0;
   return hours.map((h) => {
-    const weekFrom = Math.floor(done / STUDY_HOURS_PER_WEEK) + 1;
+    const weekFrom = Math.floor(done / perWeek) + 1;
     done += h;
-    const weekTo = Math.max(weekFrom, Math.ceil(done / STUDY_HOURS_PER_WEEK));
+    const weekTo = Math.max(weekFrom, Math.ceil(done / perWeek));
     return { weekFrom, weekTo };
   });
 }

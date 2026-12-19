@@ -1,5 +1,5 @@
 import { AccountStateService } from './account-state.service';
-import { BadRequestException, ConflictException, ForbiddenException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { createHash } from 'crypto';
@@ -9,7 +9,7 @@ import { Company } from '../companies/entities/company.entity';
 import { StudentProfile } from '../profile/entities/student-profile.entity';
 import { User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
-import { AuthService, codeHash, EMAIL_TOKEN_TTL_MS, MAX_CODE_ATTEMPTS } from './auth.service';
+import { AuthService, codeHash, EMAIL_TOKEN_TTL_MS, MAX_CODE_ATTEMPTS, REFRESH_REUSE_GRACE_MS } from './auth.service';
 import { AuthToken } from './entities/auth-token.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
 
@@ -73,23 +73,50 @@ describe('AuthService', () => {
   describe('register', () => {
     const base = { email: 'A@x.com ', password: 'Correct#123', fullName: ' An ' };
 
-    it('rejects an email that is already registered', async () => {
-      users.existsByEmail.mockResolvedValue(true);
-      await expect(service.register({ ...base, role: 'STUDENT' })).rejects.toBeInstanceOf(ConflictException);
-      expect(users.existsByEmail).toHaveBeenCalledWith('a@x.com');
+    describe('an address that already has an account (no enumeration, audit item 2)', () => {
+      it('answers like a new account, creates nothing and e-mails the owner a notice', async () => {
+        users.findCredentials.mockResolvedValue(user('ACTIVE'));
+        const out = await service.register({ ...base, role: 'STUDENT' });
+        expect(out).toEqual({ status: 'ACTIVE', emailVerified: false, mailSent: true });
+        expect(users.findCredentials).toHaveBeenCalledWith('a@x.com');
+        expect(repo(User).save).not.toHaveBeenCalled();
+        const sent = mail.send.mock.calls[0][0] as { to: string; subject: string; text: string };
+        expect(sent.to).toBe('a@x.com');
+        expect(sent.subject).toMatch(/đã có tài khoản/);
+        expect(sent.text).toMatch(/\/forgot-password/);
+      });
+
+      it('an unverified account gets a fresh verification code instead', async () => {
+        users.findCredentials.mockResolvedValue(user('ACTIVE', null));
+        await service.register({ ...base, role: 'STUDENT' });
+        expect(repo(AuthToken).insert).toHaveBeenCalledWith(expect.objectContaining({ purpose: 'EMAIL_VERIFY', userId: 'u1' }));
+        expect((mail.send.mock.calls[0][0] as { subject: string }).subject).toMatch(/xác minh/);
+      });
+
+      it('a deleted or locked account gets no mail, and the answer is still the same', async () => {
+        users.findCredentials.mockResolvedValueOnce({ ...user('ACTIVE'), deletedAt: new Date() } as User)
+          .mockResolvedValueOnce(user('LOCKED'));
+        await expect(service.register({ ...base, role: 'BUSINESS' })).resolves.toEqual({ status: 'PENDING', emailVerified: false, mailSent: true });
+        await expect(service.register({ ...base, role: 'STUDENT' })).resolves.toEqual({ status: 'ACTIVE', emailVerified: false, mailSent: true });
+        expect(mail.send).not.toHaveBeenCalled();
+      });
+
+      it('the notice is rate limited like the other e-mail endpoints', async () => {
+        users.findCredentials.mockResolvedValue(user('ACTIVE'));
+        for (let i = 0; i < 5; i++) await service.register({ ...base, role: 'STUDENT' }, '1.1.1.1');
+        expect(mail.send).toHaveBeenCalledTimes(3);
+      });
     });
 
     it('creates an ACTIVE student with a profile and an unverified email', async () => {
-      users.existsByEmail.mockResolvedValue(false);
-      const out = await service.register({ ...base, role: 'STUDENT' });
-      expect(out).toEqual({ id: 'new-user', status: 'ACTIVE', emailVerified: false, mailSent: true });
+            const out = await service.register({ ...base, role: 'STUDENT' });
+      expect(out).toEqual({ status: 'ACTIVE', emailVerified: false, mailSent: true }); // no id: same shape as an existing address
       expect(repo(StudentProfile).insert).toHaveBeenCalledWith({ userId: 'new-user' });
       expect(repo(Company).insert).not.toHaveBeenCalled();
     });
 
     it('keeps an employer and its company PENDING until an Admin approves', async () => {
-      users.existsByEmail.mockResolvedValue(false);
-      const out = await service.register({ ...base, role: 'BUSINESS', companyName: ' FPT Software ' });
+            const out = await service.register({ ...base, role: 'BUSINESS', companyName: ' FPT Software ' });
       expect(out.status).toBe('PENDING');
       expect(repo(Company).insert).toHaveBeenCalledWith({
         ownerUserId: 'new-user', name: 'FPT Software', verificationStatus: 'PENDING',
@@ -99,14 +126,12 @@ describe('AuthService', () => {
     });
 
     it('names the company after the account when companyName is omitted', async () => {
-      users.existsByEmail.mockResolvedValue(false);
-      await service.register({ ...base, role: 'BUSINESS' });
+            await service.register({ ...base, role: 'BUSINESS' });
       expect(repo(Company).insert).toHaveBeenCalledWith(expect.objectContaining({ name: 'An' }));
     });
 
     it('stores only the hash of a 24 h verification token and e-mails the raw link', async () => {
-      users.existsByEmail.mockResolvedValue(false);
-      const before = Date.now();
+            const before = Date.now();
       await service.register({ ...base, role: 'STUDENT' });
       const stored = repo(AuthToken).insert.mock.calls[0][0] as AuthToken;
       expect(stored.purpose).toBe('EMAIL_VERIFY');
@@ -133,12 +158,15 @@ describe('AuthService', () => {
         .rejects.toThrow('Account is waiting for approval');
     });
 
-    it('refuses an unverified email only when REQUIRE_EMAIL_VERIFICATION=true', async () => {
+    it('refuses an unverified email by default; only REQUIRE_EMAIL_VERIFICATION=false lets it in (audit item 3)', async () => {
       users.findCredentials.mockResolvedValue(user('ACTIVE', null));
-      await expect(service.login({ email: 'a@x.com', password: 'Correct#123' })).resolves.toHaveProperty('accessToken');
+      await expect(service.login({ email: 'a@x.com', password: 'Correct#123' }))
+        .rejects.toThrow(new ForbiddenException('Email is not verified'));
       process.env.REQUIRE_EMAIL_VERIFICATION = 'true';
       await expect(service.login({ email: 'a@x.com', password: 'Correct#123' }))
         .rejects.toThrow(new ForbiddenException('Email is not verified'));
+      process.env.REQUIRE_EMAIL_VERIFICATION = 'false';
+      await expect(service.login({ email: 'a@x.com', password: 'Correct#123' })).resolves.toHaveProperty('accessToken');
     });
 
     it('refuses with 429 after too many wrong passwords for one email', async () => {
@@ -225,6 +253,18 @@ describe('AuthService', () => {
       expect(tokens.update).not.toHaveBeenCalled();
     });
 
+    it('a revoked token used again after the grace period revokes every session of the account (audit item 5)', async () => {
+      tokens.findOne.mockResolvedValue({ ...validRow, revokedAt: new Date(Date.now() - REFRESH_REUSE_GRACE_MS - 1_000) } as RefreshToken);
+      await expect(service.refresh('stolen')).rejects.toBeInstanceOf(UnauthorizedException);
+      expect(tokens.update).toHaveBeenCalledWith({ userId: 'u1', revokedAt: expect.anything() }, { revokedAt: expect.any(Date) });
+    });
+
+    it('within the grace period (two tabs refreshing at once) it is only refused', async () => {
+      tokens.findOne.mockResolvedValue({ ...validRow, revokedAt: new Date(Date.now() - 1_000) } as RefreshToken);
+      await expect(service.refresh('same-cookie')).rejects.toBeInstanceOf(UnauthorizedException);
+      expect(tokens.update).not.toHaveBeenCalled();
+    });
+
     it('rejects a soft-deleted account even when its status is ACTIVE', async () => {
       tokens.findOne.mockResolvedValue(validRow);
       users.findState.mockResolvedValue({ ...user('ACTIVE'), deletedAt: new Date() } as User);
@@ -291,8 +331,7 @@ describe('AuthService', () => {
       ({ id: 't1', userId: 'u1', purpose: 'EMAIL_VERIFY', codeHash: codeHash('u1', 'EMAIL_VERIFY', code), attempts: 0, ...extra } as AuthToken);
 
     it('e-mails a 6-digit code whose hash (bound to account and purpose) is stored, with a 15 min expiry', async () => {
-      users.existsByEmail.mockResolvedValue(false);
-      const before = Date.now();
+            const before = Date.now();
       await service.register({ email: 'a@x.com', password: 'Correct#123', fullName: 'An', role: 'STUDENT' });
       const stored = repo(AuthToken).insert.mock.calls[0][0] as AuthToken;
       const { text, html } = mail.send.mock.calls[0][0] as { text: string; html: string };
@@ -339,8 +378,7 @@ describe('AuthService', () => {
     });
 
     it('a mail that fails to send does not break registration (mailSent false)', async () => {
-      users.existsByEmail.mockResolvedValue(false);
-      mail.send.mockRejectedValueOnce(new Error('535 auth'));
+            mail.send.mockRejectedValueOnce(new Error('535 auth'));
       const out = await service.register({ email: 'a@x.com', password: 'Correct#123', fullName: 'An', role: 'STUDENT' });
       expect(out.mailSent).toBe(false);
     });

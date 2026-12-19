@@ -12,7 +12,7 @@ export class CompetencyController {
   constructor(private readonly svc: CompetencyService) {}
 
   @Get()
-  mine(@CurrentUser() u: AuthUser, @Query() q: RoadmapQuery) { return this.svc.roadmap(u.id, q.jobId); }
+  mine(@CurrentUser() u: AuthUser, @Query() q: RoadmapQuery) { return this.svc.roadmap(u.id, q.jobId, q.hoursPerWeek); }
 
   @Put('skills/:skillId/progress')
   progress(@CurrentUser() u: AuthUser, @Param('skillId', ParseIntPipe) skillId: number, @Body() dto: UpdateProgressDto) {

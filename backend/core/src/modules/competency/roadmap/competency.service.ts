@@ -8,7 +8,7 @@ import { AssessmentService } from '../assessments/assessment.service';
 import { CvScopeService } from '../cv-scope/cv-scope.service';
 import { JobDemandRow, SkillKnowledge, skillKnowledge, SkillKnowledgeRow, SkillLinkRow } from '../domain/roadmap-knowledge';
 import { LearningStatus, planRoadmap, RoadmapItem } from '../domain/roadmap-plan';
-import { guidanceFor } from '../domain/skill-gap';
+import { guidanceFor, STUDY_HOURS_PER_WEEK } from '../domain/skill-gap';
 import { resolveSkillLevel } from '../domain/skill-level';
 import { LearningPlanContent, LearningProgress, SkillLearningPlan } from '../entities/learning.entity';
 
@@ -33,7 +33,7 @@ export class CompetencyService {
     @Optional() private readonly ds?: DataSource,
   ) {}
 
-  async roadmap(studentId: string, jobId?: string) {
+  async roadmap(studentId: string, jobId?: string, hoursPerWeek?: number) {
     const job = jobId ? await this.jobs.detail(jobId) : null; // 404 unless the job is open
     const scope = await this.scope.current(studentId);
     // ADR-0008: without a target job, learn what open jobs OF THE CV'S SECTOR ask for (a doctor gets medical skills).
@@ -52,7 +52,7 @@ export class CompetencyService {
         progress: progress.get(skillId) ?? 'NOT_STARTED',
         assessable: canAssess(skillId),
       };
-    });
+    }, hoursPerWeek);
     const knowledge = await this.knowledgeOf(items.map((i) => i.skillId), requirements);
     const count = (pick: (i: RoadmapItem) => boolean) => items.filter(pick).length;
     const learning = items.filter((i) => i.weekTo !== null);
@@ -73,6 +73,8 @@ export class CompetencyService {
         inProgress: count((i) => i.state !== 'ACHIEVED' && i.progress === 'IN_PROGRESS'),
         ready: count((i) => i.state !== 'ACHIEVED' && i.progress === 'READY'),
       },
+      /** Weekly study time the week plan uses (the student's choice, else the default). */
+      hoursPerWeek: hoursPerWeek ?? STUDY_HOURS_PER_WEEK,
       totalWeeks: learning.length ? Math.max(...learning.map((i) => i.weekTo ?? 0)) : 0,
       items: items.map((i) => ({ ...i, reason: guidanceFor(i), knowledge: knowledge.get(i.skillId) ?? null })),
     };

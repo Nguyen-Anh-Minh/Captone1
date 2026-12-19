@@ -2,7 +2,6 @@ import { isRole, type Role } from '@/types/role';
 
 export interface Session {
   accessToken: string;
-  refreshToken: string;
   role: Role;
 }
 
@@ -36,5 +35,5 @@ export function setSession(session: Session | null): void {
 function isSession(value: unknown): value is Session {
   if (typeof value !== 'object' || value === null) return false;
   const v = value as Record<string, unknown>;
-  return typeof v.accessToken === 'string' && typeof v.refreshToken === 'string' && isRole(v.role);
+  return typeof v.accessToken === 'string' && isRole(v.role);
 }

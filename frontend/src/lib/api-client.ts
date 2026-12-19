@@ -36,14 +36,19 @@ function refreshOnce(): Promise<boolean> {
   return refreshing;
 }
 
+/**
+ * The refresh token is an httpOnly cookie (audit item 4): the browser sends it by itself, page scripts never see it.
+ * A second try after a short pause covers two tabs refreshing at the same moment: the other tab may have just
+ * rotated the cookie, and the new one is sent on the retry.
+ */
 async function refresh(): Promise<boolean> {
-  const session = getSession();
-  if (!session) return false;
-  const res = await fetch(`${API_URL}/auth/refresh`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ refreshToken: session.refreshToken }),
-  });
+  if (!getSession()) return false;
+  const call = () => fetch(`${API_URL}/auth/refresh`, { method: 'POST', credentials: 'same-origin' });
+  let res = await call();
+  if (res.status === 401) {
+    await new Promise((r) => setTimeout(r, 400));
+    res = await call();
+  }
   if (!res.ok) {
     setSession(null);
     redirectToLogin();

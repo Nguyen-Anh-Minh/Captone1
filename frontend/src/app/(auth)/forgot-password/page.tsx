@@ -7,6 +7,7 @@ import { AuthSidePanel } from '@/features/auth/components/auth-side-panel';
 import { CodeInput } from '@/features/auth/components/code-input';
 import { ResendCodeButton } from '@/features/auth/components/resend-code-button';
 import { useForgotPassword, useResetPasswordWithCode } from '@/features/auth/api/auth-api';
+import { passwordError } from '@/features/auth/utils/password-policy';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const INPUT = 'w-full rounded-[10px] border border-sc-input-line/60 px-3.5 py-2.5 text-sm text-sc-ink placeholder:text-sc-placeholder focus:border-sc-primary focus:outline-none focus:ring-2 focus:ring-sc-primary/15';
@@ -35,7 +36,8 @@ export default function ForgotPasswordPage() {
   function setNewPassword(e: FormEvent) {
     e.preventDefault();
     if (code.length !== 6) return setError('Mã xác nhận gồm 6 chữ số.');
-    if (password.length < 8 || password.length > 72) return setError('Mật khẩu cần từ 8 đến 72 ký tự.');
+    const weak = passwordError(password, address);
+    if (weak) return setError(weak);
     if (password !== confirm) return setError('Hai mật khẩu chưa khớp.');
     setError(null);
     reset.mutate({ email: address, code, password }, { onError: (err) => setError(err.message) });
