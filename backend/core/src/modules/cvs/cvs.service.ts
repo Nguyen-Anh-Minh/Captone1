@@ -158,6 +158,7 @@ export class CvsService {
   }
 
   giveConsent(studentId: string) { return this.profiles.giveAiConsent(studentId); }
+  withdrawConsent(studentId: string) { return this.profiles.withdrawAiConsent(studentId); }
 
   async owned(studentId: string, cvId: string) {
     const cv = await this.cvs.findOneBy({ id: cvId, deletedAt: IsNull() });

@@ -20,7 +20,7 @@ export class UsersService {
 
   /** Includes the password hash, which is excluded from every other read. */
   findCredentials(email: string): Promise<User | null> {
-    return this.users.findOne({ where: { email }, select: ['id', 'roleId', 'status', 'emailVerifiedAt', 'passwordHash', 'deletedAt'] });
+    return this.users.findOne({ where: { email }, select: ['id', 'email', 'fullName', 'roleId', 'status', 'emailVerifiedAt', 'passwordHash', 'deletedAt'] });
   }
 
   /** Status, role and soft-delete marker (refresh and password reset refuse a deleted account). */

@@ -1,6 +1,9 @@
-import { Body, Controller, Get, HttpCode, Ip, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Ip, Post, Req, Res, UnauthorizedException } from '@nestjs/common';
+import type { Request, Response } from 'express';
+import { RateLimit } from '../../infrastructure/rate-limit/rate-limit.guard';
 import { AuthUser, CurrentUser, Public } from '../../common/auth';
 import { UsersService } from '../users/users.service';
+import { clearRefreshCookie, readRefreshCookie, sessionResponse } from './auth-cookie';
 import { AuthService } from './auth.service';
 import { GoogleLoginDto } from './dto/google-login.dto';
 import { LoginDto } from './dto/login.dto';
@@ -14,11 +17,15 @@ import { ResendVerificationDto, VerifyEmailCodeDto, VerifyEmailDto } from './dto
 export class AuthController {
   constructor(private readonly auth: AuthService, private readonly users: UsersService) {}
 
-  @Public() @Post('register')
-  register(@Body() dto: RegisterDto) { return this.auth.register(dto); }
+  /** Same answer whether or not the address already has an account (no enumeration); 20 per hour per IP. */
+  @Public() @Post('register') @RateLimit({ name: 'register', limit: 20, windowMs: 3_600_000, by: 'ip' })
+  register(@Body() dto: RegisterDto, @Ip() ip: string) { return this.auth.register(dto, ip); }
 
+  /** Access token in the body; refresh token in the httpOnly cookie. */
   @Public() @Post('login') @HttpCode(200)
-  login(@Body() dto: LoginDto, @Ip() ip: string) { return this.auth.login(dto, ip); }
+  async login(@Body() dto: LoginDto, @Ip() ip: string, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    return sessionResponse(req, res, await this.auth.login(dto, ip));
+  }
 
   /** ST-22: token from the e-mailed link. */
   @Public() @Post('verify-email') @HttpCode(204)
@@ -44,11 +51,26 @@ export class AuthController {
   @Public() @Post('reset-password-code') @HttpCode(204)
   async resetPasswordCode(@Body() dto: ResetPasswordCodeDto) { await this.auth.resetPasswordWithCode(dto.email, dto.code, dto.password); }
 
+  /** Refresh token from the cookie (or, for scripts, the body); the new one replaces the cookie. */
   @Public() @Post('refresh') @HttpCode(200)
-  refresh(@Body() dto: RefreshDto) { return this.auth.refresh(dto.refreshToken); }
+  async refresh(@Body() dto: RefreshDto, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    const token = dto.refreshToken ?? readRefreshCookie(req);
+    if (!token) throw new UnauthorizedException('Refresh token invalid');
+    try {
+      return sessionResponse(req, res, await this.auth.refresh(token));
+    } catch (e) {
+      clearRefreshCookie(res);
+      throw e;
+    }
+  }
 
-  @Post('logout') @HttpCode(204)
-  async logout(@Body() dto: RefreshDto) { await this.auth.logout(dto.refreshToken); }
+  /** Public: it only revokes the token it is given, so signing out works even with an expired access token. */
+  @Public() @Post('logout') @HttpCode(204)
+  async logout(@Body() dto: RefreshDto, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    const token = dto.refreshToken ?? readRefreshCookie(req);
+    if (token) await this.auth.logout(token);
+    clearRefreshCookie(res);
+  }
 
   /** Which sign-in providers are on, read at runtime (the web needs the Google client ID; it is public by design). */
   @Public() @Get('providers')
@@ -56,7 +78,9 @@ export class AuthController {
 
   /** "Đăng nhập với Google": ID token from the Google popup → our session (no OTP: Google verified the email). */
   @Public() @Post('google') @HttpCode(200)
-  google(@Body() dto: GoogleLoginDto) { return this.auth.loginWithGoogle(dto.credential); }
+  async google(@Body() dto: GoogleLoginDto, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    return sessionResponse(req, res, await this.auth.loginWithGoogle(dto.credential));
+  }
 
   @Get('me')
   me(@CurrentUser() user: AuthUser) {

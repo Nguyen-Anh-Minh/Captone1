@@ -80,6 +80,8 @@ services:
       WEB_ORIGIN: "http://localhost:3000"
       S3_ENDPOINT: "http://minio:9000"
       S3_PUBLIC_ENDPOINT: "http://localhost:9000"
+      # Rate-limit counters (sign-in, e-mail, register, CV upload) shared by every Core instance; DB 1, apart from the AI cache.
+      REDIS_URL: "redis://redis:6379/1"
     ports: ["127.0.0.1:3001:3001"]
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://localhost:3001/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
@@ -90,6 +92,7 @@ services:
       mysql: { condition: service_healthy }
       rabbitmq: { condition: service_healthy }
       minio: { condition: service_started }
+      redis: { condition: service_healthy }
 
   ai:
     build: ./backend/ai

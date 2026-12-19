@@ -26,7 +26,11 @@ async function api(token, method, path, body) {
   const t0 = performance.now();
   const res = await fetch(`${BASE}${path}`, {
     method,
-    headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), ...(body ? { 'content-type': 'application/json' } : {}) },
+    // No cookie jar here: ask Core to return the refresh token in the body (the web gets it as an httpOnly cookie).
+    headers: {
+      'x-refresh-token-transport': 'body',
+      ...(token ? { authorization: `Bearer ${token}` } : {}), ...(body ? { 'content-type': 'application/json' } : {}),
+    },
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await res.text();
@@ -50,7 +54,12 @@ async function registerStudent(tag, fullName) {
   const password = pass();
   const r = await api(null, 'POST', '/auth/register', { email, password, fullName, role: 'STUDENT' });
   if (r.status !== 201) throw new Error(`register ${tag}: HTTP ${r.status} ${r.text.slice(0, 120)}`);
-  return { id: r.json.id, email, password };
+  // Register no longer returns an id (same answer for new and existing addresses): read it from the session token.
+  // Needs REQUIRE_EMAIL_VERIFICATION=false on the Core under test (no mailbox in this script).
+  const session = await login(email, password);
+  if (!session) throw new Error(`register ${tag}: cannot sign in (is REQUIRE_EMAIL_VERIFICATION=false on Core?)`);
+  const id = JSON.parse(Buffer.from(session.accessToken.split('.')[1], 'base64url').toString()).sub;
+  return { id, email, password };
 }
 
 async function main() {

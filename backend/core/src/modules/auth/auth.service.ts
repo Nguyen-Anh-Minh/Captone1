@@ -1,5 +1,5 @@
 import {
-  BadRequestException, ConflictException, ForbiddenException, HttpException, HttpStatus, Injectable, Logger, Optional, UnauthorizedException,
+  BadRequestException, ForbiddenException, HttpException, HttpStatus, Inject, Injectable, Logger, Optional, UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -7,6 +7,7 @@ import * as bcrypt from 'bcryptjs';
 import { createHash, randomBytes, randomInt, timingSafeEqual } from 'crypto';
 import { DataSource, EntityManager, IsNull, MoreThan, Repository } from 'typeorm';
 import { MailService } from '../../infrastructure/mail/mail.service';
+import { COUNTER_STORE, MemoryCounterStore, type CounterStore } from '../../infrastructure/rate-limit/counter-store';
 import { Company } from '../companies/entities/company.entity';
 import { NotificationsService } from '../notifications/notifications.service';
 import { StudentProfile } from '../profile/entities/student-profile.entity';
@@ -17,7 +18,7 @@ import { LoginThrottle } from './domain/login-throttle';
 import { EmailRequestThrottle } from './domain/email-throttle';
 import { EmailDomainChecker } from './email-domain.checker';
 import { GoogleTokenVerifier } from './google-token.verifier';
-import { codeEmail } from './domain/code-email';
+import { accountExistsEmail, codeEmail } from './domain/code-email';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { AuthToken, type AuthTokenPurpose } from './entities/auth-token.entity';
@@ -39,14 +40,24 @@ const CODE_INVALID = 'Mã xác nhận không đúng hoặc đã hết hạn. Hã
 export const codeHash = (userId: string, purpose: AuthTokenPurpose, code: string) => sha256(`${userId}:${purpose}:${code}`);
 const sameHash = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
-/** Login is refused until the email is verified only when this flag is on (see .env.example). */
-const verificationRequired = () => process.env.REQUIRE_EMAIL_VERIFICATION === 'true';
+/**
+ * Login is refused until the email is verified. On by default (audit item 3): only an explicit
+ * REQUIRE_EMAIL_VERIFICATION=false (local dev, automated e2e runs without a mailbox) turns it off.
+ */
+export const verificationRequired = () => process.env.REQUIRE_EMAIL_VERIFICATION?.trim().toLowerCase() !== 'false';
+
+/**
+ * A revoked refresh token presented again after this grace period means it was copied (audit item 5): every session of
+ * the account is revoked. Within the grace period it is most likely two tabs refreshing at the same moment with the
+ * same cookie, so the request is only refused.
+ */
+export const REFRESH_REUSE_GRACE_MS = 30_000;
 
 @Injectable()
 export class AuthService {
-  private readonly throttle = new LoginThrottle();
-  /** F-10: forgot-password and resend-verification are limited per address and per IP (silent drop, still 204). */
-  private readonly mailThrottle = new EmailRequestThrottle();
+  private readonly throttle: LoginThrottle;
+  /** F-10: forgot-password, resend-verification and the "account exists" notice are limited per address and per IP. */
+  private readonly mailThrottle: EmailRequestThrottle;
   private readonly log = new Logger(AuthService.name);
 
   constructor(
@@ -60,18 +71,28 @@ export class AuthService {
     @Optional() private readonly domains?: EmailDomainChecker,
     @Optional() private readonly notifications?: NotificationsService,
     @Optional() private readonly google?: GoogleTokenVerifier,
-  ) {}
+    @Optional() @Inject(COUNTER_STORE) counters?: CounterStore,
+  ) {
+    const store = counters ?? new MemoryCounterStore();
+    this.throttle = new LoginThrottle(store);
+    this.mailThrottle = new EmailRequestThrottle(store);
+  }
 
   /**
    * ST-01 / HR-01. Students are ACTIVE at once; an employer account and its company stay PENDING
    * until an Admin approves them (PATCH /admin/users/:id/status APPROVE also verifies the company).
    * A verification link is e-mailed to every new account (ST-22).
+   *
+   * No account enumeration (audit item 2): an address that already has an account gets the same answer as a new one
+   * (no id, same fields, same bcrypt work), and the mailbox owner is told by e-mail instead: an unverified account gets
+   * a fresh verification code, a verified one a notice with the sign-in and password-reset links.
    */
-  async register(dto: RegisterDto) {
+  async register(dto: RegisterDto, ip = '') {
     const email = dto.email.trim().toLowerCase();
-    if (await this.users.existsByEmail(email)) throw new ConflictException('Email already registered');
-    await this.domains?.assertDeliverable(email);
     const role = dto.role as RoleCode;
+    await this.domains?.assertDeliverable(email);
+    const existing = await this.users.findCredentials(email);
+    if (existing) return this.registerExisting(existing, role, ip, dto.password);
     const { user, token } = await this.ds.transaction(async (em) => {
       const saved = await em.getRepository(User).save(em.getRepository(User).create({
         email,
@@ -98,12 +119,22 @@ export class AuthService {
         dedupeKey: `admin-company-pending:${user.id}`,
       });
     }
-    return { id: user.id, status: user.status, emailVerified: false, mailSent };
+    return { status: user.status, emailVerified: false, mailSent };
+  }
+
+  /** The look-alike answer for an address that is already registered (see register). */
+  private async registerExisting(existing: User, role: RoleCode, ip: string, password: string) {
+    await bcrypt.hash(password, 10); // same cost as creating an account, so the response time does not tell
+    let mailSent = true;
+    if (!existing.deletedAt && existing.status !== 'LOCKED' && (await this.mailThrottle.allow(existing.email, ip))) {
+      mailSent = existing.emailVerifiedAt ? await this.sendAccountExistsMail(existing) : await this.reissueVerification(existing);
+    }
+    return { status: role === RoleCode.BUSINESS ? 'PENDING' : 'ACTIVE', emailVerified: false, mailSent };
   }
 
   async login(dto: LoginDto, ip = '') {
     const email = dto.email.trim().toLowerCase();
-    const wait = this.throttle.retryAfterMs(email, ip);
+    const wait = await this.throttle.retryAfterMs(email, ip);
     if (wait > 0) {
       throw new HttpException(`Bạn đã nhập sai quá nhiều lần. Thử lại sau ${Math.ceil(wait / 60_000)} phút.`, HttpStatus.TOO_MANY_REQUESTS);
     }
@@ -111,10 +142,10 @@ export class AuthService {
     // Same message for unknown email and wrong password (no account enumeration).
     // A soft-deleted account answers like an unknown one.
     if (!user?.passwordHash || user.deletedAt || !(await bcrypt.compare(dto.password, user.passwordHash))) {
-      this.throttle.recordFailure(email, ip);
+      await this.throttle.recordFailure(email, ip);
       throw new UnauthorizedException('Invalid email or password');
     }
-    this.throttle.recordSuccess(email);
+    await this.throttle.recordSuccess(email);
     if (user.status === 'LOCKED') throw new ForbiddenException('Account is locked');
     if (verificationRequired() && !user.emailVerifiedAt) throw new ForbiddenException('Email is not verified');
     if (user.status === 'PENDING') throw new ForbiddenException('Account is waiting for approval');
@@ -217,9 +248,14 @@ export class AuthService {
    */
   async resendVerification(rawEmail: string, ip = '') {
     const email = rawEmail.trim().toLowerCase();
-    if (!this.mailThrottle.allow(email, ip)) return;
+    if (!(await this.mailThrottle.allow(email, ip))) return;
     const user = await this.users.findByEmail(email);
     if (!user || user.emailVerifiedAt || user.status === 'LOCKED') return;
+    await this.reissueVerification(user);
+  }
+
+  /** Voids the earlier verification links/codes of the account and e-mails a new one. */
+  private async reissueVerification(user: Pick<User, 'id' | 'email' | 'fullName'>): Promise<boolean> {
     const token = await this.ds.transaction(async (em) => {
       await em.getRepository(AuthToken).update(
         { userId: user.id, purpose: 'EMAIL_VERIFY', usedAt: IsNull() },
@@ -227,12 +263,28 @@ export class AuthService {
       );
       return this.newEmailToken(em, user.id);
     });
-    await this.sendVerificationMail(user, token);
+    return this.sendVerificationMail(user, token);
   }
 
-  /** Refresh-token rotation: the old token is revoked, a new pair is issued. */
+  private sendAccountExistsMail(user: Pick<User, 'email' | 'fullName'>): Promise<boolean> {
+    const base = process.env.APP_WEB_URL ?? 'http://localhost:3000';
+    return this.deliver(accountExistsEmail({ to: user.email, name: user.fullName, loginUrl: `${base}/login`, resetUrl: `${base}/forgot-password` }));
+  }
+
+  /**
+   * Refresh-token rotation: the old token is revoked, a new pair is issued.
+   * Reuse detection (audit item 5): a token that was already revoked and is presented again after
+   * REFRESH_REUSE_GRACE_MS was most likely copied, so every session of the account is revoked.
+   */
   async refresh(refreshToken: string) {
-    const row = await this.tokens.findOne({ where: { tokenHash: sha256(refreshToken), revokedAt: IsNull() } });
+    const row = await this.tokens.findOne({ where: { tokenHash: sha256(refreshToken) } });
+    if (row?.revokedAt) {
+      if (Date.now() - row.revokedAt.getTime() > REFRESH_REUSE_GRACE_MS) {
+        this.log.warn(`Revoked refresh token reused for user ${row.userId}: every session revoked`);
+        await this.revokeAll(row.userId);
+      }
+      throw new UnauthorizedException('Refresh token invalid');
+    }
     if (!row || row.expiresAt < new Date()) throw new UnauthorizedException('Refresh token invalid');
     const user = await this.users.findState(row.userId);
     if (!user || user.status !== 'ACTIVE' || user.deletedAt) throw new UnauthorizedException('Account not active');
@@ -256,7 +308,7 @@ export class AuthService {
    */
   async requestPasswordReset(rawEmail: string, ip = ''): Promise<void> {
     const email = rawEmail.trim().toLowerCase();
-    if (!this.mailThrottle.allow(email, ip)) return;
+    if (!(await this.mailThrottle.allow(email, ip))) return;
     const user = await this.users.findCredentials(email);
     if (!user || user.deletedAt || user.status === 'LOCKED') return;
     await this.sendPasswordReset(user.id);

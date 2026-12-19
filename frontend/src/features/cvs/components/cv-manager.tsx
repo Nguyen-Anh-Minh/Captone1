@@ -10,7 +10,7 @@ import { ScCard } from '@/components/sc/card';
 import { ScInput } from '@/components/sc/field';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { CreateCvDialog } from '@/features/cv-onboarding/components/create-cv-dialog';
-import { useCvDownloadUrl, useDeleteCv, useMyCvs, useRenameCv } from '../api/cvs-api';
+import { useCvDownloadUrl, useDeleteCv, useMyCvs, useRenameCv, useWithdrawConsent } from '../api/cvs-api';
 import type { Cv, ParseStatus } from '../types';
 
 const MAX_NAME = 120;
@@ -35,6 +35,8 @@ export function CvManager() {
   // "Tạo CV" / "Tải phiên bản": one dialog (upload → scan → review, or a manual profile); no CV name to type.
   const [dialog, setDialog] = useState(false);
   const currentCvId = cvs.data?.[0]?.id ?? null;
+  const withdraw = useWithdrawConsent();
+  const [confirmWithdraw, setConfirmWithdraw] = useState(false);
 
   function open(cvId: string, versionId: string) {
     download.mutate(
@@ -75,7 +77,25 @@ export function CvManager() {
         )}
       </div>
 
+      <p className="mt-4 border-t border-sc-line pt-3 text-[12px] text-sc-muted">
+        Bạn có thể rút lại đồng ý cho AI phân tích CV bất cứ lúc nào.{' '}
+        <button type="button" onClick={() => setConfirmWithdraw(true)} className="font-semibold text-sc-primary underline">Rút lại đồng ý</button>
+      </p>
+
       <CreateCvDialog open={dialog} onClose={() => setDialog(false)} cvId={currentCvId} />
+      <ConfirmDialog
+        open={confirmWithdraw}
+        title="Rút lại đồng ý cho AI phân tích CV?"
+        message="Hệ thống sẽ không nhận CV mới cho tới khi bạn đồng ý lại. CV đã tải lên vẫn được giữ; muốn xoá hẳn, hãy xoá CV (tệp bị xoá vĩnh viễn sau 90 ngày)."
+        confirmLabel="Rút lại"
+        danger
+        loading={withdraw.isPending}
+        onConfirm={() => withdraw.mutate(undefined, {
+          onSuccess: () => { setConfirmWithdraw(false); toast('Đã rút lại đồng ý. Lần tải CV tiếp theo sẽ hỏi lại.', 'success'); },
+          onError: (e) => toast(e.message, 'danger'),
+        })}
+        onCancel={() => setConfirmWithdraw(false)}
+      />
     </ScCard>
   );
 }

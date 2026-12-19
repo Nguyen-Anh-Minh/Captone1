@@ -11,6 +11,7 @@ import { ROLE_HOME } from '@/types/role';
 import { useRegister } from '../api/auth-api';
 import { authErrorMessage } from '../utils/auth-messages';
 import { EmailCodeStep } from './email-code-step';
+import { PASSWORD_HINT, passwordError } from '../utils/password-policy';
 import { GoogleSignInButton } from './google-sign-in-button';
 
 export function RegisterForm() {
@@ -48,8 +49,9 @@ export function RegisterForm() {
       setCustomError('Vui lòng nhập định dạng email hợp lệ (ví dụ: ban@gmail.com).');
       return;
     }
-    if (password.length < 8) {
-      setCustomError('Mật khẩu phải chứa ít nhất 8 ký tự.');
+    const weak = passwordError(password, trimmedEmail);
+    if (weak) {
+      setCustomError(weak);
       return;
     }
     if (password !== confirm) {
@@ -149,7 +151,7 @@ export function RegisterForm() {
           </div>
 
           {verifyStep ? (
-            <EmailCodeStep email={email.trim().toLowerCase()} mailSent={verifyStep.mailSent} onVerified={() => void signInAfterVerification()} />
+            <EmailCodeStep email={email.trim().toLowerCase()} mailSent={verifyStep.mailSent} onVerified={() => void signInAfterVerification()} fromRegistration />
           ) : registeredSuccess ? (
             <div className="space-y-4 text-center py-6 bg-emerald-50 rounded-xl p-6 border border-emerald-200">
               <CheckCircle2 className="h-12 w-12 text-emerald-600 mx-auto" />
@@ -231,7 +233,7 @@ export function RegisterForm() {
                       setPassword(e.target.value);
                       if (customError) setCustomError(null);
                     }}
-                    placeholder="Nhập mật khẩu (tối thiểu 8 ký tự)"
+                    placeholder={`Nhập mật khẩu (${PASSWORD_HINT.toLowerCase()})`}
                     required
                     minLength={8}
                     className="h-12 w-full rounded-[10px] border border-sc-input-line/60 px-4 pr-11 text-[14px] text-sc-ink outline-none transition-colors placeholder:text-sc-placeholder focus:border-sc-primary focus:ring-2 focus:ring-sc-primary/15"

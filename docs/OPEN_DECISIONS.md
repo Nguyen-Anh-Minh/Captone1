@@ -160,7 +160,7 @@ Cần ước lượng Story Points để phân bổ khối lượng công việc
 Cần cố định các hằng số cấu hình hệ thống:
 1. **P-01 (Kích thước CV tối đa):** Hiện đang là 5 MB.
 2. **P-02 (Thời hạn Access Token / Refresh Token):** Access Token: 15 phút; Refresh Token: 7 ngày.
-3. **P-03 (Thời hạn Email Token):** Xác thực email: 24 giờ; Quên mật khẩu: 15 phút.
+3. **P-03 (Thời hạn Email Token):** Xác thực email: link 24 giờ, mã OTP 15 phút (tối đa 5 lần nhập sai); Quên mật khẩu: link 1 giờ, tối đa 1 mail/phút mỗi tài khoản (`auth.service.ts`: `EMAIL_TOKEN_TTL_MS`, `RESET_TOKEN_TTL_MS`, `CODE_TTL_MS`).
 4. **P-04 (Match Score Cache TTL):** 24 giờ trong Redis. Bị xóa (invalidated) ngay khi CV hoặc JD cập nhật.
 5. **P-05 (Rate Limiting HTTP):** Công khai: 100 requests/phút/IP; Auth (Login/Register/Forgot): 10 requests/phút/IP.
 6. **P-06 (OKF Timeout):** 5 giây. Nếu quá 5 giây mà OKF không phản hồi -> trả về trạng thái `FAILED`.

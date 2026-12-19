@@ -23,3 +23,5 @@ File lệnh này (nằm ngoài repo) tạm đặt `LLM_ALLOW_CV_CONTENT=false` �
 Chạy trực tiếp: `CV_DIR=<thư mục CV> OUT_DIR=<thư mục báo cáo> node scripts/e2e/cv-upload-concurrent.mjs`. Các biến tuỳ chọn: `BASE_URL`, `POLL_TIMEOUT_S` (300), `POLL_INTERVAL_MS` (1000), `SCENARIOS` (`A,B`), `CV_INCLUDE_IMAGES=1`, `ADMIN_EMAIL`/`ADMIN_PASSWORD` (để lấy độ sâu hàng đợi).
 
 Mật khẩu tài khoản test được sinh ngẫu nhiên mỗi lần chạy và không ghi ra đâu. Báo cáo không có tên file, nội dung CV hay dữ liệu cá nhân. Riêng `cv-map.local.json` (CV-xx → tên file) chỉ để dùng trên máy và **không được commit**, cũng như mọi CV gốc.
+
+> Sau nâng cấp bảo mật (2026-12-19): đăng ký không còn trả `id`, xác thực email mặc định bật. Chạy các script e2e với Core có `REQUIRE_EMAIL_VERIFICATION=false` trong `.env`. Script đọc refresh token qua header `x-refresh-token-transport: body` vì Node không có cookie jar.

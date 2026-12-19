@@ -50,6 +50,7 @@ export function authErrorMessage(error: unknown): string {
     if (message.toLowerCase().includes('longer than or equal to 8')) {
       return 'Mật khẩu phải chứa ít nhất 8 ký tự.';
     }
+    if (message.startsWith('Mật khẩu')) return message; // Core's password rule already speaks Vietnamese
     return `Dữ liệu không hợp lệ: ${message}`;
   }
 

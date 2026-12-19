@@ -135,6 +135,11 @@ describe('ProfileService', () => {
     expect(await service.hasAiConsent('u1')).toBe(false);
     expect(await service.hasAiConsent('u1')).toBe(true);
   });
+
+  it('withdraws AI consent (audit item 8): the time is cleared, so the next upload asks again', async () => {
+    await service.withdrawAiConsent('u1');
+    expect(profiles.update).toHaveBeenCalledWith({ userId: 'u1' }, { aiConsentAt: null });
+  });
 });
 
 describe('ProfileService — Skill Passport link', () => {

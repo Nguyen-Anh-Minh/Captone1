@@ -6,8 +6,9 @@ import { useSearchParams } from 'next/navigation';
 import { CheckCircle2 } from 'lucide-react';
 import { AuthSidePanel } from '@/features/auth/components/auth-side-panel';
 import { useResetPassword } from '@/features/auth/api/auth-api';
+import { passwordError } from '@/features/auth/utils/password-policy';
 
-/** ST-23: new password from the one-time e-mailed link (same 8–72 character rule as registration). */
+/** ST-23: new password from the one-time e-mailed link (same password rule as registration). */
 export function ResetPasswordForm() {
   const token = useSearchParams().get('token') ?? '';
   const [password, setPassword] = useState('');
@@ -17,7 +18,8 @@ export function ResetPasswordForm() {
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (password.length < 8 || password.length > 72) return setError('Mật khẩu cần từ 8 đến 72 ký tự.');
+    const weak = passwordError(password);
+    if (weak) return setError(weak);
     if (password !== confirm) return setError('Hai mật khẩu chưa khớp.');
     setError(null);
     reset.mutate({ token, password }, { onError: (err) => setError(err.message) });

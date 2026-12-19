@@ -89,4 +89,9 @@ describe('guidanceFor', () => {
     };
     expect(guidanceFor(g)).toBe('Cần cho: A, B, C và 1 việc khác');
   });
+
+  it('the week plan follows the weekly study time the student chose (audit item 8)', () => {
+    expect(weekPlan([20, 20], 20)).toEqual([{ weekFrom: 1, weekTo: 1 }, { weekFrom: 2, weekTo: 2 }]);
+    expect(weekPlan([20, 20], 5)).toEqual([{ weekFrom: 1, weekTo: 4 }, { weekFrom: 5, weekTo: 8 }]);
+  });
 });

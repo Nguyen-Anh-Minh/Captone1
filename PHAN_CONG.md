@@ -65,12 +65,12 @@ Captone1/
 4. **Hồ sơ & kỹ năng** — đã có `GET/PUT /students/me/profile`, `GET /skills`, `PUT/DELETE /students/me/skills/:skillId`. Bổ sung field nếu màn Hồ sơ CV trên Figma cần thêm.
 5. **Upload CV** — đã có. Kiểm tra kỹ các luật:
    - ❗ **Phải đồng ý xử lý dữ liệu (consent) trước khi upload** → nếu chưa đồng ý trả mã **428**.
-   - ❗ Chỉ **PDF/DOCX, tối đa 5 MB**.
+   - ❗ Chỉ **PDF, DOCX hoặc ảnh JPG/PNG, tối đa 10 MB** (kiểm tra magic bytes; nâng từ 5 MB ngày 2026-11-26, xem `docs/BUSINESS_RULES.md`).
    - ❗ Upload trả **202** ngay, AI đọc CV chạy nền: `UPLOADED → PARSING → PARSED | FAILED`.
    - ❗ File CV **không bao giờ lộ đường dẫn thật**, chỉ trả link tạm hết hạn sau **5 phút**.
 6. **Lộ trình học (mới)** — tạo module `competency/`:
    - `GET /students/me/roadmap` — trả danh sách kỹ năng cần học, tiến độ từng kỹ năng.
-   - `PUT /students/me/roadmap/items/:id` — đánh dấu đã học / đang học.
+   - `PUT /students/me/roadmap/skills/:skillId/progress` — đánh dấu `NOT_STARTED` / `IN_PROGRESS` / `READY` (lộ trình tính lại mỗi lần đọc, không lưu từng mục, nên khoá theo kỹ năng).
    - Gợi ý kỹ năng thiếu lấy từ BE-3 (gọi qua service, **không** truy cập thẳng bảng của AI).
    - Gửi thiết kế bảng cho BE-2 tạo migration.
 

@@ -18,7 +18,7 @@
 |---|---|---|---|
 | `/student/dashboard` | ghép ở app (applications, match, notifications) | — | dùng endpoint các feature |
 | `/student/profile` | profile, skills, cvs (tự đồng bộ dữ kiện CV sau parse) | profile, cvs → AI | `GET/PUT /students/me/profile`, `GET /skills`, `PUT/DELETE /students/me/skills/:skillId`; sự kiện `cv.parsed` đồng bộ mục CV nguyên văn và skills có trong CV vào hồ sơ |
-| `/student/cv` | cvs | cvs | `GET/POST /cvs`, `PATCH/DELETE /cvs/:cvId`, `POST /cvs/consent`, `POST /cvs/:cvId/versions` (202), `GET /cvs/:cvId/versions/:versionId` (có) |
+| `/student/cv` | cvs | cvs | `GET/POST /cvs`, `PATCH/DELETE /cvs/:cvId`, `POST /cvs/consent`, `DELETE /cvs/consent` (rút lại đồng ý), `POST /cvs/:cvId/versions` (202, tối đa 30/giờ), `GET /cvs/:cvId/versions/:versionId` (có) |
 | `/student/jobs` | jobs, bookmarks | jobs | `GET /students/me/bookmarks`, `POST/DELETE /jobs/:id/bookmark` (có) |
 | `/student/jobs/[id]` | jobs + match + applications (ghép ở page) | match, applications | `GET /match?...` (có), `POST /applications` (có) |
 | `/applications` (header FE-1, cần đăng nhập STUDENT) | applications | applications | `GET /applications/me` (có `canWithdraw`), `POST /applications/:id/withdraw` (có) |
@@ -57,7 +57,8 @@ CV version, job skill, application status history, match breakdown, outbox event
 - `POST /auth/register` → `201 { "id": "uuid", "status": "ACTIVE" | "PENDING", "emailVerified": false }`. Gửi email chứa link `${APP_WEB_URL}/verify-email?token=...` (hiệu lực 24 h).
 - `POST /auth/verify-email` `{ "token": "..." }` → `204`; link sai / đã dùng / hết hạn → `400 { code, message: "Verification link is invalid or has expired" }`.
 - `POST /auth/resend-verification` `{ "email": "..." }` → luôn `204` (không lộ email nào đã đăng ký); link cũ bị vô hiệu.
-- `POST /auth/login`: khi `REQUIRE_EMAIL_VERIFICATION=true` và chưa xác thực → `403 "Email is not verified"` (xét trước `PENDING`).
+- `POST /auth/login`: email chưa xác thực → `403 "Email is not verified"` (xét trước `PENDING`; mặc định bật, `REQUIRE_EMAIL_VERIFICATION=false` để tắt). Trả `{accessToken, role}`; refresh token đặt vào cookie httpOnly `sc_refresh`. Script không có cookie gửi header `x-refresh-token-transport: body` để nhận `refreshToken` trong JSON.
+- `POST /auth/refresh`, `POST /auth/logout`: đọc refresh token từ cookie (hoặc body cho script).
 
 ### Lộ trình học (ST-12, module `competency`, v2 — 2026-11-12)
 Lộ trình **tính lại mỗi lần đọc** từ CV hiện tại (version đã đồng bộ vào hồ sơ), level đã đánh giá và kỹ năng tin đang mở yêu cầu; không lưu item. Chỉ lưu tiến độ học (`learning_progress`) và kế hoạch học AI (`skill_learning_plans`).
