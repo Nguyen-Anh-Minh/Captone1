@@ -90,7 +90,7 @@ backend/ai/app/
 
 ## 6. Quy tắc nghiệp vụ bất biến
 - Role trong code: `STUDENT`, `BUSINESS`, `ADMIN` (UserStory v1.1 gọi BUSINESS là `EMPLOYER`, membership `OWNER`/`RECRUITER` — chưa đổi, xem OPEN_DECISIONS §9). Employer `PENDING` cho tới khi Admin duyệt.
-- CV: phải có consent trước upload; PDF/DOCX ≤ 5 MB; upload trả 202; parse bất đồng bộ (`UPLOADED → PARSING → PARSED | FAILED`).
+- CV: phải có consent trước upload; PDF/DOCX/JPG/PNG ≤ 10 MB (kiểm tra magic bytes); upload trả 202; parse bất đồng bộ (`UPLOADED → PARSING → PARSED | FAILED`).
 - File CV private, chỉ qua signed URL 5 phút. Không bao giờ lộ URL bucket.
 - Match score cache key = (cv version, job, job revision, model version). Kết quả stub phải gắn nhãn `STUB-NOT-OKF`.
 - Application status chỉ đổi qua `status-machine` (không set trực tiếp).
