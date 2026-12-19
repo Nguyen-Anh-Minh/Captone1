@@ -120,7 +120,7 @@ Role STUDENT; mọi dữ liệu lọc theo người đăng nhập, attempt của
 
 ## Hợp đồng API — BE-2 (2026-11-05)
 
-Lỗi luôn là `{ code, message }`. Tiền tố `/api/v1`. Dữ liệu mẫu: migration `0006` (xem PHAN_CONG BE-2).
+Lỗi luôn là `{ code, message }`. Tiền tố `/api/v1`. Dữ liệu mẫu: migration `0006`.
 
 ### Trang chủ (public)
 `GET /home/summary` →

@@ -14,3 +14,8 @@ backups/
 
 # Local scratch (slide renders etc.)
 tmp/
+
+# Local working folders (release packages, moved-out files, AI outputs)
+_check/
+_to_delete/
+Claude outputs/
