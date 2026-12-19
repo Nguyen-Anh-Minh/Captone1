@@ -11,6 +11,7 @@ import { ROLE_HOME } from '@/types/role';
 import { useRegister } from '../api/auth-api';
 import { authErrorMessage } from '../utils/auth-messages';
 import { EmailCodeStep } from './email-code-step';
+import { GoogleSignInButton } from './google-sign-in-button';
 
 export function RegisterForm() {
   const router = useRouter();
@@ -308,6 +309,9 @@ export function RegisterForm() {
               >
                 {register.isPending ? 'Đang tạo tài khoản…' : 'Đăng ký'}
               </button>
+
+              {/* Google creates a student account (an employer needs company details and Admin approval). */}
+              {role === 'STUDENT' && <GoogleSignInButton text="signup_with" />}
 
               <div className="text-center text-[14px] text-sc-chip-text">
                 Đã có tài khoản?{' '}

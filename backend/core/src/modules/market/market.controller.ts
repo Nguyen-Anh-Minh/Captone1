@@ -12,5 +12,5 @@ export class MarketController {
   @Public() @Get('forecast') forecast(@Query() q: ForecastQuery) {
     return this.svc.forecast(q.skills.split(',').map((s) => s.trim()).filter(Boolean), q.horizon ?? 3);
   }
-  @Roles(RoleCode.STUDENT) @Get('for-me') forMe(@CurrentUser() u: AuthUser) { return this.svc.forMe(u.id); }
+  @Roles(RoleCode.STUDENT) @Get('for-me') forMe(@CurrentUser() u: AuthUser, @Query() q: TrendsQuery) { return this.svc.forMe(u.id, q.sector); }
 }

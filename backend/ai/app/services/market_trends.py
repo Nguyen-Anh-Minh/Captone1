@@ -23,6 +23,9 @@ MIN_SKILL_MENTIONS = 20      # total mentions below this -> INSUFFICIENT
 MIN_TREND_MONTHS = 3
 MIN_FORECAST_MONTHS = 4
 REL_CHANGE = 0.20
+# The only dataset with posting dates (TopCV IT 2026) holds IT postings. A skill with no sector (an unmapped term such
+# as "backend", or a cross-sector one) is counted in that sector only: shown under another sector it was IT data.
+DATED_SECTOR = "Công nghệ thông tin"
 Z_95 = 1.96
 # two-sided 95 % Student t quantiles by degrees of freedom (df >= 30 -> normal)
 _T95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228,
@@ -171,7 +174,7 @@ def analyse(totals: Iterable[dict], skill_rows: Iterable[dict], *, sector: str |
     months, tot, skills, g = build_series(totals, skill_rows, granularity)
     rows = []
     for name, info in skills.items():
-        if sector and info["sector"] not in (sector, None):
+        if sector and info["sector"] != sector and not (info["sector"] is None and sector == DATED_SECTOR):
             continue
         tr = trend_of(months, tot, info["counts"])
         rows.append({"skill": name, "sector": info["sector"], "inDictionary": info["inDictionary"], **tr})
@@ -184,7 +187,8 @@ def analyse(totals: Iterable[dict], skill_rows: Iterable[dict], *, sector: str |
             "thresholds": {"minPeriodPostings": MIN_MONTH_POSTINGS, "minSkillMentions": MIN_SKILL_MENTIONS,
                            "relativeChange": REL_CHANGE, "pValue": 0.05},
             "top": ranked[:limit], "rising": rising[:limit], "declining": declining[:limit], "emerging": emerging[:limit],
-            "insufficient": sum(1 for r in rows if r["label"] == "INSUFFICIENT"), "skills": len(rows)}
+            "insufficient": sum(1 for r in rows if r["label"] == "INSUFFICIENT"), "skills": len(rows),
+            "datedSector": DATED_SECTOR}
 
 
 def forecast(totals: Iterable[dict], skill_rows: Iterable[dict], skill_names: list[str], horizon: int = 3,

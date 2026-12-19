@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { AuthSidePanel } from './auth-side-panel';
+import { GoogleSignInButton } from './google-sign-in-button';
 import { getSession } from '@/lib/auth/session';
 import { ROLE_HOME } from '@/types/role';
 import { useLogin } from '../api/auth-api';
@@ -153,6 +154,8 @@ export function LoginForm() {
               {login.isPending ? 'Đang kiểm tra đăng nhập…' : 'Đăng nhập'}
             </button>
           </form>
+
+          <GoogleSignInButton next={safeNext(next)} />
 
           <div className="text-center text-[14px] text-sc-chip-text">
             Chưa có tài khoản?{' '}

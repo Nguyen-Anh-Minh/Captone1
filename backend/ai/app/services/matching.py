@@ -205,7 +205,7 @@ async def simulate(service: "MatchingService", cv_version_id: str, job_id: str, 
     after = {"matchedSkills": matched, "missingSkills": missing,
              **explanation(out, cv_version_id, job_id, prepared["job"]["content_hash"])}
     keys = ("overallScore", "dataSufficiency", "eligibilityStatus", "eligibilityReasons", "matchedSkills", "missingSkills",
-            "partialSkills", "criteria")
+            "partialSkills", "unverifiedSkills", "criteria")
     return {
         "status": "SUCCESS", "hypothetical": True, "jobId": job_id, "addedSkills": added, "alreadyHad": already,
         "before": {k: before.get(k) for k in keys}, "after": {k: after.get(k) for k in keys},

@@ -16,6 +16,7 @@ import { AccountStateService } from './account-state.service';
 import { LoginThrottle } from './domain/login-throttle';
 import { EmailRequestThrottle } from './domain/email-throttle';
 import { EmailDomainChecker } from './email-domain.checker';
+import { GoogleTokenVerifier } from './google-token.verifier';
 import { codeEmail } from './domain/code-email';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
@@ -58,6 +59,7 @@ export class AuthService {
     private readonly accounts: AccountStateService,
     @Optional() private readonly domains?: EmailDomainChecker,
     @Optional() private readonly notifications?: NotificationsService,
+    @Optional() private readonly google?: GoogleTokenVerifier,
   ) {}
 
   /**
@@ -115,6 +117,36 @@ export class AuthService {
     this.throttle.recordSuccess(email);
     if (user.status === 'LOCKED') throw new ForbiddenException('Account is locked');
     if (verificationRequired() && !user.emailVerifiedAt) throw new ForbiddenException('Email is not verified');
+    if (user.status === 'PENDING') throw new ForbiddenException('Account is waiting for approval');
+    await this.users.touchLastLogin(user.id);
+    return this.issueTokens(user.id, roleFromId(user.roleId));
+  }
+
+  /**
+   * "Đăng nhập với Google": Google already verified the address, so no OTP step. An existing account (any role) signs
+   * in and is marked verified; an unknown address becomes a STUDENT account with no password (it can set one later
+   * through "Quên mật khẩu"). Locked, deleted or still-pending accounts are refused like a password login.
+   */
+  async loginWithGoogle(credential: string) {
+    if (!this.google) throw new BadRequestException('Đăng nhập Google chưa được cấu hình.');
+    const id = await this.google.verify(credential);
+    let user = await this.users.findCredentials(id.email);
+    if (user?.deletedAt) throw new UnauthorizedException('Invalid email or password');
+    if (!user) {
+      user = await this.ds.transaction(async (em) => {
+        const saved = await em.getRepository(User).save(em.getRepository(User).create({
+          email: id.email, passwordHash: null, roleId: ROLE_IDS[RoleCode.STUDENT],
+          fullName: (id.name || id.email.split('@')[0]).slice(0, 120), status: 'ACTIVE', emailVerifiedAt: new Date(),
+        }));
+        await em.getRepository(StudentProfile).insert({ userId: saved.id });
+        return saved;
+      });
+      this.log.log(`Google sign-up: new student account ${user.id}`);
+    } else if (!user.emailVerifiedAt) {
+      const userId = user.id;
+      await this.ds.transaction((em) => em.getRepository(User).update({ id: userId, emailVerifiedAt: IsNull() }, { emailVerifiedAt: new Date() }));
+    }
+    if (user.status === 'LOCKED') throw new ForbiddenException('Account is locked');
     if (user.status === 'PENDING') throw new ForbiddenException('Account is waiting for approval');
     await this.users.touchLastLogin(user.id);
     return this.issueTokens(user.id, roleFromId(user.roleId));

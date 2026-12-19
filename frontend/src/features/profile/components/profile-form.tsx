@@ -10,18 +10,22 @@ import {
 } from '../types';
 import { SectorOptions } from '@/components/sc/sector-options';
 import { SECTOR_LIST_ID } from '@/config/sectors';
+import { groupThousands, onlyDigits } from '@/utils/format';
 
 const SUMMARY_MAX = 4000;
-const MILLION = 1_000_000;
+/** 2 billion VND/month, the Core limit (UpdateProfileDto MAX_SALARY). */
+const MAX_SALARY = 2_000_000_000;
 
-/** "15" or "15,5" (triệu) -> 15 500 000 VND; empty -> null; anything else -> undefined (invalid). */
-function millions(raw: string): number | null | undefined {
-  const t = raw.trim().replace(',', '.');
-  if (!t) return null;
-  const n = Number(t);
-  return Number.isFinite(n) && n >= 0 && n <= 2000 ? Math.round(n * MILLION) : undefined;
+/** "15.000.000" (VND, dots as thousand separators like every salary box) -> 15000000; empty -> null; too big -> undefined. */
+function vnd(raw: string): number | null | undefined {
+  const digits = onlyDigits(raw);
+  if (!digits) return null;
+  const n = Number(digits);
+  return n <= MAX_SALARY ? n : undefined;
 }
-const toMillions = (v: number | null | undefined) => (v == null ? '' : String(v / MILLION).replace('.', ','));
+const shown = (v: number | null | undefined) => (v == null ? '' : groupThousands(String(v)));
+/** Keeps the dots while typing (uncontrolled input). */
+const regroup = (e: FormEvent<HTMLInputElement>) => { e.currentTarget.value = groupThousands(onlyDigits(e.currentTarget.value).slice(0, 10)); };
 
 /** Career goals form, shown inside the "Mong muốn công việc" card when the student edits it. */
 export function ProfileForm({ profile, onDone }: { profile: StudentProfile; onDone?: () => void }) {
@@ -32,9 +36,9 @@ export function ProfileForm({ profile, onDone }: { profile: StudentProfile; onDo
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
-    const min = millions(text(form, 'salaryMin'));
-    const max = millions(text(form, 'salaryMax'));
-    if (min === undefined || max === undefined) { setSalaryError('Nhập mức lương bằng số (đơn vị triệu đồng), từ 0 đến 2000.'); return; }
+    const min = vnd(text(form, 'salaryMin'));
+    const max = vnd(text(form, 'salaryMax'));
+    if (min === undefined || max === undefined) { setSalaryError('Mức lương tối đa 2.000.000.000 đồng/tháng.'); return; }
     if (min != null && max != null && max < min) { setSalaryError('Mức lương tối đa phải lớn hơn hoặc bằng mức lương tối thiểu.'); return; }
     setSalaryError(undefined);
     const input: ProfileInput = {
@@ -92,13 +96,13 @@ export function ProfileForm({ profile, onDone }: { profile: StudentProfile; onDo
       </div>
 
       <fieldset className="min-w-0 space-y-2">
-        <legend className="text-sm font-medium text-slate-700">Mức lương mong muốn (triệu đồng/tháng)</legend>
+        <legend className="text-sm font-medium text-slate-700">Mức lương mong muốn (VND/tháng)</legend>
         <div className="grid grid-cols-2 gap-3">
-          <Input id="salaryMin" name="salaryMin" inputMode="decimal" defaultValue={toMillions(profile.desiredSalaryMin)}
-            placeholder="Từ, VD: 10" aria-label="Lương tối thiểu (triệu đồng)" aria-invalid={Boolean(salaryError)}
+          <Input id="salaryMin" name="salaryMin" inputMode="numeric" defaultValue={shown(profile.desiredSalaryMin)} onInput={regroup}
+            placeholder="Từ, VD: 10.000.000" aria-label="Lương tối thiểu (VND)" aria-invalid={Boolean(salaryError)}
             aria-describedby={salaryError ? 'salary-error' : undefined} />
-          <Input id="salaryMax" name="salaryMax" inputMode="decimal" defaultValue={toMillions(profile.desiredSalaryMax)}
-            placeholder="Đến, VD: 15" aria-label="Lương tối đa (triệu đồng)" aria-invalid={Boolean(salaryError)}
+          <Input id="salaryMax" name="salaryMax" inputMode="numeric" defaultValue={shown(profile.desiredSalaryMax)} onInput={regroup}
+            placeholder="Đến, VD: 15.000.000" aria-label="Lương tối đa (VND)" aria-invalid={Boolean(salaryError)}
             aria-describedby={salaryError ? 'salary-error' : undefined} />
         </div>
         {salaryError && <p id="salary-error" role="alert" className="text-xs font-medium text-danger">{salaryError}</p>}

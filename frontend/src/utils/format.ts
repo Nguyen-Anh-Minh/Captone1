@@ -36,3 +36,14 @@ export function initialOf(fullName: string | null | undefined): string {
   const last = fullName?.trim().split(/\s+/).pop();
   return last ? last.charAt(0).toUpperCase() : '?';
 }
+
+/** Money typed in a form: digits grouped with dots as the user types ("70000000" → "70.000.000"); '' stays ''. */
+export function groupThousands(digits: string): string {
+  const d = digits.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+  return d.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+/** The digits only, as stored and sent to the API ("70.000.000" → "70000000"). */
+export function onlyDigits(text: string): string {
+  return text.replace(/\D/g, '');
+}

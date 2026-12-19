@@ -52,6 +52,9 @@ export interface SimulationSide {
   eligibilityReasons: string[] | null;
   matchedSkills: string[];
   missingSkills: string[];
+  /** Same groups as the job page: only a related skill / still to verify (not counted as missing). */
+  partialSkills?: string[];
+  unverifiedSkills?: string[];
 }
 export interface Simulation {
   status: string;
@@ -66,7 +69,17 @@ export interface Simulation {
   label?: string;
 }
 
-export interface TargetJob { job?: { id: string; title: string; companyName: string }; score: number; missingSkills: string[] }
+/**
+ * missingSkills: no evidence at all. partialSkills: only a related skill in the CV (e.g. "SQL via PostgreSQL");
+ * unverifiedSkills: required skills still to verify. The job page shows the same three groups.
+ */
+export interface TargetJob {
+  job?: { id: string; title: string; companyName: string };
+  score: number;
+  missingSkills: string[];
+  partialSkills?: string[];
+  unverifiedSkills?: string[];
+}
 export interface CatalogSkill { id: number; canonicalName: string; sector: string | null }
 
 export function useRadar(q: { sector?: string; location?: string }) {

@@ -77,3 +77,15 @@ def test_one_month_crawl_is_bucketed_by_week():
     f = mt.forecast(totals, rows, ["Python"])["forecasts"]["Python"]
     assert f["status"] == "OK" and f["granularity"] == "week" and f["points"][0]["period"] == "2026-01-19"
     assert f["confidence"] != "HIGH"  # five weekly points never earn HIGH
+
+
+def test_sector_filter_keeps_unmapped_terms_only_in_the_dated_it_sector():
+    totals, rows = data({"React": [100, 105, 110, 160, 170, 180]})
+    for m in MONTHS:
+        rows.append({"day": f"{m}-01", "skill": "backend", "sector": None, "in_dictionary": False, "postings": 80})
+        rows.append({"day": f"{m}-01", "skill": "Kế toán thuế", "sector": "Kế toán - Tài chính", "in_dictionary": True, "postings": 60})
+    it = {r["skill"] for r in mt.analyse(totals, rows, sector="Công nghệ thông tin")["top"]}
+    acc = {r["skill"] for r in mt.analyse(totals, rows, sector="Kế toán - Tài chính")["top"]}
+    assert {"React", "backend"} <= it and "Kế toán thuế" not in it
+    assert acc == {"Kế toán thuế"}  # no IT term ("backend") leaks into another sector
+    assert mt.analyse(totals, rows)["datedSector"] == "Công nghệ thông tin"

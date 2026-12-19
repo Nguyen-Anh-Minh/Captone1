@@ -33,7 +33,7 @@ export function SkillTrendsPage() {
   const isCandidate = role === 'STUDENT';
   const [sector, setSector] = useState('Công nghệ thông tin');
   const trends = useMarketTrends(sector);
-  const forMe = useMarketForMe(isCandidate);
+  const forMe = useMarketForMe(isCandidate, sector);
   const [picked, setPicked] = useState<string | null>(null);
   const focus = picked ?? trends.data?.rising[0]?.skill ?? trends.data?.top[0]?.skill ?? null;
 
@@ -57,6 +57,13 @@ export function SkillTrendsPage() {
       {trends.isLoading && <LoadingSkeleton rows={4} />}
       {trends.isError && <ErrorState message={trends.error instanceof Error ? trends.error.message : 'Không tải được thống kê thị trường.'} onRetry={() => { void trends.refetch(); }} />}
       {trends.data && <DatasetStrip data={trends.data} />}
+      {trends.data && sector && trends.data.datedSector && sector !== trends.data.datedSector && (
+        <p className="flex items-start gap-2 rounded-xl bg-sc-info-bg px-4 py-3 text-[13px] text-sc-primary">
+          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          Dữ liệu tin có ngày đăng hiện chỉ có ngành {trends.data.datedSector} (TopCV IT 2026). Với {sector}, hệ thống chỉ tính trên các kỹ năng
+          thuộc ngành này; nếu chưa đủ tin theo thời gian thì để trống thay vì đưa số của ngành khác.
+        </p>
+      )}
 
       {isCandidate && forMe.data && forMe.data.suggestions.length > 0 && (
         <ScPanel title={<span className="inline-flex items-center gap-2"><Sparkles className="h-5 w-5" aria-hidden="true" /> Gợi ý cho bạn</span>}
@@ -89,8 +96,8 @@ export function SkillTrendsPage() {
       )}
 
       {trends.data && (trends.data.top.length === 0 ? (
-        <EmptyState title="Chưa đủ dữ liệu cho nhóm ngành này"
-          description={`Cần ít nhất ${trends.data.thresholds.minPeriodPostings} tin mỗi kỳ và ${trends.data.thresholds.minSkillMentions} tin nhắc tới một kỹ năng. Hãy chọn nhóm ngành khác.`} />
+        <EmptyState title="Chưa đủ dữ liệu theo thời gian cho nhóm ngành này"
+          description={`Cần ít nhất ${trends.data.thresholds.minPeriodPostings} tin mỗi kỳ và ${trends.data.thresholds.minSkillMentions} tin nhắc tới một kỹ năng. Đây là giới hạn của dữ liệu hiện có, không có nghĩa ngành này không có nhu cầu.`} />
       ) : (
         <>
           <div className="grid gap-6 lg:grid-cols-3">
@@ -241,7 +248,8 @@ function MethodNote({ data }: { data: Trends }) {
       <p className="mt-2">
       Cách tính: nhu cầu = tỷ lệ tin nhắc tới kỹ năng trong kỳ (không dùng số tin tuyệt đối). “Đang tăng/giảm” chỉ khi thay đổi ≥ {Math.round(t.relativeChange * 100)}%
       và có ý nghĩa thống kê (kiểm định hai tỷ lệ, p &lt; {t.pValue}). Kỳ có dưới {t.minPeriodPostings} tin bị bỏ; kỹ năng có dưới {t.minSkillMentions} tin được ghi “chưa đủ dữ liệu”
-      ({data.insufficient}/{data.skills} kỹ năng). Dự báo: hồi quy tuyến tính trên tỷ lệ, khoảng dự báo 95%. Phương pháp {data.method}.
+      ({data.insufficient}/{data.skills} kỹ năng). Dữ liệu chỉ có {data.periods.length} kỳ nên ít kỹ năng vượt được cả hai ngưỡng; kỹ năng không đạt thì không bị gắn nhãn tăng/giảm.
+      Dự báo: hồi quy tuyến tính trên tỷ lệ, khoảng dự báo 95%. Phương pháp {data.method}.
       </p>
     </details>
   );

@@ -2,7 +2,9 @@ import { Body, Controller, Get, HttpCode, Ip, Post } from '@nestjs/common';
 import { AuthUser, CurrentUser, Public } from '../../common/auth';
 import { UsersService } from '../users/users.service';
 import { AuthService } from './auth.service';
+import { GoogleLoginDto } from './dto/google-login.dto';
 import { LoginDto } from './dto/login.dto';
+import { googleClientId } from './google-token.verifier';
 import { RefreshDto } from './dto/refresh.dto';
 import { ForgotPasswordDto, ResetPasswordCodeDto, ResetPasswordDto } from './dto/password-reset.dto';
 import { RegisterDto } from './dto/register.dto';
@@ -48,8 +50,16 @@ export class AuthController {
   @Post('logout') @HttpCode(204)
   async logout(@Body() dto: RefreshDto) { await this.auth.logout(dto.refreshToken); }
 
+  /** Which sign-in providers are on, read at runtime (the web needs the Google client ID; it is public by design). */
+  @Public() @Get('providers')
+  providers() { return { googleClientId: googleClientId() || null }; }
+
+  /** "Đăng nhập với Google": ID token from the Google popup → our session (no OTP: Google verified the email). */
+  @Public() @Post('google') @HttpCode(200)
+  google(@Body() dto: GoogleLoginDto) { return this.auth.loginWithGoogle(dto.credential); }
+
   @Get('me')
   me(@CurrentUser() user: AuthUser) {
-    return this.users.findSummary(user.id);
+    return this.users.findMe(user.id);
   }
 }

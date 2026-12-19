@@ -36,8 +36,13 @@ export function WhatIfSimulator({ initialJobId, initialSkillIds }: { initialJobI
   }, [jobId, targets.data]);
   useEffect(() => { simulate.reset(); }, [jobId, chosen]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Missing skills of the target job that exist in the dictionary: one click to add.
-  const suggestions = (target?.missingSkills ?? []).map((n) => byName.get(n.toLowerCase())).filter((s): s is CatalogSkill => !!s);
+  // Skills of the target job worth learning, as on the job page: missing ones, then the ones only covered by a related
+  // skill or still to verify (a 0-missing job can still gain points from them). One click to add.
+  const toCatalog = (names: string[]) => names.map((n) => byName.get(n.toLowerCase())).filter((s): s is CatalogSkill => !!s);
+  const missing = toCatalog(target?.missingSkills ?? []);
+  const partialNames = [...new Set([...(target?.partialSkills ?? []), ...(target?.unverifiedSkills ?? [])])]
+    .filter((n) => !(target?.missingSkills ?? []).some((m) => m.toLowerCase() === n.toLowerCase()));
+  const partial = toCatalog(partialNames);
   const results = search.trim().length >= 2
     ? (catalog.data ?? []).filter((s) => s.canonicalName.toLowerCase().includes(search.trim().toLowerCase()) && !chosen.includes(s.id)).slice(0, 8)
     : [];
@@ -73,19 +78,33 @@ export function WhatIfSimulator({ initialJobId, initialSkillIds }: { initialJobI
           </ScSelect>
           {target && (
             <p className="mt-2 text-[13px] text-sc-muted">
-              Điểm phù hợp hiện tại: <strong className="text-sc-ink">{target.score}%</strong> · còn thiếu {target.missingSkills.length} kỹ năng.{' '}
+              Điểm phù hợp hiện tại: <strong className="text-sc-ink">{target.score}%</strong> · còn thiếu {target.missingSkills.length} kỹ năng
+              {partialNames.length > 0 && <> · {partialNames.length} kỹ năng mới có liên quan hoặc cần xác minh</>}.{' '}
               <Link href={`/jobs/${target.job!.id}`} className="font-semibold text-sc-primary hover:underline">Xem tin</Link>
             </p>
           )}
         </ScPanel>
         <ScPanel title="2. Kỹ năng dự định học" description={`Tối đa ${MAX} kỹ năng, chọn từ danh mục.`}>
-          {suggestions.length > 0 && (
+          {missing.length > 0 && (
             <div className="mb-3">
               <p className="mb-1.5 text-[12px] font-semibold text-sc-muted">Tin này còn thiếu</p>
               <div className="flex flex-wrap gap-1.5">
-                {suggestions.map((s) => (
+                {missing.map((s) => (
                   <button key={s.id} type="button" disabled={chosen.includes(s.id) || chosen.length >= MAX} onClick={() => add(s.id)}
                     className="inline-flex items-center gap-1 rounded-full border border-sc-danger-text/40 bg-sc-error-bg px-2.5 py-1 text-[12px] font-semibold text-sc-danger-text disabled:opacity-40">
+                    <Plus className="h-3 w-3" /> {s.canonicalName}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {partial.length > 0 && (
+            <div className="mb-3">
+              <p className="mb-1.5 text-[12px] font-semibold text-sc-muted">Mới có kỹ năng liên quan / cần xác minh</p>
+              <div className="flex flex-wrap gap-1.5">
+                {partial.map((s) => (
+                  <button key={s.id} type="button" disabled={chosen.includes(s.id) || chosen.length >= MAX} onClick={() => add(s.id)}
+                    className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[12px] font-semibold text-amber-800 disabled:opacity-40">
                     <Plus className="h-3 w-3" /> {s.canonicalName}
                   </button>
                 ))}
@@ -130,6 +149,10 @@ export function WhatIfSimulator({ initialJobId, initialSkillIds }: { initialJobI
   );
 }
 
+/** Related-only and still-to-verify skills of one side, without the ones already listed as missing. */
+const partialOf = (side: SimulationSide) =>
+  [...new Set([...(side.partialSkills ?? []), ...(side.unverifiedSkills ?? [])])].filter((n) => !side.missingSkills.includes(n));
+
 function Score({ side, label }: { side: SimulationSide; label: string }) {
   const enough = side.dataSufficiency !== 'INSUFFICIENT' && side.overallScore != null;
   return (
@@ -137,7 +160,10 @@ function Score({ side, label }: { side: SimulationSide; label: string }) {
       <p className="text-[13px] text-sc-muted">{label}</p>
       {enough ? <p className={cn('mt-1 inline-block rounded-full px-4 py-1 text-[26px] font-extrabold', scoreTone(side.overallScore!).pill)}>{side.overallScore}%</p>
         : <p className="mt-2 text-[15px] font-semibold text-sc-muted">Chưa đủ dữ liệu</p>}
-      <p className="mt-1 text-[12px] text-sc-muted">{side.matchedSkills.length} kỹ năng phù hợp · {side.missingSkills.length} còn thiếu</p>
+      <p className="mt-1 text-[12px] text-sc-muted">
+        {side.matchedSkills.length} kỹ năng phù hợp · {side.missingSkills.length} còn thiếu
+        {partialOf(side).length > 0 && <> · {partialOf(side).length} cần xác minh</>}
+      </p>
     </div>
   );
 }
@@ -166,8 +192,14 @@ function Result({ before, after, newly, already, jobId }: { before: SimulationSi
         </div>
         <div>
           <p className="mb-1.5 text-[13px] font-semibold text-sc-ink">Vẫn còn thiếu</p>
-          {after.missingSkills.length ? <div className="flex flex-wrap gap-1.5">{after.missingSkills.map((n) => <span key={n} className="rounded-full bg-sc-error-bg px-2.5 py-1 text-[12px] font-semibold text-sc-danger-text">{n}</span>)}</div>
-            : <p className="text-[13px] text-sc-muted">Không còn kỹ năng nào thiếu.</p>}
+          {after.missingSkills.length > 0 && <div className="flex flex-wrap gap-1.5">{after.missingSkills.map((n) => <span key={n} className="rounded-full bg-sc-error-bg px-2.5 py-1 text-[12px] font-semibold text-sc-danger-text">{n}</span>)}</div>}
+          {partialOf(after).length > 0 && (
+            <div className="mt-2">
+              <p className="mb-1 text-[12px] text-sc-muted">Mới có kỹ năng liên quan / cần xác minh:</p>
+              <div className="flex flex-wrap gap-1.5">{partialOf(after).map((n) => <span key={n} className="rounded-full bg-sc-match-bg px-2.5 py-1 text-[12px] font-semibold text-sc-match-text">{n}</span>)}</div>
+            </div>
+          )}
+          {after.missingSkills.length === 0 && partialOf(after).length === 0 && <p className="text-[13px] text-sc-muted">Không còn kỹ năng nào thiếu.</p>}
         </div>
       </div>
       {unmet && (after.eligibilityReasons?.length ?? 0) > 0 && (

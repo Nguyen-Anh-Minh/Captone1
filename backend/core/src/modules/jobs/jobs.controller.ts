@@ -20,6 +20,8 @@ export class JobsController {
 
   /** Suggestions under the search box while typing (skills + related, jobs, companies, career roles). */
   @Public() @Get('search/suggest') suggest(@Query('q') q?: string) { return this.suggestions.suggest(q); }
+  /** Search box focused before typing: popular keywords and the newest open postings. */
+  @Public() @Get('search/discover') discover() { return this.suggestions.discover(); }
 
   /** Figma "Trang chủ": job count per field + TOP companies. */
   @Public() @Get('home/summary') home() { return this.svc.homeSummary(); }

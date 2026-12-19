@@ -18,6 +18,28 @@ export function useLogin() {
   });
 }
 
+/** Runtime config: Google sign-in is shown only when Core has GOOGLE_CLIENT_ID. */
+export function useAuthProviders() {
+  return useQuery({
+    queryKey: ['auth', 'providers'],
+    queryFn: () => apiClient<{ googleClientId: string | null }>('/auth/providers'),
+    staleTime: 10 * 60_000,
+    retry: false,
+  });
+}
+
+/** "Đăng nhập với Google": the ID token from Google's popup becomes our session (no OTP step). */
+export function useGoogleLogin() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (credential: string) => apiClient<Session>('/auth/google', { method: 'POST', body: JSON.stringify({ credential }) }),
+    onSuccess: (session) => {
+      setSession(session);
+      queryClient.removeQueries({ queryKey: authKeys.me });
+    },
+  });
+}
+
 export function useRegister() {
   return useMutation({
     mutationFn: (input: RegisterInput) =>
