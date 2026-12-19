@@ -222,12 +222,39 @@ export interface RecommendedResponse {
   sectorSource?: 'CV' | 'PROFILE' | null;
 }
 
+/** Minimal view of GET /cvs (same cache entry as features/cvs useMyCvs: ['cvs','list'], same raw shape). */
+type CvVersionsLite = { versions?: { id: string; versionNo: number; parseStatus: string }[] }[];
+const newestVersion = (cvs: CvVersionsLite | undefined) =>
+  (cvs ?? []).flatMap((c) => c.versions ?? []).sort((a, b) => b.versionNo - a.versionNo)[0] ?? null;
+const cvBusy = (cvs: CvVersionsLite | undefined) => ['UPLOADED', 'PARSING'].includes(newestVersion(cvs)?.parseStatus ?? '');
+
+/**
+ * Recommended jobs follow the student's CURRENT CV: the cache key holds the newest parsed CV version, so a new or
+ * deleted CV loads fresh results at once (no F5). Matches are computed in the background after parsing, so while the
+ * answer is for an older version, or has no items yet although the CV shows a sector, it is fetched again every 5 s
+ * (at most ~2.5 minutes).
+ */
 export function useRecommendedJobs(enabled: boolean) {
-  return useQuery({
-    queryKey: jobKeys.recommended,
-    queryFn: () => apiClient<RecommendedResponse>('/match/recommended'),
+  const cvs = useQuery({
+    queryKey: ['cvs', 'list'],
+    queryFn: () => apiClient<CvVersionsLite>('/cvs'),
     enabled,
+    refetchInterval: (q) => (cvBusy(q.state.data) ? 5000 : false),
+  });
+  const latest = newestVersion(cvs.data);
+  const parsedId = latest?.parseStatus === 'PARSED' ? latest.id : null;
+  return useQuery({
+    queryKey: [...jobKeys.recommended, parsedId ?? 'none'],
+    queryFn: () => apiClient<RecommendedResponse>('/match/recommended'),
+    enabled: enabled && !cvs.isPending,
     staleTime: 5 * 60_000,
+    refetchInterval: (q) => {
+      const d = q.state.data;
+      if (!d || q.state.dataUpdateCount >= 30) return false;
+      const stale = parsedId !== null && d.cvVersionId !== parsedId;
+      const computing = d.cvVersionId !== null && d.items.length === 0 && (d.sectors?.length ?? 0) > 0;
+      return stale || computing ? 5000 : false;
+    },
   });
 }
 
