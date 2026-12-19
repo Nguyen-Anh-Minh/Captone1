@@ -81,6 +81,8 @@ export function useCloseJob() {
 
 /** AI suggestion from POST /companies/me/jobs/analyze (reads only the job text). */
 export interface JdAnalysis {
+  /** LLM = language model; DICTIONARY = scan of the job text with the skill dictionary (LLM not available). */
+  method?: 'LLM' | 'DICTIONARY';
   skills: { skillId: number; name: string; requirement: 'REQUIRED' | 'PREFERRED'; minLevel: number | null; reason: string }[];
   unmatched: string[];
   warnings: string[];

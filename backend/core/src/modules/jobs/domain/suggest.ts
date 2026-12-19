@@ -16,6 +16,12 @@ export interface SuggestSkill { id: number; name: string; openJobs: number; rela
 export interface SuggestJob { id: string; title: string; company: string; location: string | null }
 export interface SuggestCompany { id: string; name: string; openJobs: number }
 export interface SuggestCareer { id: number; name: string; industry: string; skills: string[] }
+export interface DiscoverJob { id: string; title: string; company: string; location: string | null; salaryMin: number | null; salaryMax: number | null }
+/** Search box focused, nothing typed yet (GET /search/discover). */
+export interface Discover {
+  keywords: { term: string; openJobs: number; kind: 'SKILL' | 'FIELD' }[];
+  jobs: DiscoverJob[];
+}
 export interface Suggestions {
   query: string;
   skills: SuggestSkill[];

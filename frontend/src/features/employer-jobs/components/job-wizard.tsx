@@ -23,6 +23,7 @@ import {
   EMPTY_JOB_FORM, errorsForStep, firstStepWithError, MAX_JOB_DAYS, newJobForm, toJobInput, validateJob, vnDay, WIZARD_STEPS,
   type JobFormErrors, type JobFormValues,
 } from '../utils/job-form';
+import { groupThousands, onlyDigits } from '@/utils/format';
 
 /** Old browser-only draft (before TC-JB-17): still offered once, then moved to the server. */
 const DRAFT_KEY = 'sc.employer.jobDraft';
@@ -210,10 +211,10 @@ export function JobWizard({ jobId, initial = EMPTY_JOB_FORM, heading }: Props) {
               <Section title="Lương và phúc lợi" hint="Để trống cả hai ô nếu lương thoả thuận.">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Labeled label="Lương từ (VNĐ/tháng)" id="salaryMin" error={errors.salaryMin}>
-                    <ScInput id="salaryMin" inputMode="numeric" placeholder="VD: 8000000" value={values.salaryMin} onChange={(e) => set('salaryMin', e.target.value)} />
+                    <ScInput id="salaryMin" inputMode="numeric" placeholder="VD: 8.000.000" value={groupThousands(values.salaryMin)} onChange={(e) => set('salaryMin', onlyDigits(e.target.value))} />
                   </Labeled>
                   <Labeled label="Đến (VNĐ/tháng)" id="salaryMax" error={errors.salaryMax}>
-                    <ScInput id="salaryMax" inputMode="numeric" placeholder="VD: 12000000" value={values.salaryMax} onChange={(e) => set('salaryMax', e.target.value)} />
+                    <ScInput id="salaryMax" inputMode="numeric" placeholder="VD: 12.000.000" value={groupThousands(values.salaryMax)} onChange={(e) => set('salaryMax', onlyDigits(e.target.value))} />
                   </Labeled>
                 </div>
                 <div className="mt-4">
@@ -588,9 +589,16 @@ function JdAssist({ values, onApply }: { values: JobFormValues; onApply: (skills
           {analyze.isPending ? 'Đang phân tích…' : 'Phân tích bằng AI'}
         </ScButton>
       </div>
-      {!ready && <p className="mt-2 text-[12px] text-sc-muted">Cần tiêu đề và mô tả (từ 30 ký tự) để AI phân tích.</p>}
+      {!ready && (
+        <p className="mt-2 text-[12px] text-sc-muted">
+          Nút sáng lên khi tin có tiêu đề và mô tả từ 30 ký tự (bước 1–2; hiện {values.description.trim().length}/30). AI sẽ đọc tiêu đề, mô tả, yêu cầu và gợi ý kỹ năng bắt buộc / ưu tiên.
+        </p>
+      )}
       {result && (
         <div className="mt-3 space-y-2 text-[13px]">
+          <p className="text-[12px] text-sc-muted">
+            {result.method === 'DICTIONARY' ? 'Gợi ý theo từ điển kỹ năng của hệ thống (mô hình ngôn ngữ chưa sẵn sàng).' : 'Gợi ý của mô hình ngôn ngữ, đã đối chiếu với danh mục kỹ năng.'}
+          </p>
           {result.warnings.map((w) => <p key={w} className="text-sc-match-text">⚠ {w}</p>)}
           <ul className="space-y-1">
             {result.skills.map((s) => (

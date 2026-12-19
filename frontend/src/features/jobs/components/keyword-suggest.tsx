@@ -2,9 +2,11 @@
 
 import { Fragment, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { Briefcase, Building2, Compass, Search, Sparkles } from 'lucide-react';
+import { Briefcase, Building2, Compass, Flame, Search, Sparkles, Star } from 'lucide-react';
+import { useSessionRole } from '@/hooks/use-session-role';
 import { cn } from '@/utils/cn';
-import { useSearchSuggest } from '../api/jobs-api';
+import { featuredJobs, useRecommendedJobs, useSearchDiscover, useSearchSuggest } from '../api/jobs-api';
+import { formatSalaryShort } from '../utils/format';
 
 const DEBOUNCE_MS = 180;
 /** Accent- and case-insensitive form, for highlighting the typed text ("lap trinh" matches "Lập trình"). */
@@ -49,6 +51,12 @@ export function KeywordSuggest({ name = 'q', defaultValue = '', placeholder, cla
 
   const suggest = useSearchSuggest(debounced);
   const data = suggest.data;
+  // Focused with nothing typed: popular keywords, newest postings and (candidate with a CV) the jobs that fit it.
+  const role = useSessionRole();
+  const blank = open && value.trim() === '';
+  const discover = useSearchDiscover(blank);
+  const recommended = useRecommendedJobs(blank && role === 'STUDENT');
+  const forYou = [...featuredJobs(recommended.data?.items).values()].slice(0, 3);
 
   const pick = (term: string) => { setValue(term); setOpen(false); onPick(term); };
 
@@ -88,6 +96,7 @@ export function KeywordSuggest({ name = 'q', defaultValue = '', placeholder, cla
     else if (e.key === 'Enter') setOpen(false);
   }
 
+  const showDiscover = blank && !!discover.data && (discover.data.keywords.length > 0 || discover.data.jobs.length > 0 || forYou.length > 0);
   let lastGroup = '';
   return (
     <div ref={box} className="relative w-full">
@@ -98,6 +107,58 @@ export function KeywordSuggest({ name = 'q', defaultValue = '', placeholder, cla
         onChange={(e) => { setValue(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={onKeyDown}
         className={cn('w-full bg-transparent text-[15px] text-sc-ink outline-none placeholder:text-sc-muted', className)}
       />
+      {showDiscover && discover.data && (
+        <div className="absolute -left-12 -right-4 top-[calc(100%+18px)] z-40 grid gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-popover md:grid-cols-2">
+          <div className="min-w-0">
+            {discover.data.keywords.length > 0 && (
+              <>
+                <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400"><Flame className="h-3.5 w-3.5" aria-hidden="true" />Từ khoá phổ biến</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {discover.data.keywords.map((k) => (
+                    <button key={`${k.kind}${k.term}`} type="button" onClick={() => pick(k.term)}
+                      className="rounded-full border border-slate-200 px-3 py-1 text-[13px] text-slate-700 hover:border-sc-primary hover:text-sc-primary">
+                      {k.term} <span className="text-[11px] text-slate-400">{k.openJobs}</span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+            {forYou.length > 0 && (
+              <>
+                <p className="mb-1.5 mt-4 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400"><Star className="h-3.5 w-3.5" aria-hidden="true" />Hợp với CV của bạn</p>
+                <ul>
+                  {forYou.map((r) => (
+                    <li key={r.job.id}>
+                      <button type="button" onClick={() => { setOpen(false); router.push(`/jobs/${r.job.id}`); }}
+                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-slate-50">
+                        <span className="min-w-0"><span className="block truncate text-[13px] font-semibold text-sc-ink">{r.job.title}</span>
+                          <span className="block truncate text-[12px] text-slate-500">{r.job.companyName}</span></span>
+                        {r.overallScore != null && <span className="shrink-0 rounded-full bg-sc-info-bg px-2 py-0.5 text-[12px] font-bold text-sc-primary">{Math.round(r.overallScore)}%</span>}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+          {discover.data.jobs.length > 0 && (
+            <div className="min-w-0 md:border-l md:border-slate-100 md:pl-4">
+              <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400"><Briefcase className="h-3.5 w-3.5" aria-hidden="true" />Việc làm mới</p>
+              <ul>
+                {discover.data.jobs.map((j) => (
+                  <li key={j.id}>
+                    <button type="button" onClick={() => { setOpen(false); router.push(`/jobs/${j.id}`); }}
+                      className="w-full rounded-lg px-2 py-1.5 text-left hover:bg-slate-50">
+                      <span className="block truncate text-[13px] font-semibold text-sc-ink">{j.title}</span>
+                      <span className="block truncate text-[12px] text-slate-500">{[j.company, j.location, formatSalaryShort(j)].filter(Boolean).join(' · ')}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
       {show && data && (
         <div className="absolute -left-12 -right-4 top-[calc(100%+18px)] z-40 overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-popover sm:-left-12">
           <ul id={listId} role="listbox" className="max-h-[min(26rem,60vh)] overflow-y-auto py-1.5 [scrollbar-width:thin]">

@@ -17,6 +17,7 @@ export const jobKeys = {
   match: (cvVersionId: string, jobId: string) => ['jobs', 'match', cvVersionId, jobId] as const,
   recommended: ['jobs', 'recommended'] as const,
   suggest: (q: string) => ['jobs', 'suggest', q] as const,
+  discover: ['jobs', 'discover'] as const,
   /** Same cache entry as the roadmap page (features/roadmap roadmapKeys.mine(null)), so both refresh together. */
   gaps: ['roadmap', 'me', 'ALL'] as const,
   applications: ['applications', 'me'] as const,
@@ -108,14 +109,16 @@ export function useCvOptions(enabled: boolean) {
   });
 }
 
-/** Applied job ids are sourced from the student's persisted applications (GET /applications/me). */
+/**
+ * Applied job ids, from the student's applications (GET /applications/me). The cache entry is shared with the
+ * "Đơn ứng tuyển" page (features/applications, same key), so it must hold the same raw list: the ids are derived
+ * with `select`. Caching the ids themselves under that key made the applications page crash after visiting a job.
+ */
 export function useAppliedJobIds(enabled: boolean) {
   return useQuery({
     queryKey: jobKeys.applications,
-    queryFn: async () => {
-      const applications = await apiClient<{ jobId: string }[]>('/applications/me');
-      return applications.map((application) => application.jobId);
-    },
+    queryFn: () => apiClient<{ jobId: string }[]>('/applications/me'),
+    select: (applications) => applications.map((application) => application.jobId),
     enabled,
   });
 }
@@ -263,5 +266,20 @@ export function useSearchSuggest(q: string) {
     enabled: q.trim().length >= 1,
     staleTime: 5 * 60_000,
     placeholderData: keepPreviousData,
+  });
+}
+
+export interface SearchDiscover {
+  keywords: { term: string; openJobs: number; kind: 'SKILL' | 'FIELD' }[];
+  jobs: { id: string; title: string; company: string; location: string | null; salaryMin: number | null; salaryMax: number | null }[];
+}
+
+/** Search box focused, nothing typed yet (GET /search/discover): popular keywords and newest open postings. */
+export function useSearchDiscover(enabled: boolean) {
+  return useQuery({
+    queryKey: jobKeys.discover,
+    queryFn: () => apiClient<SearchDiscover>('/search/discover'),
+    enabled,
+    staleTime: 5 * 60_000,
   });
 }

@@ -19,6 +19,8 @@ export interface Trends {
   thresholds: { minPeriodPostings: number; minSkillMentions: number; relativeChange: number; pValue: number };
   top: TrendRow[]; rising: TrendRow[]; declining: TrendRow[]; emerging: TrendRow[]; insufficient: number; skills: number;
   datasets: MarketDataset[];
+  /** The only sector with dated postings (unmapped terms are counted there only). */
+  datedSector?: string;
 }
 export interface ForecastPoint { period: string; share: number; low: number; high: number }
 export type Forecast =
@@ -34,7 +36,7 @@ export interface ForMe {
 export const marketKeys = {
   trends: (sector: string) => ['market', 'trends', sector] as const,
   forecast: (skills: string) => ['market', 'forecast', skills] as const,
-  forMe: ['market', 'for-me'] as const,
+  forMe: (sector: string) => ['market', 'for-me', sector] as const,
 };
 
 export function useMarketTrends(sector: string) {
@@ -55,6 +57,11 @@ export function useSkillForecast(skills: string[]) {
   });
 }
 
-export function useMarketForMe(enabled: boolean) {
-  return useQuery({ queryKey: marketKeys.forMe, queryFn: () => apiClient<ForMe>('/market/for-me'), enabled, staleTime: 10 * 60_000 });
+/** Suggestions for the sector chosen on the page ('' = the candidate's own sector). */
+export function useMarketForMe(enabled: boolean, sector: string) {
+  return useQuery({
+    queryKey: marketKeys.forMe(sector),
+    queryFn: () => apiClient<ForMe>(`/market/for-me${sector ? `?sector=${encodeURIComponent(sector)}` : ''}`),
+    enabled, staleTime: 10 * 60_000,
+  });
 }

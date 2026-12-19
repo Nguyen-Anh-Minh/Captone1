@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import {
   likeEscape, normalizeSuggestQuery, relatedTerms, type SuggestCareer, type SuggestCompany, type SuggestJob, type SuggestSkill,
-  type Suggestions,
+  type Discover, type DiscoverJob, type Suggestions,
 } from './domain/suggest';
 import { OPEN_JOB_SQL } from './jobs.service';
 
@@ -26,6 +26,31 @@ export class SearchSuggestService {
       this.skills(any, prefix), this.jobs(any, prefix), this.companies(any, prefix), this.careers(any, prefix),
     ]);
     return { query, skills, jobs, companies, careers, related: relatedTerms(query, skills, careers) };
+  }
+
+  /**
+   * What the search box shows when focused, before typing: popular keywords (skills most asked for by open postings,
+   * then the busiest job fields) and the newest open postings of verified companies.
+   */
+  async discover(): Promise<Discover> {
+    const [skills, fields, jobs]: [{ name: string; n: number | string }[], { field: string; n: number | string }[], DiscoverJob[]] = await Promise.all([
+      this.ds.query(
+        `SELECT s.canonical_name AS name, COUNT(DISTINCT j.id) AS n FROM job_skills js JOIN skills s ON s.id = js.skill_id
+           JOIN job_postings j ON j.id = js.job_id WHERE s.is_active = 1 AND ${OPEN_JOB_SQL}
+          GROUP BY s.id, s.canonical_name ORDER BY n DESC, s.canonical_name LIMIT 8`),
+      this.ds.query(
+        `SELECT j.field, COUNT(*) AS n FROM job_postings j WHERE ${OPEN_JOB_SQL} AND j.field IS NOT NULL AND j.field <> ''
+          GROUP BY j.field ORDER BY n DESC LIMIT 4`),
+      this.ds.query(
+        `SELECT j.id, j.title, c.name AS company, j.location, j.salary_min AS salaryMin, j.salary_max AS salaryMax
+           FROM job_postings j JOIN companies c ON c.id = j.company_id
+          WHERE ${OPEN_JOB_SQL} AND j.origin = 'PLATFORM' ORDER BY j.published_at DESC LIMIT 5`),
+    ]);
+    return {
+      keywords: [...skills.map((s) => ({ term: s.name, openJobs: Number(s.n), kind: 'SKILL' as const })),
+        ...fields.map((f) => ({ term: f.field, openJobs: Number(f.n), kind: 'FIELD' as const }))],
+      jobs,
+    };
   }
 
   private async skills(any: string, prefix: string): Promise<SuggestSkill[]> {

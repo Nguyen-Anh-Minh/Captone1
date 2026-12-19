@@ -99,12 +99,15 @@ export default {
         'fade-up': { '0%': { opacity: '0', transform: 'translateY(6px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
         'pop-in': { '0%': { opacity: '0', transform: 'translateY(-4px) scale(0.97)' }, '100%': { opacity: '1', transform: 'translateY(0) scale(1)' } },
         'fade-in': { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+        /** CV scan line moving down and up over the preview (cv-onboarding). */
+        'scan-line': { '0%, 100%': { top: '4%' }, '50%': { top: '92%' } },
       },
       animation: {
         'fade-up': 'fade-up 280ms ease-out both',
         'pop-in': 'pop-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both',
         'fade-in': 'fade-in 220ms cubic-bezier(0.4, 0, 0.2, 1) both',
         'page-in': 'fade-up 260ms cubic-bezier(0.22, 1, 0.36, 1) both',
+        'scan-line': 'scan-line 2.6s ease-in-out infinite',
       },
       boxShadow: {
         subtle: '0 1px 3px 0 rgb(15 23 42 / 0.05), 0 1px 2px -1px rgb(15 23 42 / 0.05)',

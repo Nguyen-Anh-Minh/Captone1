@@ -11,12 +11,13 @@ import { RefreshToken } from './entities/refresh-token.entity';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { AccountStateService } from './account-state.service';
+import { GoogleTokenVerifier } from './google-token.verifier';
 
 @Global()
 @Module({
   imports: [JwtModule.register({}), TypeOrmModule.forFeature([RefreshToken, AuthToken, StudentProfile, Company]), UsersModule, NotificationsModule],
   controllers: [AuthController],
-  providers: [AuthService, AccountStateService, EmailDomainChecker],
+  providers: [AuthService, AccountStateService, EmailDomainChecker, GoogleTokenVerifier],
   exports: [AuthService, AccountStateService, JwtModule],
 })
 export class AuthModule {}

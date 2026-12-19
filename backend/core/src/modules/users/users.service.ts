@@ -40,6 +40,11 @@ export class UsersService {
     return this.users.findOne({ where: { id }, select: ['id', 'email', 'fullName', 'roleId', 'status', 'emailVerifiedAt'] });
   }
 
+  /** The signed-in user's own summary plus their phone (GET /auth/me only; never in bulk lookups). */
+  findMe(id: string): Promise<(UserSummary & Pick<User, 'phone'>) | null> {
+    return this.users.findOne({ where: { id }, select: ['id', 'email', 'fullName', 'roleId', 'status', 'emailVerifiedAt', 'phone'] });
+  }
+
   /** Several summaries in one query (talent search reveals identities in bulk). */
   findSummaries(ids: string[]): Promise<UserSummary[]> {
     if (!ids.length) return Promise.resolve([]);

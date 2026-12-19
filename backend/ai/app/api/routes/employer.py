@@ -5,14 +5,14 @@ import asyncio
 import logging
 import time
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
-from ...adapters.llm_gateway import JD_ANALYSIS, LlmDisabled, build_gateway, describe_failure
+from ...adapters.llm_gateway import JD_ANALYSIS, build_gateway
 from ...schemas.jd_analysis import JdAnalysis, JdAnalysisRequest
 from ...repositories import cv_repository, job_repository, ontology_repository, taxonomy_repository
 from ...repositories.ai_log_repository import log_ai
-from ...services import adjacent
+from ...services import adjacent, jd_rule_based
 from ...services.matching import MatchingService
 from ...services.skill_normalizer import skill_dictionary
 from ..deps import internal_only
@@ -166,28 +166,30 @@ async def _adjacent(cv_version_id: str, rest: list[dict]) -> list[dict]:
 
 @router.post("/jd-analysis")
 async def jd_analysis(req: JdAnalysisRequest):
-    """Skill suggestions for a job description, mapped onto the platform's skill dictionary."""
-    gateway = build_gateway()
-    if not gateway.enabled:
-        raise HTTPException(status_code=503, detail="Chưa cấu hình AI (LLM_API_KEY) nên chưa phân tích được tin tuyển dụng.")
-    jd = f"Tiêu đề: {req.title}\nMô tả: {req.description}\nYêu cầu: {req.requirements}"[:12000]
-    try:
-        out = await gateway.complete(JD_ANALYSIS, {"jd": jd}, JdAnalysis, request_type="JD_ANALYSIS", timeout=60.0)
-    except LlmDisabled:
-        raise HTTPException(status_code=503, detail="Chưa cấu hình AI (LLM_API_KEY).") from None
-    except Exception as exc:
-        log.warning("jd analysis failed: %s", type(exc).__name__)
-        raise HTTPException(status_code=503, detail=describe_failure(exc)) from exc
+    """Skill suggestions for a job description, mapped onto the platform's skill dictionary. Uses the LLM when it is
+    configured and answers; otherwise (no key, provider down, masking service down) a dictionary scan of the job text,
+    so the employer always gets suggestions. The answer says which method was used."""
     dictionary = await skill_dictionary()
-    skills, unmatched, seen = [], [], set()
-    for s in out.skills:
-        skill_id = dictionary.normalize(s.name)
-        if skill_id is None:
-            unmatched.append(s.name)
-            continue
-        if skill_id in seen:
-            continue
-        seen.add(skill_id)
-        skills.append({"skillId": skill_id, "name": dictionary.names[skill_id], "requirement": s.requirement,
-                       "minLevel": s.minLevel, "reason": s.reason})
-    return {"skills": skills, "unmatched": unmatched, "warnings": out.warnings}
+    gateway = build_gateway()
+    if gateway.enabled:
+        jd = f"Tiêu đề: {req.title}\nMô tả: {req.description}\nYêu cầu: {req.requirements}"[:12000]
+        try:
+            out = await gateway.complete(JD_ANALYSIS, {"jd": jd}, JdAnalysis, request_type="JD_ANALYSIS", timeout=60.0)
+        except Exception as exc:  # disabled LLM, provider errors, timeouts: fall back below
+            log.warning("jd analysis: LLM unavailable (%s), using the dictionary scan", type(exc).__name__)
+        else:
+            skills, unmatched, seen = [], [], set()
+            for s in out.skills:
+                skill_id = dictionary.normalize(s.name)
+                if skill_id is None:
+                    unmatched.append(s.name)
+                    continue
+                if skill_id in seen:
+                    continue
+                seen.add(skill_id)
+                skills.append({"skillId": skill_id, "name": dictionary.names[skill_id], "requirement": s.requirement,
+                               "minLevel": s.minLevel, "reason": s.reason})
+            return {"skills": skills, "unmatched": unmatched, "warnings": out.warnings, "method": "LLM"}
+    skills = jd_rule_based.suggest(dictionary, req.title, req.description, req.requirements or "")
+    warnings = [] if skills else ["Không tìm thấy kỹ năng nào của danh mục trong tiêu đề, mô tả và yêu cầu."]
+    return {"skills": skills, "unmatched": [], "warnings": warnings, "method": "DICTIONARY"}

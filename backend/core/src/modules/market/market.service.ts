@@ -34,13 +34,16 @@ export class MarketService {
     return this.ai.get<Record<string, unknown>>(`/internal/ai/market/forecast?${qs}`, 15_000);
   }
 
-  /** Rising skills of the candidate's sector(s) that are not on their profile, with a 3-month forecast. */
-  async forMe(userId: string) {
+  /**
+   * Rising skills not on the candidate's profile, with a forecast: in the sector chosen on the page, or else the
+   * candidate's own sector (from their CV). The page shows the sector the suggestions were computed for.
+   */
+  async forMe(userId: string, chosenSector?: string) {
     const profile = await this.profiles.get(userId);
     const cvVersionId = profile.cvSourceVersionId ?? await this.cvs.latestParsedVersionId(userId);
     const { sectors } = await this.jobs.studentSectors(cvVersionId, profile.field ?? null);
     const have = new Set(profile.skills.map((s) => s.name.toLowerCase()));
-    const sector = sectors[0];
+    const sector = chosenSector || sectors[0];
     const t = await this.trends(sector, 30);
     const learn = t.rising.filter((r) => !have.has(r.skill.toLowerCase())).slice(0, 5);
     const strong = t.top.filter((r) => have.has(r.skill.toLowerCase())).slice(0, 5);
