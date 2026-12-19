@@ -10,7 +10,7 @@ import { ScCard } from '@/components/sc/card';
 import { ScInput } from '@/components/sc/field';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { CreateCvDialog } from '@/features/cv-onboarding/components/create-cv-dialog';
-import { useCvDownloadUrl, useDeleteCv, useMyCvs, useRenameCv, useWithdrawConsent } from '../api/cvs-api';
+import { useCvDownloadUrl, useDeleteCv, useMyCvs, useRenameCv } from '../api/cvs-api';
 import type { Cv, ParseStatus } from '../types';
 
 const MAX_NAME = 120;
@@ -32,11 +32,9 @@ export function CvManager() {
   const toast = useToast();
   const cvs = useMyCvs();
   const download = useCvDownloadUrl();
-  // "Tạo CV" / "Tải phiên bản": one dialog (upload → scan → review, or a manual profile); no CV name to type.
+  // One CV per account: "Tạo CV" (upload → scan, or a manual profile) only while there is none; to replace it, delete it first.
   const [dialog, setDialog] = useState(false);
   const currentCvId = cvs.data?.[0]?.id ?? null;
-  const withdraw = useWithdrawConsent();
-  const [confirmWithdraw, setConfirmWithdraw] = useState(false);
 
   function open(cvId: string, versionId: string) {
     download.mutate(
@@ -53,7 +51,7 @@ export function CvManager() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-[18px] font-bold text-sc-primary">CV đã tải lên</h2>
-          <p className="mt-1 text-xs text-sc-muted">Mỗi tài khoản chỉ có một CV. Bản 1, Bản 2… là lịch sử các lần cập nhật của cùng CV; PDF/DOCX hoặc ảnh JPG/PNG (đọc bằng OCR) tối đa 10 MB.</p>
+          <p className="mt-1 text-xs text-sc-muted">Mỗi tài khoản có một CV (PDF/DOCX hoặc ảnh JPG/PNG, tối đa 10 MB). Muốn thay CV khác, hãy xoá CV hiện tại rồi tạo lại.</p>
         </div>
         {cvs.isSuccess && cvs.data.length === 0 && (
           <ScButton onClick={() => setDialog(true)} leftIcon={<Plus className="h-4 w-4" />}>Tạo CV</ScButton>
@@ -77,25 +75,7 @@ export function CvManager() {
         )}
       </div>
 
-      <p className="mt-4 border-t border-sc-line pt-3 text-[12px] text-sc-muted">
-        Bạn có thể rút lại đồng ý cho AI phân tích CV bất cứ lúc nào.{' '}
-        <button type="button" onClick={() => setConfirmWithdraw(true)} className="font-semibold text-sc-primary underline">Rút lại đồng ý</button>
-      </p>
-
       <CreateCvDialog open={dialog} onClose={() => setDialog(false)} cvId={currentCvId} />
-      <ConfirmDialog
-        open={confirmWithdraw}
-        title="Rút lại đồng ý cho AI phân tích CV?"
-        message="Hệ thống sẽ không nhận CV mới cho tới khi bạn đồng ý lại. CV đã tải lên vẫn được giữ; muốn xoá hẳn, hãy xoá CV (tệp bị xoá vĩnh viễn sau 90 ngày)."
-        confirmLabel="Rút lại"
-        danger
-        loading={withdraw.isPending}
-        onConfirm={() => withdraw.mutate(undefined, {
-          onSuccess: () => { setConfirmWithdraw(false); toast('Đã rút lại đồng ý. Lần tải CV tiếp theo sẽ hỏi lại.', 'success'); },
-          onError: (e) => toast(e.message, 'danger'),
-        })}
-        onCancel={() => setConfirmWithdraw(false)}
-      />
     </ScCard>
   );
 }
@@ -117,7 +97,8 @@ function CvRow({
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(cv.name);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const versions = [...(cv.versions ?? [])].sort((a, b) => b.versionNo - a.versionNo);
+  // Only the current file is shown (one CV, no version history on screen; older rows stay for past applications).
+  const versions = [...(cv.versions ?? [])].sort((a, b) => b.versionNo - a.versionNo).slice(0, 1);
 
   function saveName(e: FormEvent) {
     e.preventDefault();
@@ -173,9 +154,11 @@ function CvRow({
             <ScButton variant="outline" onClick={() => setConfirmDelete(true)} disabled={uploading || remove.isPending} leftIcon={<Trash2 className="h-4 w-4" />}>
               Xóa CV
             </ScButton>
-            <ScButton variant="outline" onClick={onUpload} disabled={uploading || remove.isPending} leftIcon={<UploadCloud className="h-4 w-4" />}>
-              {uploading ? 'Đang tải…' : 'Tải phiên bản'}
-            </ScButton>
+            {versions[0]?.parseStatus === 'FAILED' && (
+              <ScButton variant="outline" onClick={onUpload} disabled={uploading || remove.isPending} leftIcon={<UploadCloud className="h-4 w-4" />}>
+                {uploading ? 'Đang tải…' : 'Tải lại CV'}
+              </ScButton>
+            )}
           </div>
         )}
       </div>
@@ -186,8 +169,7 @@ function CvRow({
           {versions.map((v) => (
             <li key={v.id} className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="flex items-center gap-2 text-sc-ink">
-                Bản {v.versionNo}
-                {v.createdAt && <span className="text-sc-muted">· {new Date(v.createdAt).toLocaleDateString('vi-VN')}</span>}
+                {v.createdAt ? <span className="text-sc-muted">Tải lên {new Date(v.createdAt).toLocaleDateString('vi-VN')}</span> : 'Tệp hiện tại'}
                 <ScBadge kind={STATUS[v.parseStatus].kind} icon={null}>
                   {STATUS[v.parseStatus].label}
                 </ScBadge>

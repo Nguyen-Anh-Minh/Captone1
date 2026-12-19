@@ -1,22 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useQueryClient } from '@tanstack/react-query';
+import { useToast } from '@/components/feedback/toast';
 import { AlertTriangle, ArrowLeft } from 'lucide-react';
 import { ErrorState, LoadingSkeleton } from '@/components/feedback/states';
 import { ScButton } from '@/components/sc/button';
 import { ScCard } from '@/components/sc/card';
-import { regroupExperience } from '@/features/profile/utils/cv-lines';
-import {
-  useOnbCvs, useOnbExtracted, useOnbHighlights, useOnbMe, useOnbProfile, useOnbReview, type OnbProfile,
-} from '../api/onboarding-api';
+import { useOnbCvs, useOnbMe, useOnbProfile, type OnbProfile } from '../api/onboarding-api';
 import { latestVersion, type ProfileDraft } from '../utils/review';
 import { CreateCvDialog } from './create-cv-dialog';
 import { CvReviewForm, type ReviewSeed } from './cv-review-form';
 import { CvScanning } from './cv-scanning';
-
-/** The reading of sections may lag the parse; after this long the form opens with what is there. */
-const SECTIONS_WAIT_MS = 90_000;
 
 const draftOf = (p: OnbProfile | undefined, summaryFromCv: string | null): ProfileDraft => ({
   headline: p?.headline ?? '', summary: p?.summary || summaryFromCv || '', field: p?.field ?? '', location: p?.location ?? '',
@@ -25,14 +21,17 @@ const draftOf = (p: OnbProfile | undefined, summaryFromCv: string | null): Profi
 });
 
 /**
- * /student/cv/new — after "Tải CV lên": scan screen until the CV is read, then the review form (state comes from the
- * server, so F5 or coming back later lands on the right step). `?mode=manual`: the same form without a CV.
+ * /student/cv/new — after "Tải CV lên": scan screen until the CV is read, then back to "CV của tôi" (state comes from
+ * the server, so F5 lands on the right step). `?mode=manual`: the step-by-step profile form (no CV).
  */
 export function CvOnboardingPage() {
   const params = useSearchParams();
   const manual = params.get('mode') === 'manual';
   const fileName = params.get('file');
   const [dialog, setDialog] = useState(false);
+  const router = useRouter();
+  const toast = useToast();
+  const qc = useQueryClient();
   const me = useOnbMe();
   const profile = useOnbProfile();
 
@@ -44,22 +43,16 @@ export function CvOnboardingPage() {
   const parsed = version?.parseStatus === 'PARSED';
   useEffect(() => { if (cvs.isSuccess) setPoll(parsing); }, [cvs.isSuccess, parsing]);
 
-  const parsedAt = useRef<number | null>(null);
-  if (parsed && parsedAt.current === null) parsedAt.current = Date.now();
-  const [timedOut, setTimedOut] = useState(false);
-  const review = useOnbReview(!manual && parsed, !manual && parsed && !timedOut);
-  const sectionsPending = !review.data || (review.data.cvVersionId === version?.id && review.data.status === 'PENDING')
-    || (review.data.cvVersionId !== null && review.data.cvVersionId !== version?.id);
+  // Upload flow ends when the CV is read: no review form (user feedback 19/12). Pages that depend on the CV are
+  // refreshed now, so "Phù hợp với CV" on /jobs shows the new matches without F5, then back to "CV của tôi".
+  const done = useRef(false);
   useEffect(() => {
-    if (!parsed || !sectionsPending) return;
-    const left = SECTIONS_WAIT_MS - (Date.now() - (parsedAt.current ?? Date.now()));
-    const t = setTimeout(() => setTimedOut(true), Math.max(0, left));
-    return () => clearTimeout(t);
-  }, [parsed, sectionsPending]);
-  const sectionsReady = parsed && (!sectionsPending || timedOut);
-
-  const highlights = useOnbHighlights(sectionsReady);
-  const extracted = useOnbExtracted(sectionsReady && cv ? cv.id : null, sectionsReady && version ? version.id : null);
+    if (manual || !parsed || done.current) return;
+    done.current = true;
+    for (const k of [['cvs'], ['profile'], ['career'], ['jobs', 'recommended'], ['cv-onboarding']]) void qc.invalidateQueries({ queryKey: k });
+    toast('Đã phân tích CV xong. Kỹ năng đã được cập nhật vào hồ sơ.', 'success');
+    router.replace('/student/cv');
+  }, [manual, parsed, qc, router, toast]);
 
   const back = (
     <ScButton href="/student/cv" variant="outline" leftIcon={<ArrowLeft className="h-4 w-4" />}>Về CV của tôi</ScButton>
@@ -95,33 +88,9 @@ export function CvOnboardingPage() {
     );
   }
 
-  const loadingRest = !me.data || !profile.data || highlights.isPending || extracted.isPending;
-  if (!sectionsReady || loadingRest) {
-    const step = parsing ? (version.parseStatus === 'UPLOADED' ? 0 : 1) : 2;
-    return <Shell title="Tải CV lên" back={back}><ScCard><CvScanning fileName={fileName ?? cv?.name ?? null} step={step} /></ScCard></Shell>;
-  }
-
-  const r = review.data;
-  const sameVersion = r?.cvVersionId === version.id;
-  const base = sameVersion ? (r?.saved ?? (r?.ai ? { ...r.ai, experience: regroupExperience(r.ai.experience) } : null)) : null;
-  const seed: ReviewSeed = {
-    me: me.data,
-    profile: draftOf(profile.data, highlights.data?.highlights?.summary ?? null),
-    sections: base ?? { education: [], experience: [], certifications: [] },
-    review: sameVersion && r ? { cvVersionId: version.id, rowVersion: r.rowVersion } : null,
-    projects: highlights.data?.highlights?.projects ?? [],
-    cvSkills: extracted.data?.skills ?? [],
-    ownSkills: profile.data!.skills,
-    cv: cv ? { cvId: cv.id, versionId: version.id } : null,
-  };
   return (
-    <Shell title="Kiểm tra thông tin từ CV" subtitle="Hệ thống đã điền sẵn từ CV của bạn. Hãy sửa nếu chưa đúng và bổ sung mong muốn công việc." back={back}>
-      {!seed.review && (
-        <p className="mb-4 rounded-[8px] bg-sc-match-bg px-4 py-2 text-[13px] text-sc-match-text">
-          Chưa đọc xong học vấn / kinh nghiệm từ CV. Bạn vẫn có thể lưu kỹ năng và mong muốn ngay; các mục còn lại xem lại sau ở “Xem lại dữ liệu CV”.
-        </p>
-      )}
-      <CvReviewForm key={version.id} seed={seed} />
+    <Shell title="Tải CV lên" back={back}>
+      <ScCard><CvScanning fileName={fileName ?? cv?.name ?? null} step={parsed ? 2 : version.parseStatus === 'UPLOADED' ? 0 : 1} /></ScCard>
     </Shell>
   );
 }
