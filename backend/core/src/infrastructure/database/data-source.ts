@@ -86,6 +86,9 @@ export const dataSourceOptions: DataSourceOptions = {
   url: process.env.DATABASE_URL ?? 'mysql://sscip:sscip@localhost:3306/sscip',
   charset: 'utf8mb4_0900_ai_ci',
   timezone: 'Z',
+  // MySQL 8.4 signs in with caching_sha2_password. Without TLS (private Docker network) the driver must be allowed to ask
+  // the server for its public key. With a database outside this network, use TLS and set DATABASE_ALLOW_PUBLIC_KEY=false.
+  extra: { allowPublicKeyRetrieval: process.env.DATABASE_ALLOW_PUBLIC_KEY !== 'false' },
   entities: ENTITIES,
   migrations: [InitialSchema1793232000000, SeedReferenceData1793232000001, AuthTokens1793232000002, SkillRoadmaps1793232000003,
     Be2Schema1793232000004, DemoData1793232000005, CvSkillProvenance1794000000006, CvProfileAutoSync1794000000007,

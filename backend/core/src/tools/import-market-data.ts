@@ -277,7 +277,7 @@ async function main() {
   }
   const bytes = readFileSync(a.file);
   const text = bytes.toString('utf8');
-  const db = await createConnection({ uri: process.env.DATABASE_URL ?? 'mysql://sscip:sscip@localhost:3306/sscip', charset: 'utf8mb4' });
+  const db = await createConnection({ uri: process.env.DATABASE_URL ?? 'mysql://sscip:sscip@localhost:3306/sscip', charset: 'utf8mb4', allowPublicKeyRetrieval: true });
   try {
     const summary = a.mode === 'jobs' ? await importJobs(db, a, csvRecords(text))
       : a.mode === 'retag' ? await retagJobs(db, a, csvRecords(text))
