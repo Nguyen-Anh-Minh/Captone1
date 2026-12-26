@@ -13,7 +13,7 @@
 | Bộ câu đánh giá AI | Tạo **khi bấm làm bài lần đầu** (`AssessmentService.generateRubric`, timeout 300 s) | **Có** |
 | Kế hoạch học AI | Tạo khi bấm (`CompetencyService.learningPlan`, timeout 150 s) | **Có** |
 | Che PII | Ở LLM Gateway (regex: email, SĐT, CCCD/CMND, link MXH, họ tên); highlights bỏ phần đầu CV | — |
-| Kiểm tra file | Đuôi + magic bytes (PDF `%PDF-`, DOCX `PK`), ≤ 5 MB | — |
+| Kiểm tra file | Đuôi + magic bytes (PDF `%PDF-`, DOCX `PK`), ≤ 10 MB | — |
 | Lỗi trong consumer | `requeue=False` → vào DLQ ngay, không thử lại | — |
 
 Kết luận: phần chậm là **3 lời gọi Gemini đồng bộ**, không phải phần đọc CV. Giữ **RabbitMQ** (ADR-04); không chuyển Kafka.
@@ -115,7 +115,7 @@ Lý do: đo trước để có số so sánh (P6); bản văn bản đã che (S1
 - **Lưu ý:** đổi mật khẩu RabbitMQ/MinIO trên máy đang chạy cần tạo lại container dịch vụ đó; **không** xoá volume.
 
 ### S5 – Kiểm tra file upload · 0,5 ngày (+1 ngày nếu D3 = có)
-- Đã có: đuôi + magic bytes + ≤ 5 MB.
+- Đã có: đuôi + magic bytes + ≤ 10 MB.
 - Thêm: DOCX phải có `word/document.xml`, giới hạn tổng dung lượng giải nén (chống zip bomb, vd. 50 MB) và số entry; PDF bị mã hoá/hỏng → FAILED với thông báo rõ; giới hạn số trang khi parse.
 - Nếu D3 = có: container ClamAV, quét trước khi parse; nhiễm → FAILED, xoá object, thông báo.
 
