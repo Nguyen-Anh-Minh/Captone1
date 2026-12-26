@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{downloadUrl}}"
+method: GET
+headers:
+  Content-Type: application/json
+scripts:
+  - type: afterResponse
+    code: pm.test('200 khi link con han', () => pm.expect(pm.response.code).to.eql(200));
+    language: text/javascript
+order: 3000

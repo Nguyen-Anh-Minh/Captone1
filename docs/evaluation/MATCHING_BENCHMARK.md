@@ -1,31 +1,33 @@
-# Matching benchmark — okf-1.1.0 vs okf-2.x
+# Matching benchmark — OKF
 
-**Status: comparative, not an accuracy claim.** No independent reference labels (lecturer, industry expert or HR)
-exist yet: `backend/ai/okf/eval/labels.csv` is empty and `okf/eval/sample/labels.csv` is marked "mẫu tự tạo để
-kiểm thử script, không phải nhãn thật". The figures below compare two rankings against the same self-defined
-labels; they must not be quoted as "OKF accuracy".
+**Status: comparative, not an accuracy claim.** No independent judgement of CV–job pairs (lecturer, industry expert or HR)
+exists yet: `backend/ai/okf/eval/labels.csv` is empty.
 
-## 1. 300-job demo dataset, 12 synthetic personas (2026-11-27)
+## 1. Real postings (2026-12-26, okf-2.3.0)
 
-Script: `python docs/demo-data/generator/compare_okf_v1_v2.py .` → `docs/demo-data/recruitment/okf-v1-v2-compare.json`.
-Inputs identical for both engines (jobs-all.json, ontology from migrations 0016/0023/0026, personas of
-`eval300.py`). Relevance = role families each persona targets, chosen by the author **before** any run.
-Personas state no experience: okf-1 reads that as 0 months, okf-2 as unknown.
+`cd backend/ai && python -m okf.eval.real_benchmark` (seed 2026, repeatable; data: `backend/core/data/real-postings.json.gz`).
 
-| Mean over 12 personas | okf-1.1.0 | okf-2.0.0 |
-|---|---|---|
-| Precision@5 | 0.967 | 0.983 |
-| NDCG@10 | 0.843 | 0.914 |
-| MRR | 1.000 | 1.000 |
-| top-5 jobs with a REQUIRED skill lacking evidence (60 slots) | 3 | 2 |
-| engine latency p50 / p95 (ms, pure call, this PC) | 0.555 / 0.663 | 0.671 / 1.243 |
+Question: if a candidate has exactly the skills a real posting asks for, does the scorer put postings of the same
+occupation group first? 280 held-out VietJobs postings (20 per group) are the queries, 700 other real postings (50 per
+group) are the pool. "Relevant" = same category in the dataset, a label that neither the team nor the engine gave. The
+posting's sector is left out of the input, so the domain criterion cannot read the answer.
 
-**Re-run 2026-12-06 with okf-2.1.0** (same script, same inputs; `okf-v1-v2-compare.json` regenerated): P@5 0.983,
-NDCG@10 0.914, MRR 1.000, 2 top-5 slots with an unevidenced REQUIRED skill — identical to okf-2.0.0. Expected: the
-personas state no experience and no certificates, so the two okf-2.1 changes (experience relevance, negated
-credentials) have nothing to act on here. Engine latency p50/p95 on the cloud workspace: okf-1.1 0.519/0.569 ms,
-okf-2.1 0.620/0.684 ms per call. This run therefore shows okf-2.1 did not regress the ranking; it says nothing about
-whether the relevance rules are right (that needs §4).
+| Mean over 280 queries | P@5 | NDCG@10 | MRR |
+|---|---|---|---|
+| okf-2.3.0 | 0.196 | 0.194 | 0.368 |
+| okf-1.1.0 | 0.186 | 0.178 | 0.371 |
+| plain skill overlap (Jaccard) | **0.218** | **0.201** | **0.372** |
+| random order | 0.071 | — | — |
+
+Reading: OKF ranks related postings first about 2.8 times as often as chance, but on this task it is **not better than
+plain skill overlap**. Its added value is what overlap cannot give (requirement by requirement reasons, a range, eligibility,
+experience / education / certificates, partial credit for related skills), and none of that is measured here. Many real
+postings list mostly soft skills (Communication, Teamwork), which say little about the occupation. In the product,
+recommendations are first limited to the sectors of the CV.
+
+The earlier figures (P@5 0.983, NDCG@10 0.914 on 300 postings × 12 personas, 2026-11-27 and 2026-12-06) used postings and
+relevance labels written by the project. Those postings were removed on 2026-12-26, so the figures can no longer be
+reproduced and are withdrawn.
 
 ## 2. Script sample (8 pairs, labels NOT real)
 

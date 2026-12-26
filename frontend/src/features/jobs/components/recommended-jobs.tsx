@@ -105,7 +105,7 @@ export function RecommendedJobs({ enabled, show = 'all' }: { enabled: boolean; s
 }
 
 /**
- * "Cùng lĩnh vực, cần học thêm" (docs/demo-data/README.md §5, hướng A): jobs in the same domain as the student's
+ * "Cùng lĩnh vực, cần học thêm" (docs/adr/0008-multi-sector.md): jobs in the same domain as the student's
  * profile (e.g. Android → iOS, both Mobile Development) that are not in the top list. The % is the job's normal
  * OKF score, never boosted. Each card says what is missing and links to the learning roadmap.
  */

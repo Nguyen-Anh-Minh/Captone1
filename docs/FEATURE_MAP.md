@@ -133,7 +133,7 @@ Lỗi luôn là `{ code, message }`. Tiền tố `/api/v1`. Dữ liệu mẫu: m
 Chỉ đếm tin `PUBLISHED` chưa hết hạn; TOP = công ty `VERIFIED`, nhiều tin đang mở nhất (8 công ty).
 
 ### Việc làm (public)
-`GET /match/recommended` chỉ xếp hạng tin **cùng ngành với CV** (ADR-0008) và trả thêm `sectors[]`, `sectorSource` (`CV` | `PROFILE` | null; rỗng = chưa xác định ngành, không gợi ý). Trả thêm `adjacent[]` ("Cùng lĩnh vực, cần học thêm": tin cùng lĩnh vực ngoài top 10, điểm OKF giữ nguyên, kèm `sharedDomains`, `missingRequired`; quy tắc ở `backend/ai/app/services/adjacent.py`, docs/demo-data/README.md §5).
+`GET /match/recommended` chỉ xếp hạng tin **cùng ngành với CV** (ADR-0008) và trả thêm `sectors[]`, `sectorSource` (`CV` | `PROFILE` | null; rỗng = chưa xác định ngành, không gợi ý). Trả thêm `adjacent[]` ("Cùng lĩnh vực, cần học thêm": tin cùng lĩnh vực ngoài top 10, điểm OKF giữ nguyên, kèm `sharedDomains`, `missingRequired`; quy tắc ở `backend/ai/app/services/adjacent.py`, docs/adr/0008-multi-sector.md).
 
 `GET /jobs` — tham số (tất cả tuỳ chọn): `q` (FULLTEXT tiêu đề/mô tả/yêu cầu), `field` (ngành, khớp đúng), `sector` (nhóm ngành ADR-0008: mọi ngành thuộc nhóm qua `job_field_sectors`), `location` (chứa), `jobType` (`INTERNSHIP|FRESHER|PART_TIME|JUNIOR|MIDDLE|SENIOR`, migration 0022), `salaryMin` (tin có `salaryMax ≥ salaryMin`; tin không ghi lương bị loại), `salaryMax` (tin có `salaryMin ≤ salaryMax`), `companyId`, `sort` (`newest` mặc định | `salary`), `page` (1), `size` (20, ≤ 50) → `{ items: Job[] (kèm company), total, page, size }`.
 `GET /jobs/:id` → job + `company` + `skills[{ skillId, requirement, minProficiency, skill{ canonicalName } }]`; tin không mở → 404.
@@ -209,7 +209,7 @@ Chưa gắn được: đăng nhập Google/Facebook, xu hướng kỹ năng riê
 | `/p/[slug]` (công khai, không đăng nhập) | `GET /public/profiles/:slug` | talent → competency, profile, users |
 | `/admin` (thẻ "Hàng đợi xử lý nền") | `GET /admin/queues` | admin → messaging |
 
-## Cập nhật 2026-11-27 — Portal HR (MASTER PROMPT §7, `docs/UI_UX_DESIGN_SYSTEM.md`)
+## Cập nhật 2026-11-27 — Portal HR (`docs/UI_UX_DESIGN_SYSTEM.md`)
 Khung chung `ScPortalShell` + `config/portal-sidebar.ts`. API mới (role BUSINESS, chỉ công ty của HR; chưa có hồ sơ công ty → 404):
 - `GET /companies/me/dashboard?days=7|30|90` (mặc định 30) →
   `{ company, period: {days, from, to}, goodFitScore, kpis: {openJobs, pendingJobs, totalJobs, totalApplications,
@@ -225,7 +225,7 @@ Khung chung `ScPortalShell` + `config/portal-sidebar.ts`. API mới (role BUSINE
   với `ref = applicationId`; ứng viên AI chưa chấm được nằm ở `unscored`, không bị bỏ.
 - `GET /companies/me/jobs` thêm `goodFitCount` (số đơn có `match_score ≥ GOOD_FIT_SCORE`).
 
-## Cập nhật 2026-11-27 — Tri thức đa ngành (MASTER PROMPT ADDENDUM, `docs/UNIVERSAL_CAREER_TAXONOMY.md`)
+## Cập nhật 2026-11-27 — Tri thức đa ngành (`docs/UNIVERSAL_CAREER_TAXONOMY.md`)
 | Route | API | Module |
 |---|---|---|
 | `/admin/knowledge` (Tri thức nghề nghiệp) | `GET /admin/knowledge/overview`; `POST/PATCH /admin/knowledge/industries[/:id]`; `GET /admin/knowledge/industries/:id/tree`; `POST/PATCH/DELETE /admin/knowledge/nodes[/:id]`; `GET/PUT /admin/knowledge/nodes/:id/skills`; `GET/POST/PATCH /admin/knowledge/skills[/:id]`; `POST /admin/knowledge/skills/:id/aliases`; `DELETE /admin/knowledge/aliases/:id`; `GET/POST/PATCH/DELETE /admin/knowledge/relations[/:id]`; `POST /admin/knowledge/review {entity, ids}`; `GET/PUT /admin/knowledge/fields`; `GET /admin/knowledge/duplicates`; `GET /admin/knowledge/proposals?status`, `POST /admin/knowledge/proposals/:id/decision {decision: APPROVE_ALIAS\|APPROVE_SKILL\|REJECT}`; `GET /admin/knowledge/export?format=json\|csv`; `POST /admin/knowledge/import {format, dryRun, csv\|skills+relations}`; `GET /admin/knowledge/audit?entity&entityId&page` | knowledge |

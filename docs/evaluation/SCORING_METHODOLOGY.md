@@ -1,4 +1,6 @@
-# Scoring methodology — OKF okf-2.2.0
+# Scoring methodology — OKF okf-2.3.0
+
+okf-2.3.0 (2026-12-20) = okf-2.2.0 + a criterion with no data in the CV (`nodata`) earns 0 in the fit score instead of 50% (its range stays [0, 1]; eligibility still reports it). Example: HR job needing 12 months + a college degree, CV whose experience dates and education cannot be read: 61% → about 37%. CVs with readable sections are unchanged.
 
 okf-2.2.0 (2026-12-08) = okf-2.1.0 + a capped bonus (§3c). okf-2.1.0 (2026-12-06) = okf-2.0.0 + experience relevance
 (§3a) + negated credentials ignored (§3b). The version is part of the match cache key, so results computed by an older

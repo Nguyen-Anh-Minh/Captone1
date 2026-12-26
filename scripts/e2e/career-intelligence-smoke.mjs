@@ -14,13 +14,13 @@ const BASE = process.argv[2] ?? 'http://localhost:3000/api/v1';
 const STAMP = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
 const PASSWORD = 'E2e-Test@12345';
 const PRIVATE = ['e2e.cv.private@example.com', '0909 000 111', 'NGUYEN VAN KIEMTHU'];  // must never leak
+/** Real postings of the bundled VietJobs board (migration 0045): same id on every install. */
 const JOBS = {
-  doctor: 'fa43a615-5cbe-4099-9a81-33a428aabe16',      // Bác sĩ Lão khoa (12 tháng)
-  backend: 'f35e57b4-fd0b-4c92-92ac-ebd47eb7108c',     // Backend Developer (Java Spring Boot)
-  accountant: '822c6b80-1024-423e-831e-b9345b4bc855',  // Kế toán Tổng hợp (Fresher)
-  marketing: '8ba9da4b-1cab-4fac-9025-348a765f1b64',   // Chuyên viên Social Media Marketing
-  ios: '3b4bd2fd-6fb6-4884-9504-73084d6f8d5a',         // iOS Developer (Swift)  — hr.thegioididong
-  android: '41524997-937d-4ed3-a558-7641c15eaf61',     // Android Developer (Kotlin) — hr.thegioididong
+  doctor: '2fd74107-2dea-481b-970b-7da1252b6a26',      // Bác Sĩ Siêu Âm Tổng Quát
+  backend: '11281af0-18ae-45b0-b66d-b430b9b40ed4',     // Middle Java Backend
+  accountant: '5c2cafc4-4506-43f6-b851-294794a7eedb', // Nhân Viên Kế Toán Thuế
+  marketing: '54b2bf02-29c4-42c9-ab1c-f596d87370a1',  // Digital Marketing
+  ios: null, android: null,  // posted by hr@sscip.local below: nobody can apply to a dataset posting on SCIP
 };
 const results = [];
 const responses = [];
@@ -130,6 +130,23 @@ const brief = (m) => `~${m?.overallScore}% [${m?.scoreRange?.join('-')}] cov ${m
 const bounded = (m) => m?.scoreRange && m.scoreRange[0] <= m.overallScore && m.overallScore <= m.scoreRange[1];
 
 // ---------------------------------------------------------------- run
+const hr = await login('hr@sscip.local', 'Business@12345');
+const admin = await login('admin@sscip.local', 'Admin@12345');
+/** A temporary test posting of the test employer, approved by the admin; closed again at the end of the run. */
+async function testPosting(title, skills) {
+  const catalog = (await api(hr, 'GET', '/skills')).json;
+  const found = Object.fromEntries(skills.map((n) => [n, catalog?.find?.((x) => (x.canonicalName ?? x.name) === n)?.id]));
+  const made = await api(hr, 'POST', '/companies/me/jobs', { title: `[E2E] ${title}`, jobType: 'JUNIOR', field: 'Công nghệ thông tin', location: 'Đà Nẵng',
+    description: 'Tin kiểm thử tự động, được đóng khi kiểm thử xong.', requirements: skills.join(', '), experienceMonths: 12,
+    skills: skills.map((n) => ({ skillId: found[n], requirement: n === 'Git' ? 'PREFERRED' : 'REQUIRED', minProficiency: 2 })) });
+  const pending = (await api(admin, 'GET', '/admin/jobs/pending')).json;
+  const row = (pending?.items ?? pending ?? []).find((j) => j.id === made.json?.id);
+  const ok = await api(admin, 'PATCH', `/admin/jobs/${made.json?.id}/moderation`, { action: 'APPROVE', reason: 'E2E', ...(row?.contentHash ? { contentHash: row.contentHash } : {}) });
+  check(`JOB-${skills[0]}`, 'HR đăng tin, Admin duyệt', made.status === 201 && ok.status < 300, `tạo ${made.status}, duyệt ${ok.status} ${JSON.stringify(ok.json ?? made.json)?.slice(0, 160)}`);
+  return made.json?.id;
+}
+JOBS.ios = await testPosting('iOS Developer', ['iOS', 'Swift', 'Git']);
+JOBS.android = await testPosting('Android Developer', ['Android', 'Kotlin', 'Git']);
 const A = await student('a');
 const B = await student('b');
 const C = await student('c');
@@ -142,22 +159,22 @@ for (const [name, job] of [['doctor', 'doctor'], ['backend', 'backend'], ['accou
   const m = await match(A, up.vid, JOBS[job]);
   seen[name] = { vid: up.vid, m };
   check(`M-${name}`, `Match ${name} ↔ tin ${job}: có giải thích okf-2, điểm nằm trong khoảng`,
-    m?.status === 'SUCCESS' && m.okfVersion === 'okf-2.0.0' && bounded(m), brief(m));
+    m?.status === 'SUCCESS' && m.okfVersion?.startsWith('okf-2.') && bounded(m), brief(m));
 }
 
 const doc = seen.doctor?.m;
 if (doc) {
   const exp = crit(doc, 'experience');
   check('DOC-1', 'CV bác sĩ hai cột: đọc được kinh nghiệm có mốc thời gian (không còn 0 tháng)',
-    exp?.status === 'SATISFIED' && exp.total > 0, exp?.reason);
+    exp?.total > 0 && exp.status !== 'UNKNOWN', exp?.reason);
   check('DOC-2', 'Kỹ năng chỉ có trong CV không được coi là đã xác minh mức (không SATISFIED)',
     items(doc).every((i) => i.status !== 'SATISFIED'), items(doc).map((i) => `${i.skill}:${i.status}`).join(', '));
   // The synthetic CV writes "Kham chua benh" in its experience, so a direct match is the correct result.
   const kcb = items(doc).find((i) => i.skill === 'Khám chữa bệnh');
-  const lead = items(doc).find((i) => i.skill === 'Leadership');
+  const absent = items(doc).find((i) => i.skill === 'Teamwork');
   check('DOC-3', 'Kỹ năng CV ghi rõ → khớp trực tiếp nhưng cần xác minh; kỹ năng CV không nêu → UNKNOWN (không phải "không có")',
-    kcb?.matchType === 'EXACT_MATCH' && kcb.status === 'VERIFICATION_REQUIRED' && lead?.status === 'UNKNOWN',
-    `Khám chữa bệnh=${kcb?.matchType}/${kcb?.status}, Leadership=${lead?.status}`);
+    kcb?.matchType === 'EXACT_MATCH' && kcb.status === 'VERIFICATION_REQUIRED' && absent?.status === 'UNKNOWN',
+    `Khám chữa bệnh=${kcb?.matchType}/${kcb?.status}, Teamwork=${absent?.status}`);
 }
 if (seen.android && seen.ios) {
   const toIos = await match(A, seen.android.vid, JOBS.ios);
@@ -192,7 +209,6 @@ const androidVid = seen.android?.vid;
 const applied = androidVid ? await api(A.token, 'POST', '/applications', { jobId: JOBS.ios, cvVersionId: androidVid }) : { status: 0 };
 check('APP-1', 'Sinh viên ứng tuyển tin iOS bằng CV hiện tại', [200, 201].includes(applied.status), `HTTP ${applied.status}`);
 
-const hr = await login('hr.thegioididong@sscip.local', 'Business@12345');
 const talent = (await api(hr, 'GET', `/companies/me/jobs/${JOBS.ios}/talent`)).json;
 const all = [...(talent?.items ?? []), ...(talent?.insufficientData ?? [])];
 const mine = all.find((c) => c.identity?.email === A.email);
@@ -213,7 +229,6 @@ const cross = await api(hr2, 'GET', `/companies/me/jobs/${JOBS.ios}/talent`);
 check('SEC-1', 'HR công ty khác không xem được ứng viên của tin công ty này', [403, 404].includes(cross.status), `HTTP ${cross.status}`);
 
 // ---------------------------------------------------------------- Admin / RBAC
-const admin = await login('admin@sscip.local', 'Admin@12345');
 check('ADM-1', 'Admin xem thống kê', (await api(admin, 'GET', '/admin/stats')).status === 200);
 check('ADM-2', 'Admin xem danh sách người dùng', (await api(admin, 'GET', '/admin/users?role=STUDENT')).status === 200);
 check('SEC-2', 'Sinh viên không gọi được API admin', (await api(A.token, 'GET', '/admin/users')).status === 403);
@@ -224,6 +239,10 @@ check('SEC-4', 'Không có token → 401', (await api(null, 'GET', '/match/recom
 const leaks = responses.filter((r) => !r.path.startsWith('/cvs/') && PRIVATE.some((p) => r.text.includes(p))).map((r) => r.path);
 check('PII-1', 'Email/SĐT/họ tên trong phần đầu CV không xuất hiện trong API match, recommended, talent',
   leaks.length === 0, leaks.join(', '));
+
+for (const id of [JOBS.ios, JOBS.android]) await api(hr, 'POST', `/companies/me/jobs/${id}/close`);
+const open = (await api(null, 'GET', '/jobs?q=E2E&origin=PLATFORM')).json;
+check('CLEAN-1', 'Tin kiểm thử đã đóng, không còn trên trang việc làm', !(open?.items ?? []).some((j) => j.title.startsWith('[E2E]')));
 
 console.log(`\nTest accounts created: ${[A, B, C].map((s) => s.email).join(', ')}`);
 const failed = results.filter((r) => r.status === 'FAIL').length;

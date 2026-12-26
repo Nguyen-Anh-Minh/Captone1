@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/cvs/{{cvId}}/versions/{{versionId}}"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenStudent}}
+scripts:
+  - type: afterResponse
+    code: |-
+      const u = pm.response.json().downloadUrl;
+      pm.test('Co link ky so', () => pm.expect(u).to.include('X-Amz-Expires=300'));
+      pm.collectionVariables.set('downloadUrl', u);
+    language: text/javascript
+order: 2000

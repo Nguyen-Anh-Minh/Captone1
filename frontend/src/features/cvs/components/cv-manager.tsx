@@ -154,9 +154,10 @@ function CvRow({
             <ScButton variant="outline" onClick={() => setConfirmDelete(true)} disabled={uploading || remove.isPending} leftIcon={<Trash2 className="h-4 w-4" />}>
               Xóa CV
             </ScButton>
-            {versions[0]?.parseStatus === 'FAILED' && (
+            {/* No file yet (an earlier upload stopped) or the last parse failed: the only ways to (re)upload. */}
+            {(versions.length === 0 || versions[0]?.parseStatus === 'FAILED') && (
               <ScButton variant="outline" onClick={onUpload} disabled={uploading || remove.isPending} leftIcon={<UploadCloud className="h-4 w-4" />}>
-                {uploading ? 'Đang tải…' : 'Tải lại CV'}
+                {uploading ? 'Đang tải…' : versions.length === 0 ? 'Tải CV lên' : 'Tải lại CV'}
               </ScButton>
             )}
           </div>

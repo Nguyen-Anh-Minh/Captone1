@@ -34,8 +34,9 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
-VERSION = "okf-2.2.0"  # 2.1: relevant vs unrelated experience; negated credentials not counted. 2.2: capped bonus
-#                        (work/internship experience, projects using the job's skills, recognised certificates), never a penalty
+VERSION = "okf-2.3.0"  # 2.1: relevant vs unrelated experience; negated credentials not counted. 2.2: capped bonus
+#                        (work/internship experience, projects using the job's skills, recognised certificates), never a penalty.
+#                        2.3: a criterion the CV gives no data for counts 0 in the fit score (still [0, 1] in the range).
 
 # Baseline weights for evaluation, not an industry standard (SCORING_METHODOLOGY.md §3). Assessment has no weight of
 # its own: it verifies levels inside "skills" (no double counting); its 10% of the brief went to "domain".
@@ -243,8 +244,8 @@ def _criterion(name: str, status: str, low: float = 0.0, high: float = 0.0, cove
                items: list[dict[str, Any]] | None = None, scored: bool = True, nodata: bool = False,
                **extra: Any) -> dict[str, Any]:
     """`nodata`: the criterion applies but there is no data at all to judge it (section missing, unreadable CV).
-    It is then left out of the provisional score (missing data is not evidence of a lack of competence), counts
-    as [0, 1] in the range and 0 in the evidence coverage."""
+    okf-2.3: it earns 0 in the fit score (nothing is evidenced), counts as [0, 1] in the range (what the missing
+    section could add) and 0 in the evidence coverage."""
     return {"criterion": name, "label": CRITERION_LABEL[name], "status": status, "low": round(low, 4),
             "high": round(max(low, high), 4), "coverage": round(coverage, 4), "reason": reason,
             "items": items or [], "scored": scored and status != NOT_APPLICABLE and CRITERIA_WEIGHTS[name] > 0,
@@ -710,7 +711,11 @@ def match(payload: dict[str, Any]) -> dict[str, Any]:
     for c in criteria.values():
         c["weight"] = CRITERIA_WEIGHTS[c["criterion"]]
         c["effectiveWeight"] = round(c["weight"] / w_app, 4) if c["scored"] and w_app else 0.0
-        c["provisional"] = round(c["low"] + UNVERIFIED_PRIOR * (c["high"] - c["low"]), 4)
+        # okf-2.3: no data in the CV is no evidence, so it earns nothing in the fit score (it used to count as 50%: a CV
+        # whose experience could not be read got half the experience points). The range keeps [0, 1] to show what
+        # adding the missing section could reach, and eligibility still reports the requirement as not evidenced.
+        c["provisional"] = (c["low"] if c["nodata"]
+                            else round(c["low"] + UNVERIFIED_PRIOR * (c["high"] - c["low"]), 4))
         c["contribution"] = round(c["effectiveWeight"] * c["provisional"], 4)
     share = {c["criterion"]: (c["weight"] / w_app if w_app else 0.0) for c in applicable}
     low = sum(share[c["criterion"]] * c["low"] for c in applicable)

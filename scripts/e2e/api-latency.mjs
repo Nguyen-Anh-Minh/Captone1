@@ -164,12 +164,12 @@ async function main() {
   const report = {
     test: 'TC-PERF-API-001', at: new Date().toISOString(), base: BASE, n: N, concurrency: C,
     account: s.email, cv: { uploadMs: s.uploadMs, parsedMs: s.parsedMs, parseStatus: s.parseStatus }, endpoints: rows,
-    note: 'Một máy dev (Docker Desktop), dữ liệu demo; số đo trên máy này, không phải cam kết hiệu năng production.',
+    note: 'Một máy dev (Docker Desktop); số đo trên máy này, không phải cam kết hiệu năng production.',
   };
   await writeFile(join(OUT_DIR, 'api-latency-report.json'), JSON.stringify(report, null, 2));
   const md = [
     `# TC-PERF-API-001 — Độ trễ API (${report.at})`, '',
-    `Một máy dev, dữ liệu demo. N = ${N} lượt tuần tự + ${N} lượt theo lô ${C} đồng thời cho mỗi API; "lần đầu" = lượt đầu tiên (cache rỗng). Đơn vị ms.`, '',
+    `Một máy dev. N = ${N} lượt tuần tự + ${N} lượt theo lô ${C} đồng thời cho mỗi API; "lần đầu" = lượt đầu tiên (cache rỗng). Đơn vị ms.`, '',
     `CV hư cấu: upload trả lời ${s.uploadMs} ms; ${s.parseStatus} sau ${s.parsedMs} ms (tính cả thời gian chờ hàng đợi). Tài khoản test: ${s.email}.`, '',
     '| API | Lần đầu | p50 | p95 | max | p50 (x' + C + ') | p95 (x' + C + ') | Lỗi |', '|---|---|---|---|---|---|---|---|',
     ...rows.map((r) => `| ${r.name} | ${r.coldMs}${r.coldStatus >= 400 ? ` (${r.coldStatus})` : ''} | ${r.sequential.p50} | ${r.sequential.p95} | ${r.sequential.max} | ${r.concurrent.p50} | ${r.concurrent.p95} | ${r.errors} |`),

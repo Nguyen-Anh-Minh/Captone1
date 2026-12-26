@@ -24,7 +24,7 @@ Kết luận: phần chậm là **3 lời gọi Gemini đồng bộ**, không ph
 - Migration chỉ **thêm** (cột/bảng mới), có `down`; không xoá dữ liệu người dùng; không `docker compose down -v`.
 - ADR-05: AI chỉ ghi bảng/cột AI sở hữu (`cv_versions.parsed_data`, `cv_skills`, `ai_logs`). Dữ liệu Core sở hữu (rubric, kế hoạch học) do **Core** ghi khi nhận sự kiện kết quả.
 - Message chỉ mang ID và kết quả cần thiết, **không** mang văn bản CV gốc.
-- Mỗi task: code + test + cập nhật `PROJECT_MEMO.md`; chạy `npm run lint && npm test && npm run build` (core, frontend) và `pytest` (ai).
+- Mỗi task: code + test + cập nhật tài liệu; chạy `npm run lint && npm test && npm run build` (core, frontend) và `pytest` (ai).
 
 ## 2. Quyết định cần nhóm chốt trước
 
@@ -130,7 +130,7 @@ Lý do: đo trước để có số so sánh (P6); bản văn bản đã che (S1
 - Thử luồng thật sau giai đoạn B: tải CV → hồ sơ hiện ngay bản rule-based → highlights AI tự hiện; bấm đánh giá kỹ năng mới → "Đang chuẩn bị" → vào bài khi xong; tắt mạng Gemini giả lập 503 → thử lại rồi thành công.
 - So sánh số liệu P6 trước/sau (p95 thời gian người dùng chờ ở trang Hồ sơ, trang Đánh giá).
 
-## 6. Phân công 5 người (theo vai trò trong PHAN_CONG.md)
+## 6. Phân công 5 người (theo vai trò)
 
 Giữ đúng vùng sở hữu hiện có: BE-1 = CV/hồ sơ/lộ trình (Core), BE-2 = database + migration + hạ tầng, BE-3 = AI Service, FE-1 = component chung + màn ứng viên (CV, hồ sơ), FE-2 = màn nâng cao (đánh giá, lộ trình, admin). Migration do **BE-2 gộp** (0015–0017) theo thiết kế BE-1 gửi.
 
@@ -150,7 +150,7 @@ Giữ đúng vùng sở hữu hiện có: BE-1 = CV/hồ sơ/lộ trình (Core),
 | Ngày 1–3 | **Giai đoạn A** + hạ tầng: S2, S1, log P6 (BE-3) · P2, P4, migration 0015–0017 (BE-2) · P5, S5 Core (BE-1) · FE dựng sẵn trạng thái chờ bằng dữ liệu giả theo hợp đồng | Song song |
 | Ngày 4–8 | **Giai đoạn B**: P1 (BE-3 → BE-1 → FE-1), P3 (BE-3 + BE-1 → FE-2) · song song **D**: S4 (BE-2), S6 (BE-1 + FE-1), S3 (BE-3) | Song song |
 | Ngày 9 | Ghép nối + thử luồng thật (§5): tải CV, xem hồ sơ, làm bài kỹ năng mới, giả lập Gemini 503 | Cả nhóm |
-| Ngày 10 | Sửa lỗi, so số liệu P6 trước/sau, cập nhật PROJECT_MEMO, mở PR | Cả nhóm |
+| Ngày 10 | Sửa lỗi, so số liệu P6 trước/sau, mở PR | Cả nhóm |
 
 ### Điểm phối hợp (dễ kẹt nhất)
 

@@ -1,0 +1,75 @@
+$kind: collection
+description: "Kiem thu tren he thong dang chay: chan doc CV cua tai khoan khac (403/404), phan quyen theo vai tro, link CV het han 5 phut. Chi doc, khong sua du lieu."
+variables:
+  - key: baseUrl
+    value: http://localhost:3001/api/v1
+    disabled: false
+    secret: false
+  - key: studentEmail
+    value: student@sscip.local
+    disabled: false
+    secret: false
+  - key: studentPassword
+    value: ""
+    disabled: false
+    secret: false
+  - key: hrEmail
+    value: hr@sscip.local
+    disabled: false
+    secret: false
+  - key: hrPassword
+    value: ""
+    disabled: false
+    secret: false
+  - key: tokenStudent
+    value: ""
+    disabled: false
+    secret: false
+  - key: tokenStudentExp
+    value: ""
+    disabled: false
+    secret: false
+  - key: tokenHr
+    value: ""
+    disabled: false
+    secret: false
+  - key: tokenHrExp
+    value: ""
+    disabled: false
+    secret: false
+  - key: cvId
+    value: ""
+    disabled: false
+    secret: false
+  - key: versionId
+    value: ""
+    disabled: false
+    secret: false
+  - key: downloadUrl
+    value: ""
+    disabled: false
+    secret: false
+  - key: bearer_token_01xf
+    secret: true
+    disabled: false
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      // Tu dang nhap lai neu chua co token hoac token sap het han (access token song 15 phut).
+      const now = Date.now();
+      function login(kind, email, password) {
+        const exp = Number(pm.collectionVariables.get(kind + 'Exp') || 0);
+        if (pm.collectionVariables.get(kind) && exp > now + 60000) return;
+        pm.sendRequest({
+          url: pm.collectionVariables.get('baseUrl') + '/auth/login', method: 'POST',
+          header: { 'Content-Type': 'application/json' },
+          body: { mode: 'raw', raw: JSON.stringify({ email, password }) }
+        }, (err, res) => {
+          if (err || res.code !== 200) { console.log('Dang nhap that bai: ' + email, err || res.code); return; }
+          pm.collectionVariables.set(kind, res.json().accessToken);
+          pm.collectionVariables.set(kind + 'Exp', String(now + 14 * 60000));
+        });
+      }
+      login('tokenStudent', pm.collectionVariables.get('studentEmail'), pm.collectionVariables.get('studentPassword'));
+      login('tokenHr', pm.collectionVariables.get('hrEmail'), pm.collectionVariables.get('hrPassword'));
+    language: text/javascript

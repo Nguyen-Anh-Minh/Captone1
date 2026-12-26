@@ -103,8 +103,13 @@ cp .env.example .env        # PowerShell: Copy-Item .env.example .env — rồi 
 docker compose up -d --build
 ```
 
-Core tự chạy migrations khi khởi động. Với `NODE_ENV=development`, hệ thống nạp dữ liệu demo
-(doanh nghiệp, tin tuyển dụng, tài khoản mẫu).
+Hướng dẫn cài đặt đầy đủ từng bước: [`readme.txt`](readme.txt).
+
+Core tự chạy 45 migrations khi khởi động. Bảng việc làm có **5.000 tin tuyển dụng thật** từ bộ dữ liệu công khai
+VietJobs 2025 (giấy phép MIT), mỗi tin có liên kết tới bản ghi gốc; xu hướng kỹ năng dùng 1.550 tin CNTT của TopCV
+(CC BY 4.0). Không có tin nào do nhóm hay AI viết: xem [`backend/core/data/README.md`](backend/core/data/README.md).
+Tin của bộ dữ liệu chỉ để xem và so khớp; ứng viên ứng tuyển vào tin do nhà tuyển dụng đăng trên SCIP.
+Với `NODE_ENV=development`, hệ thống tạo thêm các tài khoản thử nghiệm dưới đây (doanh nghiệp của chúng là giả định).
 
 | Dịch vụ | Địa chỉ |
 |---|---|
@@ -114,7 +119,7 @@ Core tự chạy migrations khi khởi động. Với `NODE_ENV=development`, h�
 | MinIO console | http://localhost:9001 |
 | AI Service | chỉ trong mạng Docker (`http://ai:8000`) |
 
-### Tài khoản demo (chỉ môi trường development)
+### Tài khoản thử nghiệm (chỉ môi trường development)
 
 | Vai trò | Email | Mật khẩu |
 |---|---|---|
@@ -123,7 +128,7 @@ Core tự chạy migrations khi khởi động. Với `NODE_ENV=development`, h�
 | Nhà tuyển dụng | `hr@sscip.local` (và `hr2`…`hr5`) | `Business@12345` |
 | Nhà tuyển dụng chờ duyệt | `hr-pending@sscip.local` | `Business@12345` |
 
-Đặt `NODE_ENV=production` để không nạp dữ liệu và tài khoản demo.
+Đặt `NODE_ENV=production` để không tạo các tài khoản thử nghiệm.
 
 ---
 
@@ -165,11 +170,13 @@ OKF (*Ontology-based Knowledge Framework*) là module chấm điểm do nhóm x�
   qua bản đồ kỹ năng.
 - Mỗi điểm đi kèm **khoảng [thấp, cao]** và độ phủ bằng chứng; yêu cầu bắt buộc chưa có bằng chứng được báo riêng,
   không bị che bởi điểm cao.
+- Kỹ năng thiếu làm **giảm điểm** (tính 0 trong tiêu chí Kỹ năng) và được liệt kê riêng. Từ okf-2.3.0, tiêu chí mà CV
+  không có dữ liệu cũng tính 0 trong điểm; khoảng điểm vẫn cho thấy mức có thể đạt nếu bổ sung.
 - Điểm cộng tối đa 10 điểm cho dự án dùng kỹ năng của tin, kinh nghiệm/thực tập, chứng chỉ được công nhận.
 
-Phương pháp và kết quả so sánh: [`docs/evaluation/SCORING_METHODOLOGY.md`](docs/evaluation/SCORING_METHODOLOGY.md),
-[`docs/evaluation/MATCHING_BENCHMARK.md`](docs/evaluation/MATCHING_BENCHMARK.md). Các số liệu benchmark hiện so sánh
-giữa các phiên bản trên nhãn do nhóm tự đặt, **chưa phải độ chính xác** được chuyên gia tuyển dụng kiểm chứng.
+Phương pháp: [`docs/evaluation/SCORING_METHODOLOGY.md`](docs/evaluation/SCORING_METHODOLOGY.md). Đo trên 700 tin thật
+([`docs/evaluation/MATCHING_BENCHMARK.md`](docs/evaluation/MATCHING_BENCHMARK.md)): P@5 0,196, xếp ngẫu nhiên 0,071, so khớp
+kỹ năng đơn giản 0,218. Đây là so sánh thứ hạng, **chưa phải độ chính xác** được chuyên gia tuyển dụng kiểm chứng.
 
 ---
 
@@ -245,12 +252,12 @@ Triển khai trên AWS S3 chỉ cần bước 2.
 frontend/            Web (Next.js) — 3 cổng: sinh viên, nhà tuyển dụng, quản trị viên
 backend/
   core/              Core API (NestJS) — nghiệp vụ, phân quyền, migrations
+    data/            Tin tuyển dụng thật (VietJobs, TopCV) và nguồn
   ai/                AI Service (FastAPI) — đọc CV, che PII, OKF, LLM
     okf/             Module chấm điểm OKF + công cụ đánh giá
 docs/                Tài liệu kỹ thuật, ADR, đánh giá
 postman/             Bộ API collection (Core v1 + AI nội bộ)
 scripts/             Sao lưu/khôi phục, kịch bản e2e
-db/                  Schema SQL tham khảo (schema thật do migrations quản lý)
 .github/workflows/   CI
 docker-compose.yml   Toàn bộ hệ thống
 ```
@@ -270,3 +277,10 @@ docker-compose.yml   Toàn bộ hệ thống
 | [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Hệ thống thiết kế giao diện |
 | [`docs/CODE_CONVENTIONS.md`](docs/CODE_CONVENTIONS.md), [`docs/TESTING_AND_QUALITY.md`](docs/TESTING_AND_QUALITY.md) | Quy ước code và kiểm thử |
 | [`docs/adr/`](docs/adr/) | Quyết định kiến trúc |
+
+---
+
+## Sử dụng AI trong quá trình phát triển
+
+Nhóm dùng Claude Code (Claude Opus / Sonnet) để hỗ trợ viết mã, kiểm thử và tài liệu; các commit có AI hỗ trợ ghi
+`Co-Authored-By: Claude`. Thành viên phụ trách chịu trách nhiệm về phần của mình; mọi thay đổi đi qua build, test và pull request.

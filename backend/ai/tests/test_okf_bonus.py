@@ -18,7 +18,7 @@ def run(cand=None, job=None):
 def test_no_extra_evidence_no_bonus_and_no_penalty():
     out = run()
     assert out["bonus"]["points"] == 0 and out["score"] == out["base_score"]
-    assert e.VERSION == "okf-2.2.0"
+    assert e.VERSION == "okf-2.3.0"
 
 
 def test_projects_certificates_and_internship_add_points_with_reasons():

@@ -8,6 +8,8 @@ const VN_DATE: Intl.DateTimeFormatOptions = { timeZone: 'Asia/Ho_Chi_Minh', day:
 const VN_TIME: Intl.DateTimeFormatOptions = { ...VN_DATE, hour: '2-digit', minute: '2-digit' };
 const day = (d: Date) => new Date(d).toISOString().slice(0, 10);
 export const vnDate = (d: Date) => new Date(d).toLocaleDateString('vi-VN', VN_DATE);
+/** expires_at is 00:00 (Vietnam) of the day AFTER the last day to apply: people are told the last day itself. */
+export const vnLastDay = (expiresAt: Date) => vnDate(new Date(new Date(expiresAt).getTime() - 1));
 export const vnDateTime = (d: Date) => new Date(d).toLocaleString('vi-VN', VN_TIME);
 
 interface JobRow { id: string; title: string; expiresAt: Date }
@@ -53,7 +55,7 @@ export class NotificationRemindersJob implements OnApplicationBootstrap {
     for (const j of expiring) {
       await this.notifications.notifyMany(await this.applications.hrRecipients(j.id), {
         type: 'JOB_EXPIRING', title: 'Tin tuyển dụng sắp hết hạn',
-        body: `"${j.title}" sẽ hết hạn nhận hồ sơ vào ${vnDate(j.expiresAt)}. Gia hạn nếu bạn vẫn cần tuyển.`,
+        body: `"${j.title}" sẽ hết hạn nhận hồ sơ vào ${vnLastDay(j.expiresAt)}. Gia hạn nếu bạn vẫn cần tuyển.`,
         link: '/employer/jobs', dedupeKey: `job-expiring:${j.id}:${day(j.expiresAt)}`,
       });
     }
@@ -65,7 +67,7 @@ export class NotificationRemindersJob implements OnApplicationBootstrap {
     for (const j of expired) {
       await this.notifications.notifyMany(await this.applications.hrRecipients(j.id), {
         type: 'JOB_EXPIRED', title: 'Tin tuyển dụng đã hết hạn',
-        body: `"${j.title}" đã hết hạn ngày ${vnDate(j.expiresAt)} và không còn hiển thị với ứng viên.`,
+        body: `"${j.title}" đã hết hạn ngày ${vnLastDay(j.expiresAt)} và không còn hiển thị với ứng viên.`,
         link: '/employer/jobs', dedupeKey: `job-expired:${j.id}:${day(j.expiresAt)}`,
       });
     }
@@ -79,7 +81,7 @@ export class NotificationRemindersJob implements OnApplicationBootstrap {
     for (const s of saved) {
       await this.notifications.notify({
         userId: s.studentId, type: 'SAVED_JOB_EXPIRING', title: 'Việc đã lưu sắp hết hạn',
-        body: `"${s.title}" hết hạn nhận hồ sơ vào ${vnDate(s.expiresAt)}. Ứng tuyển ngay nếu bạn quan tâm.`,
+        body: `"${s.title}" hết hạn nhận hồ sơ vào ${vnLastDay(s.expiresAt)}. Ứng tuyển ngay nếu bạn quan tâm.`,
         link: `/jobs/${s.id}`, dedupeKey: `saved-expiring:${s.studentId}:${s.id}:${day(s.expiresAt)}`,
       });
     }

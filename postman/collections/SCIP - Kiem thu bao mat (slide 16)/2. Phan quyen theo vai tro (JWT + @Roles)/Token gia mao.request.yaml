@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/cvs"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: "{{bearer_token_01xf}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('401 voi token sai chu ky', () => pm.expect(pm.response.code).to.eql(401));
+    language: text/javascript
+order: 6000
