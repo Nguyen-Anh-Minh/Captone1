@@ -41,7 +41,7 @@ export interface PlannedItem extends SkillGap {
 /** Level assumed when a job lists a skill without a minimum (scale 1–5). */
 export const DEFAULT_TARGET_LEVEL = 3;
 /**
- * Rough effort per proficiency level, and study time per week, used for the week plan (audit item 8).
+ * Rough effort per proficiency level, and study time per week, used for the week plan.
  * Defaults 10 / 10 until real completion data exists to calibrate them; ROADMAP_HOURS_PER_LEVEL and
  * ROADMAP_STUDY_HOURS_PER_WEEK change them without a code change, and each student can set their own weekly
  * study time on the roadmap (GET /students/me/roadmap?hoursPerWeek=).

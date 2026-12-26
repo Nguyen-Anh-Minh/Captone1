@@ -23,7 +23,7 @@ import { applicantHref } from '../utils/transitions';
 const MAX_COMPARE = 3;
 
 /**
- * "AI xếp hạng ứng viên" (MASTER PROMPT HR §7.6) on GET /companies/me/jobs/:id/ranking. Shows the OKF explanation
+ * "AI xếp hạng ứng viên" on GET /companies/me/jobs/:id/ranking. Shows the OKF explanation
  * (score + evidence range, coverage, eligibility, per-criterion breakdown) so HR can check it; the order is a
  * suggestion — nobody is rejected or moved automatically (BUSINESS_RULES §5).
  */

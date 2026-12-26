@@ -32,7 +32,7 @@ const PAGE_SIZE = 10;
 
 const time = (v: string | null | undefined) => (v ? new Date(v).getTime() : Number.POSITIVE_INFINITY);
 
-/** "Quản lý tin tuyển dụng" (MASTER PROMPT HR §7.3): data table with search, filter, sort, paging and row actions. */
+/** "Quản lý tin tuyển dụng": data table with search, filter, sort, paging and row actions. */
 export function EmployerJobsPage() {
   const toast = useToast();
   const query = useMyJobs();

@@ -8,7 +8,7 @@ import {
 } from './dto/knowledge.dto';
 import { KnowledgeService } from './knowledge.service';
 
-/** Admin knowledge management (MASTER PROMPT ADDENDUM §14, docs/UNIVERSAL_CAREER_TAXONOMY.md). */
+/** Admin knowledge management (docs/UNIVERSAL_CAREER_TAXONOMY.md). */
 @Roles(RoleCode.ADMIN)
 @Controller('admin/knowledge')
 export class KnowledgeController {

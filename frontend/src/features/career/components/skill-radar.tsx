@@ -14,7 +14,7 @@ import { formatNumber } from '@/utils/format';
 import { useMarkLearning, useRadar, useSkillJobs, type RadarItem } from '../api/career-api';
 
 /**
- * Skill Opportunity Radar (MASTER PROMPT §17): how many open jobs and companies ask for each skill in the student's
+ * Skill Opportunity Radar: how many open jobs and companies ask for each skill in the student's
  * sectors, which ones the student already has, and the next actions (see the jobs, simulate, assess, save to learn).
  * No week plan, no skill level.
  */

@@ -32,7 +32,7 @@ const TABS: { key: Tab; label: string; icon: ReactNode }[] = [
 ];
 
 /**
- * Admin "Quản lý tri thức nghề nghiệp" (MASTER PROMPT ADDENDUM §14). Industries, the career tree, skills and their
+ * Admin "Quản lý tri thức nghề nghiệp". Industries, the career tree, skills and their
  * other names, relations, review of AI-written rows, unknown-term proposals, duplicates, import / export and history.
  * Matching, search and the learning roadmap read the same data: nothing here needs a code change to take effect.
  */

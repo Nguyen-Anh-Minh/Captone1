@@ -150,7 +150,7 @@ const GROUP_INFO: Record<KeywordGroup, { title: string; hint: string; dot: strin
 };
 
 /**
- * HR keyword search across every industry (MASTER PROMPT ADDENDUM §10): a profession, specialization, skill or tool,
+ * HR keyword search across every industry: a profession, specialization, skill or tool,
  * in Vietnamese with or without accents, or English. Results are search groups, not a verdict on any job.
  */
 export function TalentKeywordSearch() {

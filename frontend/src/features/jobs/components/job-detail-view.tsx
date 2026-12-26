@@ -412,7 +412,7 @@ function MatchPanel({
 
 type SuccessMatch = Extract<MatchResult, { status: 'SUCCESS' }>;
 
-/** One score, skills in three colour groups, degree / licence requirements apart (MASTER PROMPT ADDENDUM §9). */
+/** One score, skills in three colour groups, degree / licence requirements apart. */
 function MatchExplanationPanel({ match, jobId }: { match: SuccessMatch; jobId: string }) {
   const groups = groupSkills(match.criteria);
   return (

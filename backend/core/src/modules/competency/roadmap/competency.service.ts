@@ -82,7 +82,7 @@ export class CompetencyService {
 
   /**
    * Industry, specialization, related and foundation skills, and how many real open jobs / companies ask for each
-   * skill (MASTER PROMPT ADDENDUM §12). From the career taxonomy (migration 0031); empty before it exists.
+   * skill. From the career taxonomy (migration 0031); empty before it exists.
    */
   private async knowledgeOf(skillIds: number[], requirements: { jobId: string; skillId: number; requirement: 'REQUIRED' | 'PREFERRED' }[]): Promise<Map<number, SkillKnowledge>> {
     if (!this.ds || !skillIds.length) return new Map();

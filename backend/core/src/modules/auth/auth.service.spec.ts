@@ -73,7 +73,7 @@ describe('AuthService', () => {
   describe('register', () => {
     const base = { email: 'A@x.com ', password: 'Correct#123', fullName: ' An ' };
 
-    describe('an address that already has an account (no enumeration, audit item 2)', () => {
+    describe('an address that already has an account (no enumeration)', () => {
       it('answers like a new account, creates nothing and e-mails the owner a notice', async () => {
         users.findCredentials.mockResolvedValue(user('ACTIVE'));
         const out = await service.register({ ...base, role: 'STUDENT' });
@@ -158,7 +158,7 @@ describe('AuthService', () => {
         .rejects.toThrow('Account is waiting for approval');
     });
 
-    it('refuses an unverified email by default; only REQUIRE_EMAIL_VERIFICATION=false lets it in (audit item 3)', async () => {
+    it('refuses an unverified email by default; only REQUIRE_EMAIL_VERIFICATION=false lets it in', async () => {
       users.findCredentials.mockResolvedValue(user('ACTIVE', null));
       await expect(service.login({ email: 'a@x.com', password: 'Correct#123' }))
         .rejects.toThrow(new ForbiddenException('Email is not verified'));
@@ -253,7 +253,7 @@ describe('AuthService', () => {
       expect(tokens.update).not.toHaveBeenCalled();
     });
 
-    it('a revoked token used again after the grace period revokes every session of the account (audit item 5)', async () => {
+    it('a revoked token used again after the grace period revokes every session of the account', async () => {
       tokens.findOne.mockResolvedValue({ ...validRow, revokedAt: new Date(Date.now() - REFRESH_REUSE_GRACE_MS - 1_000) } as RefreshToken);
       await expect(service.refresh('stolen')).rejects.toBeInstanceOf(UnauthorizedException);
       expect(tokens.update).toHaveBeenCalledWith({ userId: 'u1', revokedAt: expect.anything() }, { revokedAt: expect.any(Date) });

@@ -146,7 +146,7 @@ function QuestionCard({ question, index, value, onChange }: {
 }
 
 /**
- * Result of a knowledge check (MASTER PROMPT ADDENDUM §13): right / wrong answers, score, accuracy, topics understood
+ * Result of a knowledge check: right / wrong answers, score, accuracy, topics understood
  * and topics to review. No skill level on screen, and the result is not a professional certificate.
  */
 function GradedAttempt({ attempt }: { attempt: AssessmentAttempt }) {

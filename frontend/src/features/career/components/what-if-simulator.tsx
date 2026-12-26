@@ -15,7 +15,7 @@ import { useSimulate, useSkillCatalog, useTargetJobs, type CatalogSkill, type Si
 const MAX = 10;
 
 /**
- * Career What-If Simulator (MASTER PROMPT §15). The student picks a target job and up to 10 skills they plan to learn;
+ * Career What-If Simulator. The student picks a target job and up to 10 skills they plan to learn;
  * Core + AI score a COPY of their current profile with the real matching engine. Nothing is saved: not the skills, not
  * the score, and HR never sees it.
  */

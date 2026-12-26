@@ -17,7 +17,7 @@ function crumbsFor(pathname: string): Crumb[] {
   return [{ href: '/admin', label: 'Quản trị' }, { label: item.label }];
 }
 
-/** Admin Control Center frame (MASTER PROMPT §22.2): same shell as the HR portal, Admin menu. */
+/** Admin Control Center frame: same shell as the HR portal, Admin menu. */
 export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();

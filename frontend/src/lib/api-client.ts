@@ -1,6 +1,6 @@
 import { API_URL } from '@/config/env';
 import { ApiError } from '@/types/api';
-import { getSession, setSession, type Session } from './auth/session';
+import { getAccessToken, getSession, setSession, type Session } from './auth/session';
 
 /** One refresh in flight at a time, shared by concurrent 401s. */
 let refreshing: Promise<boolean> | null = null;
@@ -23,25 +23,28 @@ export async function apiDownload(path: string): Promise<Blob> {
   return res.blob();
 }
 
-function send(path: string, init: RequestInit): Promise<Response> {
+async function send(path: string, init: RequestInit): Promise<Response> {
+  // Signed in but no token in memory (page just reloaded): get one first, so the call does not start with a 401.
+  // On a public page an expired session just becomes a guest visit; only the portals send the user to the login page.
+  if (getSession() && !getAccessToken()) await refreshOnce(/^\/(student|employer|admin)(\/|$)/.test(window.location.pathname));
   const headers = new Headers(init.headers);
   if (init.body && !(init.body instanceof FormData)) headers.set('content-type', 'application/json');
-  const session = getSession();
-  if (session) headers.set('authorization', `Bearer ${session.accessToken}`);
+  const token = getAccessToken();
+  if (token) headers.set('authorization', `Bearer ${token}`);
   return fetch(`${API_URL}${path}`, { ...init, headers });
 }
 
-function refreshOnce(): Promise<boolean> {
-  refreshing ??= refresh().finally(() => { refreshing = null; });
+function refreshOnce(toLogin = true): Promise<boolean> {
+  refreshing ??= refresh(toLogin).finally(() => { refreshing = null; });
   return refreshing;
 }
 
 /**
- * The refresh token is an httpOnly cookie (audit item 4): the browser sends it by itself, page scripts never see it.
+ * The refresh token is an httpOnly cookie: the browser sends it by itself, page scripts never see it.
  * A second try after a short pause covers two tabs refreshing at the same moment: the other tab may have just
  * rotated the cookie, and the new one is sent on the retry.
  */
-async function refresh(): Promise<boolean> {
+async function refresh(toLogin: boolean): Promise<boolean> {
   if (!getSession()) return false;
   const call = () => fetch(`${API_URL}/auth/refresh`, { method: 'POST', credentials: 'same-origin' });
   let res = await call();
@@ -51,7 +54,7 @@ async function refresh(): Promise<boolean> {
   }
   if (!res.ok) {
     setSession(null);
-    redirectToLogin();
+    if (toLogin) redirectToLogin();
     return false;
   }
   setSession((await res.json()) as Session);

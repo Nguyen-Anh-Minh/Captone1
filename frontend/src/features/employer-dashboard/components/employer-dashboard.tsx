@@ -28,7 +28,7 @@ const JOB_STATUS: Record<string, { label: string; kind: 'success' | 'info' | 'er
   REJECTED: { label: 'Bị từ chối', kind: 'error' }, CLOSED: { label: 'Đã đóng', kind: 'neutral' }, DRAFT: { label: 'Nháp', kind: 'neutral' },
 };
 
-/** HR Dashboard (MASTER PROMPT HR §7.1): real data from GET /companies/me/dashboard. AI scores are advisory only. */
+/** HR Dashboard: real data from GET /companies/me/dashboard. AI scores are advisory only. */
 export function EmployerDashboard() {
   const [days, setDays] = useState<DashboardPeriod>(30);
   const query = useEmployerDashboard(days);

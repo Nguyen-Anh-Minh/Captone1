@@ -16,7 +16,7 @@ export interface RateLimitRule {
 const RATE_LIMIT = 'rate-limit:rule';
 
 /**
- * Route-level rate limit (audit item 6): over the limit the request is refused with 429 and a Retry-After header,
+ * Route-level rate limit: over the limit the request is refused with 429 and a Retry-After header,
  * before the controller runs. Counters come from COUNTER_STORE (Redis when REDIS_URL is set).
  */
 export const RateLimit = (rule: RateLimitRule) => applyDecorators(SetMetadata(RATE_LIMIT, rule), UseGuards(RateLimitGuard));

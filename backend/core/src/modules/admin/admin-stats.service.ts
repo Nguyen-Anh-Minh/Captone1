@@ -7,7 +7,7 @@ export class AdminStatsService {
   constructor(private readonly ds: DataSource) {}
 
   /**
-   * AD-05 / MASTER PROMPT §22.3: every number is a COUNT on the live tables (indexed columns; no full scan of a large
+   * AD-05 / every number is a COUNT on the live tables (indexed columns; no full scan of a large
    * table per load except small reference tables). Definitions — accounts exclude soft-deleted ones unless named
    * "deleted"; "cvParsed/cvFailed/cvProcessing" count CV versions by parse_status; "assessments" = graded attempts;
    * "matches" = stored successful match results; period metrics cover the last `days` UTC days.

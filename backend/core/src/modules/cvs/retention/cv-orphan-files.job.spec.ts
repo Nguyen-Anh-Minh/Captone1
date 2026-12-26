@@ -2,7 +2,7 @@ import { DataSource } from 'typeorm';
 import { StorageService } from '../../../infrastructure/storage/storage.service';
 import { CvOrphanFilesJob, ORPHAN_MIN_AGE_MS } from './cv-orphan-files.job';
 
-describe('CvOrphanFilesJob (audit item 8)', () => {
+describe('CvOrphanFilesJob', () => {
   const now = new Date('2026-12-19T00:00:00Z');
   const old = new Date(now.getTime() - ORPHAN_MIN_AGE_MS - 1);
   const fresh = new Date(now.getTime() - 60_000);

@@ -232,7 +232,7 @@ export class ProfileService {
     await this.profiles.update({ userId }, { aiConsentAt: new Date() });
   }
 
-  /** Consent can be withdrawn at any time (audit item 8); the next upload asks for it again (428). */
+  /** Consent can be withdrawn at any time; the next upload asks for it again (428). */
   async withdrawAiConsent(userId: string) {
     await this.profiles.update({ userId }, { aiConsentAt: null });
   }

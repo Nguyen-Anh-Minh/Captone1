@@ -8,7 +8,7 @@ export const ACCOUNT_STATE_TTL_MS = 5_000;
 interface State { roleId: number; usable: boolean; at: number }
 
 /**
- * MASTER PROMPT Flow F: a locked, soft-deleted or re-roled account must stop working on the next request, not when
+ * A locked, soft-deleted or re-roled account must stop working on the next request, not when
  * its 15-minute access token expires. The global AuthGuard asks this service on every authenticated request:
  * one primary-key read per user every few seconds, cleared immediately by the Admin actions of this process.
  */

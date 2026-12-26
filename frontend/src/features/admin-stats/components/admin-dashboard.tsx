@@ -29,7 +29,7 @@ const PERIODS: { days: StatsPeriod; label: string }[] = [
 const NAVY = '#153178';
 const SKY = '#5B8DEF';
 
-/** Admin Control Center dashboard (MASTER PROMPT §22.3): every figure comes from GET /admin/stats, nothing is hard-coded. */
+/** Admin Control Center dashboard: every figure comes from GET /admin/stats, nothing is hard-coded. */
 export function AdminDashboard() {
   const [days, setDays] = useState<StatsPeriod>(30);
   const stats = useAdminStats(days);

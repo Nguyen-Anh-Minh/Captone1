@@ -1,7 +1,7 @@
 /**
  * Structured job qualifications (migration 0030). Pure rules, no Nest/TypeORM.
  * Only job-related qualifications exist as kinds: there is no way to require an age, gender, ethnicity, religion,
- * photo or other personal attribute (MASTER PROMPT §28, BUSINESS_RULES §3).
+ * photo or other personal attribute (BUSINESS_RULES §3).
  */
 export const QUALIFICATION_KINDS = ['DEGREE', 'MAJOR', 'CERTIFICATION', 'LICENSE'] as const;
 export type QualificationKind = (typeof QUALIFICATION_KINDS)[number];

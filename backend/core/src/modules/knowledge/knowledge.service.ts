@@ -20,7 +20,7 @@ const parseJson = <T>(v: unknown, fallback: T): T => {
 const REVIEW_TABLE = { skill: 'skills', alias: 'skill_aliases', relation: 'skill_relations', node: 'career_nodes' } as const;
 
 /**
- * Admin knowledge management (MASTER PROMPT ADDENDUM §14): industries, the career tree, skills, aliases, relations,
+ * Admin knowledge management: industries, the career tree, skills, aliases, relations,
  * review of CURATED_AI rows, unknown-term proposals, duplicates, import/export and an audit log of every change.
  * Matching reads the same tables through the AI read contract, so a change needs no code change (the AI caches the
  * dictionary for 5 minutes and keys match results by an ontology hash).

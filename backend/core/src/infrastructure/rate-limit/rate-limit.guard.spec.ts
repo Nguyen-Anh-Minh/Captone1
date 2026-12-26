@@ -3,7 +3,7 @@ import { Reflector } from '@nestjs/core';
 import { MemoryCounterStore } from './counter-store';
 import { RateLimitGuard, type RateLimitRule } from './rate-limit.guard';
 
-describe('RateLimitGuard (audit item 6)', () => {
+describe('RateLimitGuard', () => {
   const rule: RateLimitRule = { name: 'register', limit: 2, windowMs: 60_000, by: 'ip' };
   const ctx = (req: object, setHeader = jest.fn()) => ({
     getHandler: () => undefined,

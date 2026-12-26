@@ -5,7 +5,7 @@ import { MemoryCounterStore, type CounterStore } from '../../../infrastructure/r
  * email (from any IP) or the same IP (any email), sign-in is refused until the window ends. A successful sign-in
  * clears that email's counter.
  * Counters live in the shared CounterStore: Redis when REDIS_URL is set, so every Core instance counts together
- * (audit item 7); in memory otherwise.
+ *; in memory otherwise.
  */
 export const MAX_FAILURES_PER_EMAIL = 5;
 export const MAX_FAILURES_PER_IP = 30;

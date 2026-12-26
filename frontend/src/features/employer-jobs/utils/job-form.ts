@@ -114,7 +114,7 @@ export function validateJob(v: JobFormValues, now = Date.now()): JobFormErrors {
 
 const MAX_QUALIFICATIONS = 15;
 
-/** The 7 steps of the job wizard (MASTER PROMPT HR §7.4) and the form fields each step owns. */
+/** The 7 steps of the job wizard and the form fields each step owns. */
 export const WIZARD_STEPS = [
   'Thông tin công việc', 'Mô tả và trách nhiệm', 'Yêu cầu chuyên môn', 'Kỹ năng bắt buộc và ưu tiên',
   'Bằng cấp, chứng chỉ, giấy phép', 'Lương và phúc lợi', 'Xem trước và gửi duyệt',

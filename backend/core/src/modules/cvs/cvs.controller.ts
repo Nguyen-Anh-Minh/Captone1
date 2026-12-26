@@ -20,7 +20,7 @@ export class CvsController {
   @Post() create(@CurrentUser() u: AuthUser, @Body() dto: CreateCvDto) { return this.svc.create(u.id, dto.name); }
   @Post('consent') @HttpCode(204) consent(@CurrentUser() u: AuthUser) { return this.svc.giveConsent(u.id); }
   /**
-   * Withdraws the AI-processing consent (audit item 8): new uploads are refused with 428 until it is given again.
+   * Withdraws the AI-processing consent: new uploads are refused with 428 until it is given again.
    * CVs already uploaded stay until the student deletes them (DELETE /cvs/:cvId, then the retention job removes the files).
    */
   @Delete('consent') @HttpCode(204) withdrawConsent(@CurrentUser() u: AuthUser) { return this.svc.withdrawConsent(u.id); }
@@ -34,7 +34,7 @@ export class CvsController {
     return this.svc.remove(u.id, cvId);
   }
 
-  /** 30 uploads per hour per student (audit item 6): stops a loop from filling the file store. */
+  /** 30 uploads per hour per student: stops a loop from filling the file store. */
   @Post(':cvId/versions') @HttpCode(202)
   @RateLimit({ name: 'cv-upload', limit: 30, windowMs: 3_600_000, by: 'user' })
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX_CV_BYTES + 1 } }))

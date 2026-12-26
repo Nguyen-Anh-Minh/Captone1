@@ -21,7 +21,7 @@
 | `BIGINT GENERATED ALWAYS AS IDENTITY` | `BIGINT AUTO_INCREMENT PRIMARY KEY` | Khóa chính tự tăng cho bảng giao dịch/audit |
 | `TIMESTAMPTZ` | `DATETIME(3)` hoặc `TIMESTAMP` | Khuyên dùng `DATETIME(3)` UTC để hỗ trợ mili-giây |
 | `JSONB` | `JSON` | Truy vấn dữ liệu JSON dùng toán tử `->` hoặc `JSON_EXTRACT` |
-| `vector(768)` (pgvector) | `JSON` hoặc `BLOB` (lưu mảng float) | Tính tương đồng bằng ứng dụng hoặc OpenSearch |
+| `vector(768)` (pgvector) | `JSON` hoặc `BLOB` (lưu mảng float) | Tính tương đồng bằng ứng dụng; hiện chưa dùng |
 | `col ILIKE '%pattern%'` | `col LIKE '%pattern%'` | MySQL collation `utf8mb4_unicode_ci` mặc định case-insensitive |
 | `CAST(x AS INT)` hoặc `x::int` | `CAST(x AS SIGNED)` | Không dùng toán tử `::` của PostgreSQL |
 | `NOW() - INTERVAL '7 days'` | `NOW() - INTERVAL 7 DAY` | Không có dấu nháy đơn trong đơn vị thời gian |

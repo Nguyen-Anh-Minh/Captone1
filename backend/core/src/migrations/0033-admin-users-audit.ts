@@ -1,7 +1,7 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
 /**
- * Admin Control Center M1 (MASTER PROMPT §22.4, §22.11). Additive only: no row is changed or removed.
+ * Admin Control Center M1. Additive only: no row is changed or removed.
  *
  * - users.deleted_at / deleted_by: soft delete. The row and everything it owns stay (CVs, applications, audit), so an
  *   Admin can restore the account; a soft-deleted account cannot sign in and its sessions stop at the next request.

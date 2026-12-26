@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Admin M1 API smoke test on a RUNNING system (MASTER PROMPT §22.4, §33 Flow F, §22.11). Node 20, no dependency.
+ * Admin M1 API smoke test on a RUNNING system. Node 20, no dependency.
  *
  * Creates its own test accounts only (adminsmoke.<stamp>.*@sscip.local), never edits or deletes an existing account,
  * and soft-deletes (reversible) the accounts it created at the end. Passwords are random per run; the Admin login is

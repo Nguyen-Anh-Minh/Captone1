@@ -11,7 +11,7 @@ import type { AdminJobListQuery } from './dto/admin-jobs.dto';
 
 interface Actor { id: string; role: RoleCode }
 
-/** Content checks shown to the Admin (MASTER PROMPT §22.6 "kiểm tra chất lượng nội dung"). Advisory: nothing is blocked. */
+/** Content checks shown to the Admin. Advisory: nothing is blocked. */
 export type JobQualityFlag = 'NO_SKILLS' | 'NO_SALARY' | 'SHORT_DESCRIPTION' | 'SHORT_REQUIREMENTS' | 'NO_DEADLINE' | 'EXPIRED_OPEN' | 'DUPLICATE';
 
 export const QUALITY_LABEL: Record<JobQualityFlag, string> = {
@@ -66,7 +66,7 @@ function toRow(r: Record<string, unknown>) {
 }
 
 /**
- * Admin job management (MASTER PROMPT §22.6): every job (not only the moderation queue), filters, content checks,
+ * Admin job management: every job (not only the moderation queue), filters, content checks,
  * duplicates, close / reopen with a reason, CSV. The Admin never edits the content written by HR; status changes carry
  * the `updatedAt` the Admin saw, so a job HR changed in the meantime is refused (409) instead of being acted on blindly.
  */
@@ -141,7 +141,7 @@ export class AdminJobsService {
     };
   }
 
-  /** The Admin acts on the version they saw: HR edited the job since → 409 (MASTER PROMPT §22.6). */
+  /** The Admin acts on the version they saw: HR edited the job since → 409. */
   private assertVersion(current: Date | string, seen: string) {
     if (new Date(current).getTime() !== new Date(seen).getTime()) {
       throw new ConflictException('Tin vừa được nhà tuyển dụng cập nhật. Tải lại để xem nội dung mới nhất trước khi xử lý.');

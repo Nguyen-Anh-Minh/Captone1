@@ -153,7 +153,7 @@ describe('JobsService', () => {
 
   it('search "newest" lists SCIP postings before imported dataset postings', async () => {
     await service.search({ page: 1, size: 10 });
-    expect(qb.orderBy).toHaveBeenCalledWith('j.origin', 'DESC');
+    expect(qb.addOrderBy).toHaveBeenCalledWith('j.origin', 'DESC');
     expect(qb.addOrderBy).toHaveBeenCalledWith('j.publishedAt', 'DESC');
   });
 

@@ -5,7 +5,7 @@ import { MemoryCounterStore, type CounterStore } from '../../../infrastructure/r
  * registers with an address that already has an account) — audit F-10 / SR-01. At most MAX_PER_EMAIL requests per
  * address and MAX_PER_IP per client IP within WINDOW_MS. Over the limit the request is dropped silently, so the
  * endpoint still answers the same way and does not reveal whether an account exists.
- * Counters live in the shared CounterStore (Redis when REDIS_URL is set, audit item 7).
+ * Counters live in the shared CounterStore (Redis when REDIS_URL is set).
  */
 export const MAX_PER_EMAIL = 3;
 export const MAX_PER_IP = 10;

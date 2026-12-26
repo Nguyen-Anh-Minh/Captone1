@@ -1,4 +1,4 @@
-# MULTI_INDUSTRY_TEST_MATRIX.md — Kiểm thử matching đa ngành (MASTER PROMPT ADDENDUM §16–§17)
+# MULTI_INDUSTRY_TEST_MATRIX.md — Kiểm thử matching đa ngành
 
 > Trạng thái ngày 2026-11-27. ✓ = có test tự động chạy được · ◐ = đúng theo thiết kế / có test đơn vị nhưng chưa có ca riêng
 > cho ngành · ✗ = chưa có (ghi rõ lý do). **Không có số liệu chính xác nào ở đây**: chưa có bộ dữ liệu gán nhãn độc lập.

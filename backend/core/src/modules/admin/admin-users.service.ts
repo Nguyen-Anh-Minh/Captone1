@@ -32,7 +32,7 @@ export interface AdminUserRow {
 
 interface Actor { id: string; role: RoleCode }
 
-/** Hard caps (MASTER PROMPT §22.4): bulk actions and CSV export are bounded. */
+/** Hard caps: bulk actions and CSV export are bounded. */
 export const BULK_MAX = 50;
 export const EXPORT_MAX = 5000;
 
@@ -64,7 +64,7 @@ export function csvCell(value: unknown): string {
 }
 
 /**
- * Admin account management (MASTER PROMPT §22.4). Every write:
+ * Admin account management. Every write:
  * - runs in one transaction that locks the target row (and, when the change can remove an Admin, every active Admin
  *   row), so two Admins acting at the same moment cannot both remove the last Admin;
  * - refuses actions on the acting Admin's own account that would lock them out;

@@ -10,7 +10,7 @@ export type RelationType = (typeof RELATION_TYPES)[number];
 export const KNOWLEDGE_SOURCES = ['SEED', 'CURATED_AI', 'ADMIN'] as const;
 export const SKILL_CATEGORIES = ['Domain', 'Tool', 'Framework', 'Language', 'Soft skill', 'Cloud'] as const;
 
-/** How each stored relation is shown and scored (MASTER PROMPT ADDENDUM §5). */
+/** How each stored relation is shown and scored. */
 export const RELATION_MEANING: Record<RelationType, { matchType: string; label: string; counts: string }> = {
   IMPLIES: { matchType: 'RELATED_SKILL', label: 'Kỹ năng liên quan', counts: 'bằng chứng một phần, cần xác minh' },
   SIMILAR: { matchType: 'TRANSFERABLE_SKILL', label: 'Có thể chuyển đổi', counts: 'nền tảng chuyển đổi, không phải phù hợp' },

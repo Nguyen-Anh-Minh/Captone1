@@ -43,7 +43,7 @@ export class CompaniesService {
   async updateMine(userId: string, dto: CompanyDto): Promise<Company> {
     const { company, role } = await this.membership(userId);
     if (role !== 'OWNER') throw new ForbiddenException('Chỉ tài khoản chủ doanh nghiệp được sửa hồ sơ công ty.');
-    // Saving the profile answers an Admin's "request more information" (MASTER PROMPT §22.5).
+    // Saving the profile answers an Admin's "request more information".
     await this.companies.update(company.id, { ...dto, infoRequestedAt: null, infoRequestNote: null });
     return this.findMine(userId);
   }

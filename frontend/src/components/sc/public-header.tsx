@@ -47,7 +47,7 @@ export function ScPublicHeader({
   const pathname = usePathname();
   const router = useRouter();
   const accountRef = useRef<HTMLDivElement>(null);
-  const [session, setSessionState] = useState<Session | null>(null);
+  const [session, setSessionState] = useState<Pick<Session, 'role'> | null>(null);
   const [accountOpen, setAccountOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 

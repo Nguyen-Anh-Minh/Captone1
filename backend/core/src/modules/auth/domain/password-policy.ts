@@ -1,7 +1,7 @@
 import { registerDecorator, type ValidationArguments, type ValidationOptions } from 'class-validator';
 
 /**
- * Password rule for registration and every password reset (audit item 8). Length 8–72 (bcrypt reads at most 72
+ * Password rule for registration and every password reset. Length 8–72 (bcrypt reads at most 72
  * bytes), at least one letter and one digit, not one of the most common passwords, and not containing the local part
  * of the account's e-mail. No forced symbols or rotation: length and the blocklist matter more (NIST SP 800-63B §5.1.1).
  */

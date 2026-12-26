@@ -1,4 +1,4 @@
-"""Keyword search over the universal career taxonomy (MASTER PROMPT ADDENDUM §5, §6, §10).
+"""Keyword search over the universal career taxonomy.
 
 Pure: built from rows of the read contract (v_ai_career_nodes, v_ai_skill_career_nodes, v_ai_skills, aliases,
 relations). Nothing here names an industry or a skill: a new industry added by Admin works without code change.

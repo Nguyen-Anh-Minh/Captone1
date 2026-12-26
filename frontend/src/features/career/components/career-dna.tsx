@@ -14,7 +14,7 @@ import { useDna, type DnaGroup } from '../api/career-api';
 const KIND: Record<DnaGroup['kind'], string> = { SPECIALIZATION: 'Chuyên môn', JOB_FAMILY: 'Nhóm nghề', JOB_ROLE: 'Vị trí' };
 
 /**
- * Career DNA (MASTER PROMPT §14): the student's current skills on the career taxonomy — industries, domains,
+ * Career DNA: the student's current skills on the career taxonomy — industries, domains,
  * specializations they touch, what each one still asks for, and skills shared across domains. No percentages of
  * ability, no level, no personality reading.
  */

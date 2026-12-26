@@ -4,7 +4,7 @@ import { RoleCode } from '../../users/entities/user.entity';
 import { CareerService } from './career.service';
 import { RadarQueryDto } from './career.dto';
 
-/** Student career intelligence (MASTER PROMPT §14, §17): data only, no LLM, no inferred level. */
+/** Student career intelligence: data only, no LLM, no inferred level. */
 @Roles(RoleCode.STUDENT)
 @Controller('students/me/career')
 export class CareerController {

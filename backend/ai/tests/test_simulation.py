@@ -1,4 +1,4 @@
-"""Career What-If (MASTER PROMPT §15): hypothetical skills go through the real OKF engine on a COPY of the input and
+"""Career What-If: hypothetical skills go through the real OKF engine on a COPY of the input and
 nothing is persisted (no match_results row, no cache). Synthetic data only."""
 from __future__ import annotations
 

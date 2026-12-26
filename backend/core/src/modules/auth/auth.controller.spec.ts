@@ -8,7 +8,7 @@ import { AuthController } from './auth.controller';
 import { REFRESH_COOKIE } from './auth-cookie';
 import { AuthService } from './auth.service';
 
-/** HTTP wiring of the auth endpoints (audit items 4 and 6): cookie in, cookie out, no refresh token in the body. */
+/** HTTP wiring of the auth endpoints: cookie in, cookie out, no refresh token in the body. */
 describe('AuthController (HTTP)', () => {
   let app: INestApplication;
   const auth = {
@@ -57,7 +57,7 @@ describe('AuthController (HTTP)', () => {
     expect(cookieOf(res)).toMatch(/^sc_refresh=;.*Expires=Thu, 01 Jan 1970/);
   });
 
-  it('register refuses a weak password with the reason (audit item 8)', async () => {
+  it('register refuses a weak password with the reason', async () => {
     const res = await request(app.getHttpServer()).post('/api/v1/auth/register')
       .send({ email: 'w@x.com', password: 'abcdefgh', fullName: 'W', role: 'STUDENT' }).expect(400);
     expect(JSON.stringify(res.body)).toContain('Mật khẩu phải có ít nhất một chữ số.');

@@ -47,7 +47,7 @@ export interface StudentInvitation {
   job: { id: string; title: string; companyName: string; status: string } | null;
 }
 
-/** GET /companies/me/talent/search?q= — keyword search across industries (MASTER PROMPT ADDENDUM §10). */
+/** GET /companies/me/talent/search?q= — keyword search across industries. */
 export type KeywordGroup = 'DIRECT' | 'RELATED' | 'TRANSFERABLE' | 'INSUFFICIENT';
 export interface KeywordHit { ref: string; alias: string; matched: string[]; related: string[]; transferable: string[] }
 export interface KeywordSearchResponse {

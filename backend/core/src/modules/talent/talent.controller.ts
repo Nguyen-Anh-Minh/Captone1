@@ -26,7 +26,7 @@ export class EmployerTalentController {
   }
 }
 
-/** HR keyword search across industries (MASTER PROMPT ADDENDUM §10). */
+/** HR keyword search across industries. */
 @Roles(RoleCode.BUSINESS)
 @Controller('companies/me/talent')
 export class EmployerTalentSearchController {

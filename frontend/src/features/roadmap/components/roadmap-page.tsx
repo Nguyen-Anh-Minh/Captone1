@@ -15,7 +15,7 @@ import type { LearningStatus, RoadmapItem } from '../types';
 import { LearningPlanPanel } from './learning-plan-panel';
 
 /**
- * "Lộ trình học kỹ năng" (MASTER PROMPT ADDENDUM §11–§12): computed by Core from the current CV and what open jobs of
+ * "Lộ trình học kỹ năng": computed by Core from the current CV and what open jobs of
  * the student's industry really ask. Skills are grouped by the specialization of the career taxonomy, so the content
  * follows the student's field (health, accounting, marketing…) without any industry written in this code.
  * No skill levels and no week plan on screen.

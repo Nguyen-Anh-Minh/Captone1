@@ -64,7 +64,7 @@ class KeywordSearchRequest(BaseModel):
 
 @router.post("/talent/search")
 async def talent_keyword_search(req: KeywordSearchRequest):
-    """HR keyword search across industries (MASTER PROMPT ADDENDUM §10): candidates grouped DIRECT / RELATED /
+    """HR keyword search across industries: candidates grouped DIRECT / RELATED /
     TRANSFERABLE / INSUFFICIENT through the career taxonomy and ontology. A group is not a verdict on any job."""
     idx = await taxonomy_repository.index()
     exp = idx.expand(req.query)

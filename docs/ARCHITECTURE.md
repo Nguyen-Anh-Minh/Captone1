@@ -277,7 +277,7 @@ sequenceDiagram
 |---|---|
 | 01 | Không API gateway riêng; HTTP layer của Core là cổng |
 | 02 | Core modular monolith; AI là service riêng (FastAPI) |
-| 03 | Tìm job: MySQL FULLTEXT ngram; OpenSearch tùy chọn |
+| 03 | Tìm job: MySQL FULLTEXT ngram (tìm theo cụm từ, tiêu đề khớp xếp trước); không dùng OpenSearch |
 | 04 | Transactional outbox → RabbitMQ topic, durable + DLQ, consumer idempotent |
 | 05 | Schema do TypeORM migrations sở hữu; AI chỉ ghi bảng AI |
 | 06 | Match cache theo (cv version, job, job revision, model version) |

@@ -8,7 +8,7 @@ export const ORPHAN_MIN_AGE_MS = 24 * 60 * 60_000;
 const BATCH = 500;
 
 /**
- * Orphan reconciliation (audit item 8). An upload stores the file first, then inserts the cv_versions row; when the
+ * Orphan reconciliation. An upload stores the file first, then inserts the cv_versions row; when the
  * transaction fails and the compensating delete also fails, the file stays in the bucket with no row pointing at it.
  * Every night, files under `cv/` older than ORPHAN_MIN_AGE_MS that no cv_versions row references are deleted.
  * Only the CV upload writes under `cv/` (cvs.service), so nothing else can be mistaken for an orphan.

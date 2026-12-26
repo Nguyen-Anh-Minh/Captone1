@@ -6,7 +6,7 @@ import { TalentKeywordSearch, TalentSearch } from '@/features/talent/components/
 export const metadata = { title: 'Tìm ứng viên | Smart Career' };
 
 /**
- * Talent search (VERIFIED_HIRING_PLAN §5, MASTER PROMPT ADDENDUM §10): by keyword across every industry, or ranked for
+ * Talent search (VERIFIED_HIRING_PLAN §5): by keyword across every industry, or ranked for
  * one job by its real requirements. Only students who opted in; anonymous until they engage.
  */
 export default function Page({ searchParams }: { searchParams: { jobId?: string } }) {

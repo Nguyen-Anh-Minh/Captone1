@@ -18,7 +18,7 @@ async def match(req: MatchRequest):
 
 @router.post("/simulate")
 async def simulate_match(req: SimulateRequest):
-    """Hypothetical match with extra skills (MASTER PROMPT §15); never stored."""
+    """Hypothetical match with extra skills; never stored."""
     return await simulate(matching, req.cvVersionId, req.jobId, [s.model_dump() for s in req.addSkills])
 
 

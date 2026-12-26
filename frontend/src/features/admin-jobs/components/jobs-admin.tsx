@@ -56,7 +56,7 @@ const ACTION: Record<JobAction, { label: string; icon: LucideIcon; danger?: bool
   reopen: { label: 'Mở lại', icon: PlayCircle, message: 'Chỉ mở lại được tin do quản trị viên đóng, còn hạn và doanh nghiệp không bị tạm ngưng.', done: 'Đã mở lại tin.' },
 };
 
-/** Admin "Quản lý tin tuyển dụng" (MASTER PROMPT §22.6): every job, not only the moderation queue. */
+/** Admin "Quản lý tin tuyển dụng": every job, not only the moderation queue. */
 export function JobsAdmin() {
   const params = useSearchParams();
   const router = useRouter();

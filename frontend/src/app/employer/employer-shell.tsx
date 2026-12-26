@@ -47,7 +47,7 @@ export function EmployerShell({ children }: { children: ReactNode }) {
   );
 }
 
-/** Admin decisions HR must see on every page (MASTER PROMPT §22.5): suspension and request for more information. */
+/** Admin decisions HR must see on every page: suspension and request for more information. */
 function CompanyNotice({ suspendedAt, suspensionReason, infoRequestedAt, infoRequestNote }: {
   suspendedAt: string | null; suspensionReason: string | null; infoRequestedAt: string | null; infoRequestNote: string | null;
 }) {

@@ -26,7 +26,7 @@ function fakeRedis(now: () => number, fail = { on: false }) {
   return redis as unknown as RedisLike;
 }
 
-describe('RedisCounterStore (audit item 7)', () => {
+describe('RedisCounterStore', () => {
   let t = 0;
   beforeEach(() => { t = 1_000; });
 

@@ -35,7 +35,7 @@ export function safeSummary(summary: Record<string, unknown> | null | undefined)
   return Object.fromEntries(Object.entries(summary).filter(([k]) => !FORBIDDEN_KEYS.test(k)));
 }
 
-/** Audit trail of Admin actions (MASTER PROMPT §22.11). Write inside the caller's transaction when there is one. */
+/** Audit trail of Admin actions. Write inside the caller's transaction when there is one. */
 @Injectable()
 export class AuditService {
   constructor(@InjectRepository(AdminAuditLog) private readonly logs: Repository<AdminAuditLog>) {}

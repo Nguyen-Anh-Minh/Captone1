@@ -2,7 +2,7 @@ import { DataSource } from 'typeorm';
 import { RoleCode } from '../users/entities/user.entity';
 import { ACCOUNT_STATE_TTL_MS, AccountStateService } from './account-state.service';
 
-/** MASTER PROMPT Flow F: lock / soft delete / role change stop an access token on the next request. */
+/** Lock / soft delete / role change stop an access token on the next request. */
 describe('AccountStateService', () => {
   let row: { role_id: number; status: string; deleted_at: Date | null } | undefined;
   let query: jest.Mock;

@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 
 /**
- * Refresh token in an httpOnly cookie (audit item 4): page scripts can never read it, so an XSS bug cannot steal the
+ * Refresh token in an httpOnly cookie: page scripts can never read it, so an XSS bug cannot steal the
  * long-lived credential. The cookie is sent only to /api/v1/auth (refresh, logout) and only by same-site requests
  * (SameSite=Strict); the web calls Core on its own origin through the Next rewrite, so this is a first-party cookie.
  * The short-lived access token is still returned in the JSON body.

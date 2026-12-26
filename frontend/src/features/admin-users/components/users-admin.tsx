@@ -43,7 +43,7 @@ function initialQuery(params: URLSearchParams): UserQuery {
 }
 
 /**
- * Admin "Quản lý người dùng" (MASTER PROMPT §22.4): search, filter, sort, paginate, create, edit, lock / unlock,
+ * Admin "Quản lý người dùng": search, filter, sort, paginate, create, edit, lock / unlock,
  * soft delete / restore, password-reset link, bounded bulk actions and CSV export. Every rule (self, last Admin,
  * version conflict, role change) is enforced by Core; the screen only hides what can never succeed.
  */

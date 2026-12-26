@@ -1,7 +1,7 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
 /**
- * Admin company management (MASTER PROMPT §22.5). Additive only.
+ * Admin company management. Additive only.
  * - suspended_at / suspension_reason: an Admin suspended a company. Its open jobs are closed (their previous status is
  *   kept in admin_audit_logs so lifting the suspension restores them) and its HR cannot create or edit jobs.
  * - info_requested_at / info_request_note: the Admin asked the company for more information; cleared when HR saves the

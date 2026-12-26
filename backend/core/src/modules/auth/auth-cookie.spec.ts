@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import { readRefreshCookie, REFRESH_COOKIE, sessionResponse, TOKEN_IN_BODY_HEADER } from './auth-cookie';
 
-describe('refresh token cookie (audit item 4)', () => {
+describe('refresh token cookie', () => {
   const res = () => ({ cookie: jest.fn(), clearCookie: jest.fn() }) as unknown as Response & { cookie: jest.Mock };
   const req = (headers: Record<string, string> = {}) => ({ headers }) as unknown as Request;
   const session = { accessToken: 'a', refreshToken: 'r', role: 'STUDENT' as const };

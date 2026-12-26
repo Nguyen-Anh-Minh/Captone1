@@ -1,5 +1,5 @@
 /**
- * Knowledge context of roadmap items (MASTER PROMPT ADDENDUM §11–§12). Pure: groups and labels from rows of the
+ * Knowledge context of roadmap items. Pure: groups and labels from rows of the
  * career taxonomy, never from a list of industries in code — a new industry added by Admin shows up by itself.
  */
 export interface SkillKnowledgeRow { skillId: number; industry: string | null; nodeName: string | null; nodeKind: string | null; parentName: string | null }
