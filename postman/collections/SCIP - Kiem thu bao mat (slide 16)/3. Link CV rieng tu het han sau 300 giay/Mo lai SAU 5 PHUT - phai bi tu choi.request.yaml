@@ -1,0 +1,11 @@
+$kind: http-request
+description: Doi it nhat 300 giay sau buoc xin link roi moi bam Send.
+url: "{{downloadUrl}}"
+method: GET
+headers:
+  Content-Type: application/json
+scripts:
+  - type: afterResponse
+    code: pm.test('403 khi link het han', () => pm.expect(pm.response.code).to.eql(403));
+    language: text/javascript
+order: 4000

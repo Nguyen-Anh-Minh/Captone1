@@ -125,7 +125,8 @@ def test_one_criterion_at_100_with_everything_else_missing_is_not_100():
     w_s, w_e, w_d = 0.40 / 0.75, 0.25 / 0.75, 0.10 / 0.75
     assert crit(out, "skills")["low"] == 1.0
     assert out["score_low"] == pytest.approx(w_s, abs=1e-3) and out["score_high"] == pytest.approx(1.0, abs=1e-3)
-    assert out["score"] == pytest.approx(w_s + 0.5 * (w_e + w_d), abs=1e-3) and out["score"] < 1.0
+    # okf-2.3: experience and domain have no data at all -> they earn 0 (the range still shows up to 1.0).
+    assert out["score"] == pytest.approx(w_s, abs=1e-3) and out["score"] < 1.0
     assert out["observed_score"] == 1.0                                   # information only
     assert out["evidence_coverage"] == pytest.approx(w_s, abs=1e-3) and out["data_sufficiency"] == "LIMITED"
     assert out["eligibility"] == "INSUFFICIENT_DATA"
@@ -283,8 +284,17 @@ def test_negated_certificate_is_not_counted():
     assert crit(after_stop, "certification")["items"][0]["status"] == "VERIFICATION_REQUIRED"
 
 
-def test_version_is_2_2():
-    assert match(payload([], []))["version"] == "okf-2.2.0"
+def test_version_is_2_3():
+    assert match(payload([], []))["version"] == "okf-2.3.0"
+
+
+def test_unreadable_experience_earns_nothing_but_keeps_the_range():
+    """okf-2.3: a required experience the CV gives no data for adds 0 to the fit score, not half of its weight."""
+    p = payload([skill("React", 3, "ASSESSED")], [("React", "REQUIRED", 2)], need=12)
+    out = match(p)
+    exp = crit(out, "experience")
+    assert exp["nodata"] and exp["provisional"] == 0.0 and (exp["low"], exp["high"]) == (0.0, 1.0)
+    assert out["score"] == pytest.approx(out["score_low"], abs=1e-3) and out["score_high"] > out["score"]
 
 
 # ---------------------------------------------------------------- domain

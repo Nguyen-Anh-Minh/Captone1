@@ -1,4 +1,4 @@
-""""Cùng lĩnh vực, cần học thêm" (docs/demo-data/README.md §5, hướng A).
+""""Cùng lĩnh vực, cần học thêm" (docs/adr/0008-multi-sector.md).
 
 Picks open jobs that are NOT in the student's top recommendations but belong to the same domain as their profile,
 so a student can see where they could move next (Android -> iOS) together with what they still lack. It never

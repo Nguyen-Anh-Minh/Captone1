@@ -80,7 +80,7 @@ Ràng buộc: chạy nhanh (< 50 ms/cặp, để tìm ứng viên ngược trên
 - Sinh viên bật "Hồ sơ công khai" → link `/p/<mã ngẫu nhiên>`: kỹ năng đã xác thực (level, ngày), dự án từ CV (bản đã che), lộ trình đã hoàn thành. **Không** có email, SĐT, CV gốc. Tắt là link chết ngay.
 - Kỹ năng chỉ hiện "đã xác thực" khi bộ câu là `CURATED` hoặc `AI_GENERATED` đã được duyệt (`reviewed_at`). Vì vậy cần **màn admin duyệt bộ câu** (đang nợ từ trước).
 
-## 7. Phân công 5 người (theo vai trò PHAN_CONG.md)
+## 7. Phân công 5 người (theo vai trò)
 
 | Vai trò | Việc | Ước lượng |
 |---|---|---|

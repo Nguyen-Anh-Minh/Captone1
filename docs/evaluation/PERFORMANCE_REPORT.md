@@ -1,6 +1,8 @@
 # Performance report — M10
 
-Một máy dev (Windows, Docker Desktop), dữ liệu demo (~300 tin). Số đo trên máy này, **không phải cam kết hiệu năng
+> Các số dưới đây đo ngày 28/11–08/12/2026, khi bảng việc làm còn tin mẫu; từ 26/12/2026 hệ thống chỉ còn 5.000 tin thật (migration 0045) và chưa đo lại tải trên bộ mới.
+
+Một máy dev (Windows, Docker Desktop). Số đo trên máy này, **không phải cam kết hiệu năng
 production**. Lượt đo mới nhất: 2026-12-06 08:49 (sau s29: okf-2.1.0, PARSER_VERSION 4), ngay sau deploy. Lượt 2026-11-28 giữ ở §2b để so sánh. Cách đo lại ở §5.
 
 ## 1. Tối ưu đã làm (đo trước / sau trên cùng máy)
@@ -96,8 +98,8 @@ mỗi cặp).
 
 ## 5. Đo lại
 
-1. `E:\Capstone1\_check\sscip-perf.cmd` (tạo 1 sinh viên test mới với CV hư cấu; không xoá gì, không đổi cấu hình).
+1. `node scripts/e2e/api-latency.mjs` (tạo 1 sinh viên test mới với CV hư cấu; không xoá gì, không đổi cấu hình).
    Muốn đo cả API admin: đặt `ADMIN_EMAIL` / `ADMIN_PASSWORD` trong cửa sổ cmd trước khi chạy (không ghi vào file).
-2. Kết quả: `E:\Capstone1\_check\perf\api-latency-report.md` (bảng §2) và `ai-stages.txt` (p50/p95 từng giai đoạn
+2. Kết quả: `api-latency-report.md` (bảng §2) và `ai-stages.txt` (p50/p95 từng giai đoạn
    AI, SQL chỉ đọc `scripts/e2e/ai-stages.sql`).
 3. Chép hai bảng vào đây với ngày đo.

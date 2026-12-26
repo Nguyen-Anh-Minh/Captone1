@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/companies/me/jobs"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenStudent}}
+scripts:
+  - type: afterResponse
+    code: "pm.test('403: sinh vien khong vao duoc API HR', () => pm.expect(pm.response.code).to.eql(403));"
+    language: text/javascript
+order: 4000

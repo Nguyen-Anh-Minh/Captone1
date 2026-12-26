@@ -1,0 +1,14 @@
+$kind: http-request
+description: "cvId, versionId lay tu file CSV (moi dong mot CV cua sinh vien khac). Ket qua dung: 403/404 va khong co downloadUrl."
+url: "{{baseUrl}}/cvs/{{cvId}}/versions/{{versionId}}"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenStudent}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Bi tu choi (403 hoac 404)', () => pm.expect(pm.response.code).to.be.oneOf([403, 404]));
+      pm.test('Khong lo link tai CV', () => pm.expect(pm.response.text()).to.not.include('downloadUrl'));
+    language: text/javascript
+order: 1000

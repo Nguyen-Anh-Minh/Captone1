@@ -1,7 +1,7 @@
 # UNIVERSAL_CAREER_TAXONOMY.md — Tri thức nghề nghiệp đa ngành
 
-> MASTER PROMPT ADDENDUM §3–§14. Migration 0031 (schema), 0032 (dữ liệu, sinh bởi
-> `docs/demo-data/generator/gen_taxonomy.py` từ `spec_taxonomy.py`). Hiện trạng dữ liệu: `docs/audit/INDUSTRY_COVERAGE.md`.
+> Migration 0031 (schema), 0032 (dữ liệu, sinh bởi
+> `docs/taxonomy/taxonomy.json`).
 
 ## 1. Nguyên tắc
 - **Một thuật toán cho mọi ngành.** Engine (OKF, tìm ứng viên, lộ trình) không có nhánh theo tên ngành hay tên kỹ năng. Ngành, cây chuyên môn, kỹ năng, tên gọi, quan hệ đều là **dữ liệu** Admin quản lý. Thêm ngành mới không phải sửa code.

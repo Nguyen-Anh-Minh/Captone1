@@ -44,7 +44,7 @@ export class SearchSuggestService {
       this.ds.query(
         `SELECT j.id, j.title, c.name AS company, j.location, j.salary_min AS salaryMin, j.salary_max AS salaryMax
            FROM job_postings j JOIN companies c ON c.id = j.company_id
-          WHERE ${OPEN_JOB_SQL} AND j.origin = 'PLATFORM' ORDER BY j.published_at DESC LIMIT 5`),
+          WHERE ${OPEN_JOB_SQL} ORDER BY j.origin = 'PLATFORM' DESC, j.published_at DESC, j.source_row LIMIT 5`),
     ]);
     return {
       keywords: [...skills.map((s) => ({ term: s.name, openJobs: Number(s.n), kind: 'SKILL' as const })),

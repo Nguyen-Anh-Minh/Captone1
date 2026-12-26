@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/applications"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenHr}}
+body:
+  type: text
+  content: |-
+    {
+      "jobId": "00000000-0000-0000-0000-000000000000",
+      "cvVersionId": "00000000-0000-0000-0000-000000000000"
+    }
+scripts:
+  - type: afterResponse
+    code: "pm.test('403: chi sinh vien duoc ung tuyen', () => pm.expect(pm.response.code).to.eql(403));"
+    language: text/javascript
+order: 5000

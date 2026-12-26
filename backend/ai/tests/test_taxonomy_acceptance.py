@@ -1,5 +1,5 @@
 """Acceptance tests of MASTER PROMPT ADDENDUM §10/§16 on the REAL knowledge base (migration 0032 data, generated
-from docs/demo-data/generator/spec_taxonomy.py + the dictionary snapshot of the dev database). They are tests of the
+from docs/taxonomy + the dictionary snapshot of the dev database). They are tests of the
 data, not rules in the engine. Skipped where the repository docs are not present (inside the AI image)."""
 import json
 import pathlib
@@ -8,7 +8,7 @@ import pytest
 
 from app.services.career_search import CareerIndex
 
-ROOT = pathlib.Path(__file__).resolve().parents[3] / "docs" / "demo-data" / "taxonomy"
+ROOT = pathlib.Path(__file__).resolve().parents[3] / "docs" / "taxonomy"
 pytestmark = pytest.mark.skipif(not (ROOT / "taxonomy.json").exists(), reason="repository docs not available")
 
 

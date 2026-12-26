@@ -1,7 +1,7 @@
 import { DataSource } from 'typeorm';
 import { ApplicationsService } from '../../applications/applications.service';
 import { NotificationsService } from '../notifications.service';
-import { NotificationRemindersJob } from './notification-reminders.job';
+import { NotificationRemindersJob, vnLastDay } from './notification-reminders.job';
 
 describe('NotificationRemindersJob', () => {
   const soon = new Date('2026-12-20T03:00:00Z');
@@ -34,5 +34,11 @@ describe('NotificationRemindersJob', () => {
     const last = query.mock.calls[query.mock.calls.length - 1];
     expect(last[0]).toContain('reminder_sent_at IS NULL');
     expect(last[0]).toContain('updated_at = updated_at');
+  });
+});
+
+describe('vnLastDay', () => {
+  it('names the last day to apply, not the midnight after it (deadline 27/12 is stored as 28/12 00:00 Vietnam)', () => {
+    expect(vnLastDay(new Date('2026-12-27T17:00:00.000Z'))).toBe('27/12/2026');
   });
 });

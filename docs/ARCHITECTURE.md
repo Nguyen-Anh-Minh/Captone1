@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — SSCIP
 
-> Kiến trúc đích cho cả 3 ứng dụng. Code hiện tại chưa theo hết — di chuyển dần theo lộ trình trong `PROJECT_MEMO.md`, không viết lại một lần.
+> Kiến trúc của 3 ứng dụng Web, Core và AI Service.
 > Nguồn: SSCIP_Architecture v1.2 (ADR-01..10) + code thực tế.
 
 ## 1. System context
@@ -287,7 +287,7 @@ sequenceDiagram
 | 10 | MySQL 8 InnoDB utf8mb4_0900_ai_ci, embedding JSON, DATETIME(3) UTC |
 | 11 | Giữ modular monolith; module lớn (`competency`) tổ chức thư mục theo feature bên trong một NestJS module. Context: `competency` gom roadmap, đánh giá, duyệt bộ câu, việc AI nền. Alternatives: tách module Nest riêng (đổi DI/exports), tách service (trái ADR-02). Hệ quả: chỉ đổi vị trí file + đường dẫn import, không đổi API/DB/AI. Rủi ro: import chéo feature — kiểm soát bằng quy tắc §4.2b. Phạm vi: chỉ `competency` (2026-11-24) |
 
-## Cập nhật 2026-11-24 (theo audit `docs/audit/`)
+## Cập nhật 2026-11-24
 - Core không dùng Redis; chỉ AI Service dùng Redis làm cache.
 - AI đọc dữ liệu Core chỉ qua view `v_ai_*` (migration 0018, ADR-0003); test `backend/ai/tests/test_read_contract.py` chặn truy vấn thẳng bảng Core.
 - Correlation id (`x-request-id`/`traceId`), security headers, chống dò mật khẩu, `GET /admin/queues`: xem `docs/adr/0006`.

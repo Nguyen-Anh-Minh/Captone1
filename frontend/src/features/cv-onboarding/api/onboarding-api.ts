@@ -55,15 +55,38 @@ export const useOnbCatalog = (enabled: boolean) => useQuery({
 
 /** Creates the CV when the account has none (name from the file), then uploads the file as a new version (202). */
 export function useOnbUpload() {
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ file, cvId }: { file: File; cvId: string | null }) => {
-      const id = cvId ?? (await apiClient<OnbCv>('/cvs', { method: 'POST', body: JSON.stringify({ name: cvNameOf(file.name) }) })).id;
+      const id = cvId ?? (await existingOrNewCv(file.name));
       const form = new FormData();
       form.append('file', file);
       const v = await apiClient<{ versionId: string }>(`/cvs/${id}/versions`, { method: 'POST', body: form });
       return { cvId: id, versionId: v.versionId };
     },
+    // The CV container may have been created even when the upload itself failed (e.g. consent asked first):
+    // refresh the CV lists so the page and the next attempt see it.
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: ['cvs'] });
+      void qc.invalidateQueries({ queryKey: ['cv-onboarding'] });
+    },
   });
+}
+
+/**
+ * One active CV per account (Core rule). Reuse it when it exists — e.g. created by an earlier attempt whose upload
+ * stopped at the consent question — and create it only when there is none; a create that loses a race reads again.
+ */
+async function existingOrNewCv(fileName: string): Promise<string> {
+  const current = await apiClient<OnbCv[]>('/cvs');
+  if (current[0]) return current[0].id;
+  try {
+    return (await apiClient<OnbCv>('/cvs', { method: 'POST', body: JSON.stringify({ name: cvNameOf(fileName) }) })).id;
+  } catch (e) {
+    const again = await apiClient<OnbCv[]>('/cvs');
+    if (again[0]) return again[0].id;
+    throw e;
+  }
 }
 
 export const useOnbConsent = () => useMutation({ mutationFn: () => apiClient<void>('/cvs/consent', { method: 'POST' }) });

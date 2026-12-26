@@ -41,6 +41,7 @@ jobs:
         with: { node-version: 20 }
       - run: npm install
       - run: npm run lint
+      - run: npm test
       - run: npm run build
 
   # Schema is owned by TypeORM migrations (ADR-05): run up, down, up on an empty MySQL 8.4 (ADR-10).
@@ -73,7 +74,7 @@ jobs:
         run: npm run migration:run
       # Reverts the newest migrations (0016 skill ontology, 0015 CV pipeline hardening, 0014 learning progress/plans, 0013 rubric origin, 0012 seed, 0011 assessment tables, 0010 provenance).
       - name: Migrate down (latest)
-        run: for i in 1 2 3 4 5 6 7 8; do npm run migration:revert || exit 1; done
+        run: for i in 1 2 3 4 5 6 7 8 9; do npm run migration:revert || exit 1; done
       - name: Migrate up again
         run: npm run migration:run
       - run: npm run migration:show

@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { Eye, EyeOff, AlertCircle, CheckCircle2, User, Building } from 'lucide-react';
 import { AuthSidePanel } from './auth-side-panel';
 import { apiClient } from '@/lib/api-client';
@@ -15,7 +14,6 @@ import { PASSWORD_HINT, passwordError } from '../utils/password-policy';
 import { GoogleSignInButton } from './google-sign-in-button';
 
 export function RegisterForm() {
-  const router = useRouter();
   const register = useRegister();
   const [role, setRole] = useState<'STUDENT' | 'BUSINESS'>('STUDENT');
   const [showPassword, setShowPassword] = useState(false);
@@ -85,8 +83,9 @@ export function RegisterForm() {
         body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
       });
       setSession(session);
+      // Full navigation: Next may have prefetched the portal while signed out and cached its redirect to /login.
       setTimeout(() => {
-        router.replace(ROLE_HOME[session.role] || (role === 'BUSINESS' ? '/employer' : '/student'));
+        window.location.replace(ROLE_HOME[session.role] || (role === 'BUSINESS' ? '/employer' : '/student'));
       }, 1000);
     } catch {
       setIsAutoLoggingIn(false);
@@ -165,6 +164,7 @@ export function RegisterForm() {
               </p>
               <Link
                 href={role === 'BUSINESS' ? '/employer' : '/student'}
+                prefetch={false}
                 className="inline-block mt-2"
               >
                 <button className="h-11 cursor-pointer rounded-[10px] bg-sc-primary px-6 text-[14px] font-semibold text-white transition-colors hover:bg-sc-primary-hover">

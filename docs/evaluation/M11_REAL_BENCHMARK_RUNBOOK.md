@@ -14,7 +14,7 @@ nhóm hoặc AI tự đặt nhãn rồi đo OKF trên chính nhãn đó, con s�
 | Xuất đúng đầu vào OKF production cho các cặp đã chấm | `backend/ai/app/tools/export_okf_pairs.py` |
 | Đồng thuận hai người chấm (Spearman, trùng khớp, lệch ≤ 1) | `backend/ai/okf/eval/agreement.py` |
 | Đo OKF hiện tại, okf-1.1 và baseline đếm kỹ năng: Spearman, precision@K | `python -m okf.eval` |
-| Chạy một lần nhấp (máy Windows có Docker, ngoài repo) | `E:\Capstone1\_check\sscip-m11-labelset.cmd`, `sscip-m11-eval.cmd` |
+| Chạy một lần nhấp (máy Windows có Docker, ngoài repo) | các lệnh ở mục dưới |
 
 ## Người chấm (chốt 2026-12-06)
 
@@ -31,9 +31,9 @@ người thứ hai chấm ≥ 20 cặp (bước 4) để có mức đồng thu�
 3. **Người chấm 1** (tốt nhất là giảng viên hoặc người làm tuyển dụng, không phải người viết OKF) chấm 60 cặp bằng
    `label-tool.html`, không mở điểm match trong lúc chấm, lưu `labels.csv` vào `backend/ai/okf/eval/`.
 4. **Người chấm 2** chấm ít nhất 20 cặp, lưu `labels_<tên>.csv` cùng thư mục.
-5. Chạy `sscip-m11-eval.cmd` → `E:\Capstone1\_check\m11\report.txt`: đồng thuận hai người, kết quả `tune` và `test`.
+5. Chạy `python -m okf.eval`: đồng thuận hai người, kết quả `tune` và `test`.
 6. Chỉ được chỉnh `RELEVANCE_RULES` / trọng số dựa trên `tune`; muốn chỉnh thì phát hành phiên bản OKF mới
-   (vd. okf-2.2.0), rồi báo cáo con số `test` **một lần**.
+   (vd. okf-2.4.0), rồi báo cáo con số `test` **một lần**.
 
 ## Cách báo cáo
 

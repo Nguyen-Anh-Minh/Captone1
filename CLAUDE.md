@@ -1,2 +1,0 @@
-@AGENTS.md
-@docs/PROJECT_MEMO.md

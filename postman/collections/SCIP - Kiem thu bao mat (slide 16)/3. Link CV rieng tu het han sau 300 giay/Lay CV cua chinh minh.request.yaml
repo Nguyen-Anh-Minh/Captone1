@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/cvs"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenStudent}}
+scripts:
+  - type: afterResponse
+    code: |-
+      const cvs = pm.response.json();
+      pm.test('Co it nhat 1 CV co tep', () => pm.expect(cvs.length && cvs[0].versions && cvs[0].versions.length).to.be.ok);
+      if (cvs[0] && cvs[0].versions && cvs[0].versions[0]) { pm.collectionVariables.set('cvId', cvs[0].id); pm.collectionVariables.set('versionId', cvs[0].versions[0].id); }
+    language: text/javascript
+order: 1000

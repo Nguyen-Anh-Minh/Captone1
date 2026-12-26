@@ -34,7 +34,7 @@
 - [ ] Check §1 của app bị ảnh hưởng đã chạy và pass.
 - [ ] Màn UI có loading / empty / error; thử ở 1440px, 1280px, 375px.
 - [ ] Không lộ secret/PII trong log, response, UI.
-- [ ] `PROJECT_MEMO.md` đã cập nhật.
+- [ ] Tài liệu liên quan trong `docs/` đã cập nhật.
 
 ## 6. Chỉ tiêu chất lượng (từ tài liệu kiến trúc)
 - Upload CV phản hồi < 2 s (p95) với 500 user mô phỏng (P-09).

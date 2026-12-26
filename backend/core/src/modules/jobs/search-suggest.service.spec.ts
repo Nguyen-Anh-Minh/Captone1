@@ -32,7 +32,7 @@ describe('SearchSuggestService', () => {
     const query = jest.fn(async (sql: string, _p?: unknown[]) => {
       if (sql.includes('FROM job_skills js JOIN skills')) return [{ name: 'SQL', n: '9' }, { name: 'React', n: '5' }];
       if (sql.includes('GROUP BY j.field')) return [{ field: 'IT phần mềm', n: '20' }];
-      if (sql.includes("j.origin = 'PLATFORM'")) return [{ id: 'j1', title: 'Intern', company: 'A', location: 'Đà Nẵng', salaryMin: null, salaryMax: null }];
+      if (sql.includes('ORDER BY j.origin')) return [{ id: 'j1', title: 'Intern', company: 'A', location: 'Đà Nẵng', salaryMin: null, salaryMax: null }];
       return [];
     });
     const out = await new SearchSuggestService({ query } as unknown as DataSource).discover();
