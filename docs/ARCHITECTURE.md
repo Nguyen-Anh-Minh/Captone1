@@ -169,7 +169,7 @@ Quy tắc:
 - Ghi nghiệp vụ + `enqueueEvent` trong **cùng transaction**.
 - Hạ tầng (S3, Redis, AI, RabbitMQ) inject qua port/token để test được bằng mock.
 - Entity nằm trong module sở hữu; bỏ dần `src/entities/index.ts` gộp.
-- SQL viết cho MySQL 8: không `ILIKE`, `::int`, `interval '7 days'`, `NULLS LAST`, `RETURNING`. Tìm job dùng FULLTEXT ngram (`MATCH ... AGAINST`).
+- SQL viết cho MySQL 8: không `ILIKE`, `::int`, `interval '7 days'`, `NULLS LAST`, `RETURNING`. Tìm job dùng FULLTEXT ngram (`MATCH ... AGAINST`). Chỉ mục được dựng lại ở migration 0045 với `innodb_ft_enable_stopword = OFF`, vì từ dừng "a" làm mất kết quả cho "Java", "data".
 
 ### 4.2b Module lớn: tổ chức theo feature (ADR-11)
 Module có nhiều nhóm chức năng (hiện chỉ `competency`) chia **thư mục con theo feature** nhưng vẫn là **một NestJS module duy nhất** (`competency.module.ts` giữ nguyên provider/controller/imports/exports). Không tạo module Nest hay service triển khai riêng cho từng feature. Entity và `domain/` dùng chung nên giữ ở cấp module (entity được `data-source.ts` import theo đường dẫn tường minh).

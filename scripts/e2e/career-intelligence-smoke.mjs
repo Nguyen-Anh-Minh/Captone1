@@ -235,6 +235,9 @@ check('SEC-2', 'Sinh viên không gọi được API admin', (await api(A.token,
 check('SEC-3', 'HR không gọi được API admin', (await api(hr, 'GET', '/admin/users')).status === 403);
 check('SEC-4', 'Không có token → 401', (await api(null, 'GET', '/match/recommended')).status === 401);
 
+const java = (await api(null, 'GET', '/jobs?q=Java')).json;
+check('SEARCH-1', 'Tìm "Java" có kết quả (chỉ mục không bỏ từ dừng)', java?.total > 0, `${java?.total} tin`);
+
 // ---------------------------------------------------------------- privacy
 const leaks = responses.filter((r) => !r.path.startsWith('/cvs/') && PRIVATE.some((p) => r.text.includes(p))).map((r) => r.path);
 check('PII-1', 'Email/SĐT/họ tên trong phần đầu CV không xuất hiện trong API match, recommended, talent',
