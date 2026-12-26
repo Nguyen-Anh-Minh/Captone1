@@ -252,7 +252,7 @@ Hiện trạng code (2026-11-24): các lớp trên đã có đủ. `api/routes` 
 ```mermaid
 sequenceDiagram
   Web->>Core: POST /cvs/{id}/versions (multipart)
-  Core->>Core: check consent (428), size ≤5MB (413), PDF/DOCX magic (415)
+  Core->>Core: check consent (428), size ≤10MB (413), PDF/DOCX/JPG/PNG magic (415)
   Core->>S3: put object
   Core->>MySQL: TX: insert cv_version(UPLOADED) + outbox cv.uploaded
   Core-->>Web: 202

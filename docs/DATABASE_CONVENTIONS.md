@@ -4,7 +4,7 @@
 **Document Version:** 1.0  
 **Date:** 2026-10-29  
 **Target RDBMS:** MySQL 8.4 LTS (InnoDB Engine, utf8mb4_unicode_ci)  
-**Standard Total Tables:** 52 tables  
+**Số bảng hiện tại:** 63 bảng, 91 khóa ngoại (migration 0001-0045, 26/12/2026). Danh sách theo nhóm bên dưới là thiết kế 52 bảng ngày 29/10/2026, giữ để tham khảo; nguồn đúng là `backend/core/src/migrations`.  
 
 ---
 
