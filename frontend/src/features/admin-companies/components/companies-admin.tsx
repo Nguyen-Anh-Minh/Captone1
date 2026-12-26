@@ -56,7 +56,7 @@ const ACTION: Record<CompanyAction, { label: string; icon: LucideIcon; danger?: 
     message: (c) => `Mở lại "${c.name}". Các tin bị đóng do tạm ngưng được khôi phục (trừ tin đã hết hạn hoặc đã thay đổi).` },
 };
 
-/** Admin "Quản lý doanh nghiệp" (MASTER PROMPT §22.5). */
+/** Admin "Quản lý doanh nghiệp". */
 export function CompaniesAdmin() {
   const params = useSearchParams();
   const router = useRouter();

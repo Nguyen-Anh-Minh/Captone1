@@ -19,7 +19,7 @@ export function percentile(sorted: number[], p: number): number | null {
 const n = (v: unknown) => (v === null || v === undefined ? 0 : Number(v));
 
 /**
- * Admin "Vận hành AI" (MASTER PROMPT §22, M9 AI ops): health of the CV pipeline, outbox, background AI jobs, LLM usage
+ * Admin "Vận hành AI" (M9 AI ops): health of the CV pipeline, outbox, background AI jobs, LLM usage
  * and the AI Service, from the tables the system already writes. Read-only except one action: put a FAILED (or stuck
  * UPLOADED) CV version back on the parse queue. Never returns CV text; parse errors are system messages.
  */

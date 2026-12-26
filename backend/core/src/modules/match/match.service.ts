@@ -110,7 +110,7 @@ export class MatchService {
   }
 
   /**
-   * Career What-If Simulator (MASTER PROMPT §15): the student's CURRENT analysed CV + up to 10 skills they plan to
+   * Career What-If Simulator: the student's CURRENT analysed CV + up to 10 skills they plan to
    * learn, scored by the same OKF engine against one job. The AI Service works on a copy and stores nothing; this
    * method writes nothing either. HR never sees it (no row, no event). Skills are dictionary ids, so a simulation
    * cannot invent a certificate or a verified level.

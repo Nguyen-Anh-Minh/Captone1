@@ -48,7 +48,7 @@ Chuyển động duy nhất: `animate-fade-up` khi đổi bước/mở chi tiế
 | Trạng thái | `LoadingSkeleton`, `EmptyState`, `ErrorState` (nút Thử lại) | cả ba cho mọi danh sách |
 | Thông báo nhanh | `useToast()` | thành công / lỗi từ API (thông điệp tiếng Việt) |
 
-## 5. Màn hình HR (MASTER PROMPT §7)
+## 5. Màn hình HR
 | Route | Nội dung | API |
 |---|---|---|
 | `/employer` | Dashboard: hero công ty, chọn kỳ 7/30/90 ngày, 6 ô KPI, biểu đồ hồ sơ theo ngày (recharts), phễu tuyển dụng, tin gần đây, ứng viên nổi bật, lịch sắp tới, hoạt động | `GET /companies/me/dashboard?days=` |
@@ -66,7 +66,7 @@ Chuyển động duy nhất: `animate-fade-up` khi đổi bước/mở chi tiế
 - Bước 4: chọn kỹ năng trong danh mục, nút Bắt buộc/Ưu tiên; "Phân tích bằng AI" chỉ gợi ý, HR bấm thêm. **Không hiện level** (ADDENDUM §9, quyết định 2026-11-27); `min_proficiency` đã lưu ở tin cũ được giữ nguyên.
 - Bước 5: `job_qualifications` (migration 0030) — Bằng cấp chọn từ 5 bậc (tối đa 1), Chuyên ngành/Chứng chỉ/Giấy phép nhập chữ; mỗi dòng Bắt buộc/Ưu tiên; tối đa 15.
 - Kiểm lỗi dùng chung `validateJob`; "Tiếp tục" chặn khi bước hiện tại lỗi, "Gửi duyệt" nhảy về bước lỗi đầu tiên.
-- Nháp: chỉ tin mới, lưu `localStorage` `sc.employer.jobDraft` trên trình duyệt đó (Core chưa có luồng nháp); xoá khi gửi thành công.
+- Nháp: chỉ tin mới, lưu trên máy chủ (`/companies/me/job-draft`), mở lại được ở máy khác; xoá khi gửi thành công.
 - Nhân bản: `?from=<id>` chép nội dung, không chép trạng thái/ngày/ứng viên; tên thêm "(bản sao)".
 
 ## 7. Quy tắc ATS và AI
@@ -96,7 +96,7 @@ Cùng `ScPortalShell` với HR; menu `ADMIN_SIDEBAR` (`config/portal-sidebar.ts`
 
 Quy tắc: không có nút cho thao tác Core luôn từ chối (tự khoá/xoá mình, đổi vai trò Nhà tuyển dụng); Admin không bao giờ thấy hay đặt mật khẩu (chỉ gửi liên kết 1 giờ); mọi thao tác đổi trạng thái qua hộp xác nhận, khoá bắt buộc lý do.
 
-## 10. Student — Bản đồ nghề nghiệp `/career` (MASTER PROMPT §14, §15, §17)
+## 10. Student — Bản đồ nghề nghiệp `/career`
 | Tab | Nội dung | API |
 |---|---|---|
 | Career DNA | Ngành chính, chọn ngành; lĩnh vực → chuyên môn/nhóm nghề: kỹ năng đã có (xanh), còn thiếu theo số tin (đỏ), số tin đang mở; kỹ năng dùng chung; chưa phân loại. Không có % năng lực, level hay đánh giá tính cách | `GET /students/me/career/dna` |

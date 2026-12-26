@@ -37,7 +37,7 @@ export function codeEmail({ to, name, code, link, purpose }: CodeEmailInput) {
 export interface AccountExistsInput { to: string; name: string; loginUrl: string; resetUrl: string }
 
 /**
- * Sent instead of an error when someone registers with an address that already has a verified account (audit item 2):
+ * Sent instead of an error when someone registers with an address that already has a verified account:
  * the register endpoint answers the same way for every address, and only the mailbox owner learns that it exists.
  */
 export function accountExistsEmail({ to, name, loginUrl, resetUrl }: AccountExistsInput) {

@@ -3,7 +3,7 @@ import { plainToInstance } from 'class-transformer';
 import { RegisterDto } from '../dto/register.dto';
 import { passwordProblem, PASSWORD_MESSAGES } from './password-policy';
 
-describe('password policy (audit item 8)', () => {
+describe('password policy', () => {
   it.each([
     ['short1', 'TOO_SHORT'],
     ['a'.repeat(72) + '1', 'TOO_LONG'],

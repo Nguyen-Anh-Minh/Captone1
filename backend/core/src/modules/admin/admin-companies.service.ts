@@ -40,7 +40,7 @@ function toRow(r: Record<string, unknown>) {
 }
 
 /**
- * Admin company management (MASTER PROMPT §22.5): list / detail, request more information, suspend and lift a
+ * Admin company management: list / detail, request more information, suspend and lift a
  * suspension. Approve / reject stay in ModerationService (unchanged rule, already audited). Every write locks the
  * company row and is audited in the same transaction.
  */

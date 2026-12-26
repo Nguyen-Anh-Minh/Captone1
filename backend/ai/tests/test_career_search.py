@@ -1,4 +1,4 @@
-"""Universal career taxonomy search (MASTER PROMPT ADDENDUM §10, §16): same code for every industry, data-driven."""
+"""Universal career taxonomy search: same code for every industry, data-driven."""
 from app.services.career_search import CareerIndex
 
 SKILLS = [

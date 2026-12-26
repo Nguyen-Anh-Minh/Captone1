@@ -169,7 +169,7 @@ MAX_SIMULATED_SKILLS = 10
 
 
 async def simulate(service: "MatchingService", cv_version_id: str, job_id: str, add_skills: list[dict[str, Any]]) -> dict[str, Any]:
-    """Career What-If (MASTER PROMPT §15): the SAME OKF input as the real match, plus hypothetical skills on a copy of
+    """Career What-If: the SAME OKF input as the real match, plus hypothetical skills on a copy of
     the candidate. Nothing is written: no match_results row, no cache entry, no change to the CV or profile; the
     result is labelled hypothetical. A hypothetical skill is presence only (level_source CV, no level): it can never
     become an assessed / verified skill or a certificate."""
@@ -214,7 +214,7 @@ async def simulate(service: "MatchingService", cv_version_id: str, job_id: str, 
 
 
 def explanation(out: OkfOutput, cv_version_id: str, job_id: str, job_version: str) -> dict[str, Any]:
-    """Unified match explanation (MASTER PROMPT §45), the same object for the student and for HR.
+    """Unified match explanation, the same object for the student and for HR.
     Every number comes from OKF; nothing here computes or changes a score."""
     def pct(x: float | None) -> int | None:
         return None if x is None else max(0, min(100, round(x * 100)))

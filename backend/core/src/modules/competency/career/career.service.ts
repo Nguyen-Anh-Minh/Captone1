@@ -15,7 +15,7 @@ interface NodeRow { id: number; parentId: number | null; kind: string; name: str
 const num = (v: unknown) => Number(v ?? 0);
 
 /**
- * Student career intelligence computed from data only (MASTER PROMPT §14 Career DNA, §17 Skill Opportunity Radar).
+ * Student career intelligence computed from data only.
  * No LLM, no inferred level or percentage of "ability": counts of the platform's open jobs and the student's own
  * skills mapped onto the career taxonomy (migration 0031). The numbers describe Smart Career's job data, not the
  * whole labour market, and the answer says so.
@@ -186,7 +186,7 @@ export class CareerService {
   }
 
   /**
-   * Career Mobility Map (MASTER PROMPT §16): directions computed from the taxonomy and the ontology only.
+   * Career Mobility Map: directions computed from the taxonomy and the ontology only.
    * DIRECT = specializations of the student's main industry where they already have the most skills; RELATED = other
    * specializations of that industry they touch; TRANSFER = specializations of other industries reached through skills
    * they have or skills related to them (IMPLIES / SIMILAR edges, never PREREQUISITE). Each direction lists what to learn

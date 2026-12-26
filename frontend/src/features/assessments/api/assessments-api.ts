@@ -27,7 +27,7 @@ export function useAssessment(id: string) {
 
 /** HTTP 202 while the AI question bank of a skill is generated in the background (first attempt on that skill). */
 interface BankPreparing { status: 'PREPARING'; jobId: string }
-/** The bank exists but its industry requires a person to review AI content first (MASTER PROMPT ADDENDUM §13). */
+/** The bank exists but its industry requires a person to review AI content first. */
 interface BankPendingReview { status: 'PENDING_REVIEW' }
 
 const BANK_POLL_MS = 5000;

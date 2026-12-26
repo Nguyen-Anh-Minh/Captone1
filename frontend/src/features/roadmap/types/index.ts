@@ -26,7 +26,7 @@ export interface RoadmapItem {
   estimatedHours: number | null;
   weekFrom: number | null;
   weekTo: number | null;
-  /** Career taxonomy context and real demand (MASTER PROMPT ADDENDUM §12); null before migration 0031. */
+  /** Career taxonomy context and real demand; null before migration 0031. */
   knowledge: SkillKnowledge | null;
 }
 

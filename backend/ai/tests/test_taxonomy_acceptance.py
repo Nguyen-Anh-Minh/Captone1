@@ -1,4 +1,4 @@
-"""Acceptance tests of MASTER PROMPT ADDENDUM §10/§16 on the REAL knowledge base (migration 0032 data, generated
+"""Acceptance tests on the REAL knowledge base (migration 0032 data, generated
 from docs/taxonomy + the dictionary snapshot of the dev database). They are tests of the
 data, not rules in the engine. Skipped where the repository docs are not present (inside the AI image)."""
 import json

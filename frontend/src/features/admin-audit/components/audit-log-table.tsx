@@ -33,7 +33,7 @@ function describe(l: AuditLog): string {
   return out.join(' · ');
 }
 
-/** Admin "Nhật ký hoạt động" (MASTER PROMPT §22.11): read-only, filterable, paginated. */
+/** Admin "Nhật ký hoạt động": read-only, filterable, paginated. */
 export function AuditLogTable() {
   const [q, setQ] = useState<AuditQuery>({ page: 1, size: 20 });
   const logs = useAuditLogs(q);

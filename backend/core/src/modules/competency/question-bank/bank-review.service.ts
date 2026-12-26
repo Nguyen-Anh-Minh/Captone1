@@ -19,7 +19,7 @@ export class BankReviewService {
     const rows = await this.rubrics.find({
       where: { origin: 'AI_GENERATED', reviewedAt: IsNull(), status: In(['ACTIVE', 'DRAFT']) }, relations: { skill: true }, order: { id: 'DESC' },
     });
-    // DRAFT = not served yet (industry requires review, MASTER PROMPT ADDENDUM §13); ACTIVE = served, labelled unreviewed.
+    // DRAFT = not served yet (industry requires review); ACTIVE = served, labelled unreviewed.
     return rows.map((r) => ({
       id: r.id, skill: r.skill?.canonicalName ?? '', industry: r.skill?.sector ?? null, code: r.code, version: r.version,
       generatedBy: r.generatedBy, status: r.status,

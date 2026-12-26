@@ -8,6 +8,8 @@ const core = process.env.CORE_INTERNAL_URL ?? 'http://localhost:3001';
 /** @type {import('next').NextConfig} */
 export default {
   output: 'standalone',
+  // The app uses plain <img>; switching the optimizer off closes the /_next/image endpoint (several Next 14 advisories).
+  images: { unoptimized: true },
   async rewrites() {
     return [{ source: '/api/v1/:path*', destination: `${core}/api/v1/:path*` }];
   },

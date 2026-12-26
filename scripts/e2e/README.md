@@ -6,6 +6,7 @@ Chỉ tạo tài khoản test mới; không xoá dữ liệu, không sửa code 
 | Script | Nội dung |
 |---|---|
 | `career-intelligence-smoke.mjs` | Đọc CV, chấm điểm OKF với tin thật, HR đăng tin kiểm thử và xếp hạng, RBAC (CV hư cấu; tin kiểm thử được đóng khi xong) |
+| `rbac-scan.mjs` | Kiểm tra phân quyền của mọi endpoint đọc từ mã nguồn: gọi không có token phải 401, gọi sai vai trò phải 403. Kết quả 26/12/2026: 156/156 và 300/300. Chạy: `node scripts/e2e/rbac-scan.mjs` |
 | `api-latency.mjs` | **TC-PERF-API-001** (M10): p50/p95/max từng API (công khai, sinh viên, admin nếu có `ADMIN_EMAIL`/`ADMIN_PASSWORD`), tuần tự và 10 đồng thời, lần đầu (cache rỗng) tách riêng; thời gian tải CV → đọc xong. Tạo 1 tài khoản test mới với CV hư cấu. Chạy: `node scripts/e2e/api-latency.mjs` |
 | `ai-stages.sql` | **M10**: p50/p95/max từng giai đoạn AI (CV_PARSE, MATCH tính mới / cache hit, RECOMMEND) từ `ai_activity_logs`, 30 ngày gần nhất, chỉ đọc. |
 | `cv-upload-concurrent.mjs` | **TC-CV-CONCURRENT-001**: 10 CV tải lên đồng thời. A = 1 sinh viên, 10 phiên bản vào cùng 1 CV; B = 10 sinh viên, mỗi người 1 CV. Ghi thời gian upload, thời gian AI xử lý (server `parsed_at − uploaded_at`), toàn vẹn dữ liệu (số phiên bản, `version_no` trùng, checksum từng file, chặn đọc chéo người dùng), matching sau xử lý, độ sâu hàng đợi |

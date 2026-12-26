@@ -41,13 +41,13 @@ export const codeHash = (userId: string, purpose: AuthTokenPurpose, code: string
 const sameHash = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
 /**
- * Login is refused until the email is verified. On by default (audit item 3): only an explicit
+ * Login is refused until the email is verified. On by default: only an explicit
  * REQUIRE_EMAIL_VERIFICATION=false (local dev, automated e2e runs without a mailbox) turns it off.
  */
 export const verificationRequired = () => process.env.REQUIRE_EMAIL_VERIFICATION?.trim().toLowerCase() !== 'false';
 
 /**
- * A revoked refresh token presented again after this grace period means it was copied (audit item 5): every session of
+ * A revoked refresh token presented again after this grace period means it was copied: every session of
  * the account is revoked. Within the grace period it is most likely two tabs refreshing at the same moment with the
  * same cookie, so the request is only refused.
  */
@@ -83,7 +83,7 @@ export class AuthService {
    * until an Admin approves them (PATCH /admin/users/:id/status APPROVE also verifies the company).
    * A verification link is e-mailed to every new account (ST-22).
    *
-   * No account enumeration (audit item 2): an address that already has an account gets the same answer as a new one
+   * No account enumeration: an address that already has an account gets the same answer as a new one
    * (no id, same fields, same bcrypt work), and the mailbox owner is told by e-mail instead: an unverified account gets
    * a fresh verification code, a verified one a notice with the sign-in and password-reset links.
    */
@@ -273,7 +273,7 @@ export class AuthService {
 
   /**
    * Refresh-token rotation: the old token is revoked, a new pair is issued.
-   * Reuse detection (audit item 5): a token that was already revoked and is presented again after
+   * Reuse detection: a token that was already revoked and is presented again after
    * REFRESH_REUSE_GRACE_MS was most likely copied, so every session of the account is revoked.
    */
   async refresh(refreshToken: string) {
@@ -315,7 +315,7 @@ export class AuthService {
   }
 
   /**
-   * Same link, started by an Admin (MASTER PROMPT §22.4 "quy trình đặt lại mật khẩu an toàn"): the Admin never sees
+   * Same link, started by an Admin: the Admin never sees
    * or sets the password; the owner of the mailbox chooses it. Returns false when the cooldown is still running.
    */
   async sendPasswordReset(userId: string): Promise<boolean> {

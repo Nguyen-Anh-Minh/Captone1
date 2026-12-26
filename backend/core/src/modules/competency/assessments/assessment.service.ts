@@ -142,7 +142,7 @@ export class AssessmentService {
   async start(studentId: string, skillId: number) {
     const rubric = await this.activeRubric(skillId);
     if (!rubric) {
-      // A generated bank of a review-required industry waits for Admin (MASTER PROMPT ADDENDUM §13): never a second one.
+      // A generated bank of a review-required industry waits for Admin: never a second one.
       if (await this.bankAwaitingReview(skillId)) return { status: 'PENDING_REVIEW' as const };
       return this.requestBank(skillId, studentId);
     }

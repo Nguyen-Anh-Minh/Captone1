@@ -132,7 +132,7 @@ stateDiagram-v2
 - Phễu: applied = mọi đơn; reviewed/interviewed/hired = đơn đã từng ở bước đó hoặc sau; rejected tách riêng.
 - Bảng ATS/Kanban chỉ dùng 5 trạng thái của §5; chỉ đổi theo `allowedTransitions`; điểm AI không bao giờ tự đổi trạng thái hay tự loại.
 - Xếp hạng AI theo tin: chỉ đơn chưa rút; ứng viên dữ liệu `INSUFFICIENT` tách nhóm riêng, không xếp thứ hạng.
-- Nháp tin tuyển dụng hiện chỉ lưu trên trình duyệt (chưa có trạng thái `DRAFT` qua API).
+- Nháp tin tuyển dụng lưu trên máy chủ (bảng `job_drafts`, `GET/PUT/DELETE /companies/me/job-draft`); xoá khi gửi duyệt thành công.
 
 ## 5d. Tri thức đa ngành (2026-11-27, `docs/UNIVERSAL_CAREER_TAXONOMY.md`)
 - Ngành là dữ liệu (`industries`); Admin thêm/tắt ngành, không sửa code. Danh sách trong code chỉ là dự phòng khi chưa đọc được bảng.

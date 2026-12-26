@@ -10,6 +10,7 @@ import { pickSectors, SECTORS, StudentSectors } from './domain/sectors';
 import { JobQuery } from './dto/job-query.dto';
 import { JobDto } from './dto/job.dto';
 import { Bookmark } from './entities/bookmark.entity';
+import { toBooleanQuery } from './domain/search-query';
 import { JobPosting, JobQualification, JobSkill } from './entities/job-posting.entity';
 import { normalizeQualifications, type QualificationInput } from './domain/qualifications';
 
@@ -41,7 +42,7 @@ export interface JobSkillRequirement {
   minProficiency: number | null;
 }
 
-/** MASTER PROMPT §22.5: a company suspended by an Admin cannot create or edit jobs until the suspension is lifted. */
+/** a company suspended by an Admin cannot create or edit jobs until the suspension is lifted. */
 function assertNotSuspended(company: { suspendedAt: Date | null; suspensionReason: string | null }) {
   if (company.suspendedAt) {
     throw new ForbiddenException(`Doanh nghiệp đang bị tạm ngưng${company.suspensionReason ? `: ${company.suspensionReason}` : ''}. Liên hệ quản trị viên.`);
@@ -75,7 +76,8 @@ export class JobsService {
    */
   async search(q: JobQuery) {
     const qb = this.jobs.createQueryBuilder('j').innerJoinAndSelect('j.company', 'c').where(OPEN_JOB_SQL);
-    if (q.q) qb.andWhere('MATCH (j.title, j.description, j.requirements) AGAINST (:q IN BOOLEAN MODE)', { q: q.q });
+    const query = q.q ? toBooleanQuery(q.q) : '';
+    if (query) qb.andWhere('MATCH (j.title, j.description, j.requirements) AGAINST (:q IN BOOLEAN MODE)', { q: query });
     if (q.field) qb.andWhere('j.field = :field', { field: q.field });
     if (q.sector) {
       qb.andWhere(`${JOB_SECTOR_SQL} = :sector`, { sector: q.sector });
@@ -86,10 +88,15 @@ export class JobsService {
     if (q.salaryMax != null) qb.andWhere('j.salary_min <= :smax', { smax: q.salaryMax });
     if (q.companyId) qb.andWhere('j.company_id = :cid', { cid: q.companyId });
     if (q.origin) qb.andWhere('j.origin = :origin', { origin: q.origin });
+    // A keyword in the title ranks first: without it a long description that mentions the word once came before the job itself.
+    if (query && q.sort !== 'salary') {
+      qb.addSelect('CASE WHEN LOCATE(:title, j.title) > 0 THEN 0 ELSE 1 END', 'title_rank').setParameter('title', q.q!.trim());
+      qb.orderBy('title_rank', 'ASC');
+    }
     // Property names (not column names) in orderBy: TypeORM requires them with skip/take + joins.
     if (q.sort === 'salary') qb.orderBy('j.salaryMax', 'DESC').addOrderBy('j.publishedAt', 'DESC');
     // "Mới nhất": jobs posted on SCIP first; DATASET postings (publishedAt = import time) after them ('PLATFORM' > 'DATASET').
-    else qb.orderBy('j.origin', 'DESC').addOrderBy('j.publishedAt', 'DESC');
+    else qb.addOrderBy('j.origin', 'DESC').addOrderBy('j.publishedAt', 'DESC');
     const [items, total] = await qb.skip((q.page - 1) * q.size).take(q.size).getManyAndCount();
     return { items, total, page: q.page, size: q.size };
   }

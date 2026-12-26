@@ -1,5 +1,5 @@
 /**
- * Same password rule as Core (backend/core/src/modules/auth/domain/password-policy.ts, audit item 8), checked in the
+ * Same password rule as Core (backend/core/src/modules/auth/domain/password-policy.ts), checked in the
  * browser first so the user sees the reason before submitting. Core still checks it: this copy is only for speed.
  */
 export const PASSWORD_HINT = 'Ít nhất 8 ký tự, có cả chữ và số';

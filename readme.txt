@@ -98,12 +98,14 @@ Web         cd frontend       npm ci   npm run lint   npm test   npm run build
 AI Service  cd backend/ai     pip install -r requirements.txt    python -m pytest -q
 Toàn luồng  đặt REQUIRE_EMAIL_VERIFICATION=false trong .env, chạy lại core, rồi
             node scripts/e2e/career-intelligence-smoke.mjs
+            node scripts/e2e/rbac-scan.mjs        (quét phân quyền toàn bộ endpoint)
 
 
 7. LỖI THƯỜNG GẶP
 ----------------------------------------------------------------
 - "port is already allocated": có chương trình khác dùng cổng ở mục 1. Tắt chương trình đó rồi chạy lại.
 - Web chưa mở được ngay: Core đang tạo cơ sở dữ liệu. Đợi khoảng 1 phút, xem  docker compose logs core
+- Tải lại trang bị đăng xuất khi mở bằng http qua IP mạng nội bộ: đặt AUTH_COOKIE_SECURE=false trong .env rồi chạy lại core.
 - Không nhận được email: chưa cấu hình SMTP, lấy mã trong log Core.
 
 

@@ -2,7 +2,7 @@ import type { DataSufficiency, EligibilityStatus, MatchCriterion, MatchExplanati
 import { cn } from '@/utils/cn';
 
 /**
- * One matching view for every industry (MASTER PROMPT ADDENDUM §9), for students and HR alike:
+ * One matching view for every industry, for students and HR alike:
  * one easy score and the job's skills in three groups —
  *   green  "Phù hợp"       the profile has the skill (same name or a confirmed other name of it);
  *   amber  "Liên quan"     related or transferable skill, or the skill is there but more is needed;

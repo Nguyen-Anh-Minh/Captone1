@@ -14,7 +14,7 @@ const GROUPS: { key: 'direct' | 'related' | 'transfer'; title: string; descripti
   { key: 'transfer', title: 'Hướng chuyển đổi', description: 'Ngành khác, đến được nhờ kỹ năng dùng chung hoặc kỹ năng có thể chuyển đổi.' },
 ];
 
-/** Career Mobility Map (MASTER PROMPT §16): data from the taxonomy and the skill ontology; never a promise of eligibility. */
+/** Career Mobility Map: data from the taxonomy and the skill ontology; never a promise of eligibility. */
 export function MobilityMap({ onSimulate }: { onSimulate: (skillIds: number[]) => void }) {
   const m = useMobility();
   if (m.isPending) return <LoadingSkeleton rows={4} className="[&>div]:h-24" />;

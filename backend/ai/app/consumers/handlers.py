@@ -124,7 +124,7 @@ async def give_up_cv_uploaded(event: dict[str, Any], exc: BaseException, publish
 
 
 async def handle_job_changed(event: dict[str, Any], publish: Publish) -> None:
-    # Job skills come from the HR form (job_skills). Embedding + OpenSearch indexing: TODO (SYS-03, SYS-06).
+    # Job skills come from the HR form (job_skills).
     await cache.invalidate_job(event["jobId"])
 
 

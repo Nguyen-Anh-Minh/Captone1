@@ -17,7 +17,7 @@ export interface SidebarGroup {
 }
 
 /**
- * HR Portal sidebar. Only features that are really implemented are listed (MASTER PROMPT HR §7.2): "Talent Pool",
+ * HR Portal sidebar. Only features that are really implemented are listed: "Talent Pool",
  * "Assessment", "Báo cáo", "Cài đặt" come back when their screens exist. "So sánh ứng viên" lives in the ranking page.
  */
 export const EMPLOYER_SIDEBAR: SidebarGroup[] = [
@@ -44,7 +44,7 @@ export const EMPLOYER_CRUMBS: { match: RegExp; label: string; parent?: { href: s
 
 
 /**
- * Admin Control Center sidebar (MASTER PROMPT §22.2). Every item is a working screen backed by a Core API; AI Operations,
+ * Admin Control Center sidebar. Every item is a working screen backed by a Core API; AI Operations,
  * Monitoring and Data Quality come back when their screens exist (milestone 7).
  */
 export const ADMIN_SIDEBAR: SidebarGroup[] = [

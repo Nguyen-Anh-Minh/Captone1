@@ -5,7 +5,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  *
  * - industries: the sector names that were only strings (skills.sector, job_field_sectors.sector, ADR-0008) become
  *   rows Admin can manage. `requires_content_review` = AI content (question banks) of this industry is not served
- *   before a person reviews it (MASTER PROMPT ADDENDUM §13). Existing names keep working: FKs cascade a rename.
+ *   before a person reviews it. Existing names keep working: FKs cascade a rename.
  * - career_nodes: one self-referencing tree (loops are refused by KnowledgeService: MySQL forbids a CHECK on the
  *   auto-increment id) under an industry: DOMAIN → SPECIALIZATION → JOB_FAMILY → JOB_ROLE.
  *   A new level or a new industry is data, not schema. `aliases` = Vietnamese / English names used by HR search.

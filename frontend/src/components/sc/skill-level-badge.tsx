@@ -2,7 +2,7 @@ import type { SkillLevel } from '@/types/skill-level';
 import { ScBadge } from './badge';
 
 /**
- * Whether a skill's knowledge was checked by an assessment. No level number on screen (MASTER PROMPT ADDENDUM §9, §13).
+ * Whether a skill's knowledge was checked by an assessment. No level number on screen.
  */
 export function SkillLevelBadge({ level, className }: { level: SkillLevel; className?: string }) {
   const checked = level.status === 'ASSESSED';

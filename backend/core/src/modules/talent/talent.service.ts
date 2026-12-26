@@ -80,7 +80,7 @@ export class TalentService {
   }
 
   /**
-   * HR keyword search across industries (MASTER PROMPT ADDENDUM §10): opted-in students grouped by how their CV skills
+   * HR keyword search across industries: opted-in students grouped by how their CV skills
    * relate to the term through the career taxonomy — direct, related specialization, transferable, not enough data.
    * Anonymous (ADR-0005); a group is not a verdict on any job: choosing a job ranks them by its real requirements.
    * A term the taxonomy does not know is queued for Admin (knowledge proposal).
@@ -195,7 +195,7 @@ export class TalentService {
 
   /**
    * AI reads the job description (no candidate data) and suggests skills with a minimum level. Terms the dictionary
-   * does not know are queued for Admin as knowledge proposals (MASTER PROMPT ADDENDUM §6); a failure there never
+   * does not know are queued for Admin as knowledge proposals; a failure there never
    * fails the analysis.
    */
   async analyzeJob(dto: AnalyzeJobDto) {

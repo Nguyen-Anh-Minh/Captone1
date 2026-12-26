@@ -37,8 +37,8 @@ interface Props {
 }
 
 /**
- * Job wizard (MASTER PROMPT HR §7.4): 7 steps instead of one long form, with job qualifications (migration 0030).
- * Skill levels are not shown (MASTER PROMPT ADDENDUM §9); a level already stored on an older job is kept as is. A new job's
+ * Job wizard: 7 steps instead of one long form, with job qualifications (migration 0030).
+ * Skill levels are not shown; a level already stored on an older job is kept as is. A new job's
  * draft is kept on the server (one per HR account, TC-JB-17), so it can be continued from another browser; it is not a job
  * until it is submitted (same JobDto as before).
  */

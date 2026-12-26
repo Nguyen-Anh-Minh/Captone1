@@ -43,7 +43,7 @@ export class AdminController {
     private readonly governance: AdminAiGovernanceService,
   ) {}
 
-  // ---------------------------------------------------------------- users (MASTER PROMPT §22.4)
+  // ---------------------------------------------------------------- users
 
   /** ?q=&role=&status=PENDING|ACTIVE|LOCKED|DELETED&createdFrom=&createdTo=&sort=&order=&page=&size=10|20|50 */
   @Get('users') listUsers(@Query() q: AdminUserListQuery) { return this.users.list(q); }
@@ -97,7 +97,7 @@ export class AdminController {
     return this.users.unlock(u, id);
   }
 
-  // ---------------------------------------------------------------- audit (MASTER PROMPT §22.11)
+  // ---------------------------------------------------------------- audit
 
   @Get('audit-logs') auditLogs(@Query() q: AuditLogQuery) {
     return this.audit.search({
@@ -108,7 +108,7 @@ export class AdminController {
 
   @Get('audit-logs/actions') auditActions() { return this.audit.actions(); }
 
-  // ---------------------------------------------------------------- companies (MASTER PROMPT §22.5)
+  // ---------------------------------------------------------------- companies
 
   /** ?status=PENDING|INFO_REQUESTED|VERIFIED|REJECTED|SUSPENDED&q=&sort=&page=&size= ; `counts` per status for the tabs. */
   @Get('companies') listCompanies(@Query() q: AdminCompanyListQuery) { return this.adminCompanies.list(q); }
@@ -135,7 +135,7 @@ export class AdminController {
 
   @Get('jobs/pending') pendingJobs() { return this.moderation.pendingJobs(); }
 
-  // ---------------------------------------------------------------- jobs (MASTER PROMPT §22.6)
+  // ---------------------------------------------------------------- jobs
 
   /** Every job: ?status=&q=&companyId=&sector=&duplicates=1&sort=&page=&size= ; each row carries content checks. */
   @Get('jobs') listJobs(@Query() q: AdminJobListQuery) { return this.adminJobs.list(q); }
