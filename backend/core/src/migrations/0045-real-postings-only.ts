@@ -52,6 +52,19 @@ export class RealPostingsOnly1794000000045 implements MigrationInterface {
       ['vietjobs-2025', 'vietjobs-2025']);
     await q.query(`UPDATE market_datasets d SET row_count = (SELECT COUNT(*) FROM market_postings p WHERE p.dataset_id = d.id)
       WHERE d.kind = 'SIGNALS'`);
+    await this.rebuildSearchIndex(q);
+  }
+
+  /**
+   * MySQL drops every ngram that contains a stop word. "a" is a default stop word, so "Java" (ja, av, va) and "data"
+   * matched nothing. The setting is stored with the index when it is built, so the index is dropped and built again
+   * without stop words. Last step: DDL commits the transaction.
+   */
+  private async rebuildSearchIndex(q: QueryRunner): Promise<void> {
+    await q.query('SET SESSION innodb_ft_enable_stopword = OFF');
+    await q.query('ALTER TABLE job_postings DROP INDEX ft_jobs_text');
+    await q.query('ALTER TABLE job_postings ADD FULLTEXT INDEX ft_jobs_text (title, description, requirements) WITH PARSER ngram');
+    await q.query('SET SESSION innodb_ft_enable_stopword = ON');
   }
 
   /** Removes the imported real postings (market rows cascade). Invented postings are not restored. */
